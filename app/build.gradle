@@ -1,0 +1,78 @@
+apply plugin: 'com.android.application'
+
+apply plugin: 'kotlin-android'
+
+apply plugin: 'kotlin-android-extensions'
+
+def config = rootProject.extensions.getByName("ext")
+String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.0"
+
+android {
+    signingConfigs {
+        QuirkyAlarm {
+            keyAlias 'QuirkyAlarm'
+            keyPassword 'quirkyalarm@123'
+            storeFile file('keystore.jks')
+            storePassword 'quirkyalarm@123'
+        }
+    }
+
+    compileSdkVersion 28
+    defaultConfig {
+        multiDexEnabled true
+        vectorDrawables.useSupportLibrary = true
+        applicationId "com.quirkyalarm"
+        minSdkVersion 15
+        targetSdkVersion 28
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    }
+    buildTypes {
+        release {
+            multiDexEnabled true
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.QuirkyAlarm
+            applicationVariants.all { variants ->
+                variants.outputs.all { output ->
+                    def newName = APK_NAME + "-" + VERSION_NAME + ".apk"
+                    outputFileName = new File(output.dirName, newName)
+                }
+            }
+        }
+    }
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'x86', 'armeabi-v7a'
+            universalApk true
+        }
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation config.commonDependency.supportLib
+    implementation config.commonDependency.constraintLayout
+    implementation 'com.android.support.constraint:constraint-layout:1.1.3'
+    testImplementation config.commonDependency.jUnit
+    androidTestImplementation config.commonDependency.testRunner
+    androidTestImplementation config.commonDependency.espressoCore
+    implementation config.commonDependency.multidex
+    implementation config.commonDependency.cardLayout
+    implementation config.commonDependency.recyclerView
+    implementation config.commonDependency.designSupportLib
+    implementation config.commonDependency.glide
+    annotationProcessor config.commonDependency.archCompiler
+    implementation config.commonDependency.lifeCycleExtenstion
+    implementation config.commonDependency.lifeCycleViewModel
+}
