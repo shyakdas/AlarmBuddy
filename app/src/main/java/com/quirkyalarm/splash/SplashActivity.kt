@@ -26,8 +26,8 @@ class SplashActivity : BaseActivity() {
     // Initialize the viewModel data
     private fun initData() {
         splashViewModel.splash().observe(this, Observer {
-            it.let { resources ->
-                if (resources == true) {
+            it?.let { resources ->
+                if (resources) {
                     navigateToHome()
                 }
             }
@@ -38,5 +38,6 @@ class SplashActivity : BaseActivity() {
     private fun navigateToHome() {
         val homeIntent = Intent(this, HomeActivity::class.java)
         startActivity(homeIntent)
+        finish()
     }
 }

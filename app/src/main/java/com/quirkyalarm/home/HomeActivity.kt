@@ -1,23 +1,46 @@
 package com.quirkyalarm.home
 
+import android.arch.lifecycle.Observer
+import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
+import android.support.v7.widget.LinearLayoutManager
 import android.view.View
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.listener.ItemClickListener
+import com.quirkyalarm.model.AlarmItemModel
 import kotlinx.android.synthetic.main.activity_main.*
 
-class HomeActivity : BaseActivity(), View.OnClickListener {
+class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
+
+    private lateinit var homeViewModel: HomeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         initView()
+        initViewModel()
+        initData()
     }
 
     private fun initView() {
         add_alarm.setOnClickListener(this)
+        recycler_view.layoutManager = LinearLayoutManager(this)
+    }
+
+    // Initialize the viewModel
+    private fun initViewModel() {
+        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
+    }
+
+    //Getting the data from viewModel, and setting up to adapter
+    private fun initData() {
+        homeViewModel.alarmList().observe(this, Observer<ArrayList<AlarmItemModel>> { mAlarmList ->
+            recycler_view.adapter = mAlarmList?.let { AlarmAdapter(it, this, this) }
+            // update UI
+        })
     }
 
     override fun onClick(v: View?) {
@@ -33,5 +56,10 @@ class HomeActivity : BaseActivity(), View.OnClickListener {
     private fun navigateToAlarmSetting() {
         val intent = Intent(this, AlarmSettingActivity::class.java)
         startActivity(intent)
+    }
+
+    // After Clicking the item
+    override fun onItemClick(position: Int) {
+
     }
 }

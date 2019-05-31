@@ -12,13 +12,23 @@
             android:id="@+id/alarm_empty_state"
             layout="@layout/alarm_empty_state"/>
 
+    <android.support.v7.widget.RecyclerView
+            android:id="@+id/recycler_view"
+            android:layout_width="match_parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_height="match_parent"/>
+
     <TextView
             android:id="@+id/add_alarm"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="30dp"
             android:background="@drawable/drawable_text"
             android:paddingStart="30dp"
+            android:elevation="@dimen/dp_10"
+            android:layout_margin="@dimen/dp_15"
             android:paddingLeft="20dp"
             android:paddingTop="10dp"
             android:paddingEnd="30dp"
@@ -30,10 +40,5 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"/>
-
-    <android.support.v7.widget.RecyclerView
-            android:id="@+id/recycler_view"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
 
 </android.support.constraint.ConstraintLayout>
