@@ -38,8 +38,12 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
     //Getting the data from viewModel, and setting up to adapter
     private fun initData() {
         homeViewModel.alarmList().observe(this, Observer<ArrayList<AlarmItemModel>> { mAlarmList ->
-            recycler_view.adapter = mAlarmList?.let { AlarmAdapter(it, this, this) }
-            // update UI
+            if (mAlarmList?.isEmpty()!!)
+                viewVisibilityIsVisible(alarm_empty_state)
+            else {
+                viewVisibilityGone(alarm_empty_state)
+                recycler_view.adapter = AlarmAdapter(mAlarmList, this, this)
+            }
         })
     }
 
