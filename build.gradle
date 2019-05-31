@@ -63,6 +63,7 @@ ext {
             googleService      : "com.google.gms.google-services",
             archCompiler       : "android.arch.lifecycle:compiler:${archLifecycleVersion}",
             lifeCycleExtenstion: "android.arch.lifecycle:extensions:${archLifecycleVersion}",
-            lifeCycleViewModel : "android.arch.lifecycle:viewmodel:${archLifecycleVersion}"
+            lifeCycleViewModel : "android.arch.lifecycle:viewmodel:${archLifecycleVersion}",
+            appCompat          : "com.android.support:appcompat-v7:${androidSupport}"
     ]
 }

@@ -1,19 +1,74 @@
 package com.quirkyalarm.alarmsetting
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.theme.ThemeActivity
+import kotlinx.android.synthetic.main.activity_alarm_setting_acitivity.*
+import kotlinx.android.synthetic.main.header_layout.*
 
 class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_alarm_setting_acitivity)
+        back_button.setOnClickListener(this)
+        alarm_time_layout.setOnClickListener(this)
+        animation_layout.setOnClickListener(this)
+        difficulty_layout.setOnClickListener(this)
+        repeat_layout.setOnClickListener(this)
+        label_layout.setOnClickListener(this)
+        snooze_layout.setOnClickListener(this)
     }
 
-
     override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.back_button -> navigateToHome()
+            R.id.alarm_time_layout -> navigateToClock()
+            R.id.animation_layout -> navigateToAnimation()
+            R.id.difficulty_layout -> navigateToAnimationDifficulty()
+            R.id.repeat_layout -> navigateToAlarmRepeat()
+            R.id.label_layout -> navigateToAlarmLabel()
+            R.id.snooze_layout -> navigateToSnooze()
+        }
+    }
 
+    // User can set the snooze time
+    private fun navigateToSnooze() {
+
+    }
+
+    // User can set the alarm label¬
+    private fun navigateToAlarmLabel() {
+
+    }
+
+    // User can select multiple days to repeat alarm
+    private fun navigateToAlarmRepeat() {
+
+    }
+
+    // User can select the difficulty level of theme
+    private fun navigateToAnimationDifficulty() {
+
+    }
+
+    // Open the Animation Screen
+    private fun navigateToAnimation() {
+        val intent = Intent(this, ThemeActivity::class.java)
+        startActivity(intent)
+
+    }
+
+    // User can select the time
+    private fun navigateToClock() {
+
+    }
+
+    // OnBackPress
+    private fun navigateToHome() {
+        onBackPressed()
     }
 }
