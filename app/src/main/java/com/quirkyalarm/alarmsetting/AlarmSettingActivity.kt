@@ -11,6 +11,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_alarm_setting_acitivity)
 
+
         
     }
 
