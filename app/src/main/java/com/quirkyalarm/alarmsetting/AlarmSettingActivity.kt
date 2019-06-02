@@ -17,6 +17,10 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_alarm_setting_acitivity)
+        initView()
+    }
+
+    private fun initView() {
         back_button.setOnClickListener(this)
         alarm_time_layout.setOnClickListener(this)
         animation_layout.setOnClickListener(this)
