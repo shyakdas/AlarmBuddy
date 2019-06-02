@@ -7,12 +7,16 @@ import android.view.View
 import android.widget.Toast
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.model.AlarmItemModel
 import com.quirkyalarm.theme.ThemeActivity
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 import kotlinx.android.synthetic.main.activity_alarm_setting_acitivity.*
 import kotlinx.android.synthetic.main.header_layout.*
 import java.util.*
 
 class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
+
+    private lateinit var alarmItemModel: AlarmItemModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,6 +28,8 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
         repeat_layout.setOnClickListener(this)
         label_layout.setOnClickListener(this)
         snooze_layout.setOnClickListener(this)
+
+        alarmItemModel = intent!!.getParcelableExtra(QuirkyAlarmConstant.ALARM__ITEM_MODEL)
     }
 
     override fun onClick(v: View?) {

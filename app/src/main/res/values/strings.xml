@@ -5,4 +5,14 @@
     <string name="start_by_setting_up_your_alarm">Start by setting up your alarm</string>
     <string name="add">Add</string>
     <string name="animation">Animation</string>
+    <string name="_0_30">0/30</string>
+    <string name="add_label">Add Label</string>
+    <string name="type_here">Type here</string>
+    <string name="cancel">CANCEL</string>
+    <string name="ok">OK</string>
+    <string name="delete">DELETE</string>
+    <string name="are_you_sure">Are You Sure?</string>
+    <string name="save_this_alarm">Save this Alarm?</string>
+    <string name="discard">DISCARD</string>
+    <string name="save">SAVE</string>
 </resources>

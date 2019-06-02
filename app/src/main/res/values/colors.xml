@@ -3,4 +3,6 @@
     <color name="colorPrimary">#ffffff</color>
     <color name="colorPrimaryDark">#ffffff</color>
     <color name="colorAccent">#000000</color>
+    <color name="colorTransparent">#43000000</color>
+    <color name="edit_text">#E0E0E0</color>
 </resources>
