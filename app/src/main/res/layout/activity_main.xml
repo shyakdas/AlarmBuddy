@@ -46,6 +46,16 @@
                     android:layout_marginEnd="@dimen/dp_20"
                     android:layout_marginRight="@dimen/dp_20"/>
 
+            <ImageView
+                    android:id="@+id/search"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:srcCompat="@drawable/ic_baseline_search_24px"
+                    android:padding="@dimen/dp_10"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+
         </android.support.constraint.ConstraintLayout>
 
     </android.support.v7.widget.Toolbar>
