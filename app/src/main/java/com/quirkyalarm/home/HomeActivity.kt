@@ -5,20 +5,19 @@ import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
-import android.view.Menu
-import android.view.MenuItem
 import android.view.View
-import android.widget.Toast
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmItemModel
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM__ITEM_MODEL
 import kotlinx.android.synthetic.main.activity_main.*
 
 class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     private lateinit var homeViewModel: HomeViewModel
+    private lateinit var alarmList: ArrayList<AlarmItemModel>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +32,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
         recycler_view.layoutManager = LinearLayoutManager(this)
         //setting toolbar
         setSupportActionBar(findViewById(R.id.toolbar))
+        alarmList = ArrayList()
     }
 
     // Initialize the viewModel
@@ -46,6 +46,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
             if (mAlarmList?.isEmpty()!!)
                 viewVisibilityIsVisible(alarm_empty_state)
             else {
+                alarmList = mAlarmList
                 viewVisibilityGone(alarm_empty_state)
                 recycler_view.adapter = AlarmAdapter(mAlarmList, this, this)
             }
@@ -56,8 +57,6 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
         when (v?.id) {
             R.id.add_alarm ->
                 navigateToAlarmSetting()
-
-            else -> navigateToAlarmSetting()
         }
     }
 
@@ -69,6 +68,8 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     // After Clicking the item
     override fun onItemClick(position: Int) {
-
+        val intent = Intent(this, AlarmSettingActivity::class.java)
+        intent.putExtra(ALARM__ITEM_MODEL, alarmList[position])
+        startActivity(intent)
     }
 }

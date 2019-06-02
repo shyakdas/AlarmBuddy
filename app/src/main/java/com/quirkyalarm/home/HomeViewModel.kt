@@ -16,11 +16,11 @@ class HomeViewModel : BaseViewModel() {
     fun alarmList(): LiveData<ArrayList<AlarmItemModel>> {
         val demoList: ArrayList<AlarmItemModel> = ArrayList()
         demoList.add(AlarmItemModel("10.40", "M , T", " Morning Run", true))
-        demoList.add(AlarmItemModel("12.30", "M , T, W", " Morning Run", true))
+        demoList.add(AlarmItemModel("12.30", "M , T, W", " Morning Run", false))
         demoList.add(AlarmItemModel("06.40", "M , T, Thu", " Morning Run", true))
-        demoList.add(AlarmItemModel("09.40", "M , T", " Morning Run", true))
+        demoList.add(AlarmItemModel("09.40", "M , T", " Morning Run", false))
         demoList.add(AlarmItemModel("05.40", "M , T", " Morning Run", true))
-        demoList.add(AlarmItemModel("02.40", "M , T", " Morning Run", true))
+        demoList.add(AlarmItemModel("02.40", "M , T", " Morning Run", false))
         demoList.add(AlarmItemModel("12.40", "M , T", " Morning Run", true))
 
         mutableAlarmItem.value = demoList
