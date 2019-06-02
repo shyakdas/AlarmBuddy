@@ -5,7 +5,10 @@ import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
+import android.view.Menu
+import android.view.MenuItem
 import android.view.View
+import android.widget.Toast
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
@@ -28,6 +31,8 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
     private fun initView() {
         add_alarm.setOnClickListener(this)
         recycler_view.layoutManager = LinearLayoutManager(this)
+        //setting toolbar
+        setSupportActionBar(findViewById(R.id.toolbar))
     }
 
     // Initialize the viewModel
