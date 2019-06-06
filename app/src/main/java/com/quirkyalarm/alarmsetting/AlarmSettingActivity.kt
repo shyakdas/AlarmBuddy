@@ -3,13 +3,13 @@ package com.quirkyalarm.alarmsetting
 import android.app.TimePickerDialog
 import android.content.Intent
 import android.os.Bundle
+import android.support.v7.app.AlertDialog
 import android.view.View
 import android.widget.Toast
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.AlarmItemModel
 import com.quirkyalarm.theme.ThemeActivity
-import com.quirkyalarm.utils.QuirkyAlarmConstant
 import kotlinx.android.synthetic.main.activity_alarm_setting_acitivity.*
 import kotlinx.android.synthetic.main.header_layout.*
 import java.util.*
@@ -28,8 +28,6 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
         repeat_layout.setOnClickListener(this)
         label_layout.setOnClickListener(this)
         snooze_layout.setOnClickListener(this)
-
-        alarmItemModel = intent!!.getParcelableExtra(QuirkyAlarmConstant.ALARM__ITEM_MODEL)
     }
 
     override fun onClick(v: View?) {
@@ -46,16 +44,43 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
 
     // User can set the snooze time
     private fun navigateToSnooze() {
+        val snoozeDialog: AlertDialog =
+            showSnoozeAlertDialog {
 
+                cancelable = true
+            }
+        //  and showing
+        snoozeDialog.show()
     }
 
     // User can set the alarm label¬
     private fun navigateToAlarmLabel() {
 
+        val labelDialog: AlertDialog = showLabelAlertDialog {
+
+            cancelable = false
+
+            closeIconClickListener {
+                //  showVLog("Notes Dialog close icon clicked")
+            }
+
+            doneIconClickListener {
+                //  showVLog("Notes Dialog done icon clicked")
+            }
+        }
+        //  and showing
+        labelDialog.show()
     }
 
     // User can select multiple days to repeat alarm
     private fun navigateToAlarmRepeat() {
+
+        val repeatDialog: AlertDialog = showRepeatAlertDialog {callingActivity
+
+            cancelable = true
+        }
+        //  and showing
+        repeatDialog.show()
 
     }
 

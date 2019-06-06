@@ -87,7 +87,7 @@
             android:id="@+id/add_alarm"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/drawable_text"
+            android:background="@drawable/drawable_text_rectange_black"
             android:paddingStart="30dp"
             android:elevation="@dimen/dp_10"
             android:layout_margin="@dimen/dp_15"
