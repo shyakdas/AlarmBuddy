@@ -21,6 +21,7 @@
                 android:text="@string/_0_30"
                 android:textSize="@dimen/sp_13"
                 app:layout_constraintStart_toStartOf="parent"
+                app:fontFamily="@font/roboto"
                 app:layout_constraintTop_toTopOf="parent"
                 android:textColor="@android:color/black"
                 android:layout_width="wrap_content"
@@ -30,6 +31,7 @@
                 android:id="@+id/add_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                app:fontFamily="@font/roboto"
                 android:text="@string/add_label"
                 app:layout_constraintStart_toStartOf="parent"
                 android:textColor="@android:color/black"
@@ -53,6 +55,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/type_here"
+                    app:fontFamily="@font/roboto"
                     android:textSize="@dimen/sp_15"
                     android:textColorHint="@color/colorTransparent"
                     android:padding="@dimen/dp_10"
@@ -63,6 +66,7 @@
         <TextView
                 android:id="@+id/cancel_button"
                 android:layout_width="wrap_content"
+                app:fontFamily="@font/roboto"
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@+id/label_layout"
                 app:layout_constraintStart_toStartOf="parent"
@@ -76,6 +80,7 @@
         <TextView
                 android:id="@+id/dummy_view"
                 android:layout_width="wrap_content"
+                app:fontFamily="@font/roboto"
                 android:layout_height="wrap_content"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -85,6 +90,7 @@
         <TextView
                 android:id="@+id/ok_button"
                 android:layout_width="wrap_content"
+                app:fontFamily="@font/roboto"
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@+id/label_layout"
                 app:layout_constraintStart_toEndOf="@id/dummy_view"

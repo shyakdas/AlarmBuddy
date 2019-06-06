@@ -24,6 +24,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 android:textColor="@android:color/black"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:fontFamily="@font/roboto"
                 app:layout_constraintTop_toTopOf="parent"
                 android:textSize="@dimen/sp_20"/>
 
@@ -36,6 +37,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="@dimen/dp_20"
                 android:text="@string/discard"
+                app:fontFamily="@font/roboto"
                 android:textSize="@dimen/sp_16"
                 android:textColor="@color/colorTransparent"
                 android:padding="@dimen/dp_10"/>
@@ -48,6 +50,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="@dimen/dp_20"
                 android:text="@string/save"
+                app:fontFamily="@font/roboto"
                 android:textSize="@dimen/sp_15"
                 android:textColor="@android:color/black"
                 android:padding="@dimen/dp_10"/>

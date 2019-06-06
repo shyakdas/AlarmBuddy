@@ -4,7 +4,7 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:elevation="10dp"
+        android:elevation="@dimen/dp_10"
         android:layout_marginStart="@dimen/dp_10"
         android:layout_marginEnd="@dimen/dp_10"
         android:layout_marginTop="@dimen/dp_10">
@@ -23,10 +23,11 @@
                 android:layout_marginStart="@dimen/dp_5"
                 android:layout_marginTop="@dimen/dp_20"
                 android:layout_marginLeft="@dimen/dp_5"
-                android:text="6:30 AM"
+                android:text="@string/_6_30_am"
                 android:textSize="@dimen/sp_20"
                 android:textColor="@android:color/black"
-                android:textStyle="bold"/>
+                android:textStyle="bold"
+                app:fontFamily="@font/roboto_medium"/>
 
         <TextView
                 android:id="@+id/alarm_repeat"
@@ -37,8 +38,9 @@
                 android:layout_marginLeft="@dimen/dp_5"
                 android:layout_marginStart="@dimen/dp_5"
                 android:layout_marginTop="@dimen/dp_10"
-                android:textSize="@dimen/sp_13"
-                android:text="Mo Tu We Th Fri Sa"/>
+                android:textSize="@dimen/sp_12"
+                android:text="@string/mo_tu_we_th_fri_sa"
+                app:fontFamily="@font/roboto"/>
 
         <TextView
                 android:id="@+id/alarm_label"
@@ -46,8 +48,9 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:text="Morning Run"
-                android:textSize="@dimen/sp_13"
+                android:text="@string/morning_run"
+                android:textSize="@dimen/sp_12"
+                app:fontFamily="@font/roboto"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"/>
 
