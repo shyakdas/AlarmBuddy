@@ -19,4 +19,5 @@
     <string name="_6_30_am">6:30 AM</string>
     <string name="mo_tu_we_th_fri_sa">Mo Tu We Th Fri Sa</string>
     <string name="morning_run">Morning Run</string>
+    <string name="m">M</string>
 </resources>

@@ -3,6 +3,7 @@ package com.quirkyalarm.dialog
 import android.arch.lifecycle.Observer
 import android.content.Context
 import android.os.Bundle
+import android.support.v7.widget.LinearLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,7 +12,7 @@ import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.base.BaseDialogHelper
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.RepeatModel
-import kotlinx.android.synthetic.main.dialog_repeat.view.*
+import kotlinx.android.synthetic.main.dialog_repeat.*
 
 
 class RepeatDialog : BaseDialogHelper(), ItemClickListener {
@@ -25,10 +26,12 @@ class RepeatDialog : BaseDialogHelper(), ItemClickListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        repeat_recycler_view.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+        initData(view)
         //todo all those stuffs
     }
 
-    fun newInstance(context:Context,viewModel: AlarmSettingViewModel): RepeatDialog {
+    fun newInstance(context: Context, viewModel: AlarmSettingViewModel): RepeatDialog {
         val frag = RepeatDialog()
         alarmSettingViewModel = viewModel
         return frag
@@ -44,8 +47,7 @@ class RepeatDialog : BaseDialogHelper(), ItemClickListener {
 
     private fun initData(view: View) {
         alarmSettingViewModel.repeatList().observe(this, Observer<ArrayList<RepeatModel>> { mAlarmList ->
-            if (mAlarmList?.isEmpty()!!)
-                view.repeat_recycler_view.adapter = RepeatAdapter(mAlarmList, this)
+            repeat_recycler_view.adapter = RepeatAdapter(mAlarmList!!, this)
         })
     }
 
