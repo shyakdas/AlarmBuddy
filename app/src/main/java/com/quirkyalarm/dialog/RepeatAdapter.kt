@@ -11,11 +11,14 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.RepeatModel
 import kotlinx.android.synthetic.main.item_repeat_days.view.*
 
-class RepeatAdapter(val context: Context, val mRepeatList: ArrayList<RepeatModel>, val listener: ItemClickListener) :
+class RepeatAdapter(val mRepeatList: ArrayList<RepeatModel>, val listener: ItemClickListener) :
     RecyclerView.Adapter<RepeatAdapter.RepeatViewHolder>() {
 
+    private lateinit var mContext: Context
+
     override fun onCreateViewHolder(parent: ViewGroup, p1: Int): RepeatViewHolder {
-        return RepeatViewHolder(LayoutInflater.from(context).inflate(R.layout.item_repeat_days, parent, false))
+        mContext = parent.context
+        return RepeatViewHolder(LayoutInflater.from(mContext).inflate(R.layout.item_repeat_days, parent, false))
     }
 
     override fun getItemCount(): Int {
@@ -39,10 +42,10 @@ class RepeatAdapter(val context: Context, val mRepeatList: ArrayList<RepeatModel
         fun bind(position: Int) {
             if (mRepeatList[position].isSelected) {
                 mRepeatDay.setBackgroundResource(R.drawable.drawable_text_circle_black)
-                mRepeatDay.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary))
+                mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
             } else {
                 mRepeatDay.setBackgroundResource(R.drawable.drawable_text_circle_white)
-                mRepeatDay.setTextColor(ContextCompat.getColor(context, R.color.colorAccent))
+                mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.colorAccent))
             }
             mRepeatDay.text = mRepeatList[position].days
         }

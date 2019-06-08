@@ -1,57 +1,39 @@
 package com.quirkyalarm.dialog
 
-import android.annotation.SuppressLint
 import android.content.Context
-import android.support.design.widget.TextInputEditText
-import android.support.v7.app.AlertDialog
+import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
-import android.widget.EditText
-import android.widget.TextView
+import android.view.ViewGroup
 import com.quirkyalarm.R
+import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.base.BaseDialogHelper
 
-@SuppressLint("InflateParams")
-class AddLabelDialog(context: Context) : BaseDialogHelper() {
 
-    //  Dialog view
-    override val dialogView: View by lazy {
-        LayoutInflater.from(context).inflate(R.layout.dialog_add_label, null)
+class AddLabelDialog : BaseDialogHelper() {
+
+    private lateinit var alarmSettingViewModel: AlarmSettingViewModel
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        return inflater.inflate(R.layout.dialog_add_label, container, false)
     }
 
-    override val builder: AlertDialog.Builder = AlertDialog.Builder(context).setView(dialogView)
-
-    //  Notes Edit Text
-    val eText: EditText by lazy {
-        dialogView.findViewById<TextInputEditText>(R.id.label_edit_text)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        //todo all those stuffs
     }
 
-    //  Done Icon
-    private val doneIcon: TextView by lazy {
-        dialogView.findViewById<TextView>(R.id.ok_button)
+    override fun onResume() {
+        super.onResume()
+        val params = dialog.window!!.attributes
+        params.width = ViewGroup.LayoutParams.MATCH_PARENT
+        params.height = ViewGroup.LayoutParams.WRAP_CONTENT
+        dialog.window!!.attributes = params as android.view.WindowManager.LayoutParams
     }
 
-    //  Close Icon
-    private val closeIcon: TextView by lazy {
-        dialogView.findViewById<TextView>(R.id.cancel_button)
+    fun newInstance(context: Context, viewModel: AlarmSettingViewModel): AddLabelDialog {
+        val frag = AddLabelDialog()
+        alarmSettingViewModel = viewModel
+        return frag
     }
-
-    //  CloseIconClickListener with Listener
-    fun closeIconClickListener(func: (() -> Unit)? = null) =
-        with(closeIcon) {
-            setClickListenerToDialogIcon(func)
-        }
-
-    //  DoneIconClickListener with Listener
-    fun doneIconClickListener(func: (() -> Unit)? = null) =
-        with(doneIcon) {
-            setClickListenerToDialogIcon(func)
-        }
-
-    //  View click listener as extension function
-    private fun View.setClickListenerToDialogIcon(func: (() -> Unit)?) =
-        setOnClickListener {
-            func?.invoke()
-            dialog?.dismiss()
-        }
 }
