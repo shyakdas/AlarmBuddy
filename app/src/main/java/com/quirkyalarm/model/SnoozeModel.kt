@@ -1,3 +1,3 @@
 package com.quirkyalarm.model
 
-class SnoozeModel(var snoozeTime: String?)
+class SnoozeModel(var snoozeTime: String?, var isSelected: Boolean)

@@ -4,10 +4,12 @@ import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
 import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.model.RepeatModel
+import com.quirkyalarm.model.SnoozeModel
 
 class AlarmSettingViewModel : BaseViewModel() {
 
     private var mutableRepeatItem = MutableLiveData<ArrayList<RepeatModel>>()
+    private var mutableSnoozeList = MutableLiveData<ArrayList<SnoozeModel>>()
 
 
     /**
@@ -24,5 +26,18 @@ class AlarmSettingViewModel : BaseViewModel() {
         demoList.add(RepeatModel("Sa", false))
         mutableRepeatItem.value = demoList
         return mutableRepeatItem
+    }
+
+    /**
+     * This is the snooze list
+     */
+
+    fun snoozeList(): LiveData<ArrayList<SnoozeModel>> {
+        val demoList: ArrayList<SnoozeModel> = ArrayList()
+        demoList.add(SnoozeModel("5 min", true))
+        demoList.add(SnoozeModel("10 min", false))
+        demoList.add(SnoozeModel("15 min", false))
+        mutableSnoozeList.value = demoList
+        return mutableSnoozeList
     }
 }

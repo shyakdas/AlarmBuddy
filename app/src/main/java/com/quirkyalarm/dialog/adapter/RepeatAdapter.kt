@@ -1,4 +1,4 @@
-package com.quirkyalarm.dialog
+package com.quirkyalarm.dialog.adapter
 
 import android.content.Context
 import android.support.v4.content.ContextCompat
