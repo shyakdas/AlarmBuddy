@@ -4,6 +4,7 @@ class QuirkyAlarmConstant {
 
     companion object {
         const val SPLASH_CONSTANT: Long = 1000
-        const val ALARM__ITEM_MODEL: String = "alarm_item_model";
+        const val ALARM__ITEM_MODEL: String = "alarm_item_model"
+        const val IS_ALARM_ITEM: String = "is_alarm_item"
     }
 }

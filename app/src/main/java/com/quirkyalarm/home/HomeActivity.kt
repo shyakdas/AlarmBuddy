@@ -12,6 +12,7 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmItemModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM__ITEM_MODEL
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_main.*
 
 class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
@@ -63,6 +64,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
     // Navigating to Alarm setting screen
     private fun navigateToAlarmSetting() {
         val intent = Intent(this, AlarmSettingActivity::class.java)
+        intent.putExtra(IS_ALARM_ITEM, false)
         startActivity(intent)
     }
 
@@ -70,6 +72,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
     override fun onItemClick(position: Int) {
         val intent = Intent(this, AlarmSettingActivity::class.java)
         intent.putExtra(ALARM__ITEM_MODEL, alarmList[position])
+        intent.putExtra(IS_ALARM_ITEM, true)
         startActivity(intent)
     }
 }
