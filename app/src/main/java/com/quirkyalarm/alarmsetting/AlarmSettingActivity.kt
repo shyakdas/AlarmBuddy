@@ -11,6 +11,7 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.dialog.*
 import com.quirkyalarm.model.AlarmItemModel
 import com.quirkyalarm.theme.ThemeActivity
+import com.quirkyalarm.theme.difficulty.DifficultyActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_alarm_setting_acitivity.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -97,9 +98,8 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
 
     // User can select the difficulty level of theme
     private fun navigateToAnimationDifficulty() {
-        val difficultyDialog = DifficultyDialog()
-        difficultyDialog.newInstance(this, alarmSettingViewModel)
-        difficultyDialog.show(fragmentManager, getString(R.string.difficulty_dialog))
+        val intent = Intent(this, DifficultyActivity::class.java)
+        startActivity(intent)
     }
 
     // Open the Animation Screen

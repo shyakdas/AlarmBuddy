@@ -12,9 +12,9 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_theme)
         screen_name.text = getString(R.string.animation)
+        viewVisibilityGone(delete)
     }
 
-    // OnClick of item
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.back_button ->
@@ -22,6 +22,7 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
+    // On Back press
     private fun navigateBack() {
         onBackPressed()
     }

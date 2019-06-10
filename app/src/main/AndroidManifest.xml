@@ -11,33 +11,35 @@
             android:largeHeap="true"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:supportsRtl="true"
-            tools:replace="android:allowBackup"
             android:theme="@style/AppTheme"
-            tools:ignore="GoogleAppIndexingWarning">
-
+            tools:ignore="GoogleAppIndexingWarning"
+            tools:replace="android:allowBackup">
+        <activity android:name=".theme.difficulty.DifficultyActivity">
+        </activity>
         <!-- Alarm Setting Activity -->
-        <activity android:name=".alarmsetting.AlarmSettingActivity"
-                  android:screenOrientation="portrait"/>
-
-        <!-- Theme Activity -->
-        <activity android:name=".theme.ThemeActivity"
-                  android:screenOrientation="portrait"/>
-
-        <!--Splash Activity -->
-        <activity android:name=".splash.SplashActivity"
-                  android:screenOrientation="portrait"
-                  android:theme="@style/SplashTheme">
+        <activity
+                android:name=".alarmsetting.AlarmSettingActivity"
+                android:screenOrientation="portrait"/> <!-- Theme Activity -->
+        <activity
+                android:name=".theme.ThemeActivity"
+                android:screenOrientation="portrait"/> <!-- Splash Activity -->
+        <activity
+                android:name=".splash.SplashActivity"
+                android:screenOrientation="portrait"
+                android:theme="@style/SplashTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
 
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-        </activity>
+        </activity> <!-- Main Activity -->
+        <activity
+                android:name=".home.HomeActivity"
+                android:screenOrientation="portrait"/>
 
-        <!--Main Activity-->
-        <activity android:name=".home.HomeActivity"
-                  android:screenOrientation="portrait"/>
-        <meta-data android:name="preloaded_fonts" android:resource="@array/preloaded_fonts"/>
+        <meta-data
+                android:name="preloaded_fonts"
+                android:resource="@array/preloaded_fonts"/>
     </application>
 
 </manifest>

@@ -24,5 +24,5 @@
     <string name="snooze_dialog">Snooze Dialog Fragment</string>
     <string name="alarm_label_dialog">Alarm Label Fragment</string>
     <string name="alarm_repeat_dialog">Alarm Repeat Fragment</string>
-    <string name="difficulty_dialog">Difficulty Dialog Fragment</string>
+    <string name="difficulty">Difficulty</string>
 </resources>
