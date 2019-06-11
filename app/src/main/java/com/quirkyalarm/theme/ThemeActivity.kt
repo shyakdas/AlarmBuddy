@@ -1,28 +1,54 @@
 package com.quirkyalarm.theme
 
+import android.arch.lifecycle.Observer
+import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
 import android.support.design.widget.TabLayout
+import android.view.LayoutInflater
 import android.view.View
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.model.GifTabModel
 import com.quirkyalarm.utils.ViewPagerAdapter
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
+import kotlinx.android.synthetic.main.item_tab.view.*
 
 
 class ThemeActivity : BaseActivity(), View.OnClickListener {
+
+    private lateinit var themeViewModel: ThemeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_theme)
         screen_name.text = getString(R.string.animation)
         viewVisibilityGone(delete)
-        initView()
+        initViewModel()
+        initData()
     }
 
-    private fun initView(){
-        for (k in 0..9) {
-            tabs_container.addTab(tabs_container.newTab().setText("" + k))
+    private fun initViewModel() {
+        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
+    }
+
+    private fun initData() {
+        themeViewModel.themeTab(this).observe(this, Observer<ArrayList<GifTabModel>> { mGifList ->
+            if (mGifList != null) {
+                initTab(mGifList)
+            }
+        })
+    }
+
+    private fun initTab(list: ArrayList<GifTabModel>) {
+        for (i in 0 until list.size) {
+            val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_tab, null)
+            tabs_container.addTab(
+                tabs_container.newTab().setCustomView(tabView)
+            )
+            tabView.theme_image.setImageDrawable(list[i].themeResouseID)
+
+            tabView.theme_name.text = list[i].themeName
         }
 
         val adapter = ViewPagerAdapter(supportFragmentManager, tabs_container.tabCount)

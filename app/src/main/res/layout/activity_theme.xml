@@ -23,7 +23,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:tabSelectedTextColor="@android:color/black"
             app:tabTextColor="@android:color/black"
-            android:layout_height="48dp"
+            android:layout_height="100dp"
             android:background="@android:color/white"
             android:backgroundTint="@color/edit_text"
             android:paddingLeft="4dp"
