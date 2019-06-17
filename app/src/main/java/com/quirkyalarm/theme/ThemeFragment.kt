@@ -37,7 +37,7 @@ class ThemeFragment : BaseFragment() {
     }
 
     private fun initView(view: View) {
-        view.fragment_name.text = fragmentValue.toString()
+        view.fragment_name.text = arguments?.getInt("someInt").toString()
     }
 
     private fun initViewModel() {

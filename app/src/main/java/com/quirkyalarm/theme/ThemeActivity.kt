@@ -28,10 +28,12 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
         initData()
     }
 
+    // Initialize the ViewModel
     private fun initViewModel() {
         themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
     }
 
+    // Initialize the view model data
     private fun initData() {
         themeViewModel.themeTab(this).observe(this, Observer<ArrayList<GifTabModel>> { mGifList ->
             if (mGifList != null) {
@@ -40,6 +42,7 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
         })
     }
 
+    // Init Tab { This is a dynamic viewpager}
     private fun initTab(list: ArrayList<GifTabModel>) {
         for (i in 0 until list.size) {
             val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_tab, null)
@@ -53,7 +56,7 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
 
         val adapter = ViewPagerAdapter(supportFragmentManager, tabs_container.tabCount)
         pager.adapter = adapter
-        pager.offscreenPageLimit = 1
+        pager.offscreenPageLimit = list.size
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
 
         if (tabs_container.tabCount == 2) {
