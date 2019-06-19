@@ -70,29 +70,33 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
 
     // Navigate to Delete Dialog Fragment
     private fun navigateToDelete() {
+        removeFragment(getString(R.string.delete_dialog))
         val deleteDialogFragment = DeleteDialog()
-        deleteDialogFragment.newInstance(this, alarmSettingViewModel)
+        deleteDialogFragment.newInstance(alarmSettingViewModel)
         deleteDialogFragment.show(fragmentManager, getString(R.string.delete_dialog))
     }
 
     // User can set the snooze time
     private fun navigateToSnooze() {
+        removeFragment(getString(R.string.snooze_dialog))
         val snoozeDialogFragment = SnoozeDialog()
-        snoozeDialogFragment.newInstance(this, alarmSettingViewModel)
+        snoozeDialogFragment.newInstance(alarmSettingViewModel)
         snoozeDialogFragment.show(fragmentManager, getString(R.string.snooze_dialog))
     }
 
     // User can set the alarm label¬
     private fun navigateToAlarmLabel() {
+        removeFragment(getString(R.string.alarm_label_dialog))
         val alarmLabelDialogFragment = AddLabelDialog()
-        alarmLabelDialogFragment.newInstance(this, alarmSettingViewModel)
+        alarmLabelDialogFragment.newInstance(alarmSettingViewModel)
         alarmLabelDialogFragment.show(fragmentManager, getString(R.string.alarm_label_dialog))
     }
 
     // User can select multiple days to repeat alarm
     private fun navigateToAlarmRepeat() {
+        removeFragment(getString(R.string.alarm_repeat_dialog))
         val alarmRepeatDialog = RepeatDialog()
-        alarmRepeatDialog.newInstance(this, alarmSettingViewModel)
+        alarmRepeatDialog.newInstance(alarmSettingViewModel)
         alarmRepeatDialog.show(fragmentManager, getString(R.string.alarm_repeat_dialog))
     }
 

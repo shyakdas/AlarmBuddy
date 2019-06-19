@@ -1,6 +1,5 @@
 package com.quirkyalarm.dialog
 
-import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,9 +7,10 @@ import android.view.ViewGroup
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.base.BaseDialogHelper
+import kotlinx.android.synthetic.main.dialog_add_label.*
 
 
-class AddLabelDialog : BaseDialogHelper() {
+class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
 
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
 
@@ -20,7 +20,18 @@ class AddLabelDialog : BaseDialogHelper() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        //todo all those stuffs
+        initView()
+    }
+
+    fun newInstance(viewModel: AlarmSettingViewModel): AddLabelDialog {
+        val frag = AddLabelDialog()
+        alarmSettingViewModel = viewModel
+        return frag
+    }
+
+    private fun initView() {
+        ok_button.setOnClickListener(this)
+        cancel_button.setOnClickListener(this)
     }
 
     override fun onResume() {
@@ -31,9 +42,19 @@ class AddLabelDialog : BaseDialogHelper() {
         dialog.window!!.attributes = params as android.view.WindowManager.LayoutParams
     }
 
-    fun newInstance(context: Context, viewModel: AlarmSettingViewModel): AddLabelDialog {
-        val frag = AddLabelDialog()
-        alarmSettingViewModel = viewModel
-        return frag
+
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.ok_button -> submitLabelForAlarm()
+            R.id.cancel_button -> cancelDialog()
+        }
+    }
+
+    private fun submitLabelForAlarm() {
+
+    }
+
+    private fun cancelDialog() {
+
     }
 }

@@ -1,7 +1,6 @@
 package com.quirkyalarm.dialog
 
 import android.arch.lifecycle.Observer
-import android.content.Context
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
 import android.view.LayoutInflater
@@ -31,7 +30,7 @@ class RepeatDialog : BaseDialogHelper(), ItemClickListener {
         initData(view)
     }
 
-    fun newInstance(context: Context, viewModel: AlarmSettingViewModel): RepeatDialog {
+    fun newInstance(viewModel: AlarmSettingViewModel): RepeatDialog {
         val frag = RepeatDialog()
         alarmSettingViewModel = viewModel
         return frag

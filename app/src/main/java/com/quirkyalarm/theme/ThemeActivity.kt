@@ -49,7 +49,7 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
             tabs_container.addTab(
                 tabs_container.newTab().setCustomView(tabView)
             )
-            tabView.theme_image.setImageDrawable(list[i].themeResouseID)
+            tabView.theme_image.setImageDrawable(list[i].themeResourceID)
 
             tabView.theme_name.text = list[i].themeName
         }

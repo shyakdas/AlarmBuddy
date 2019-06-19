@@ -8,6 +8,8 @@ import android.view.View
 
 abstract class BaseActivity : AppCompatActivity() {
 
+    private val fragmentManager = supportFragmentManager.beginTransaction()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
@@ -34,5 +36,15 @@ abstract class BaseActivity : AppCompatActivity() {
 
     fun viewVisibilityGone(view: View) {
         view.visibility = View.GONE
+    }
+
+    /**
+     * Before create a dialog fragment, we are checking the fragment object is there or not,
+     * If previous dialog is there, remove the fragment and add a new Dialog Fragment
+     */
+    fun removeFragment(fragmentByTag: String) {
+        val prefDialog = supportFragmentManager.findFragmentByTag(fragmentByTag)
+        if (prefDialog != null) fragmentManager.remove(prefDialog)
+        fragmentManager.addToBackStack(null)
     }
 }

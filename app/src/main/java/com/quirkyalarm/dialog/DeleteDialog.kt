@@ -1,6 +1,5 @@
 package com.quirkyalarm.dialog
 
-import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -30,7 +29,7 @@ class DeleteDialog : BaseDialogHelper() {
         dialog.window!!.attributes = params as android.view.WindowManager.LayoutParams
     }
 
-    fun newInstance(context: Context, viewModel: AlarmSettingViewModel): DeleteDialog {
+    fun newInstance(viewModel: AlarmSettingViewModel): DeleteDialog {
         val frag = DeleteDialog()
         alarmSettingViewModel = viewModel
         return frag

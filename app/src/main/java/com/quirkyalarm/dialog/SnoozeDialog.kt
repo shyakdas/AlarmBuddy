@@ -1,7 +1,6 @@
 package com.quirkyalarm.dialog
 
 import android.arch.lifecycle.Observer
-import android.content.Context
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
 import android.view.LayoutInflater
@@ -29,7 +28,7 @@ class SnoozeDialog : BaseDialogHelper(), ItemClickListener {
         initData(view)
     }
 
-    fun newInstance(context: Context, viewModel: AlarmSettingViewModel): SnoozeDialog {
+    fun newInstance(viewModel: AlarmSettingViewModel): SnoozeDialog {
         val frag = SnoozeDialog()
         alarmSettingViewModel = viewModel
         return frag
