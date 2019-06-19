@@ -15,9 +15,9 @@ class ThemeViewModel : BaseViewModel() {
     fun themeTab(context: Context): LiveData<ArrayList<GifTabModel>> {
 
         val demoList: ArrayList<GifTabModel> = ArrayList()
-        demoList.add(GifTabModel(1, ContextCompat.getDrawable(context, R.drawable.cat01), "Cat"))
-        demoList.add(GifTabModel(2, ContextCompat.getDrawable(context, R.drawable.hamster01), "Hamster"))
-        demoList.add(GifTabModel(3, ContextCompat.getDrawable(context, R.drawable.pengu01), "Pengu"))
+        demoList.add(GifTabModel(1, R.drawable.cat01, "Cat Preview"))
+        demoList.add(GifTabModel(2, R.drawable.hamster01, "Hamster Preview"))
+        demoList.add(GifTabModel(3, R.drawable.pengu01, "Pengu Preview"))
         mutableThemeTab.value = demoList
         return mutableThemeTab
     }

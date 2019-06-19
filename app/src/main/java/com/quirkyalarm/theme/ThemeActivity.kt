@@ -49,12 +49,12 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
             tabs_container.addTab(
                 tabs_container.newTab().setCustomView(tabView)
             )
-            tabView.theme_image.setImageDrawable(list[i].themeResourceID)
+            tabView.theme_image.setImageResource(list[i].themeResourceID!!)
 
             tabView.theme_name.text = list[i].themeName
         }
 
-        val adapter = ViewPagerAdapter(supportFragmentManager, tabs_container.tabCount)
+        val adapter = ViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))

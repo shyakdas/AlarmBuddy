@@ -1,5 +1,7 @@
 package com.quirkyalarm.model
 
-import android.graphics.drawable.Drawable
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
 
-class GifTabModel(var themeId: Int, var themeResourceID: Drawable?, var themeName: String)
+@Parcelize
+data class GifTabModel(var themeId: Int, var themeResourceID: Int?, var themeName: String) : Parcelable
