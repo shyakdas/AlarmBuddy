@@ -8,12 +8,12 @@ import android.view.ViewGroup
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.base.BaseDialogHelper
-import com.quirkyalarm.model.RepeatModel
+import com.quirkyalarm.model.Repeat
 
 class SaveAlarmDialog : BaseDialogHelper() {
 
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
-    private lateinit var mRepeatList: ArrayList<RepeatModel>
+    private lateinit var mRepeatList: ArrayList<Repeat>
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.dialog_save_alarm, container, false)

@@ -11,14 +11,14 @@ import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.base.BaseDialogHelper
 import com.quirkyalarm.dialog.adapter.RepeatAdapter
 import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.RepeatModel
+import com.quirkyalarm.model.Repeat
 import kotlinx.android.synthetic.main.dialog_repeat.*
 
 
 class RepeatDialog : BaseDialogHelper(), ItemClickListener {
 
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
-    private lateinit var mRepeatList: ArrayList<RepeatModel>
+    private lateinit var mRepeatList: ArrayList<Repeat>
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.dialog_repeat, container, false)
@@ -45,7 +45,7 @@ class RepeatDialog : BaseDialogHelper(), ItemClickListener {
     }
 
     private fun initData(view: View) {
-        alarmSettingViewModel.repeatList().observe(this, Observer<ArrayList<RepeatModel>> { mAlarmList ->
+        alarmSettingViewModel.repeatList().observe(this, Observer<ArrayList<Repeat>> { mAlarmList ->
             repeat_recycler_view.adapter = RepeatAdapter(mAlarmList!!, this)
         })
     }

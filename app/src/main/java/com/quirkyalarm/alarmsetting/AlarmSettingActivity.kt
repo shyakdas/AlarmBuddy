@@ -9,7 +9,7 @@ import android.widget.Toast
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.dialog.*
-import com.quirkyalarm.model.AlarmItemModel
+import com.quirkyalarm.model.AlarmItem
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.theme.difficulty.DifficultyActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
@@ -19,7 +19,7 @@ import java.util.*
 
 class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
 
-    private lateinit var alarmItemModel: AlarmItemModel
+    private lateinit var alarmItemModel: AlarmItem
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private val fragmentManager = supportFragmentManager
 

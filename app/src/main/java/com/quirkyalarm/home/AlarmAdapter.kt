@@ -7,11 +7,11 @@ import android.view.View
 import android.view.ViewGroup
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.AlarmItemModel
+import com.quirkyalarm.model.AlarmItem
 import kotlinx.android.synthetic.main.item_alarm.view.*
 
 class AlarmAdapter(
-    val mAlarmList: ArrayList<AlarmItemModel>,
+    val mAlarmList: ArrayList<AlarmItem>,
     private val context: Context,
     var itemClickListener: ItemClickListener
 ) :

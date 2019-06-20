@@ -10,7 +10,7 @@ import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.AlarmItemModel
+import com.quirkyalarm.model.AlarmItem
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM__ITEM_MODEL
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_main.*
@@ -18,7 +18,7 @@ import kotlinx.android.synthetic.main.activity_main.*
 class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     private lateinit var homeViewModel: HomeViewModel
-    private lateinit var alarmList: ArrayList<AlarmItemModel>
+    private lateinit var alarmList: ArrayList<AlarmItem>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,7 +43,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     //Getting the data from viewModel, and setting up to adapter
     private fun initData() {
-        homeViewModel.alarmList().observe(this, Observer<ArrayList<AlarmItemModel>> { mAlarmList ->
+        homeViewModel.alarmList().observe(this, Observer<ArrayList<AlarmItem>> { mAlarmList ->
             if (mAlarmList?.isEmpty()!!)
                 viewVisibilityIsVisible(alarm_empty_state)
             else {

@@ -4,7 +4,7 @@ import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
-data class AlarmItemModel(
+data class AlarmItem(
     var mAlarmTime: String,
     var mAlarmRepeatDays: String,
     var mAlarmLabel: String,

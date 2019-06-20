@@ -8,10 +8,10 @@ import android.view.View
 import android.view.ViewGroup
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.SnoozeModel
+import com.quirkyalarm.model.Snooze
 import kotlinx.android.synthetic.main.item_smooze.view.*
 
-class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: ItemClickListener) :
+class SnoozeAdapter(val mSnoozeList: ArrayList<Snooze>, val listener: ItemClickListener) :
     RecyclerView.Adapter<SnoozeAdapter.SnoozeViewHolder>() {
 
     private lateinit var mContext: Context

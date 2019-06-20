@@ -8,7 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.model.GifTabModel
+import com.quirkyalarm.model.GifTab
 import com.quirkyalarm.utils.ViewPagerAdapter
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -35,7 +35,7 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
 
     // Initialize the view model data
     private fun initData() {
-        themeViewModel.themeTab(this).observe(this, Observer<ArrayList<GifTabModel>> { mGifList ->
+        themeViewModel.themeTab().observe(this, Observer<ArrayList<GifTab>> { mGifList ->
             if (mGifList != null) {
                 initTab(mGifList)
             }
@@ -43,7 +43,7 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
     }
 
     // Init Tab { This is a dynamic viewpager}
-    private fun initTab(list: ArrayList<GifTabModel>) {
+    private fun initTab(list: ArrayList<GifTab>) {
         for (i in 0 until list.size) {
             val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_tab, null)
             tabs_container.addTab(

@@ -11,12 +11,12 @@ import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.base.BaseDialogHelper
 import com.quirkyalarm.dialog.adapter.SnoozeAdapter
 import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.SnoozeModel
+import com.quirkyalarm.model.Snooze
 import kotlinx.android.synthetic.main.dialog_snooze.*
 
 class SnoozeDialog : BaseDialogHelper(), ItemClickListener {
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
-    private lateinit var mRepeatList: ArrayList<SnoozeModel>
+    private lateinit var mRepeatList: ArrayList<Snooze>
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.dialog_snooze, container, false)
@@ -43,7 +43,7 @@ class SnoozeDialog : BaseDialogHelper(), ItemClickListener {
     }
 
     private fun initData(view: View) {
-        alarmSettingViewModel.snoozeList().observe(this, Observer<ArrayList<SnoozeModel>> { mAlarmList ->
+        alarmSettingViewModel.snoozeList().observe(this, Observer<ArrayList<Snooze>> { mAlarmList ->
             snooze_recycler_view.adapter = SnoozeAdapter(mAlarmList!!, this)
         })
     }
