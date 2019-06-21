@@ -12,8 +12,7 @@
 
         <bitmap
                 android:gravity="center"
-                android:src="@drawable/ic_launcher_round"/>
-
+                android:src="@drawable/ic_icon_splash"/>
     </item>
 
 </layer-list>

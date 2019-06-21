@@ -17,7 +17,9 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
 import kotlinx.android.synthetic.main.fragment_theme.*
 import kotlinx.android.synthetic.main.fragment_theme.view.*
 
-
+/**
+ * This class is our dynamic class, Data is getting load from View Model, with the pager id.
+ */
 class ThemeFragment : BaseFragment(), ItemClickListener {
 
     private lateinit var themeViewModel: ThemeViewModel
@@ -58,6 +60,7 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
         themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
     }
 
+    // Initialize the Bundle data
     private fun initData() {
         mGifList = arguments?.getParcelableArrayList(GIF_KEY)!!
         position = arguments?.getInt(FRAGMENT_POSITION)!!
@@ -66,6 +69,7 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
         initTheme()
     }
 
+    // Initialize the Theme
     private fun initTheme() {
         themeViewModel.theme(themeId).observe(this, Observer { theme ->
             run {
