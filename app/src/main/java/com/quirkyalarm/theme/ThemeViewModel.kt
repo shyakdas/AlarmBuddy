@@ -6,21 +6,65 @@ import android.content.Context
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.model.GifTab
+import com.quirkyalarm.model.GifTheme
 
 class ThemeViewModel : BaseViewModel() {
 
     private var mutableThemeTab = MutableLiveData<ArrayList<GifTab>>()
+    private var mutableGifTheme = MutableLiveData<ArrayList<GifTheme>>()
 
     fun themeTab(): LiveData<ArrayList<GifTab>> {
 
         val demoList: ArrayList<GifTab> = ArrayList()
-        demoList.add(GifTab(1, R.drawable.cat01, "Cat Preview"))
-        demoList.add(GifTab(2, R.drawable.hamster01, "Hamster Preview"))
-        demoList.add(GifTab(3, R.drawable.pengu01, "Pengu Preview"))
+        demoList.add(GifTab(101, R.drawable.cat01, "Cat Preview"))
+        demoList.add(GifTab(102, R.drawable.hamster01, "Hamster Preview"))
+        demoList.add(GifTab(103, R.drawable.pengu01, "Pengu Preview"))
         mutableThemeTab.value = demoList
         return mutableThemeTab
     }
 
+    fun theme(themeId: Int): LiveData<ArrayList<GifTheme>> {
 
+        val demoList: ArrayList<GifTheme> = ArrayList()
 
+        when (themeId) {
+            101 -> {
+                demoList.add(GifTheme(1, R.drawable.cat01))
+                demoList.add(GifTheme(2, R.drawable.cat02))
+                demoList.add(GifTheme(3, R.drawable.cat03))
+                demoList.add(GifTheme(4, R.drawable.cat01))
+                demoList.add(GifTheme(5, R.drawable.cat02))
+                demoList.add(GifTheme(6, R.drawable.cat03))
+                demoList.add(GifTheme(7, R.drawable.cat01))
+                demoList.add(GifTheme(8, R.drawable.cat02))
+                demoList.add(GifTheme(9, R.drawable.cat03))
+            }
+
+            102 -> {
+                demoList.add(GifTheme(1, R.drawable.hamster01))
+                demoList.add(GifTheme(2, R.drawable.hamster02))
+                demoList.add(GifTheme(3, R.drawable.hamster03))
+                demoList.add(GifTheme(4, R.drawable.hamster01))
+                demoList.add(GifTheme(5, R.drawable.hamster02))
+                demoList.add(GifTheme(6, R.drawable.hamster03))
+                demoList.add(GifTheme(7, R.drawable.hamster01))
+                demoList.add(GifTheme(8, R.drawable.hamster02))
+                demoList.add(GifTheme(9, R.drawable.hamster03))
+            }
+
+            103 -> {
+                demoList.add(GifTheme(1, R.drawable.pengu01))
+                demoList.add(GifTheme(2, R.drawable.pengu02))
+                demoList.add(GifTheme(3, R.drawable.pengu03))
+                demoList.add(GifTheme(4, R.drawable.pengu01))
+                demoList.add(GifTheme(5, R.drawable.pengu02))
+                demoList.add(GifTheme(6, R.drawable.pengu03))
+                demoList.add(GifTheme(7, R.drawable.pengu01))
+                demoList.add(GifTheme(8, R.drawable.pengu02))
+                demoList.add(GifTheme(9, R.drawable.pengu03))
+            }
+        }
+        mutableGifTheme.value = demoList
+        return mutableGifTheme
+    }
 }

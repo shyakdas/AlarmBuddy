@@ -11,7 +11,7 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.dialog.*
 import com.quirkyalarm.model.AlarmItem
 import com.quirkyalarm.theme.ThemeActivity
-import com.quirkyalarm.theme.difficulty.DifficultyActivity
+import com.quirkyalarm.difficulty.DifficultyActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_alarm_setting_acitivity.*
 import kotlinx.android.synthetic.main.header_layout.*

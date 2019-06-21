@@ -14,7 +14,7 @@
             android:theme="@style/AppTheme"
             tools:ignore="GoogleAppIndexingWarning"
             tools:replace="android:allowBackup">
-        <activity android:name=".theme.difficulty.DifficultyActivity">
+        <activity android:name="com.quirkyalarm.difficulty.DifficultyActivity">
         </activity>
         <!-- Alarm Setting Activity -->
         <activity

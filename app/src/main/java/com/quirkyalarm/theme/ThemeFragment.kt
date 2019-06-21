@@ -1,23 +1,29 @@
 package com.quirkyalarm.theme
 
+import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
+import android.support.v7.widget.GridLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
+import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.GifTab
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
+import kotlinx.android.synthetic.main.fragment_theme.*
+import kotlinx.android.synthetic.main.fragment_theme.view.*
 
 
-class ThemeFragment : BaseFragment() {
+class ThemeFragment : BaseFragment(), ItemClickListener {
 
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mGifList: ArrayList<GifTab>
     private var position: Int = 0
+    private var themeId: Int = 0
     private lateinit var mThemeName: TextView
 
     companion object {
@@ -26,7 +32,6 @@ class ThemeFragment : BaseFragment() {
 
         fun newInstance(value: Int, list: ArrayList<GifTab>): ThemeFragment {
             fragmentValue = value
-
             val fragment = ThemeFragment()
             val args = Bundle()
             args.putInt(FRAGMENT_POSITION, value)
@@ -39,13 +44,14 @@ class ThemeFragment : BaseFragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_theme, container, false)
         initView(view)
-        initData()
         initViewModel()
+        initData()
         return view
     }
 
     private fun initView(view: View) {
         mThemeName = view.findViewById(R.id.theme_name)
+        view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
     }
 
     private fun initViewModel() {
@@ -55,6 +61,22 @@ class ThemeFragment : BaseFragment() {
     private fun initData() {
         mGifList = arguments?.getParcelableArrayList(GIF_KEY)!!
         position = arguments?.getInt(FRAGMENT_POSITION)!!
+        themeId = mGifList[position].themeId
         mThemeName.text = mGifList[position].themeName
+        initTheme()
+    }
+
+    private fun initTheme() {
+        themeViewModel.theme(themeId).observe(this, Observer { theme ->
+            run {
+                if (theme != null) {
+                    theme_recycler_view.adapter = ThemeAdapter(theme, this)
+                }
+            }
+        })
+    }
+
+    override fun onItemClick(position: Int) {
+
     }
 }

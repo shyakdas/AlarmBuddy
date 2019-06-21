@@ -1,4 +1,4 @@
-package com.quirkyalarm.theme.difficulty
+package com.quirkyalarm.difficulty
 
 import android.os.Bundle
 import com.quirkyalarm.R

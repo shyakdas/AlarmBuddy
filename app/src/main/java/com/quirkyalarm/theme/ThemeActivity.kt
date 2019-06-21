@@ -13,6 +13,7 @@ import com.quirkyalarm.utils.ViewPagerAdapter
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_tab.view.*
+import android.support.v4.view.ViewPager
 
 
 class ThemeActivity : BaseActivity(), View.OnClickListener {
@@ -23,9 +24,14 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_theme)
         screen_name.text = getString(R.string.animation)
+        initView()
         viewVisibilityGone(delete)
         initViewModel()
-        initData()
+        initThemeData()
+    }
+
+    private fun initView() {
+        back_button.setOnClickListener(this)
     }
 
     // Initialize the ViewModel
@@ -34,7 +40,7 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
     }
 
     // Initialize the view model data
-    private fun initData() {
+    private fun initThemeData() {
         themeViewModel.themeTab().observe(this, Observer<ArrayList<GifTab>> { mGifList ->
             if (mGifList != null) {
                 initTab(mGifList)
@@ -58,11 +64,28 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
+        tabs_container.setOnTabSelectedListener(onTabSelectedListener(pager))
 
         if (tabs_container.tabCount == 2) {
             tabs_container.tabMode = TabLayout.MODE_FIXED
         } else {
             tabs_container.tabMode = TabLayout.MODE_SCROLLABLE
+        }
+    }
+
+    private fun onTabSelectedListener(pager: ViewPager): TabLayout.OnTabSelectedListener {
+        return object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                pager.currentItem = tab.position
+            }
+
+            override fun onTabUnselected(tab: TabLayout.Tab) {
+
+            }
+
+            override fun onTabReselected(tab: TabLayout.Tab) {
+
+            }
         }
     }
 
