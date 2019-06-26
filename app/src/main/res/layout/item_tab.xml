@@ -11,7 +11,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:layout_height="40dp"
+            android:layout_height="@dimen/dp_40"
             android:src="@drawable/hamster01"/>
 
     <TextView
@@ -22,7 +22,7 @@
             android:textColor="@android:color/black"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:text="Hamster Theme"
+            android:text="@string/hamster_theme"
             app:layout_constraintTop_toBottomOf="@id/theme_image"/>
 
 </android.support.constraint.ConstraintLayout>

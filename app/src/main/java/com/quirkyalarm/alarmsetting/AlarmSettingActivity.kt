@@ -13,7 +13,7 @@ import com.quirkyalarm.model.AlarmItem
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.difficulty.DifficultyActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
-import kotlinx.android.synthetic.main.activity_alarm_setting_acitivity.*
+import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import java.util.*
 
@@ -25,7 +25,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_alarm_setting_acitivity)
+        setContentView(R.layout.activity_alarm_setting)
         initView()
         initIntentData()
         initViewModel()

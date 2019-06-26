@@ -9,7 +9,7 @@
             android:id="@+id/theme_name"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:text="Kitty Party Preview"
+            android:text="@string/kitty_party"
             android:textColor="@android:color/black"
             android:textSize="@dimen/sp_18"
             android:textStyle="bold"
