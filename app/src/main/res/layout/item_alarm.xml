@@ -3,6 +3,7 @@
         xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
+        android:foreground="?attr/selectableItemBackground"
         android:layout_height="wrap_content"
         android:elevation="@dimen/dp_10"
         android:layout_marginStart="@dimen/dp_10"
@@ -27,7 +28,7 @@
                 android:textSize="@dimen/sp_20"
                 android:textColor="@android:color/black"
                 android:textStyle="bold"
-                app:fontFamily="@font/roboto_medium"/>
+                app:fontFamily="sans-serif-medium"/>
 
         <TextView
                 android:id="@+id/alarm_repeat"
@@ -38,21 +39,21 @@
                 android:layout_marginLeft="@dimen/dp_5"
                 android:layout_marginStart="@dimen/dp_5"
                 android:layout_marginTop="@dimen/dp_10"
+                app:fontFamily="sans-serif-medium"
                 android:textSize="@dimen/sp_12"
-                android:text="@string/mo_tu_we_th_fri_sa"
-                app:fontFamily="@font/roboto"/>
+                android:text="@string/mo_tu_we_th_fri_sa"/>
 
         <TextView
                 android:id="@+id/alarm_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:text="@string/morning_run"
+                app:fontFamily="sans-serif-medium"
+                app:layout_constraintStart_toStartOf="parent"
                 android:textSize="@dimen/sp_12"
-                app:fontFamily="@font/roboto"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"/>
+                android:layout_marginTop="@dimen/dp_10"
+                app:layout_constraintTop_toBottomOf="@id/alarm_time"/>
 
         <Switch
                 android:id="@+id/alarm_switch"

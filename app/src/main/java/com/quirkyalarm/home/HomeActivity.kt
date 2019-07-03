@@ -13,7 +13,7 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmItem
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM__ITEM_MODEL
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
-import kotlinx.android.synthetic.main.activity_main.*
+import kotlinx.android.synthetic.main.activity_home.*
 
 class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
@@ -22,7 +22,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        setContentView(R.layout.activity_home)
         initView()
         initViewModel()
         initData()
