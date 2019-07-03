@@ -11,6 +11,7 @@ import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmItem
+import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM__ITEM_MODEL
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_home.*
@@ -31,6 +32,9 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
     private fun initView() {
         add_alarm.setOnClickListener(this)
         recycler_view.layoutManager = LinearLayoutManager(this)
+        var offsetPx = resources.getDimension(R.dimen.dp_60)
+        var bottomOffsetDecoration = BottomOffsetDecoration(offsetPx.toInt())
+        recycler_view.addItemDecoration(bottomOffsetDecoration)
         //setting toolbar
         setSupportActionBar(findViewById(R.id.toolbar))
         alarmList = ArrayList()
