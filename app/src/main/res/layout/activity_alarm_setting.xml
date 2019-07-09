@@ -10,7 +10,11 @@
 
     <include
             android:id="@+id/header_layout"
-            layout="@layout/header_layout"/>
+            layout="@layout/header_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
 
     <android.support.v4.widget.NestedScrollView
             android:id="@+id/nested_view"
@@ -20,7 +24,8 @@
 
         <android.support.constraint.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:foreground="?attr/selectableItemBackground">
 
             <android.support.constraint.ConstraintLayout
                     android:id="@+id/alarm_time_layout"
@@ -34,13 +39,13 @@
                         android:id="@+id/alarm_time"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_10"
-                        app:fontFamily="@font/roboto"
+                        android:layout_marginStart="@dimen/dp_20"
+                        android:fontFamily="sans-serif"
                         android:layout_marginLeft="@dimen/dp_30"
-                        android:padding="@dimen/dp_20"
                         android:text="@string/_6_30"
+                        android:textStyle="bold"
                         android:textColor="@android:color/black"
-                        android:textSize="@dimen/sp_25"
+                        android:textSize="@dimen/sp_20"
                         app:layout_constraintBottom_toBottomOf="@id/view_one"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"/>
@@ -71,6 +76,7 @@
             <android.support.constraint.ConstraintLayout
                     android:id="@+id/animation_layout"
                     android:layout_width="match_parent"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_height="match_parent"
                     app:layout_constraintTop_toBottomOf="@id/alarm_time_layout">
 
@@ -78,10 +84,10 @@
                         android:id="@+id/animation"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_30"
-                        android:layout_marginLeft="@dimen/dp_30"
+                        android:layout_marginStart="@dimen/dp_20"
+                        android:layout_marginLeft="@dimen/dp_20"
                         android:text="@string/animation"
-                        app:fontFamily="@font/roboto"
+                        android:fontFamily="sans-serif-medium"
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/sp_18"
                         app:layout_constraintBottom_toBottomOf="@id/animation_name"
@@ -92,13 +98,11 @@
                         android:id="@+id/animation_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_30"
-                        android:layout_marginLeft="@dimen/dp_30"
                         android:layout_marginTop="@dimen/dp_5"
-                        app:fontFamily="@font/roboto"
+                        android:fontFamily="sans-serif"
                         android:text="@string/kitty_party"
                         android:textSize="@dimen/sp_13"
-                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintStart_toStartOf="@+id/animation"
                         app:layout_constraintTop_toBottomOf="@id/animation"/>
 
                 <ImageView
@@ -127,6 +131,7 @@
             <android.support.constraint.ConstraintLayout
                     android:id="@+id/difficulty_layout"
                     android:layout_width="match_parent"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_height="match_parent"
                     app:layout_constraintTop_toBottomOf="@id/animation_layout">
 
@@ -134,9 +139,9 @@
                         android:id="@+id/difficulty"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_30"
-                        android:layout_marginLeft="@dimen/dp_30"
-                        app:fontFamily="@font/roboto"
+                        android:layout_marginStart="@dimen/dp_20"
+                        android:layout_marginLeft="@dimen/dp_20"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/difficulty"
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/sp_18"
@@ -148,13 +153,11 @@
                         android:id="@+id/difficulty_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_30"
-                        android:layout_marginLeft="@dimen/dp_30"
                         android:layout_marginTop="@dimen/dp_5"
-                        app:fontFamily="@font/roboto"
+                        android:fontFamily="sans-serif"
                         android:text="@string/medium"
                         android:textSize="@dimen/sp_13"
-                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintStart_toStartOf="@+id/difficulty"
                         app:layout_constraintTop_toBottomOf="@id/difficulty"/>
 
                 <ImageView
@@ -184,15 +187,16 @@
                     android:id="@+id/repeat_layout"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:foreground="?attr/selectableItemBackground"
                     app:layout_constraintTop_toBottomOf="@id/difficulty_layout">
 
                 <TextView
                         android:id="@+id/repeat"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_30"
-                        android:layout_marginLeft="@dimen/dp_30"
-                        app:fontFamily="@font/roboto"
+                        android:layout_marginStart="@dimen/dp_20"
+                        android:layout_marginLeft="@dimen/dp_20"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/repeat"
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/sp_18"
@@ -204,13 +208,11 @@
                         android:id="@+id/repeat_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_30"
-                        android:layout_marginLeft="@dimen/dp_30"
-                        app:fontFamily="@font/roboto"
+                        android:fontFamily="sans-serif"
                         android:layout_marginTop="@dimen/dp_5"
                         android:text="@string/m_t_w_t_f_s"
                         android:textSize="@dimen/sp_13"
-                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintStart_toStartOf="@+id/repeat"
                         app:layout_constraintTop_toBottomOf="@id/repeat"/>
 
                 <ImageView
@@ -239,6 +241,7 @@
             <android.support.constraint.ConstraintLayout
                     android:id="@+id/label_layout"
                     android:layout_width="match_parent"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_height="match_parent"
                     app:layout_constraintTop_toBottomOf="@id/repeat_layout">
 
@@ -246,9 +249,9 @@
                         android:id="@+id/label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_30"
-                        android:layout_marginLeft="@dimen/dp_30"
-                        app:fontFamily="@font/roboto"
+                        android:layout_marginStart="@dimen/dp_20"
+                        android:layout_marginLeft="@dimen/dp_20"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/label"
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/sp_18"
@@ -260,9 +263,7 @@
                         android:id="@+id/label_name"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_30"
-                        android:layout_marginLeft="@dimen/dp_30"
-                        app:fontFamily="@font/roboto"
+                        android:fontFamily="sans-serif"
                         android:layout_marginTop="@dimen/dp_5"
                         android:layout_marginEnd="@dimen/dp_20"
                         android:layout_marginRight="@dimen/dp_20"
@@ -270,7 +271,7 @@
                         android:text="@string/no_label"
                         android:textSize="@dimen/sp_13"
                         app:layout_constraintEnd_toEndOf="@+id/label_image"
-                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintStart_toStartOf="@+id/label"
                         app:layout_constraintTop_toBottomOf="@id/label"/>
 
                 <ImageView
@@ -299,6 +300,7 @@
             <android.support.constraint.ConstraintLayout
                     android:id="@+id/snooze_layout"
                     android:layout_width="match_parent"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_height="match_parent"
                     app:layout_constraintTop_toBottomOf="@id/label_layout">
 
@@ -306,9 +308,9 @@
                         android:id="@+id/snooze"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_30"
-                        android:layout_marginLeft="@dimen/dp_30"
-                        app:fontFamily="@font/roboto"
+                        android:layout_marginStart="@dimen/dp_20"
+                        android:layout_marginLeft="@dimen/dp_20"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/snooze"
                         android:textColor="@android:color/black"
                         android:textSize="@dimen/sp_18"
@@ -320,13 +322,11 @@
                         android:id="@+id/snooze_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/dp_30"
-                        android:layout_marginLeft="@dimen/dp_30"
-                        app:fontFamily="@font/roboto"
+                        android:fontFamily="sans-serif"
                         android:layout_marginTop="@dimen/dp_5"
                         android:text="@string/_10_minutes"
                         android:textSize="@dimen/sp_13"
-                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintStart_toStartOf="@+id/snooze"
                         app:layout_constraintTop_toBottomOf="@id/snooze"/>
 
                 <ImageView
@@ -349,6 +349,21 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/snooze_image"/>
+
+                <Button
+                        android:id="@+id/save_alarm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        android:text="@string/save_alarm"
+                        android:fontFamily="sans-serif"
+                        android:background="@drawable/drawable_text_rectangle_black"
+                        android:textColor="@android:color/white"
+                        android:textAllCaps="false"
+                        android:textSize="@dimen/sp_18"
+                        android:layout_marginTop="@dimen/dp_60"/>
 
             </android.support.constraint.ConstraintLayout>
 

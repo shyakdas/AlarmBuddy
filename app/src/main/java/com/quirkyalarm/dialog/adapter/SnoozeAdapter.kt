@@ -41,7 +41,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<Snooze>, val listener: ItemClickL
 
         fun bind(position: Int) {
             if (mSnoozeList[position].isSelected) {
-                mSnoozeTime.setBackgroundResource(R.drawable.drawable_text_rectange_black)
+                mSnoozeTime.setBackgroundResource(R.drawable.drawable_text_rectangle_black)
                 mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
             } else {
                 mSnoozeTime.setBackgroundResource(R.drawable.drawable_text_rectange_white)
