@@ -8,6 +8,9 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.home.HomeActivity
 
 class SplashActivity : BaseActivity() {
+    override fun onPositiveButtonClick() {
+
+    }
 
     private lateinit var splashViewModel: SplashViewModel
 

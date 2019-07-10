@@ -17,6 +17,9 @@ import android.support.v4.view.ViewPager
 
 
 class ThemeActivity : BaseActivity(), View.OnClickListener {
+    override fun onPositiveButtonClick() {
+
+    }
 
     private lateinit var themeViewModel: ThemeViewModel
 

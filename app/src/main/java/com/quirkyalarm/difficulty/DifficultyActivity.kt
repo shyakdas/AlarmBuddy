@@ -6,6 +6,9 @@ import com.quirkyalarm.base.BaseActivity
 import kotlinx.android.synthetic.main.header_layout.*
 
 class DifficultyActivity : BaseActivity() {
+    override fun onPositiveButtonClick() {
+        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

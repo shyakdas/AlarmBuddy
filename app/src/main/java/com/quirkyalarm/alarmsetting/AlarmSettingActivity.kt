@@ -12,6 +12,7 @@ import com.quirkyalarm.dialog.*
 import com.quirkyalarm.model.AlarmItem
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.difficulty.DifficultyActivity
+import com.quirkyalarm.home.HomeActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -39,6 +40,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
         repeat_layout.setOnClickListener(this)
         label_layout.setOnClickListener(this)
         snooze_layout.setOnClickListener(this)
+        save_alarm.setOnClickListener(this)
         delete.setOnClickListener(this)
     }
 
@@ -65,7 +67,18 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
             R.id.label_layout -> navigateToAlarmLabel()
             R.id.snooze_layout -> navigateToSnooze()
             R.id.delete -> navigateToDelete()
+            R.id.save_alarm -> saveAlarm()
         }
+    }
+
+    // Save the alarm
+    private fun saveAlarm() {
+        showConfirmDialog(
+            "",
+            getString(R.string.save_this_alarm),
+            getString(R.string.save),
+            getString(R.string.discard)
+        )
     }
 
     // Navigate to Delete Dialog Fragment
@@ -136,5 +149,12 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
     // OnBackPress
     private fun navigateToHome() {
         onBackPressed()
+    }
+
+    // On PositiveBottom click on Save
+    override fun onPositiveButtonClick() {
+        val intent = Intent(this, HomeActivity::class.java)
+        startActivity(intent)
+        finish()
     }
 }

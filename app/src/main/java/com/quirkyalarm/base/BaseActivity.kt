@@ -1,17 +1,21 @@
 package com.quirkyalarm.base
 
 import android.os.Bundle
-import android.support.v4.app.DialogFragment
 import android.support.v7.app.AppCompatActivity
 import android.view.View
+import com.quirkyalarm.listener.OnDialogClickListener
+import com.quirkyalarm.utils.CustomDialog
 
 
-abstract class BaseActivity : AppCompatActivity() {
+abstract class BaseActivity : AppCompatActivity(), OnDialogClickListener {
 
     private val fragmentManager = supportFragmentManager.beginTransaction()
+    private lateinit var alertDialogListener: OnDialogClickListener
+    protected var customDialog: CustomDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        initDialogs()
     }
 
     /**
@@ -46,5 +50,13 @@ abstract class BaseActivity : AppCompatActivity() {
         val prefDialog = supportFragmentManager.findFragmentByTag(fragmentByTag)
         if (prefDialog != null) fragmentManager.remove(prefDialog)
         fragmentManager.addToBackStack(null)
+    }
+
+    protected fun initDialogs() {
+        customDialog = CustomDialog(this, this)
+    }
+
+    fun showConfirmDialog(title: String, message: String, positive: String, negative: String) {
+        customDialog?.showConfirmDialog(title, message, positive, negative);
     }
 }
