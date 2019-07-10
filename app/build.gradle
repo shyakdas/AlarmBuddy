@@ -22,7 +22,7 @@ android {
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
         applicationId "com.quirkyalarm"
-        minSdkVersion 15
+        minSdkVersion 17
         targetSdkVersion 28
         versionCode 1
         versionName "1.0"

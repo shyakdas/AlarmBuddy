@@ -18,7 +18,7 @@ import kotlinx.android.synthetic.main.dialog_repeat.*
 class RepeatDialog : BaseDialogHelper(), ItemClickListener {
 
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
-    private lateinit var mRepeatList: ArrayList<Repeat>
+    private lateinit var mRepeatList: java.util.ArrayList<Repeat>
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.dialog_repeat, container, false)
@@ -46,11 +46,17 @@ class RepeatDialog : BaseDialogHelper(), ItemClickListener {
 
     private fun initData(view: View) {
         alarmSettingViewModel.repeatList().observe(this, Observer<ArrayList<Repeat>> { mAlarmList ->
-            repeat_recycler_view.adapter = RepeatAdapter(mAlarmList!!, this)
+            mRepeatList = mAlarmList!!
+            repeat_recycler_view.adapter = RepeatAdapter(mAlarmList, this)
         })
     }
 
     override fun onItemClick(position: Int) {
-
+        if (position >= 0 && position <= mRepeatList.size) {
+            if (mRepeatList[position].isSelected)
+                mRepeatList[position].isSelected = false
+            else
+                mRepeatList[position].isSelected = true
+        }
     }
 }

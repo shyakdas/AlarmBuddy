@@ -14,7 +14,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             android:layout_marginStart="@dimen/dp_20"
-            android:layout_marginLeft="@dimen/dp_20"
+            android:fontFamily="sans-serif-medium"
             android:background="@drawable/drawable_text_circle_black"
             android:paddingTop="@dimen/dp_10"
             app:fontFamily="@font/roboto"

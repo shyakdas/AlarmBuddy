@@ -36,7 +36,22 @@ class RepeatAdapter(val mRepeatList: ArrayList<Repeat>, val listener: ItemClickL
         init {
             itemView.setOnClickListener {
                 listener.onItemClick(adapterPosition)
+                if (mRepeatList[adapterPosition].isSelected) {
+                    onSelected()
+                } else {
+                    onDeSelected()
+                }
             }
+        }
+
+        private fun onSelected() {
+            mRepeatDay.setBackgroundResource(R.drawable.drawable_text_circle_black)
+            mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
+        }
+
+        private fun onDeSelected() {
+            mRepeatDay.setBackgroundResource(R.drawable.drawable_text_circle_white)
+            mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.colorAccent))
         }
 
         fun bind(position: Int) {
