@@ -36,6 +36,35 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<Snooze>, val listener: ItemClickL
         init {
             itemView.setOnClickListener {
                 listener.onItemClick(adapterPosition)
+                if (mSnoozeList[adapterPosition].isSelected) {
+                    onDeSelected()
+                } else {
+                    onSelected()
+                }
+            }
+        }
+
+        private fun onSelected() {
+            updateList(false)
+            mSnoozeList[adapterPosition].isSelected = true
+            listener.onItemClick(adapterPosition)
+            mSnoozeTime.setBackgroundResource(R.drawable.drawable_text_rectangle_black)
+            mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
+            notifyDataSetChanged()
+        }
+
+        private fun onDeSelected() {
+            updateList(false)
+            mSnoozeList[adapterPosition].isSelected = true
+            listener.onItemClick(adapterPosition)
+            mSnoozeTime.setBackgroundResource(R.drawable.drawable_text_rectange_white)
+            mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorAccent))
+            notifyDataSetChanged()
+        }
+
+        private fun updateList(selectionStatus: Boolean) {
+            for (i in 0 until mSnoozeList.size) {
+                mSnoozeList[i].isSelected = selectionStatus
             }
         }
 

@@ -4,7 +4,8 @@
     <string name="empty_image">empty_image</string>
     <string name="start_by_setting_up_your_alarm">Start by setting up your 1st alarm</string>
     <string name="add">Add</string>
-    <string name="_0_30">0/30</string>
+    <string name="text_length">/30</string>
+    <string name="default_text_length">0/30</string>
     <string name="add_label">Add Label</string>
     <string name="type_here">Type here</string>
     <string name="cancel">CANCEL</string>
@@ -36,4 +37,6 @@
     <string name="_10_minutes">10 Minutes</string>
     <string name="alarm_setting">Alarm Setting</string>
     <string name="hamster_theme">Hamster Theme</string>
+    <string name="_10_min">10 Min</string>
+    <string name="label_message">Already you type 30 char</string>
 </resources>

@@ -6,4 +6,5 @@
     <color name="colorTransparent">#43000000</color>
     <color name="edit_text">#E0E0E0</color>
     <color name="border_color">#979797</color>
+    <color name="edit_text_color">#f4f4f4</color>
 </resources>

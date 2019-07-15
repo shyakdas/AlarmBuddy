@@ -1,9 +1,12 @@
 package com.quirkyalarm.dialog
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.base.BaseDialogHelper
@@ -21,6 +24,7 @@ class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initView()
+        initLabel()
     }
 
     fun newInstance(viewModel: AlarmSettingViewModel): AddLabelDialog {
@@ -29,9 +33,29 @@ class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
         return frag
     }
 
+    private fun initLabel() {
+        label_edit_text.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                if (s!!.length > 30) {
+                    Toast.makeText(context, getString(R.string.label_message), Toast.LENGTH_SHORT).show()
+                } else {
+                    word_count.text = s.length.toString().plus(getString(R.string.text_length))
+                }
+            }
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+            }
+
+        })
+    }
+
     private fun initView() {
         ok_button.setOnClickListener(this)
         cancel_button.setOnClickListener(this)
+        word_count.text = getString(R.string.default_text_length)
     }
 
     override fun onResume() {
@@ -51,10 +75,10 @@ class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
     }
 
     private fun submitLabelForAlarm() {
-
+        dismiss()
     }
 
     private fun cancelDialog() {
-
+        dismiss()
     }
 }

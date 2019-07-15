@@ -17,10 +17,10 @@
 
         <TextView
                 android:id="@+id/word_count"
-                android:text="@string/_0_30"
+                android:text="@string/text_length"
                 android:textSize="@dimen/sp_13"
                 app:layout_constraintStart_toStartOf="parent"
-                app:fontFamily="@font/roboto"
+                android:fontFamily="sans-serif-medium"
                 app:layout_constraintTop_toTopOf="parent"
                 android:textColor="@android:color/black"
                 android:layout_width="wrap_content"
@@ -30,7 +30,7 @@
                 android:id="@+id/add_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:fontFamily="@font/roboto"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/add_label"
                 app:layout_constraintStart_toStartOf="parent"
                 android:textColor="@android:color/black"
@@ -38,44 +38,42 @@
                 app:layout_constraintTop_toTopOf="parent"
                 android:textSize="@dimen/sp_20"/>
 
-        <android.support.design.widget.TextInputLayout
-                android:id="@+id/label_layout"
+        <EditText
+                android:id="@+id/label_edit_text"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:layout_constraintStart_toStartOf="parent"
-                android:gravity="left|center_vertical"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/add_label"
                 android:layout_marginTop="@dimen/dp_20"
-                android:background="@color/edit_text">
+                android:background="@color/edit_text_color"
+                android:layout_height="wrap_content"
+                android:hint="@string/type_here"
+                android:inputType="textNoSuggestions"
+                android:maxLength="30"
+                android:fontFamily="sans-serif-medium"
+                android:textSize="@dimen/sp_15"
+                android:textColorHint="@color/colorTransparent"
+                android:paddingTop="@dimen/dp_20"
+                android:paddingStart="@dimen/dp_10"
+                android:paddingEnd="@dimen/dp_5"
+                android:paddingBottom="@dimen/dp_20"/>
 
-            <EditText
-                    android:id="@+id/label_edit_text"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/type_here"
-                    app:fontFamily="@font/roboto"
-                    android:textSize="@dimen/sp_15"
-                    android:textColorHint="@color/colorTransparent"
-                    android:padding="@dimen/dp_10"
-                    android:background="@null"/>
-
-        </android.support.design.widget.TextInputLayout>
-
-        <Button
+        <TextView
                 android:id="@+id/cancel_button"
                 android:layout_width="wrap_content"
                 app:fontFamily="@font/roboto"
                 android:background="@android:color/white"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@+id/label_layout"
+                app:layout_constraintTop_toBottomOf="@+id/label_edit_text"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="@id/dummy_view"
                 android:layout_marginTop="@dimen/dp_20"
                 android:text="@string/cancel"
+                android:paddingStart="@dimen/dp_20"
+                android:paddingEnd="@dimen/dp_20"
+                android:paddingTop="@dimen/dp_10"
+                android:paddingBottom="@dimen/dp_10"
+                android:fontFamily="sans-serif-medium"
                 android:textSize="@dimen/sp_16"
-                android:textColor="@color/colorTransparent"
-                android:padding="@dimen/dp_10"/>
+                android:textColor="@color/colorTransparent"/>
 
         <TextView
                 android:id="@+id/dummy_view"
@@ -85,22 +83,26 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="@dimen/dp_20"
-                app:layout_constraintTop_toBottomOf="@id/label_layout"/>
+                app:layout_constraintTop_toBottomOf="@id/label_edit_text"/>
 
-        <Button
+        <TextView
                 android:id="@+id/ok_button"
                 android:layout_width="wrap_content"
                 app:fontFamily="@font/roboto"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:background="@android:color/white"
-                app:layout_constraintTop_toBottomOf="@+id/label_layout"
+                app:layout_constraintTop_toBottomOf="@+id/label_edit_text"
                 app:layout_constraintStart_toEndOf="@id/dummy_view"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="@dimen/dp_20"
                 android:text="@string/ok"
+                android:paddingStart="@dimen/dp_20"
+                android:paddingEnd="@dimen/dp_20"
+                android:paddingTop="@dimen/dp_10"
+                android:paddingBottom="@dimen/dp_10"
                 android:textSize="@dimen/sp_16"
-                android:textColor="@android:color/black"
-                android:padding="@dimen/dp_10"/>
+                android:textColor="@android:color/black"/>
 
     </android.support.constraint.ConstraintLayout>
 
