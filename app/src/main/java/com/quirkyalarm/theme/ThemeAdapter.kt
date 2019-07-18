@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.GifTheme
@@ -40,7 +41,7 @@ class ThemeAdapter(private val mRepeatList: ArrayList<GifTheme>, val listener: I
         }
 
         fun bind(position: Int) {
-            mThemeImage.setImageResource(mRepeatList[position].themeResourceID)
+            Glide.with(mContext).asGif().load(mRepeatList[position].themeResourceID).into(mThemeImage)
         }
     }
 }

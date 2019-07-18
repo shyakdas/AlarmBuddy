@@ -4,8 +4,10 @@ import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
 import android.support.design.widget.TabLayout
+import android.support.v4.view.ViewPager
 import android.view.LayoutInflater
 import android.view.View
+import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.GifTab
@@ -13,13 +15,9 @@ import com.quirkyalarm.utils.ViewPagerAdapter
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_tab.view.*
-import android.support.v4.view.ViewPager
 
 
 class ThemeActivity : BaseActivity(), View.OnClickListener {
-    override fun onPositiveButtonClick() {
-
-    }
 
     private lateinit var themeViewModel: ThemeViewModel
 
@@ -58,8 +56,7 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
             tabs_container.addTab(
                 tabs_container.newTab().setCustomView(tabView)
             )
-            tabView.theme_image.setImageResource(list[i].themeResourceID!!)
-
+            Glide.with(this).asGif().load(list[i].themeResourceID!!).into(tabView.theme_image)
             tabView.theme_name.text = list[i].themeName
         }
 
@@ -68,12 +65,6 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
         pager.offscreenPageLimit = list.size
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
         tabs_container.setOnTabSelectedListener(onTabSelectedListener(pager))
-
-        if (tabs_container.tabCount == 2) {
-            tabs_container.tabMode = TabLayout.MODE_FIXED
-        } else {
-            tabs_container.tabMode = TabLayout.MODE_SCROLLABLE
-        }
     }
 
     private fun onTabSelectedListener(pager: ViewPager): TabLayout.OnTabSelectedListener {
@@ -102,5 +93,9 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
     // On Back press
     private fun navigateBack() {
         onBackPressed()
+    }
+
+    override fun onPositiveButtonClick() {
+
     }
 }
