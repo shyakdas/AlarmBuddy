@@ -11,7 +11,7 @@
             app:layout_constraintTop_toTopOf="parent"
             android:padding="@dimen/dp_5"
             android:layout_marginStart="@dimen/dp_10"
-            android:background="@drawable/drawable_theme_item_circle"
+            android:background="@drawable/background_theme_item_circle"
             android:layout_marginTop="@dimen/dp_10"
             android:layout_width="@dimen/dp_80"
             android:src="@drawable/hamster01"

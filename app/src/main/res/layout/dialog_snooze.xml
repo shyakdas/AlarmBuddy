@@ -20,7 +20,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/snooze"
-                android:drawableEnd="@drawable/ic_icon_snooze"
+                android:drawableEnd="@drawable/ic_snooze"
                 android:gravity="center"
                 android:padding="@dimen/dp_10"
                 android:drawablePadding="@dimen/dp_10"

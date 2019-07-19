@@ -17,7 +17,7 @@
             android:paddingEnd="@dimen/dp_5"
             android:paddingRight="@dimen/dp_10"
             android:paddingBottom="@dimen/dp_10"
-            app:srcCompat="@drawable/ic_icon_arrow_back"
+            app:srcCompat="@drawable/ic_arrow_back"
             app:layout_constraintBottom_toBottomOf="@id/divider"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>
@@ -50,7 +50,7 @@
             android:layout_marginEnd="@dimen/dp_10"
             android:layout_marginRight="@dimen/dp_10"
             android:padding="@dimen/dp_10"
-            android:src="@drawable/ic_icon_delete"
+            android:src="@drawable/ic_delete"
             app:layout_constraintBottom_toBottomOf="@id/divider"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>
@@ -63,6 +63,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginTop="@dimen/dp_10"
             app:layout_constraintTop_toBottomOf="@id/back_button"
-            android:background="@drawable/drawable_toolbar_drop_shadow"/>
+            android:background="@drawable/background_toolbar_drop_shadow"/>
 
 </android.support.constraint.ConstraintLayout>

@@ -48,7 +48,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<Snooze>, val listener: ItemClickL
             updateList(false)
             mSnoozeList[adapterPosition].isSelected = true
             listener.onItemClick(adapterPosition)
-            mSnoozeTime.setBackgroundResource(R.drawable.drawable_text_rectangle_black)
+            mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_black)
             mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
             notifyDataSetChanged()
         }
@@ -57,7 +57,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<Snooze>, val listener: ItemClickL
             updateList(false)
             mSnoozeList[adapterPosition].isSelected = true
             listener.onItemClick(adapterPosition)
-            mSnoozeTime.setBackgroundResource(R.drawable.drawable_text_rectange_white)
+            mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectange_white)
             mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorAccent))
             notifyDataSetChanged()
         }
@@ -70,10 +70,10 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<Snooze>, val listener: ItemClickL
 
         fun bind(position: Int) {
             if (mSnoozeList[position].isSelected) {
-                mSnoozeTime.setBackgroundResource(R.drawable.drawable_text_rectangle_black)
+                mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_black)
                 mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
             } else {
-                mSnoozeTime.setBackgroundResource(R.drawable.drawable_text_rectange_white)
+                mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectange_white)
                 mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorAccent))
             }
             mSnoozeTime.text = mSnoozeList[position].snoozeTime

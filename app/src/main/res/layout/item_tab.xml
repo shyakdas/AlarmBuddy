@@ -7,7 +7,7 @@
 
     <ImageView
             android:id="@+id/theme_image"
-            android:background="@drawable/drawable_theme_item_circle"
+            android:background="@drawable/background_theme_item_circle"
             android:layout_width="50dp"
             android:padding="4dp"
             app:layout_constraintEnd_toEndOf="parent"

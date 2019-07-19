@@ -22,7 +22,7 @@
                 android:text="@string/repeat"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center_vertical"
-                android:drawableEnd="@drawable/ic_icon_repeat"
+                android:drawableEnd="@drawable/ic_repeat"
                 android:drawablePadding="@dimen/dp_10"
                 android:padding="@dimen/dp_10"
                 app:layout_constraintStart_toStartOf="parent"

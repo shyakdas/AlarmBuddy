@@ -57,7 +57,7 @@
                         android:layout_marginEnd="@dimen/dp_5"
                         android:layout_marginRight="@dimen/dp_20"
                         android:padding="@dimen/dp_20"
-                        android:src="@drawable/ic_icon_time"
+                        android:src="@drawable/ic_time"
                         app:layout_constraintBottom_toBottomOf="@id/view_one"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"/>
@@ -112,7 +112,7 @@
                         android:layout_marginEnd="@dimen/dp_5"
                         android:layout_marginRight="@dimen/dp_20"
                         android:padding="@dimen/dp_20"
-                        android:src="@drawable/ic_icon_animation"
+                        android:src="@drawable/ic_animation"
                         app:layout_constraintBottom_toBottomOf="@id/view_two"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"/>
@@ -167,7 +167,7 @@
                         android:layout_marginEnd="@dimen/dp_5"
                         android:layout_marginRight="@dimen/dp_20"
                         android:padding="@dimen/dp_20"
-                        android:src="@drawable/ic_icon_difficulty"
+                        android:src="@drawable/ic_difficulty"
                         app:layout_constraintBottom_toBottomOf="@id/view_three"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"/>
@@ -222,7 +222,7 @@
                         android:layout_marginEnd="@dimen/dp_5"
                         android:layout_marginRight="@dimen/dp_20"
                         android:padding="@dimen/dp_20"
-                        android:src="@drawable/ic_icon_repeat"
+                        android:src="@drawable/ic_repeat"
                         app:layout_constraintBottom_toBottomOf="@id/view_four"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"/>
@@ -281,7 +281,7 @@
                         android:layout_marginEnd="@dimen/dp_5"
                         android:layout_marginRight="@dimen/dp_20"
                         android:padding="@dimen/dp_20"
-                        android:src="@drawable/ic_icon_label"
+                        android:src="@drawable/ic_label"
                         app:layout_constraintBottom_toBottomOf="@id/view_five"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"/>
@@ -336,7 +336,7 @@
                         android:layout_marginEnd="@dimen/dp_5"
                         android:layout_marginRight="@dimen/dp_20"
                         android:padding="@dimen/dp_20"
-                        android:src="@drawable/ic_icon_snooze"
+                        android:src="@drawable/ic_snooze"
                         app:layout_constraintBottom_toBottomOf="@id/view_six"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"/>
@@ -359,7 +359,7 @@
                         app:layout_constraintTop_toTopOf="parent"
                         android:text="@string/save_alarm"
                         android:fontFamily="sans-serif"
-                        android:background="@drawable/drawable_text_rectangle_black"
+                        android:background="@drawable/background_text_rectangle_black"
                         android:textColor="@android:color/white"
                         android:textAllCaps="false"
                         android:textSize="@dimen/sp_18"
