@@ -2,9 +2,9 @@ package com.quirkyalarm.theme
 
 import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
-import android.content.Context
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseViewModel
+import com.quirkyalarm.model.DifficultyLabel
 import com.quirkyalarm.model.GifTab
 import com.quirkyalarm.model.GifTheme
 
@@ -12,15 +12,24 @@ class ThemeViewModel : BaseViewModel() {
 
     private var mutableThemeTab = MutableLiveData<ArrayList<GifTab>>()
     private var mutableGifTheme = MutableLiveData<ArrayList<GifTheme>>()
+    private var mutableDifficultyTab = MutableLiveData<ArrayList<DifficultyLabel>>()
 
     fun themeTab(): LiveData<ArrayList<GifTab>> {
-
         val demoList: ArrayList<GifTab> = ArrayList()
         demoList.add(GifTab(101, R.drawable.cat01, "Cat Preview"))
         demoList.add(GifTab(102, R.drawable.hamster01, "Hamster Preview"))
         demoList.add(GifTab(103, R.drawable.pengu01, "Pengu Preview"))
         mutableThemeTab.value = demoList
         return mutableThemeTab
+    }
+
+    fun difficultylabel(): LiveData<ArrayList<DifficultyLabel>> {
+        val demoList: ArrayList<DifficultyLabel> = ArrayList()
+        demoList.add(DifficultyLabel("Easy"))
+        demoList.add(DifficultyLabel("Medium"))
+        demoList.add(DifficultyLabel("Hard"))
+        mutableDifficultyTab.value = demoList
+        return mutableDifficultyTab
     }
 
     fun theme(themeId: Int): LiveData<ArrayList<GifTheme>> {

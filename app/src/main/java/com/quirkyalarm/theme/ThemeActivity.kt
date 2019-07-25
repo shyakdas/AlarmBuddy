@@ -11,15 +11,15 @@ import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.GifTab
-import com.quirkyalarm.utils.ViewPagerAdapter
+import com.quirkyalarm.utils.GifViewPagerAdapter
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
-import kotlinx.android.synthetic.main.item_tab.view.*
+import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 
-class ThemeActivity : BaseActivity(), View.OnClickListener {
+open class ThemeActivity : BaseActivity(), View.OnClickListener {
 
-    private lateinit var themeViewModel: ThemeViewModel
+     lateinit var themeViewModel: ThemeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,7 +31,7 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
         initThemeData()
     }
 
-    private fun initView() {
+    open fun initView() {
         back_button.setOnClickListener(this)
     }
 
@@ -41,7 +41,7 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
     }
 
     // Initialize the view model data
-    private fun initThemeData() {
+    open fun initThemeData() {
         themeViewModel.themeTab().observe(this, Observer<ArrayList<GifTab>> { mGifList ->
             if (mGifList != null) {
                 initTab(mGifList)
@@ -52,7 +52,7 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
     // Init Tab { This is a dynamic viewpager}
     private fun initTab(list: ArrayList<GifTab>) {
         for (i in 0 until list.size) {
-            val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_tab, null)
+            val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_theme_tab, null)
             tabs_container.addTab(
                 tabs_container.newTab().setCustomView(tabView)
             )
@@ -60,14 +60,14 @@ class ThemeActivity : BaseActivity(), View.OnClickListener {
             tabView.theme_name.text = list[i].themeName
         }
 
-        val adapter = ViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
+        val adapter = GifViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
         tabs_container.setOnTabSelectedListener(onTabSelectedListener(pager))
     }
 
-    private fun onTabSelectedListener(pager: ViewPager): TabLayout.OnTabSelectedListener {
+    open fun onTabSelectedListener(pager: ViewPager): TabLayout.OnTabSelectedListener {
         return object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 pager.currentItem = tab.position

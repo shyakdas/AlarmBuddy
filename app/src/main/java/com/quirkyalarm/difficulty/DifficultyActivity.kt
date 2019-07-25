@@ -1,19 +1,80 @@
 package com.quirkyalarm.difficulty
 
+import android.arch.lifecycle.Observer
+import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
+import android.support.design.widget.TabLayout
+import android.support.v4.view.ViewPager
+import android.view.LayoutInflater
+import android.view.View
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.model.DifficultyLabel
+import com.quirkyalarm.theme.ThemeViewModel
+import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
+import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
+import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 class DifficultyActivity : BaseActivity() {
-    override fun onPositiveButtonClick() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
+
+    lateinit var themeViewModel: ThemeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_difficulty)
         viewVisibilityGone(delete)
         screen_name.text = getString(R.string.difficulty)
+        initViewModel()
+        initThemeData()
+    }
+
+    // Initialize the ViewModel
+    private fun initViewModel() {
+        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
+    }
+
+    private fun initThemeData() {
+        themeViewModel.difficultylabel().observe(this, Observer<ArrayList<DifficultyLabel>> { mDifficultyLabelList ->
+            if (mDifficultyLabelList != null) {
+                initLabelTab(mDifficultyLabelList)
+            }
+        })
+    }
+
+    private fun initLabelTab(list: ArrayList<DifficultyLabel>) {
+        for (i in 0 until list.size) {
+            val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_label_tab, null)
+            tabs_container.addTab(
+                tabs_container.newTab().setCustomView(tabView)
+            )
+            tabView.theme_name.text = list[i].label
+        }
+
+        val adapter = DifficultyLabelPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
+        pager.adapter = adapter
+        pager.offscreenPageLimit = list.size
+        pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
+        tabs_container.setOnTabSelectedListener(onTabSelectedListener(pager))
+    }
+
+    private fun onTabSelectedListener(pager: ViewPager): TabLayout.OnTabSelectedListener {
+        return object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                pager.currentItem = tab.position
+            }
+
+            override fun onTabUnselected(tab: TabLayout.Tab) {
+
+            }
+
+            override fun onTabReselected(tab: TabLayout.Tab) {
+
+            }
+        }
+    }
+
+    override fun onPositiveButtonClick() {
+
     }
 }

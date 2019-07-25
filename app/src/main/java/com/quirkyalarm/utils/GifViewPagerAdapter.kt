@@ -6,7 +6,7 @@ import android.support.v4.app.FragmentStatePagerAdapter
 import com.quirkyalarm.model.GifTab
 import com.quirkyalarm.theme.ThemeFragment
 
-class ViewPagerAdapter(fm: FragmentManager, private var mNumOfTabs: Int, private var list: ArrayList<GifTab>) :
+class GifViewPagerAdapter(fm: FragmentManager, private var mNumOfTabs: Int, private var list: ArrayList<GifTab>) :
     FragmentStatePagerAdapter(fm) {
 
 
