@@ -12,8 +12,10 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.GifTheme
 import kotlinx.android.synthetic.main.item_theme.view.*
 
-class ThemeAdapter(private val mRepeatList: ArrayList<GifTheme>, val listener: ItemClickListener) :
-    RecyclerView.Adapter<ThemeAdapter.ThemeViewHolder>() {
+class AnimationAdapter(
+    private val mRepeatList: ArrayList<GifTheme>,
+    val listener: ItemClickListener) :
+    RecyclerView.Adapter<AnimationAdapter.ThemeViewHolder>() {
 
     private lateinit var mContext: Context
 

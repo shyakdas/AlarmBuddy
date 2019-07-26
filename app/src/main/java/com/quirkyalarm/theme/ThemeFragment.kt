@@ -74,7 +74,7 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
         themeViewModel.theme(themeId).observe(this, Observer { theme ->
             run {
                 if (theme != null) {
-                    theme_recycler_view.adapter = ThemeAdapter(theme, this)
+                    theme_recycler_view.adapter = AnimationAdapter(theme, this)
                 }
             }
         })

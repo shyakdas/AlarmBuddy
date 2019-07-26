@@ -20,7 +20,7 @@ import kotlinx.android.synthetic.main.item_label_tab.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 
-class DifficultyActivity : BaseActivity() {
+class DifficultyActivity : BaseActivity(), View.OnClickListener {
 
     lateinit var themeViewModel: ThemeViewModel
 
@@ -29,8 +29,13 @@ class DifficultyActivity : BaseActivity() {
         setContentView(R.layout.activity_difficulty)
         viewVisibilityGone(delete)
         screen_name.text = getString(R.string.difficulty)
+        initView()
         initViewModel()
         initThemeData()
+    }
+
+    open fun initView() {
+        back_button.setOnClickListener(this)
     }
 
     // Initialize the ViewModel
@@ -77,6 +82,18 @@ class DifficultyActivity : BaseActivity() {
 
             }
         }
+    }
+
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.back_button ->
+                navigateBack()
+        }
+    }
+
+    // On Back press
+    private fun navigateBack() {
+        onBackPressed()
     }
 
     override fun onPositiveButtonClick() {
