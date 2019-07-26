@@ -39,4 +39,5 @@
     <string name="hamster_theme">Hamster Theme</string>
     <string name="_10_min">10 Min</string>
     <string name="label_message">Already you type 30 char</string>
+    <string name="use_this">Use This</string>
 </resources>

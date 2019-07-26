@@ -16,18 +16,18 @@ class ThemeViewModel : BaseViewModel() {
 
     fun themeTab(): LiveData<ArrayList<GifTab>> {
         val demoList: ArrayList<GifTab> = ArrayList()
-        demoList.add(GifTab(101, R.drawable.cat01, "Cat Preview"))
-        demoList.add(GifTab(102, R.drawable.hamster01, "Hamster Preview"))
-        demoList.add(GifTab(103, R.drawable.pengu01, "Pengu Preview"))
+        demoList.add(GifTab(101, R.drawable.cat01, "Cat Preview", true))
+        demoList.add(GifTab(102, R.drawable.hamster01, "Hamster Preview", false))
+        demoList.add(GifTab(103, R.drawable.pengu01, "Pengu Preview", false))
         mutableThemeTab.value = demoList
         return mutableThemeTab
     }
 
     fun difficultylabel(): LiveData<ArrayList<DifficultyLabel>> {
         val demoList: ArrayList<DifficultyLabel> = ArrayList()
-        demoList.add(DifficultyLabel(101,"Easy"))
-        demoList.add(DifficultyLabel(102,"Medium"))
-        demoList.add(DifficultyLabel(103,"Hard"))
+        demoList.add(DifficultyLabel(101, "Easy"))
+        demoList.add(DifficultyLabel(102, "Medium"))
+        demoList.add(DifficultyLabel(103, "Hard"))
         mutableDifficultyTab.value = demoList
         return mutableDifficultyTab
     }
