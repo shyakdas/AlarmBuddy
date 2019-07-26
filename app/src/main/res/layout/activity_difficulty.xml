@@ -17,22 +17,15 @@
 
     <android.support.design.widget.TabLayout
             android:id="@+id/tabs_container"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             app:layout_constraintTop_toBottomOf="@id/header_layout"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:tabSelectedTextColor="@android:color/black"
-            app:tabTextColor="@android:color/black"
+            app:tabSelectedTextColor="@android:color/white"
             android:layout_height="wrap_content"
-            android:paddingStart="@dimen/dp_20"
-            android:paddingEnd="@dimen/dp_20"
-            app:tabMaxWidth="0dp"
-            app:tabGravity="fill"
-            app:tabMode="fixed"
-            app:tabPadding="16dp"
-            app:tabIndicatorFullWidth="false"
-            app:tabPaddingStart="25dp"
-            app:tabPaddingEnd="25dp"/>
+            app:tabTextColor="@android:color/black"
+            app:tabTextAppearance="@style/TabTextApperance"
+            app:tabGravity="fill"/>
 
     <android.support.v4.view.ViewPager
             android:id="@+id/pager"

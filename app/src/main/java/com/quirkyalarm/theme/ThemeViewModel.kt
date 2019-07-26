@@ -25,9 +25,9 @@ class ThemeViewModel : BaseViewModel() {
 
     fun difficultylabel(): LiveData<ArrayList<DifficultyLabel>> {
         val demoList: ArrayList<DifficultyLabel> = ArrayList()
-        demoList.add(DifficultyLabel("Easy"))
-        demoList.add(DifficultyLabel("Medium"))
-        demoList.add(DifficultyLabel("Hard"))
+        demoList.add(DifficultyLabel(101,"Easy"))
+        demoList.add(DifficultyLabel(102,"Medium"))
+        demoList.add(DifficultyLabel(103,"Hard"))
         mutableDifficultyTab.value = demoList
         return mutableDifficultyTab
     }

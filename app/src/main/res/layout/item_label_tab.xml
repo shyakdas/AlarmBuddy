@@ -2,7 +2,7 @@
 <android.support.constraint.ConstraintLayout
         xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
     <TextView
@@ -11,9 +11,16 @@
             android:layout_height="wrap_content"
             android:textSize="@dimen/sp_13"
             android:fontFamily="sans-serif"
-            android:textColor="@android:color/black"
+            android:textColor="@drawable/tab_selector_color"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:text="@string/hamster_theme"/>
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:text="@string/hamster_theme"
+            android:paddingStart="@dimen/dp_20"
+            android:paddingEnd="@dimen/dp_20"
+            android:paddingTop="@dimen/dp_5"
+            android:paddingBottom="@dimen/dp_5"
+            android:background="@drawable/tab_item_selector"/>
 
 </android.support.constraint.ConstraintLayout>

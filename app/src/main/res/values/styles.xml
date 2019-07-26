@@ -25,4 +25,9 @@
         <item name="android:typeface">monospace</item>
         <item name="android:textSize">10sp</item>
     </style>
+
+    <style name="TabTextApperance">
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
 </resources>

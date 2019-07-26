@@ -1,12 +1,22 @@
 package com.quirkyalarm.difficulty
 
+import android.arch.lifecycle.Observer
+import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
+import android.support.v7.widget.GridLayoutManager
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
+import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.DifficultyLabel
+import com.quirkyalarm.theme.ThemeAdapter
 import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import kotlinx.android.synthetic.main.fragment_theme.*
+import kotlinx.android.synthetic.main.fragment_theme.view.*
 
 class DifficultyFragment :BaseFragment(), ItemClickListener{
 
@@ -31,6 +41,42 @@ class DifficultyFragment :BaseFragment(), ItemClickListener{
         }
     }
 
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        val view = inflater.inflate(R.layout.fragment_theme, container, false)
+        initView(view)
+        initViewModel()
+        initData()
+        return view
+    }
+
+    private fun initView(view: View) {
+        mThemeName = view.findViewById(R.id.theme_name)
+        view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
+    }
+
+    private fun initViewModel() {
+        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
+    }
+
+    // Initialize the Bundle data
+    private fun initData() {
+        mGifList = arguments?.getParcelableArrayList(QuirkyAlarmConstant.GIF_KEY)!!
+        position = arguments?.getInt(QuirkyAlarmConstant.FRAGMENT_POSITION)!!
+        themeId = mGifList[position].themeId
+        mThemeName.text = mGifList[position].label
+        initTheme()
+    }
+
+    // Initialize the Theme
+    private fun initTheme() {
+        themeViewModel.theme(themeId).observe(this, Observer { theme ->
+            run {
+                if (theme != null) {
+                    theme_recycler_view.adapter = ThemeAdapter(theme, this)
+                }
+            }
+        })
+    }
 
     override fun onItemClick(position: Int) {
 
