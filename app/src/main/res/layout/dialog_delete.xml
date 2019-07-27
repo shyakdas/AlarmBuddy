@@ -20,10 +20,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/are_you_sure"
-                app:fontFamily="@font/roboto"
+                android:fontFamily="sans-serif"
+                android:layout_marginStart="@dimen/dp_20"
                 app:layout_constraintStart_toStartOf="parent"
                 android:textColor="@android:color/black"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 android:textSize="@dimen/sp_20"/>
 
@@ -36,7 +36,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="@dimen/dp_20"
                 android:text="@string/cancel"
-                app:fontFamily="@font/roboto"
+                android:fontFamily="sans-serif"
                 android:textSize="@dimen/sp_16"
                 android:textColor="@color/colorTransparent"
                 android:padding="@dimen/dp_10"/>
@@ -49,7 +49,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="@dimen/dp_20"
                 android:text="@string/delete"
-                app:fontFamily="@font/roboto"
+                android:fontFamily="sans-serif"
                 android:textSize="@dimen/sp_15"
                 android:textColor="@android:color/black"
                 android:padding="@dimen/dp_10"/>

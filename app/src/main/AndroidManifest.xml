@@ -6,23 +6,30 @@
     <application
             android:name=".QuirkyAlarm"
             android:allowBackup="false"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@drawable/ic_logo"
             android:label="@string/app_name"
             android:largeHeap="true"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:roundIcon="@drawable/ic_logo"
             android:supportsRtl="true"
             android:theme="@style/AppTheme"
             tools:ignore="GoogleAppIndexingWarning"
             tools:replace="android:allowBackup">
-        <activity android:name="com.quirkyalarm.difficulty.DifficultyActivity">
-        </activity>
+
+        <activity
+                android:name="com.quirkyalarm.difficulty.DifficultyActivity"
+                android:screenOrientation="portrait"/>
+
         <!-- Alarm Setting Activity -->
         <activity
                 android:name=".alarmsetting.AlarmSettingActivity"
-                android:screenOrientation="portrait"/> <!-- Theme Activity -->
+                android:screenOrientation="portrait"/>
+
+        <!-- Theme Activity -->
         <activity
                 android:name=".theme.ThemeActivity"
-                android:screenOrientation="portrait"/> <!-- Splash Activity -->
+                android:screenOrientation="portrait"/>
+
+        <!-- Splash Activity -->
         <activity
                 android:name=".splash.SplashActivity"
                 android:screenOrientation="portrait"
@@ -32,7 +39,9 @@
 
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-        </activity> <!-- Main Activity -->
+        </activity>
+
+        <!-- Main Activity -->
         <activity
                 android:name=".home.HomeActivity"
                 android:screenOrientation="portrait"/>

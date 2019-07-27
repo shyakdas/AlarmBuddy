@@ -1,5 +1,6 @@
 package com.quirkyalarm.alarmsetting
 
+import android.app.AlertDialog
 import android.app.TimePickerDialog
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
@@ -8,11 +9,14 @@ import android.view.View
 import android.widget.Toast
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.dialog.*
-import com.quirkyalarm.model.AlarmItem
-import com.quirkyalarm.theme.ThemeActivity
+import com.quirkyalarm.dialog.AddLabelDialog
+import com.quirkyalarm.dialog.DeleteDialog
+import com.quirkyalarm.dialog.RepeatDialog
+import com.quirkyalarm.dialog.SnoozeDialog
 import com.quirkyalarm.difficulty.DifficultyActivity
 import com.quirkyalarm.home.HomeActivity
+import com.quirkyalarm.model.AlarmItem
+import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -73,12 +77,16 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
 
     // Save the alarm
     private fun saveAlarm() {
-        showConfirmDialog(
-            "",
-            getString(R.string.save_this_alarm),
-            getString(R.string.save),
-            getString(R.string.discard)
-        )
+        val builder = AlertDialog.Builder(this)
+        builder.setMessage(getString(R.string.save_this_alarm))
+        builder.setPositiveButton(getString(R.string.save)) { dialog, which ->
+            // todo save to db
+            onPositiveButtonClick()
+        }
+        builder.setNegativeButton(getString(R.string.cancel)) { dialog, which ->
+            dialog.dismiss()
+        }
+        builder.show()
     }
 
     // Navigate to Delete Dialog Fragment
