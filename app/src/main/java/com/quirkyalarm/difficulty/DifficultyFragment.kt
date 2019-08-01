@@ -41,14 +41,19 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_difficulty_label, container, false)
-        initView(view)
         initViewModel()
         initData()
+        initView(view)
         return view
     }
 
     private fun initView(view: View) {
-        view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
+        if (themeId == 101)
+            view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
+        else if (themeId == 102)
+            view.theme_recycler_view.layoutManager = GridLayoutManager(context, 4)
+        else if (themeId == 103)
+            view.theme_recycler_view.layoutManager = GridLayoutManager(context, 5)
     }
 
     private fun initViewModel() {
@@ -65,7 +70,7 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     // Initialize the Theme
     private fun initTheme() {
-        themeViewModel.theme(themeId).observe(this, Observer { theme ->
+        themeViewModel.themeDifficulty(themeId).observe(this, Observer { theme ->
             run {
                 if (theme != null) {
                     theme_recycler_view.adapter = AnimationAdapter(theme, this)
