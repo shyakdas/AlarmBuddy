@@ -8,4 +8,7 @@
     <color name="border_color">#979797</color>
     <color name="edit_text_color">#f4f4f4</color>
     <color name="header_color">#f0f0f0</color>
+    <color name="alarm_border_color">#dadada</color>
+    <color name="text_color">#de000000</color>
+    <color name="switch_color">#009688</color>
 </resources>

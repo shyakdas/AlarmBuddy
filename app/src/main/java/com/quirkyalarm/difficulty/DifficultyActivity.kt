@@ -69,13 +69,13 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         return object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 pager.currentItem = tab.position
-                val tabIconColor = ContextCompat.getColor(context, R.color.colorAccent)
-                theme_name.setTextColor(tabIconColor)
+                theme_name.background = ContextCompat.getDrawable(context, R.drawable.background_text_rectangle_black)
+                theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary))
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {
-                val tabIconColor = ContextCompat.getColor(context, R.color.colorPrimary)
-                theme_name.setTextColor(tabIconColor)
+                theme_name.background = ContextCompat.getDrawable(context, R.drawable.tab_item_selector)
+                theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorAccent))
             }
 
             override fun onTabReselected(tab: TabLayout.Tab) {

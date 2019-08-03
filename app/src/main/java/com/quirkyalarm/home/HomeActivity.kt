@@ -17,9 +17,6 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_home.*
 
 class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
-    override fun onPositiveButtonClick() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
 
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var alarmList: ArrayList<AlarmItem>
@@ -35,8 +32,8 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
     private fun initView() {
         add_alarm.setOnClickListener(this)
         recycler_view.layoutManager = LinearLayoutManager(this)
-        var offsetPx = resources.getDimension(R.dimen.dp_60)
-        var bottomOffsetDecoration = BottomOffsetDecoration(offsetPx.toInt())
+        val offsetPx = resources.getDimension(R.dimen.dp_60)
+        val bottomOffsetDecoration = BottomOffsetDecoration(offsetPx.toInt())
         recycler_view.addItemDecoration(bottomOffsetDecoration)
         //setting toolbar
         setSupportActionBar(findViewById(R.id.toolbar))
@@ -86,5 +83,8 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
     override fun onBackPressed() {
         super.onBackPressed()
         finishAffinity()
+    }
+
+    override fun onPositiveButtonClick() {
     }
 }
