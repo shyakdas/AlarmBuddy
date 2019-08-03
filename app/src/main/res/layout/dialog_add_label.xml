@@ -22,6 +22,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 android:fontFamily="sans-serif-medium"
                 app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="@id/add_label"
                 android:textColor="@android:color/black"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
@@ -36,7 +37,7 @@
                 android:textColor="@android:color/black"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                android:textSize="@dimen/sp_20"/>
+                android:textSize="@dimen/sp_24"/>
 
         <EditText
                 android:id="@+id/label_edit_text"
@@ -49,7 +50,7 @@
                 android:inputType="textNoSuggestions"
                 android:maxLength="30"
                 android:fontFamily="sans-serif-medium"
-                android:textSize="@dimen/sp_15"
+                android:textSize="@dimen/sp_18"
                 android:textColorHint="@color/colorTransparent"
                 android:paddingTop="@dimen/dp_20"
                 android:paddingStart="@dimen/dp_10"
@@ -72,7 +73,7 @@
                 android:paddingTop="@dimen/dp_10"
                 android:paddingBottom="@dimen/dp_10"
                 android:fontFamily="sans-serif-medium"
-                android:textSize="@dimen/sp_16"
+                android:textSize="@dimen/sp_18"
                 android:textColor="@color/colorTransparent"/>
 
         <TextView
@@ -101,7 +102,7 @@
                 android:paddingEnd="@dimen/dp_20"
                 android:paddingTop="@dimen/dp_10"
                 android:paddingBottom="@dimen/dp_10"
-                android:textSize="@dimen/sp_16"
+                android:textSize="@dimen/sp_18"
                 android:textColor="@android:color/black"/>
 
     </android.support.constraint.ConstraintLayout>

@@ -53,10 +53,7 @@ class RepeatDialog : BaseDialogHelper(), ItemClickListener {
 
     override fun onItemClick(position: Int) {
         if (position >= 0 && position <= mRepeatList.size) {
-            if (mRepeatList[position].isSelected)
-                mRepeatList[position].isSelected = false
-            else
-                mRepeatList[position].isSelected = true
+            mRepeatList[position].isSelected = !mRepeatList[position].isSelected
         }
     }
 }
