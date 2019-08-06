@@ -23,8 +23,8 @@ import com.quirkyalarm.model.Snooze
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
-import kotlinx.android.synthetic.main.dialog_repeat.*
-import kotlinx.android.synthetic.main.dialog_snooze.*
+import kotlinx.android.synthetic.main.include_repeat.*
+import kotlinx.android.synthetic.main.include_snooze.*
 import kotlinx.android.synthetic.main.header_layout.*
 import net.cachapa.expandablelayout.ExpandableLayout
 import java.util.*
