@@ -12,29 +12,32 @@ import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.dialog.AddLabelDialog
 import com.quirkyalarm.dialog.DeleteDialog
-import com.quirkyalarm.dialog.SnoozeDialog
 import com.quirkyalarm.dialog.adapter.RepeatAdapter
+import com.quirkyalarm.dialog.adapter.SnoozeAdapter
 import com.quirkyalarm.difficulty.DifficultyActivity
 import com.quirkyalarm.home.HomeActivity
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmItem
 import com.quirkyalarm.model.Repeat
+import com.quirkyalarm.model.Snooze
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.dialog_repeat.*
+import kotlinx.android.synthetic.main.dialog_snooze.*
 import kotlinx.android.synthetic.main.header_layout.*
 import net.cachapa.expandablelayout.ExpandableLayout
 import java.util.*
-import kotlin.collections.ArrayList
 
 class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     private lateinit var alarmItemModel: AlarmItem
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private val fragmentManager = supportFragmentManager
-    private lateinit var expandableLayout0: ExpandableLayout
+    private lateinit var expandableRepeatLayout: ExpandableLayout
+    private lateinit var expandableSnoozeLayout: ExpandableLayout
     private lateinit var mRepeatList: ArrayList<Repeat>
+    private lateinit var mSnoozeList: ArrayList<Snooze>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,12 +46,15 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         initIntentData()
         initViewModel()
         initRepeatList()
+        initSnoozeList()
     }
 
     private fun initView() {
+        expandableRepeatLayout = findViewById(R.id.expandable_repeat_layout)
+        expandableSnoozeLayout = findViewById(R.id.expandable_snooze_layout)
         repeat_recycler_view.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        expandableLayout0 = findViewById(R.id.expandable_layout_0)
-        expandableLayout0.setOnClickListener(this)
+        snooze_recycler_view.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        expandableRepeatLayout.setOnClickListener(this)
         back_button.setOnClickListener(this)
         alarm_time_layout.setOnClickListener(this)
         animation_layout.setOnClickListener(this)
@@ -64,6 +70,13 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         alarmSettingViewModel.repeatList().observe(this, android.arch.lifecycle.Observer { mRepeatData ->
             mRepeatList = mRepeatData!!
             repeat_recycler_view.adapter = RepeatAdapter(mRepeatData, this)
+        })
+    }
+
+    private fun initSnoozeList() {
+        alarmSettingViewModel.snoozeList().observe(this, android.arch.lifecycle.Observer { mSnoozeData ->
+            mSnoozeList = mSnoozeData!!
+            snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeData, this)
         })
     }
 
@@ -91,7 +104,8 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             R.id.snooze_layout -> navigateToSnooze()
             R.id.delete -> navigateToDelete()
             R.id.save_alarm -> saveAlarm()
-            R.id.expandable_layout_0 -> navigateToAlarmRepeat()
+            R.id.expandable_repeat_layout -> navigateToAlarmRepeat()
+            R.id.expandable_snooze_layout -> navigateToSnooze()
         }
     }
 
@@ -119,10 +133,13 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
     // User can set the snooze time
     private fun navigateToSnooze() {
-        removeFragment(getString(R.string.snooze_dialog))
-        val snoozeDialogFragment = SnoozeDialog()
-        snoozeDialogFragment.newInstance(alarmSettingViewModel)
-        snoozeDialogFragment.show(fragmentManager, getString(R.string.snooze_dialog))
+        if (expandableSnoozeLayout.isExpanded) {
+            expandableSnoozeLayout.collapse()
+            viewVisibilityGone(expandableSnoozeLayout)
+        } else {
+            viewVisibilityIsVisible(expandableSnoozeLayout)
+            expandableSnoozeLayout.expand()
+        }
     }
 
     // User can set the alarm label¬
@@ -135,12 +152,12 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
     // User can select multiple days to repeat alarm
     private fun navigateToAlarmRepeat() {
-        if (expandableLayout0.isExpanded) {
-            expandableLayout0.collapse()
-            viewVisibilityGone(expandableLayout0)
+        if (expandableRepeatLayout.isExpanded) {
+            expandableRepeatLayout.collapse()
+            viewVisibilityGone(expandableRepeatLayout)
         } else {
-            viewVisibilityIsVisible(expandableLayout0)
-            expandableLayout0.expand()
+            viewVisibilityIsVisible(expandableRepeatLayout)
+            expandableRepeatLayout.expand()
         }
     }
 
