@@ -5,28 +5,36 @@ import android.app.TimePickerDialog
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
+import android.support.v7.widget.LinearLayoutManager
 import android.view.View
 import android.widget.Toast
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.dialog.AddLabelDialog
 import com.quirkyalarm.dialog.DeleteDialog
-import com.quirkyalarm.dialog.RepeatDialog
 import com.quirkyalarm.dialog.SnoozeDialog
+import com.quirkyalarm.dialog.adapter.RepeatAdapter
 import com.quirkyalarm.difficulty.DifficultyActivity
 import com.quirkyalarm.home.HomeActivity
+import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmItem
+import com.quirkyalarm.model.Repeat
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
+import kotlinx.android.synthetic.main.dialog_repeat.*
 import kotlinx.android.synthetic.main.header_layout.*
+import net.cachapa.expandablelayout.ExpandableLayout
 import java.util.*
+import kotlin.collections.ArrayList
 
-class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
+class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     private lateinit var alarmItemModel: AlarmItem
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private val fragmentManager = supportFragmentManager
+    private lateinit var expandableLayout0: ExpandableLayout
+    private lateinit var mRepeatList: ArrayList<Repeat>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,9 +42,13 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
         initView()
         initIntentData()
         initViewModel()
+        initRepeatList()
     }
 
     private fun initView() {
+        repeat_recycler_view.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        expandableLayout0 = findViewById(R.id.expandable_layout_0)
+        expandableLayout0.setOnClickListener(this)
         back_button.setOnClickListener(this)
         alarm_time_layout.setOnClickListener(this)
         animation_layout.setOnClickListener(this)
@@ -46,6 +58,13 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
         snooze_layout.setOnClickListener(this)
         save_alarm.setOnClickListener(this)
         delete.setOnClickListener(this)
+    }
+
+    private fun initRepeatList() {
+        alarmSettingViewModel.repeatList().observe(this, android.arch.lifecycle.Observer { mRepeatData ->
+            mRepeatList = mRepeatData!!
+            repeat_recycler_view.adapter = RepeatAdapter(mRepeatData, this)
+        })
     }
 
     // Get all those Intent Data here
@@ -72,6 +91,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
             R.id.snooze_layout -> navigateToSnooze()
             R.id.delete -> navigateToDelete()
             R.id.save_alarm -> saveAlarm()
+            R.id.expandable_layout_0 -> navigateToAlarmRepeat()
         }
     }
 
@@ -115,10 +135,13 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
 
     // User can select multiple days to repeat alarm
     private fun navigateToAlarmRepeat() {
-        removeFragment(getString(R.string.alarm_repeat_dialog))
-        val alarmRepeatDialog = RepeatDialog()
-        alarmRepeatDialog.newInstance(alarmSettingViewModel)
-        alarmRepeatDialog.show(fragmentManager, getString(R.string.alarm_repeat_dialog))
+        if (expandableLayout0.isExpanded) {
+            expandableLayout0.collapse()
+            viewVisibilityGone(expandableLayout0)
+        } else {
+            viewVisibilityIsVisible(expandableLayout0)
+            expandableLayout0.expand()
+        }
     }
 
     // User can select the difficulty level of theme
@@ -164,5 +187,11 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener {
         val intent = Intent(this, HomeActivity::class.java)
         startActivity(intent)
         finish()
+    }
+
+    override fun onItemClick(position: Int) {
+        if (position >= 0 && position <= mRepeatList.size) {
+            mRepeatList[position].isSelected = !mRepeatList[position].isSelected
+        }
     }
 }

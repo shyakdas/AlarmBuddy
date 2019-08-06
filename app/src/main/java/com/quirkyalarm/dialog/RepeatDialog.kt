@@ -27,7 +27,6 @@ class RepeatDialog : BaseDialogHelper(), ItemClickListener {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         repeat_recycler_view.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
-        initData(view)
     }
 
     fun newInstance(viewModel: AlarmSettingViewModel): RepeatDialog {
@@ -44,12 +43,6 @@ class RepeatDialog : BaseDialogHelper(), ItemClickListener {
         dialog.window!!.attributes = params as android.view.WindowManager.LayoutParams
     }
 
-    private fun initData(view: View) {
-        alarmSettingViewModel.repeatList().observe(this, Observer<ArrayList<Repeat>> { mAlarmList ->
-            mRepeatList = mAlarmList!!
-            repeat_recycler_view.adapter = RepeatAdapter(mAlarmList, this)
-        })
-    }
 
     override fun onItemClick(position: Int) {
         if (position >= 0 && position <= mRepeatList.size) {

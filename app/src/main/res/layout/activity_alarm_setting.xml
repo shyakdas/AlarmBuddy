@@ -228,6 +228,22 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/repeat_image"/>
 
+                <net.cachapa.expandablelayout.ExpandableLayout
+                        android:id="@+id/expandable_layout_0"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="visible"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:el_duration="1000"
+                        app:el_expanded="false">
+
+                    <include
+                            layout="@layout/dialog_repeat"/>
+
+                </net.cachapa.expandablelayout.ExpandableLayout>
+
             </android.support.constraint.ConstraintLayout>
 
             <android.support.constraint.ConstraintLayout

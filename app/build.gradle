@@ -81,4 +81,5 @@ dependencies {
     implementation config.commonDependency.lifeCycleExtenstion
     implementation config.commonDependency.lifeCycleViewModel
     implementation config.commonDependency.appCompat
+    implementation 'net.cachapa.expandablelayout:expandablelayout:2.9.2'
 }
