@@ -9,12 +9,12 @@
             android:id="@+id/theme_image"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:padding="@dimen/dp_10"
+            android:padding="@dimen/dp_8"
             android:layout_marginStart="@dimen/dp_10"
             android:background="@drawable/background_theme_item_circle"
             android:layout_marginTop="@dimen/dp_10"
-            android:layout_width="@dimen/dp_80"
+            android:layout_width="100dp"
             android:src="@drawable/hamster01"
-            android:layout_height="@dimen/dp_80"/>
+            android:layout_height="100dp"/>
 
 </android.support.constraint.ConstraintLayout>
