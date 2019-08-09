@@ -93,17 +93,6 @@ class ThemeViewModel : BaseViewModel() {
                 demoList.add(GifTheme(7, R.drawable.cat01))
                 demoList.add(GifTheme(8, R.drawable.cat02))
                 demoList.add(GifTheme(9, R.drawable.cat03))
-                demoList.add(GifTheme(10, R.drawable.cat03))
-                demoList.add(GifTheme(11, R.drawable.cat03))
-                demoList.add(GifTheme(12, R.drawable.cat03))
-                demoList.add(GifTheme(13, R.drawable.cat03))
-                demoList.add(GifTheme(14, R.drawable.cat03))
-                demoList.add(GifTheme(15, R.drawable.cat03))
-                demoList.add(GifTheme(16, R.drawable.cat03))
-                demoList.add(GifTheme(17, R.drawable.cat03))
-                demoList.add(GifTheme(18, R.drawable.cat03))
-                demoList.add(GifTheme(19, R.drawable.cat03))
-                demoList.add(GifTheme(20, R.drawable.cat03))
 
             }
 
@@ -124,10 +113,6 @@ class ThemeViewModel : BaseViewModel() {
                 demoList.add(GifTheme(14, R.drawable.hamster03))
                 demoList.add(GifTheme(15, R.drawable.hamster03))
                 demoList.add(GifTheme(16, R.drawable.hamster03))
-                demoList.add(GifTheme(17, R.drawable.hamster03))
-                demoList.add(GifTheme(18, R.drawable.hamster03))
-                demoList.add(GifTheme(19, R.drawable.hamster03))
-                demoList.add(GifTheme(20, R.drawable.hamster03))
 
             }
 

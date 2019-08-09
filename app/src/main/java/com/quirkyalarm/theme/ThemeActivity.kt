@@ -19,7 +19,7 @@ import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 open class ThemeActivity : BaseActivity(), View.OnClickListener {
 
-     lateinit var themeViewModel: ThemeViewModel
+    lateinit var themeViewModel: ThemeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

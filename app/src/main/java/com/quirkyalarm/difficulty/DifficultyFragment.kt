@@ -48,12 +48,11 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
     }
 
     private fun initView(view: View) {
-        if (themeId == 101)
-            view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
-        else if (themeId == 102)
-            view.theme_recycler_view.layoutManager = GridLayoutManager(context, 4)
-        else if (themeId == 103)
-            view.theme_recycler_view.layoutManager = GridLayoutManager(context, 5)
+        when (themeId) {
+            101 -> view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
+            102 -> view.theme_recycler_view.layoutManager = GridLayoutManager(context, 4)
+            103 -> view.theme_recycler_view.layoutManager = GridLayoutManager(context, 5)
+        }
     }
 
     private fun initViewModel() {
