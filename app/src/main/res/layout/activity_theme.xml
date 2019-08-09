@@ -30,9 +30,9 @@
             android:backgroundTint="@color/edit_text"
             android:paddingLeft="@dimen/dp_4"
             app:tabMaxWidth="0dp"
+            app:tabPaddingBottom="@dimen/dp_2"
             app:tabGravity="center"
-            app:tabMode="fixed"
-            app:tabPadding="16dp"/>
+            app:tabMode="scrollable"/>
 
     <android.support.v4.view.ViewPager
             android:id="@+id/pager"

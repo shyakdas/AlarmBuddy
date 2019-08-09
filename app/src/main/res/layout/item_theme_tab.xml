@@ -8,22 +8,22 @@
     <ImageView
             android:id="@+id/theme_image"
             android:background="@drawable/background_theme_item_circle"
-            android:layout_width="50dp"
-            android:padding="4dp"
+            android:layout_width="90dp"
+            android:padding="@dimen/dp_8"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:layout_height="50dp"
+            android:layout_height="90dp"
             android:src="@drawable/hamster01"/>
 
     <TextView
             android:id="@+id/theme_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="@dimen/sp_13"
-            android:fontFamily="sans-serif"
+            android:textSize="@dimen/sp_14"
+            android:fontFamily="@font/roboto"
             android:textColor="@android:color/black"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toStartOf="@id/theme_image"
             app:layout_constraintEnd_toEndOf="parent"
             android:text="@string/hamster_theme"
             app:layout_constraintTop_toBottomOf="@id/theme_image"/>
