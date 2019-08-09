@@ -14,10 +14,20 @@
             android:textColor="@android:color/black"
             android:textSize="@dimen/sp_18"
             android:textStyle="bold"
+            android:layout_marginTop="@dimen/dp_10"
             android:fontFamily="sans-serif-medium"
             app:layout_constraintTop_toTopOf="parent"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
+
+    <ImageView
+            android:id="@+id/mute_tone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="@id/theme_name"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:src="@drawable/ic_unmute"
+            android:layout_marginEnd="@dimen/dp_20"/>
 
     <android.support.v7.widget.RecyclerView
             android:id="@+id/theme_recycler_view"

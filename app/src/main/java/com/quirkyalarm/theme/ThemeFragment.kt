@@ -3,10 +3,12 @@ package com.quirkyalarm.theme
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
+import android.support.v4.content.ContextCompat
 import android.support.v7.widget.GridLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
@@ -20,13 +22,15 @@ import kotlinx.android.synthetic.main.fragment_theme.view.*
 /**
  * This class is our dynamic class, Data is getting load from View Model, with the pager id.
  */
-class ThemeFragment : BaseFragment(), ItemClickListener {
+class ThemeFragment : BaseFragment(), ItemClickListener, View.OnClickListener {
 
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mGifList: ArrayList<GifTab>
     private var position: Int = 0
     private var themeId: Int = 0
     private lateinit var mThemeName: TextView
+    private lateinit var mThemeTone: ImageView
+    private var isMute: Boolean = false
 
     companion object {
 
@@ -53,6 +57,8 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
 
     private fun initView(view: View) {
         mThemeName = view.findViewById(R.id.theme_name)
+        mThemeTone = view.findViewById(R.id.mute_tone)
+        mThemeTone.setOnClickListener(this)
         view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
     }
 
@@ -82,5 +88,21 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
 
     override fun onItemClick(position: Int) {
 
+    }
+
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.mute_tone -> onToggleMute()
+        }
+    }
+
+    private fun onToggleMute() {
+        if (isMute) {
+            isMute = false
+            mThemeTone.setImageDrawable(context?.let { ContextCompat.getDrawable(it, R.drawable.ic_unmute) })
+        } else {
+            isMute = true
+            mThemeTone.setImageDrawable(context?.let { ContextCompat.getDrawable(it, R.drawable.ic_mute) })
+        }
     }
 }
