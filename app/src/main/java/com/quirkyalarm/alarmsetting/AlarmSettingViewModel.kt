@@ -2,10 +2,15 @@ package com.quirkyalarm.alarmsetting
 
 import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
+import android.os.Build
 import com.quirkyalarm.base.BaseViewModel
-import com.quirkyalarm.model.Difficulty
 import com.quirkyalarm.model.Repeat
 import com.quirkyalarm.model.Snooze
+import java.text.SimpleDateFormat
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.util.*
+import kotlin.collections.ArrayList
 
 class AlarmSettingViewModel : BaseViewModel() {
 
@@ -40,5 +45,20 @@ class AlarmSettingViewModel : BaseViewModel() {
         demoList.add(Snooze("15 min", false))
         mutableSnoozeList.value = demoList
         return mutableSnoozeList
+    }
+
+
+    fun getCurrentTime(): String {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val current = LocalDateTime.now()
+            val formatter = DateTimeFormatter.ofPattern("hh:mm:ss a")
+            val currentTime: String = current.format(formatter)
+            currentTime
+        } else {
+            val date = Date()
+            val formatter = SimpleDateFormat("hh:mm:ss a", Locale.getDefault())
+            val currentTime: String = formatter.format(date)
+            currentTime
+        }
     }
 }
