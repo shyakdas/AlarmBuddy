@@ -23,11 +23,12 @@ import com.quirkyalarm.model.Snooze
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
+import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
 import kotlinx.android.synthetic.main.include_snooze.*
-import kotlinx.android.synthetic.main.header_layout.*
 import net.cachapa.expandablelayout.ExpandableLayout
 import java.util.*
+
 
 class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
@@ -45,8 +46,15 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         initView()
         initIntentData()
         initViewModel()
+        initSetCurrentTime()
         initRepeatList()
         initSnoozeList()
+    }
+
+    private fun initSetCurrentTime() {
+        val time = alarmSettingViewModel.getCurrentTime()
+        val formatTime = time.substring(0, 5).plus(time.substring(8, 11))
+        alarm_time.text = formatTime
     }
 
     private fun initView() {
@@ -177,8 +185,9 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     private fun navigateToClock() {
         // Get Current time
         val calendar: Calendar = Calendar.getInstance()
-        val mHour = calendar.get(Calendar.HOUR_OF_DAY)
+        val mHour = calendar.get(Calendar.HOUR)
         val mMinute = calendar.get(Calendar.MINUTE)
+        val mSeconds = calendar.get(Calendar.SECOND)
 
         val timePickerDialog = TimePickerDialog(
             this,
