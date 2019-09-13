@@ -18,8 +18,7 @@ import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 
 open class ThemeActivity : BaseActivity(), View.OnClickListener {
-
-    lateinit var themeViewModel: ThemeViewModel
+    private lateinit var themeViewModel: ThemeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,16 +85,10 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.back_button ->
-                navigateBack()
+                onBackPressed()
         }
     }
 
-    // On Back press
-    private fun navigateBack() {
-        onBackPressed()
-    }
-
     override fun onPositiveButtonClick() {
-
     }
 }

@@ -21,6 +21,7 @@ import com.quirkyalarm.model.AlarmItem
 import com.quirkyalarm.model.Repeat
 import com.quirkyalarm.model.Snooze
 import com.quirkyalarm.theme.ThemeActivity
+import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -34,6 +35,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
     private lateinit var alarmItemModel: AlarmItem
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
+    private lateinit var themeViewModel: ThemeViewModel
     private val fragmentManager = supportFragmentManager
     private lateinit var expandableRepeatLayout: ExpandableLayout
     private lateinit var expandableSnoozeLayout: ExpandableLayout
@@ -46,7 +48,12 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         initView()
         initIntentData()
         initViewModel()
+    }
+
+    override fun onResume() {
+        super.onResume()
         initSetCurrentTime()
+        initTheme()
         initRepeatList()
         initSnoozeList()
     }
@@ -57,11 +64,19 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         alarm_time.text = formatTime
     }
 
+    private fun initTheme() {
+        themeViewModel.themeTab().observe(this, android.arch.lifecycle.Observer { mGifList ->
+            Toast.makeText(this, "Getting Data", Toast.LENGTH_SHORT).show()
+        })
+    }
+
     private fun initView() {
         expandableRepeatLayout = findViewById(R.id.expandable_repeat_layout)
         expandableSnoozeLayout = findViewById(R.id.expandable_snooze_layout)
-        repeat_recycler_view.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        snooze_recycler_view.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        repeat_recycler_view.layoutManager =
+            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        snooze_recycler_view.layoutManager =
+            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         expandableRepeatLayout.setOnClickListener(this)
         back_button.setOnClickListener(this)
         alarm_time_layout.setOnClickListener(this)
@@ -75,17 +90,19 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun initRepeatList() {
-        alarmSettingViewModel.repeatList().observe(this, android.arch.lifecycle.Observer { mRepeatData ->
-            mRepeatList = mRepeatData!!
-            repeat_recycler_view.adapter = RepeatAdapter(mRepeatData, this)
-        })
+        alarmSettingViewModel.repeatList()
+            .observe(this, android.arch.lifecycle.Observer { mRepeatData ->
+                mRepeatList = mRepeatData!!
+                repeat_recycler_view.adapter = RepeatAdapter(mRepeatData, this)
+            })
     }
 
     private fun initSnoozeList() {
-        alarmSettingViewModel.snoozeList().observe(this, android.arch.lifecycle.Observer { mSnoozeData ->
-            mSnoozeList = mSnoozeData!!
-            snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeData, this)
-        })
+        alarmSettingViewModel.snoozeList()
+            .observe(this, android.arch.lifecycle.Observer { mSnoozeData ->
+                mSnoozeList = mSnoozeData!!
+                snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeData, this)
+            })
     }
 
     // Get all those Intent Data here
@@ -99,6 +116,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     // Initialize the ViewModel
     private fun initViewModel() {
         alarmSettingViewModel = ViewModelProviders.of(this).get(AlarmSettingViewModel::class.java)
+        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
     }
 
     override fun onClick(v: View?) {
@@ -191,7 +209,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
         val timePickerDialog = TimePickerDialog(
             this,
-            TimePickerDialog.OnTimeSetListener { view, hourOfDay, minute ->
+            TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
                 //todo send this time to database
                 // todo Database need to create
                 Toast.makeText(this, "Time is $hourOfDay and $minute", Toast.LENGTH_SHORT).show()

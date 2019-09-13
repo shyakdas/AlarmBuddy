@@ -8,5 +8,7 @@ class QuirkyAlarmConstant {
         const val IS_ALARM_ITEM: String = "is_alarm_item"
         const val FRAGMENT_POSITION: String = "fragment_position"
         const val GIF_KEY: String = "gif_key"
+        const val ACTIVATE_THEME_CONSTANT: Int = 101
+        const val ACTIVATE_THEME: String = "activate_them_key"
     }
 }

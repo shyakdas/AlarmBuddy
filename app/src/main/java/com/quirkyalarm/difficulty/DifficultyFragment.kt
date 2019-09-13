@@ -9,7 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
-import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.DifficultyLabel
 import com.quirkyalarm.theme.AnimationAdapter
 import com.quirkyalarm.theme.ThemeViewModel
@@ -17,7 +16,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant
 import kotlinx.android.synthetic.main.fragment_theme.*
 import kotlinx.android.synthetic.main.fragment_theme.view.*
 
-class DifficultyFragment : BaseFragment(), ItemClickListener {
+class DifficultyFragment : BaseFragment() {
 
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mGifList: ArrayList<DifficultyLabel>
@@ -39,7 +38,11 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         val view = inflater.inflate(R.layout.fragment_difficulty_label, container, false)
         initViewModel()
         initData()
@@ -72,13 +75,9 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
         themeViewModel.themeDifficulty(themeId).observe(this, Observer { theme ->
             run {
                 if (theme != null) {
-                    theme_recycler_view.adapter = AnimationAdapter(theme, this)
+                    theme_recycler_view.adapter = AnimationAdapter(theme)
                 }
             }
         })
-    }
-
-    override fun onItemClick(position: Int) {
-
     }
 }

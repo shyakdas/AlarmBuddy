@@ -8,8 +8,7 @@ import com.quirkyalarm.model.DifficultyLabel
 import com.quirkyalarm.model.GifTab
 import com.quirkyalarm.model.GifTheme
 
-class ThemeViewModel : BaseViewModel() {
-
+open class ThemeViewModel : BaseViewModel() {
     private var mutableThemeTab = MutableLiveData<ArrayList<GifTab>>()
     private var mutableGifTheme = MutableLiveData<ArrayList<GifTheme>>()
     private var mutableDifficultyTab = MutableLiveData<ArrayList<DifficultyLabel>>()
@@ -23,7 +22,7 @@ class ThemeViewModel : BaseViewModel() {
         return mutableThemeTab
     }
 
-    fun difficultylabel(): LiveData<ArrayList<DifficultyLabel>> {
+    fun difficultyLabel(): LiveData<ArrayList<DifficultyLabel>> {
         val demoList: ArrayList<DifficultyLabel> = ArrayList()
         demoList.add(DifficultyLabel(101, "Easy"))
         demoList.add(DifficultyLabel(102, "Medium"))
@@ -93,7 +92,6 @@ class ThemeViewModel : BaseViewModel() {
                 demoList.add(GifTheme(7, R.drawable.cat01))
                 demoList.add(GifTheme(8, R.drawable.cat02))
                 demoList.add(GifTheme(9, R.drawable.cat03))
-
             }
 
             102 -> {
@@ -113,7 +111,6 @@ class ThemeViewModel : BaseViewModel() {
                 demoList.add(GifTheme(14, R.drawable.hamster03))
                 demoList.add(GifTheme(15, R.drawable.hamster03))
                 demoList.add(GifTheme(16, R.drawable.hamster03))
-
             }
 
             103 -> {
@@ -141,5 +138,15 @@ class ThemeViewModel : BaseViewModel() {
         }
         mutableGifTheme.value = demoList
         return mutableGifTheme
+    }
+
+    fun activatedTheme(mThemeList: ArrayList<GifTab>, themeId: Int, themePosition: Int) {
+        mThemeList.forEach {
+            if (it.themeId==themeId){
+
+            }
+            val gifTab = mThemeList[themePosition]
+            gifTab.isActiveTheme = it.themeId == themeId
+        }
     }
 }

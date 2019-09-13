@@ -8,11 +8,11 @@ import android.support.v7.widget.GridLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
-import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.GifTab
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
@@ -22,14 +22,14 @@ import kotlinx.android.synthetic.main.fragment_theme.view.*
 /**
  * This class is our dynamic class, Data is getting load from View Model, with the pager id.
  */
-class ThemeFragment : BaseFragment(), ItemClickListener, View.OnClickListener {
-
+class ThemeFragment : BaseFragment(), View.OnClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mGifList: ArrayList<GifTab>
     private var position: Int = 0
     private var themeId: Int = 0
     private lateinit var mThemeName: TextView
     private lateinit var mThemeTone: ImageView
+    private lateinit var mActivateTheme: Button
     private var isMute: Boolean = false
 
     companion object {
@@ -47,7 +47,11 @@ class ThemeFragment : BaseFragment(), ItemClickListener, View.OnClickListener {
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         val view = inflater.inflate(R.layout.fragment_theme, container, false)
         initView(view)
         initViewModel()
@@ -58,6 +62,8 @@ class ThemeFragment : BaseFragment(), ItemClickListener, View.OnClickListener {
     private fun initView(view: View) {
         mThemeName = view.findViewById(R.id.theme_name)
         mThemeTone = view.findViewById(R.id.mute_tone)
+        mActivateTheme = view.findViewById(R.id.add_theme)
+        mActivateTheme.setOnClickListener(this)
         mThemeTone.setOnClickListener(this)
         view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
     }
@@ -80,29 +86,41 @@ class ThemeFragment : BaseFragment(), ItemClickListener, View.OnClickListener {
         themeViewModel.theme(themeId).observe(this, Observer { theme ->
             run {
                 if (theme != null) {
-                    theme_recycler_view.adapter = AnimationAdapter(theme, this)
+                    theme_recycler_view.adapter = AnimationAdapter(theme)
                 }
             }
         })
     }
 
-    override fun onItemClick(position: Int) {
-
-    }
-
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.mute_tone -> onToggleMute()
+            R.id.add_theme -> activateTheme()
         }
+    }
+
+    private fun activateTheme() {
+        themeViewModel.activatedTheme(mGifList, themeId, position)
+        activity?.finish()
     }
 
     private fun onToggleMute() {
         if (isMute) {
             isMute = false
-            mThemeTone.setImageDrawable(context?.let { ContextCompat.getDrawable(it, R.drawable.ic_unmute) })
+            mThemeTone.setImageDrawable(context?.let {
+                ContextCompat.getDrawable(
+                    it,
+                    R.drawable.ic_unmute
+                )
+            })
         } else {
             isMute = true
-            mThemeTone.setImageDrawable(context?.let { ContextCompat.getDrawable(it, R.drawable.ic_mute) })
+            mThemeTone.setImageDrawable(context?.let {
+                ContextCompat.getDrawable(
+                    it,
+                    R.drawable.ic_mute
+                )
+            })
         }
     }
 }

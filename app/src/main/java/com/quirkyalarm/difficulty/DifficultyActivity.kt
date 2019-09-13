@@ -44,7 +44,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun initThemeData() {
-        themeViewModel.difficultylabel().observe(this, Observer<ArrayList<DifficultyLabel>> { mDifficultyLabelList ->
+        themeViewModel.difficultyLabel().observe(this, Observer<ArrayList<DifficultyLabel>> { mDifficultyLabelList ->
             if (mDifficultyLabelList != null) {
                 initLabelTab(mDifficultyLabelList)
             }
