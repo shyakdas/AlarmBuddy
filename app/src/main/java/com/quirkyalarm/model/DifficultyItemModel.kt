@@ -4,4 +4,4 @@ import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
-data class Snooze(var snoozeTime: String?, var isSelected: Boolean) : Parcelable
+data class DifficultyItemModel(var themeId: Int, var label: String) : Parcelable

@@ -8,10 +8,10 @@ import android.view.View
 import android.view.ViewGroup
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.Repeat
+import com.quirkyalarm.model.RepeatModel
 import kotlinx.android.synthetic.main.item_repeat_days.view.*
 
-class RepeatAdapter(val mRepeatList: ArrayList<Repeat>, val listener: ItemClickListener) :
+class RepeatAdapter(val mRepeatList: ArrayList<RepeatModel>, val listener: ItemClickListener) :
     RecyclerView.Adapter<RepeatAdapter.RepeatViewHolder>() {
 
     private lateinit var mContext: Context

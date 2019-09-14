@@ -8,11 +8,11 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
-import com.quirkyalarm.model.GifTheme
+import com.quirkyalarm.model.ThemeItemModel
 import kotlinx.android.synthetic.main.item_theme.view.*
 
 class AnimationAdapter(
-    private val mRepeatList: ArrayList<GifTheme>
+    private val mRepeatList: ArrayList<ThemeItemModel>
 ) :
     RecyclerView.Adapter<AnimationAdapter.ThemeViewHolder>() {
 

@@ -1,35 +1,36 @@
 package com.quirkyalarm.alarmsetting
 
+import android.app.Application
 import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
 import android.os.Build
 import com.quirkyalarm.base.BaseViewModel
-import com.quirkyalarm.model.Repeat
-import com.quirkyalarm.model.Snooze
+import com.quirkyalarm.model.RepeatModel
+import com.quirkyalarm.model.SnoozeModel
 import java.text.SimpleDateFormat
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.*
 import kotlin.collections.ArrayList
 
-class AlarmSettingViewModel : BaseViewModel() {
+class AlarmSettingViewModel(application: Application) : BaseViewModel(application) {
 
-    private var mutableRepeatItem = MutableLiveData<ArrayList<Repeat>>()
-    private var mutableSnoozeList = MutableLiveData<ArrayList<Snooze>>()
+    private var mutableRepeatItem = MutableLiveData<ArrayList<RepeatModel>>()
+    private var mutableSnoozeList = MutableLiveData<ArrayList<SnoozeModel>>()
 
     /**
      * This is repeat list
      */
 
-    fun repeatList(): LiveData<ArrayList<Repeat>> {
-        val demoList: ArrayList<Repeat> = ArrayList()
-        demoList.add(Repeat("M", true))
-        demoList.add(Repeat("T", false))
-        demoList.add(Repeat("W", true))
-        demoList.add(Repeat("T", false))
-        demoList.add(Repeat("F", false))
-        demoList.add(Repeat("S", false))
-        demoList.add(Repeat("S", false))
+    fun repeatList(): LiveData<ArrayList<RepeatModel>> {
+        val demoList: ArrayList<RepeatModel> = ArrayList()
+        demoList.add(RepeatModel("M", true))
+        demoList.add(RepeatModel("T", false))
+        demoList.add(RepeatModel("W", true))
+        demoList.add(RepeatModel("T", false))
+        demoList.add(RepeatModel("F", false))
+        demoList.add(RepeatModel("S", false))
+        demoList.add(RepeatModel("S", false))
         mutableRepeatItem.value = demoList
         return mutableRepeatItem
     }
@@ -38,11 +39,11 @@ class AlarmSettingViewModel : BaseViewModel() {
      * This is the snooze list
      */
 
-    fun snoozeList(): LiveData<ArrayList<Snooze>> {
-        val demoList: ArrayList<Snooze> = ArrayList()
-        demoList.add(Snooze("5 min", true))
-        demoList.add(Snooze("10 min", false))
-        demoList.add(Snooze("15 min", false))
+    fun snoozeList(): LiveData<ArrayList<SnoozeModel>> {
+        val demoList: ArrayList<SnoozeModel> = ArrayList()
+        demoList.add(SnoozeModel("5 min", true))
+        demoList.add(SnoozeModel("10 min", false))
+        demoList.add(SnoozeModel("15 min", false))
         mutableSnoozeList.value = demoList
         return mutableSnoozeList
     }

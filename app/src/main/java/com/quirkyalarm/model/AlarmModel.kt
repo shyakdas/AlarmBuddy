@@ -8,10 +8,10 @@ import kotlinx.android.parcel.Parcelize
 
 @Entity(tableName = "quirky_alarm")
 @Parcelize
-data class AlarmItem(
-    @ColumnInfo(name = "id")
+data class AlarmModel(
+    @ColumnInfo(name = "alarm_id")
     @PrimaryKey(autoGenerate = true)
-    var id: Int = 0,
+    var alarm_id: Int = 0,
     @ColumnInfo(name = "alarm_time")
     var mAlarmTime: String,
     @ColumnInfo(name = "alarm_repeat")

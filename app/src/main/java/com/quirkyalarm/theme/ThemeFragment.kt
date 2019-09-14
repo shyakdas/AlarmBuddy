@@ -13,18 +13,18 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
-import com.quirkyalarm.model.GifTab
+import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
 import kotlinx.android.synthetic.main.fragment_theme.*
 import kotlinx.android.synthetic.main.fragment_theme.view.*
 
 /**
- * This class is our dynamic class, Data is getting load from View Model, with the pager id.
+ * This class is our dynamic class, Data is getting load from View Model, with the pager alarm_id.
  */
 class ThemeFragment : BaseFragment(), View.OnClickListener {
     private lateinit var themeViewModel: ThemeViewModel
-    private lateinit var mGifList: ArrayList<GifTab>
+    private lateinit var mGifList: ArrayList<ThemeModel>
     private var position: Int = 0
     private var themeId: Int = 0
     private lateinit var mThemeName: TextView
@@ -36,7 +36,7 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
 
         private var fragmentValue: Int = 0
 
-        fun newInstance(value: Int, list: ArrayList<GifTab>): ThemeFragment {
+        fun newInstance(value: Int, list: ArrayList<ThemeModel>): ThemeFragment {
             fragmentValue = value
             val fragment = ThemeFragment()
             val args = Bundle()
@@ -76,9 +76,11 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
     private fun initData() {
         mGifList = arguments?.getParcelableArrayList(GIF_KEY)!!
         position = arguments?.getInt(FRAGMENT_POSITION)!!
-        themeId = mGifList[position].themeId
-        mThemeName.text = mGifList[position].themeName
-        initTheme()
+        if (position >= 0 && position < mGifList.size) {
+            themeId = mGifList[position].themeId
+            mThemeName.text = mGifList[position].themeName
+            initTheme()
+        }
     }
 
     // Initialize the Theme
@@ -100,7 +102,7 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun activateTheme() {
-        themeViewModel.activatedTheme(mGifList, themeId, position)
+        themeViewModel.activatedTheme(mGifList, themeId)
         activity?.finish()
     }
 

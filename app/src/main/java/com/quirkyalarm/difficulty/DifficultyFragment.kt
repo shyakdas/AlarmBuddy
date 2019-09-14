@@ -9,7 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
-import com.quirkyalarm.model.DifficultyLabel
+import com.quirkyalarm.model.DifficultyItemModel
 import com.quirkyalarm.theme.AnimationAdapter
 import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -19,7 +19,7 @@ import kotlinx.android.synthetic.main.fragment_theme.view.*
 class DifficultyFragment : BaseFragment() {
 
     private lateinit var themeViewModel: ThemeViewModel
-    private lateinit var mGifList: ArrayList<DifficultyLabel>
+    private lateinit var mGifList: ArrayList<DifficultyItemModel>
     private var position: Int = 0
     private var themeId: Int = 0
 
@@ -27,7 +27,7 @@ class DifficultyFragment : BaseFragment() {
 
         private var fragmentValue: Int = 0
 
-        fun newInstance(value: Int, list: ArrayList<DifficultyLabel>): DifficultyFragment {
+        fun newInstance(value: Int, list: ArrayList<DifficultyItemModel>): DifficultyFragment {
             fragmentValue = value
             val fragment = DifficultyFragment()
             val args = Bundle()

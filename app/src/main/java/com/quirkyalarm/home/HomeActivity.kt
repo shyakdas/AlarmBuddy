@@ -10,16 +10,18 @@ import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.AlarmItem
+import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM__ITEM_MODEL
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.activity_home.*
 
 class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
-
     private lateinit var homeViewModel: HomeViewModel
-    private lateinit var alarmList: ArrayList<AlarmItem>
+    private lateinit var alarmList: ArrayList<AlarmModel>
+    private lateinit var themeList: ArrayList<ThemeModel>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,6 +40,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
         //setting toolbar
         setSupportActionBar(findViewById(R.id.toolbar))
         alarmList = ArrayList()
+        themeList = ArrayList()
     }
 
     // Initialize the viewModel
@@ -47,11 +50,11 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     //Getting the data from viewModel, and setting up to adapter
     private fun initData() {
-        homeViewModel.alarmList().observe(this, Observer<ArrayList<AlarmItem>> { mAlarmList ->
+        homeViewModel.alarmList().observe(this, Observer<List<AlarmModel>> { mAlarmList ->
             if (mAlarmList?.isEmpty()!!)
                 viewVisibilityIsVisible(alarm_empty_state)
             else {
-                alarmList = mAlarmList
+                alarmList = mAlarmList as ArrayList<AlarmModel>
                 viewVisibilityGone(alarm_empty_state)
                 recycler_view.adapter = AlarmAdapter(mAlarmList, this, this)
             }
@@ -60,15 +63,22 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     override fun onClick(v: View?) {
         when (v?.id) {
-            R.id.add_alarm ->
+            R.id.add_alarm -> {
+                initThemeData()
                 navigateToAlarmSetting()
+            }
         }
+    }
+
+    private fun initThemeData() {
+        homeViewModel.saveTheme()
     }
 
     // Navigating to Alarm setting screen
     private fun navigateToAlarmSetting() {
         val intent = Intent(this, AlarmSettingActivity::class.java)
         intent.putExtra(IS_ALARM_ITEM, false)
+        intent.putParcelableArrayListExtra(THEME_KEY, themeList)
         startActivity(intent)
     }
 

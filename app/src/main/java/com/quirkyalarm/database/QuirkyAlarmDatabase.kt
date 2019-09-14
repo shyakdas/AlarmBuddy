@@ -4,12 +4,13 @@ import android.arch.persistence.room.Database
 import android.arch.persistence.room.Room
 import android.arch.persistence.room.RoomDatabase
 import android.content.Context
-import com.quirkyalarm.model.AlarmItem
+import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.ThemeModel
 
-@Database(entities = [(AlarmItem::class)], version = 1)
+@Database(entities = [(AlarmModel::class), (ThemeModel::class)], version = 1)
 abstract class QuirkyAlarmDatabase : RoomDatabase() {
 
-    abstract fun alarmListDao(): QuirkyDao
+    abstract fun quirkyDao(): QuirkyDao
 
     companion object {
         var INSTANCE: QuirkyAlarmDatabase? = null

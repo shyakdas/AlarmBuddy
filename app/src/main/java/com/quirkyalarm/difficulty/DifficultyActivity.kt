@@ -11,7 +11,7 @@ import android.view.LayoutInflater
 import android.view.View
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.model.DifficultyLabel
+import com.quirkyalarm.model.DifficultyItemModel
 import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
 import kotlinx.android.synthetic.main.activity_theme.*
@@ -44,14 +44,14 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun initThemeData() {
-        themeViewModel.difficultyLabel().observe(this, Observer<ArrayList<DifficultyLabel>> { mDifficultyLabelList ->
+        themeViewModel.difficultyLabel().observe(this, Observer<ArrayList<DifficultyItemModel>> { mDifficultyLabelList ->
             if (mDifficultyLabelList != null) {
                 initLabelTab(mDifficultyLabelList)
             }
         })
     }
 
-    private fun initLabelTab(list: ArrayList<DifficultyLabel>) {
+    private fun initLabelTab(list: ArrayList<DifficultyItemModel>) {
         for (i in 0 until list.size) {
             val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_label_tab, null)
             tabs_container.addTab(tabs_container.newTab().setCustomView(tabView))

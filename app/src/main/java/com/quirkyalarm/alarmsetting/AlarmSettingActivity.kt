@@ -16,12 +16,11 @@ import com.quirkyalarm.dialog.adapter.RepeatAdapter
 import com.quirkyalarm.dialog.adapter.SnoozeAdapter
 import com.quirkyalarm.difficulty.DifficultyActivity
 import com.quirkyalarm.home.HomeActivity
+import com.quirkyalarm.home.HomeViewModel
 import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.AlarmItem
-import com.quirkyalarm.model.Repeat
-import com.quirkyalarm.model.Snooze
+import com.quirkyalarm.model.RepeatModel
+import com.quirkyalarm.model.SnoozeModel
 import com.quirkyalarm.theme.ThemeActivity
-import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -32,15 +31,13 @@ import java.util.*
 
 
 class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
-
-    private lateinit var alarmItemModel: AlarmItem
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
-    private lateinit var themeViewModel: ThemeViewModel
     private val fragmentManager = supportFragmentManager
     private lateinit var expandableRepeatLayout: ExpandableLayout
     private lateinit var expandableSnoozeLayout: ExpandableLayout
-    private lateinit var mRepeatList: ArrayList<Repeat>
-    private lateinit var mSnoozeList: ArrayList<Snooze>
+    private lateinit var mRepeatList: ArrayList<RepeatModel>
+    private lateinit var mSnoozeList: ArrayList<SnoozeModel>
+    private lateinit var homeViewModel: HomeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,8 +62,8 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun initTheme() {
-        themeViewModel.themeTab().observe(this, android.arch.lifecycle.Observer { mGifList ->
-            Toast.makeText(this, "Getting Data", Toast.LENGTH_SHORT).show()
+        homeViewModel.saveTheme().observe(this, android.arch.lifecycle.Observer { themeList ->
+            Toast.makeText(this, "theme== $themeList", Toast.LENGTH_SHORT).show()
         })
     }
 
@@ -116,7 +113,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     // Initialize the ViewModel
     private fun initViewModel() {
         alarmSettingViewModel = ViewModelProviders.of(this).get(AlarmSettingViewModel::class.java)
-        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
+        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
     }
 
     override fun onClick(v: View?) {

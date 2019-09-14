@@ -8,10 +8,6 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.home.HomeActivity
 
 class SplashActivity : BaseActivity() {
-    override fun onPositiveButtonClick() {
-
-    }
-
     private lateinit var splashViewModel: SplashViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,5 +38,8 @@ class SplashActivity : BaseActivity() {
         val homeIntent = Intent(this, HomeActivity::class.java)
         startActivity(homeIntent)
         finish()
+    }
+
+    override fun onPositiveButtonClick() {
     }
 }

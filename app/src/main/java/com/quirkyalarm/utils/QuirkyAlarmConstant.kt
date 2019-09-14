@@ -10,5 +10,6 @@ class QuirkyAlarmConstant {
         const val GIF_KEY: String = "gif_key"
         const val ACTIVATE_THEME_CONSTANT: Int = 101
         const val ACTIVATE_THEME: String = "activate_them_key"
+        const val THEME_KEY: String = "theme_key"
     }
 }
