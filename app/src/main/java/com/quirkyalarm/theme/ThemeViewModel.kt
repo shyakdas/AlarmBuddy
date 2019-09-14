@@ -143,19 +143,21 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
 
     fun activatedTheme(mThemeList: ArrayList<ThemeModel>, themeId: Int) {
 
-        mThemeList.forEach { it ->
+        mThemeList.forEach {
             if (it.themeId == themeId) {
                 Single.fromCallable {
                     quirkyDao.updateTheme(isActive = true, themeId = themeId)
                 }
-                    .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
+                    .subscribeOn(Schedulers.io())
                     .subscribe()
             } else {
                 Single.fromCallable {
-                    quirkyDao.updateTheme(isActive = false, themeId = themeId)
+                    quirkyDao.updateTheme(isActive = false, themeId = it.themeId)
                 }
-                    .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
-                    .subscribe()
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(Consumer {
+                        Log.e("tag","abc")
+                    })
             }
         }
     }

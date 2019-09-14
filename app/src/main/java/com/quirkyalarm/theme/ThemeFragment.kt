@@ -103,7 +103,7 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
 
     private fun activateTheme() {
         themeViewModel.activatedTheme(mGifList, themeId)
-        activity?.finish()
+       activity?.finish()
     }
 
     private fun onToggleMute() {
