@@ -4,12 +4,12 @@ import android.support.v4.app.Fragment
 import android.support.v4.app.FragmentManager
 import android.support.v4.app.FragmentStatePagerAdapter
 import com.quirkyalarm.difficulty.DifficultyFragment
-import com.quirkyalarm.model.DifficultyItemModel
+import com.quirkyalarm.model.DifficultyModel
 
 class DifficultyLabelPagerAdapter(
     fm: FragmentManager,
     private var mNumOfTabs: Int,
-    private var list: ArrayList<DifficultyItemModel>
+    private var list: ArrayList<DifficultyModel>
 ) :
 
     FragmentStatePagerAdapter(fm) {

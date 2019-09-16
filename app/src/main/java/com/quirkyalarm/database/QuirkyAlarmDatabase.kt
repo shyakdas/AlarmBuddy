@@ -5,9 +5,13 @@ import android.arch.persistence.room.Room
 import android.arch.persistence.room.RoomDatabase
 import android.content.Context
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 
-@Database(entities = [(AlarmModel::class), (ThemeModel::class)], version = 1)
+@Database(
+    entities = [(AlarmModel::class), (ThemeModel::class), (DifficultyModel::class)],
+    version = 1
+)
 abstract class QuirkyAlarmDatabase : RoomDatabase() {
 
     abstract fun quirkyDao(): QuirkyDao

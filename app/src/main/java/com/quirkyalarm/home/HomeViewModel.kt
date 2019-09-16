@@ -8,6 +8,7 @@ import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -21,12 +22,13 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
     private var quirkyThemeDao: QuirkyDao = quirkyAlarmDatabase.quirkyDao()
     private var mutableThemeList = MutableLiveData<List<ThemeModel>>()
     private var compositeDisposable = CompositeDisposable()
+    private val mutableDiffcultyLevelList = MutableLiveData<List<DifficultyModel>>()
 
     fun alarmList(): LiveData<List<AlarmModel>> {
         return mutableAlarmItem
     }
 
-    fun saveTheme(): LiveData<List<ThemeModel>> {
+    fun initThemeData(): LiveData<List<ThemeModel>> {
         compositeDisposable.add(quirkyAlarmDatabase.quirkyDao().getThemeList().subscribeOn(
             Schedulers.io()
         )
@@ -41,12 +43,54 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         return mutableThemeList
     }
 
+    fun initDifficultyData(): LiveData<List<DifficultyModel>> {
+        compositeDisposable.add(quirkyAlarmDatabase.quirkyDao().getDifficultyList().subscribeOn(
+            Schedulers.io()
+        )
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe { itemList ->
+                if (itemList.isEmpty()) {
+                    insertDifficultyLevelIntoDb()
+                } else {
+                    mutableDiffcultyLevelList.value = itemList as ArrayList<DifficultyModel>?
+                }
+            })
+        return mutableDiffcultyLevelList
+    }
+
+
     private fun insertThemeIntoDb() {
         Single.fromCallable {
             quirkyThemeDao.insertTheme(
-                ThemeModel(101, R.drawable.cat01, "Cat Preview", true),
-                ThemeModel(102, R.drawable.hamster01, "Hamster Preview", false),
-                ThemeModel(103, R.drawable.pengu01, "Pengu Preview", false)
+                ThemeModel(
+                    themeId = 101,
+                    themeResourceID = R.drawable.cat01,
+                    themeName = "Cat Preview",
+                    isActiveTheme = true
+                ),
+                ThemeModel(
+                    themeId = 102,
+                    themeResourceID = R.drawable.hamster01,
+                    themeName = "Hamster Preview",
+                    isActiveTheme = false
+                ),
+                ThemeModel(
+                    themeId = 103,
+                    themeResourceID = R.drawable.pengu01,
+                    themeName = "Pengu Preview",
+                    isActiveTheme = false
+                )
+            )
+        }
+            .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
+    }
+
+    private fun insertDifficultyLevelIntoDb() {
+        Single.fromCallable {
+            quirkyThemeDao.insertDifficultyLevel(
+                DifficultyModel(themeId = 101, label = "Easy", isActive = true),
+                DifficultyModel(themeId = 102, label = "Medium", isActive = false),
+                DifficultyModel(themeId = 103, label = "Hard", isActive = false)
             )
         }
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()

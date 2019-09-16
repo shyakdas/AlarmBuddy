@@ -11,7 +11,8 @@ import android.view.LayoutInflater
 import android.view.View
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.model.DifficultyItemModel
+import com.quirkyalarm.home.HomeViewModel
+import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
 import kotlinx.android.synthetic.main.activity_theme.*
@@ -23,6 +24,7 @@ import kotlinx.android.synthetic.main.item_theme_tab.view.*
 class DifficultyActivity : BaseActivity(), View.OnClickListener {
 
     lateinit var themeViewModel: ThemeViewModel
+    lateinit var homeViewModel: HomeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,40 +43,46 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
     // Initialize the ViewModel
     private fun initViewModel() {
         themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
+        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
     }
 
     private fun initThemeData() {
-        themeViewModel.difficultyLabel().observe(this, Observer<ArrayList<DifficultyItemModel>> { mDifficultyLabelList ->
-            if (mDifficultyLabelList != null) {
-                initLabelTab(mDifficultyLabelList)
-            }
+        homeViewModel.initDifficultyData().observe(this, Observer<List<DifficultyModel>> { mList ->
+            initLabelTab(mList!! as ArrayList<DifficultyModel>)
         })
+
     }
 
-    private fun initLabelTab(list: ArrayList<DifficultyItemModel>) {
+    private fun initLabelTab(list: ArrayList<DifficultyModel>) {
         for (i in 0 until list.size) {
             val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_label_tab, null)
             tabs_container.addTab(tabs_container.newTab().setCustomView(tabView))
             tabView.theme_name.text = list[i].label
         }
 
-        val adapter = DifficultyLabelPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
+        val adapter =
+            DifficultyLabelPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
         tabs_container.setOnTabSelectedListener(onTabSelectedListener(pager, this))
     }
 
-    private fun onTabSelectedListener(pager: ViewPager, context: Context): TabLayout.OnTabSelectedListener {
+    private fun onTabSelectedListener(
+        pager: ViewPager,
+        context: Context
+    ): TabLayout.OnTabSelectedListener {
         return object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 pager.currentItem = tab.position
-                theme_name.background = ContextCompat.getDrawable(context, R.drawable.background_text_rectangle_black)
+                theme_name.background =
+                    ContextCompat.getDrawable(context, R.drawable.background_text_rectangle_black)
                 theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary))
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {
-                theme_name.background = ContextCompat.getDrawable(context, R.drawable.tab_item_selector)
+                theme_name.background =
+                    ContextCompat.getDrawable(context, R.drawable.tab_item_selector)
                 theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorAccent))
             }
 

@@ -7,27 +7,28 @@ import android.support.v7.widget.GridLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
-import com.quirkyalarm.model.DifficultyItemModel
+import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.theme.AnimationAdapter
 import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import kotlinx.android.synthetic.main.fragment_theme.*
 import kotlinx.android.synthetic.main.fragment_theme.view.*
 
-class DifficultyFragment : BaseFragment() {
-
+class DifficultyFragment : BaseFragment(), View.OnClickListener {
     private lateinit var themeViewModel: ThemeViewModel
-    private lateinit var mGifList: ArrayList<DifficultyItemModel>
+    private lateinit var mDifficultyList: ArrayList<DifficultyModel>
     private var position: Int = 0
     private var themeId: Int = 0
+    private lateinit var mActivate: TextView
 
     companion object {
 
         private var fragmentValue: Int = 0
 
-        fun newInstance(value: Int, list: ArrayList<DifficultyItemModel>): DifficultyFragment {
+        fun newInstance(value: Int, list: ArrayList<DifficultyModel>): DifficultyFragment {
             fragmentValue = value
             val fragment = DifficultyFragment()
             val args = Bundle()
@@ -51,6 +52,8 @@ class DifficultyFragment : BaseFragment() {
     }
 
     private fun initView(view: View) {
+        mActivate = view.findViewById(R.id.activate)
+        mActivate.setOnClickListener(this)
         when (themeId) {
             101 -> view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
             102 -> view.theme_recycler_view.layoutManager = GridLayoutManager(context, 4)
@@ -64,10 +67,12 @@ class DifficultyFragment : BaseFragment() {
 
     // Initialize the Bundle data
     private fun initData() {
-        mGifList = arguments?.getParcelableArrayList(QuirkyAlarmConstant.GIF_KEY)!!
+        mDifficultyList = arguments?.getParcelableArrayList(QuirkyAlarmConstant.GIF_KEY)!!
         position = arguments?.getInt(QuirkyAlarmConstant.FRAGMENT_POSITION)!!
-        themeId = mGifList[position].themeId
-        initTheme()
+        if (position >= 0 && position < mDifficultyList.size) {
+            themeId = mDifficultyList[position].themeId
+            initTheme()
+        }
     }
 
     // Initialize the Theme
@@ -79,5 +84,18 @@ class DifficultyFragment : BaseFragment() {
                 }
             }
         })
+    }
+
+    override fun onClick(p0: View?) {
+        when (p0?.id) {
+            R.id.activate -> {
+                activateDifficulty()
+            }
+        }
+    }
+
+    private fun activateDifficulty() {
+        themeViewModel.activatedDifficultyLevel(mDifficultyList, themeId)
+        activity?.finish()
     }
 }

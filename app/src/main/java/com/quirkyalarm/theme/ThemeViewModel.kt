@@ -8,29 +8,18 @@ import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
-import com.quirkyalarm.model.DifficultyItemModel
+import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
 import io.reactivex.Single
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.functions.Consumer
 import io.reactivex.schedulers.Schedulers
 
 open class ThemeViewModel(application: Application) : BaseViewModel(application) {
     private var mutableGifTheme = MutableLiveData<ArrayList<ThemeItemModel>>()
-    private var mutableDifficultyTab = MutableLiveData<ArrayList<DifficultyItemModel>>()
     private var quirkyAlarmDatabase: QuirkyAlarmDatabase =
         QuirkyAlarmDatabase.getAppDatabase(application)!!
     private var quirkyDao: QuirkyDao = quirkyAlarmDatabase.quirkyDao()
-
-    fun difficultyLabel(): LiveData<ArrayList<DifficultyItemModel>> {
-        val demoList: ArrayList<DifficultyItemModel> = ArrayList()
-        demoList.add(DifficultyItemModel(101, "Easy"))
-        demoList.add(DifficultyItemModel(102, "Medium"))
-        demoList.add(DifficultyItemModel(103, "Hard"))
-        mutableDifficultyTab.value = demoList
-        return mutableDifficultyTab
-    }
 
     fun theme(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
 
@@ -156,7 +145,29 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
                 }
                     .subscribeOn(Schedulers.io())
                     .subscribe(Consumer {
-                        Log.e("tag","abc")
+                        Log.e("tag", "abc")
+                    })
+            }
+        }
+    }
+
+
+    fun activatedDifficultyLevel(mThemeList: ArrayList<DifficultyModel>, themeId: Int) {
+
+        mThemeList.forEach {
+            if (it.themeId == themeId) {
+                Single.fromCallable {
+                    quirkyDao.updateDifficultyLevel(isActive = true, themeId = themeId)
+                }
+                    .subscribeOn(Schedulers.io())
+                    .subscribe()
+            } else {
+                Single.fromCallable {
+                    quirkyDao.updateDifficultyLevel(isActive = false, themeId = it.themeId)
+                }
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(Consumer {
+                        Log.e("tag", "abc")
                     })
             }
         }

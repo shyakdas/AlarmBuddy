@@ -51,6 +51,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         super.onResume()
         initSetCurrentTime()
         initTheme()
+        initDifficultyTheme()
         initRepeatList()
         initSnoozeList()
     }
@@ -62,9 +63,26 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun initTheme() {
-        homeViewModel.saveTheme().observe(this, android.arch.lifecycle.Observer { themeList ->
-            Toast.makeText(this, "theme== $themeList", Toast.LENGTH_SHORT).show()
+        homeViewModel.initThemeData().observe(this, android.arch.lifecycle.Observer { themeList ->
+            themeList?.forEach {
+                if (it.isActiveTheme) {
+                    val themeModel = it
+                    animation_name.text = themeModel.themeName
+                }
+            }
         })
+    }
+
+    private fun initDifficultyTheme() {
+        homeViewModel.initDifficultyData()
+            .observe(this, android.arch.lifecycle.Observer { difficultyList ->
+                difficultyList?.forEach {
+                    if (it.isActive) {
+                        val difficultyModel = it
+                        difficulty_name.text = difficultyModel.label
+                    }
+                }
+            })
     }
 
     private fun initView() {

@@ -65,13 +65,18 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
         when (v?.id) {
             R.id.add_alarm -> {
                 initThemeData()
+                initDifficultyData();
                 navigateToAlarmSetting()
             }
         }
     }
 
     private fun initThemeData() {
-        homeViewModel.saveTheme()
+        homeViewModel.initThemeData()
+    }
+
+    private fun initDifficultyData(){
+        homeViewModel.initDifficultyData()
     }
 
     // Navigating to Alarm setting screen

@@ -44,7 +44,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
 
     // Initialize the view model data
     open fun initThemeData() {
-        homeViewModel.saveTheme().observe(this, Observer<List<ThemeModel>> { mList ->
+        homeViewModel.initThemeData().observe(this, Observer<List<ThemeModel>> { mList ->
             initTab(mList!! as ArrayList<ThemeModel>)
         })
     }
