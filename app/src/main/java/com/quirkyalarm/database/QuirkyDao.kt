@@ -25,8 +25,11 @@ interface QuirkyDao {
     @Query("SELECT * FROM theme")
     fun getThemeList(): Flowable<List<ThemeModel>>
 
+    @Query("SELECT * FROM theme WHERE theme_id=:themeId")
+    fun getThemeItem(themeId: Int): ThemeModel
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertTheme(vararg alarmItem: ThemeModel)
+    fun insertTheme(alarmItem: ArrayList<ThemeModel>)
 
     @Query("UPDATE theme SET is_active=:isActive WHERE theme_id=:themeId")
     fun updateTheme(isActive: Boolean, themeId: Int)

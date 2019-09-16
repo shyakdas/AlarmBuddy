@@ -9,6 +9,7 @@ import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_NAME
@@ -16,6 +17,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGUE_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
+import com.quirkyalarm.utils.ThemeItemConverter
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -29,6 +31,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
     private var mutableThemeList = MutableLiveData<List<ThemeModel>>()
     private var compositeDisposable = CompositeDisposable()
     private val mutableDifficultyLevelList = MutableLiveData<List<DifficultyModel>>()
+    private val converterL: ThemeItemConverter = ThemeItemConverter()
 
     fun alarmList(): LiveData<List<AlarmModel>> {
         return mutableAlarmItem
@@ -68,27 +71,88 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
     private fun insertThemeIntoDb() {
         Single.fromCallable {
             quirkyThemeDao.insertTheme(
-                ThemeModel(
-                    themeId = CAT_THEME_KEY,
-                    themeResourceID = R.drawable.cat01,
-                    themeName = CAT_THEME_NAME,
-                    isActiveTheme = true
-                ),
-                ThemeModel(
-                    themeId = HAMSTER_THEME_KEY,
-                    themeResourceID = R.drawable.hamster01,
-                    themeName = HAMSTER_THEME_NAME,
-                    isActiveTheme = false
-                ),
-                ThemeModel(
-                    themeId = PENGU_THEME_KEY,
-                    themeResourceID = R.drawable.pengu01,
-                    themeName = PENGUE_THEME_NAME,
-                    isActiveTheme = false
-                )
+                getThemeList()
             )
         }
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
+    }
+
+    private fun getThemeList(): ArrayList<ThemeModel> {
+        val demoList: ArrayList<ThemeModel> = ArrayList()
+        demoList.add(
+            ThemeModel(
+                themeId = CAT_THEME_KEY,
+                themeResourceID = R.drawable.cat01,
+                themeName = CAT_THEME_NAME,
+                isActiveTheme = true,
+                mList = converterL.listToJson(getCatItem())
+            )
+        )
+
+        demoList.add(
+            ThemeModel(
+                themeId = HAMSTER_THEME_KEY,
+                themeResourceID = R.drawable.hamster01,
+                themeName = HAMSTER_THEME_NAME,
+                isActiveTheme = false,
+                mList = converterL.listToJson(getHamsterItem())
+            )
+        )
+
+        demoList.add(
+            ThemeModel(
+                themeId = PENGU_THEME_KEY,
+                themeResourceID = R.drawable.pengu01,
+                themeName = PENGUE_THEME_NAME,
+                isActiveTheme = false,
+                mList = converterL.listToJson(getPengueItem())
+            )
+        )
+
+        return demoList
+    }
+
+    private fun getCatItem(): List<ThemeItemModel> {
+        val demoList: ArrayList<ThemeItemModel> = ArrayList()
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03))
+
+        return demoList
+    }
+
+    private fun getHamsterItem(): List<ThemeItemModel> {
+        val demoList: ArrayList<ThemeItemModel> = ArrayList()
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03))
+        return demoList
+    }
+
+    private fun getPengueItem(): List<ThemeItemModel> {
+        val demoList: ArrayList<ThemeItemModel> = ArrayList()
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03))
+        return demoList
     }
 
     private fun insertDifficultyLevelIntoDb() {

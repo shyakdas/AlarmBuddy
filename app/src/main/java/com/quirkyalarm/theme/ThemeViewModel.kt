@@ -15,6 +15,8 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import io.reactivex.Single
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.Consumer
 import io.reactivex.schedulers.Schedulers
 
@@ -23,6 +25,12 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
     private var quirkyAlarmDatabase: QuirkyAlarmDatabase =
         QuirkyAlarmDatabase.getAppDatabase(application)!!
     private var quirkyDao: QuirkyDao = quirkyAlarmDatabase.quirkyDao()
+    private var compositeDisposable: CompositeDisposable = CompositeDisposable()
+
+
+    fun getThemeItem(themeId: Int) {
+        quirkyDao.getThemeItem(themeId)
+    }
 
     fun theme(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
 
