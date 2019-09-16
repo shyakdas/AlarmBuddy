@@ -11,6 +11,9 @@ import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import io.reactivex.Single
 import io.reactivex.functions.Consumer
 import io.reactivex.schedulers.Schedulers
@@ -26,40 +29,40 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
         val demoList: ArrayList<ThemeItemModel> = ArrayList()
 
         when (themeId) {
-            101 -> {
-                demoList.add(ThemeItemModel(1, R.drawable.cat01))
-                demoList.add(ThemeItemModel(2, R.drawable.cat02))
-                demoList.add(ThemeItemModel(3, R.drawable.cat03))
-                demoList.add(ThemeItemModel(4, R.drawable.cat01))
-                demoList.add(ThemeItemModel(5, R.drawable.cat02))
-                demoList.add(ThemeItemModel(6, R.drawable.cat03))
-                demoList.add(ThemeItemModel(7, R.drawable.cat01))
-                demoList.add(ThemeItemModel(8, R.drawable.cat02))
-                demoList.add(ThemeItemModel(9, R.drawable.cat03))
+            CAT_THEME_KEY -> {
+                demoList.add(ThemeItemModel(R.drawable.cat01))
+                demoList.add(ThemeItemModel(R.drawable.cat02))
+                demoList.add(ThemeItemModel(R.drawable.cat03))
+                demoList.add(ThemeItemModel(R.drawable.cat01))
+                demoList.add(ThemeItemModel(R.drawable.cat02))
+                demoList.add(ThemeItemModel(R.drawable.cat03))
+                demoList.add(ThemeItemModel(R.drawable.cat01))
+                demoList.add(ThemeItemModel(R.drawable.cat02))
+                demoList.add(ThemeItemModel(R.drawable.cat03))
             }
 
-            102 -> {
-                demoList.add(ThemeItemModel(1, R.drawable.hamster01))
-                demoList.add(ThemeItemModel(2, R.drawable.hamster02))
-                demoList.add(ThemeItemModel(3, R.drawable.hamster03))
-                demoList.add(ThemeItemModel(4, R.drawable.hamster01))
-                demoList.add(ThemeItemModel(5, R.drawable.hamster02))
-                demoList.add(ThemeItemModel(6, R.drawable.hamster03))
-                demoList.add(ThemeItemModel(7, R.drawable.hamster01))
-                demoList.add(ThemeItemModel(8, R.drawable.hamster02))
-                demoList.add(ThemeItemModel(9, R.drawable.hamster03))
+            HAMSTER_THEME_KEY -> {
+                demoList.add(ThemeItemModel(R.drawable.hamster01))
+                demoList.add(ThemeItemModel(R.drawable.hamster02))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
+                demoList.add(ThemeItemModel(R.drawable.hamster01))
+                demoList.add(ThemeItemModel(R.drawable.hamster02))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
+                demoList.add(ThemeItemModel(R.drawable.hamster01))
+                demoList.add(ThemeItemModel(R.drawable.hamster02))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
             }
 
-            103 -> {
-                demoList.add(ThemeItemModel(1, R.drawable.pengu01))
-                demoList.add(ThemeItemModel(2, R.drawable.pengu02))
-                demoList.add(ThemeItemModel(3, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(4, R.drawable.pengu01))
-                demoList.add(ThemeItemModel(5, R.drawable.pengu02))
-                demoList.add(ThemeItemModel(6, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(7, R.drawable.pengu01))
-                demoList.add(ThemeItemModel(8, R.drawable.pengu02))
-                demoList.add(ThemeItemModel(9, R.drawable.pengu03))
+            PENGU_THEME_KEY -> {
+                demoList.add(ThemeItemModel(R.drawable.pengu01))
+                demoList.add(ThemeItemModel(R.drawable.pengu02))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu01))
+                demoList.add(ThemeItemModel(R.drawable.pengu02))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu01))
+                demoList.add(ThemeItemModel(R.drawable.pengu02))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
             }
         }
         mutableGifTheme.value = demoList
@@ -72,58 +75,58 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
         val demoList: ArrayList<ThemeItemModel> = ArrayList()
 
         when (themeId) {
-            101 -> {
-                demoList.add(ThemeItemModel(1, R.drawable.cat01))
-                demoList.add(ThemeItemModel(2, R.drawable.cat02))
-                demoList.add(ThemeItemModel(3, R.drawable.cat03))
-                demoList.add(ThemeItemModel(4, R.drawable.cat01))
-                demoList.add(ThemeItemModel(5, R.drawable.cat02))
-                demoList.add(ThemeItemModel(6, R.drawable.cat03))
-                demoList.add(ThemeItemModel(7, R.drawable.cat01))
-                demoList.add(ThemeItemModel(8, R.drawable.cat02))
-                demoList.add(ThemeItemModel(9, R.drawable.cat03))
+            CAT_THEME_KEY -> {
+                demoList.add(ThemeItemModel(R.drawable.cat01))
+                demoList.add(ThemeItemModel(R.drawable.cat02))
+                demoList.add(ThemeItemModel(R.drawable.cat03))
+                demoList.add(ThemeItemModel(R.drawable.cat01))
+                demoList.add(ThemeItemModel(R.drawable.cat02))
+                demoList.add(ThemeItemModel(R.drawable.cat03))
+                demoList.add(ThemeItemModel(R.drawable.cat01))
+                demoList.add(ThemeItemModel(R.drawable.cat02))
+                demoList.add(ThemeItemModel(R.drawable.cat03))
             }
 
-            102 -> {
-                demoList.add(ThemeItemModel(1, R.drawable.hamster01))
-                demoList.add(ThemeItemModel(2, R.drawable.hamster02))
-                demoList.add(ThemeItemModel(3, R.drawable.hamster03))
-                demoList.add(ThemeItemModel(4, R.drawable.hamster01))
-                demoList.add(ThemeItemModel(5, R.drawable.hamster02))
-                demoList.add(ThemeItemModel(6, R.drawable.hamster03))
-                demoList.add(ThemeItemModel(7, R.drawable.hamster01))
-                demoList.add(ThemeItemModel(8, R.drawable.hamster02))
-                demoList.add(ThemeItemModel(9, R.drawable.hamster03))
-                demoList.add(ThemeItemModel(10, R.drawable.hamster03))
-                demoList.add(ThemeItemModel(11, R.drawable.hamster03))
-                demoList.add(ThemeItemModel(12, R.drawable.hamster03))
-                demoList.add(ThemeItemModel(13, R.drawable.hamster03))
-                demoList.add(ThemeItemModel(14, R.drawable.hamster03))
-                demoList.add(ThemeItemModel(15, R.drawable.hamster03))
-                demoList.add(ThemeItemModel(16, R.drawable.hamster03))
+            HAMSTER_THEME_KEY -> {
+                demoList.add(ThemeItemModel(R.drawable.hamster01))
+                demoList.add(ThemeItemModel(R.drawable.hamster02))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
+                demoList.add(ThemeItemModel(R.drawable.hamster01))
+                demoList.add(ThemeItemModel(R.drawable.hamster02))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
+                demoList.add(ThemeItemModel(R.drawable.hamster01))
+                demoList.add(ThemeItemModel(R.drawable.hamster02))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
+                demoList.add(ThemeItemModel(R.drawable.hamster03))
             }
 
-            103 -> {
-                demoList.add(ThemeItemModel(1, R.drawable.pengu01))
-                demoList.add(ThemeItemModel(2, R.drawable.pengu02))
-                demoList.add(ThemeItemModel(3, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(4, R.drawable.pengu01))
-                demoList.add(ThemeItemModel(5, R.drawable.pengu02))
-                demoList.add(ThemeItemModel(6, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(7, R.drawable.pengu01))
-                demoList.add(ThemeItemModel(8, R.drawable.pengu02))
-                demoList.add(ThemeItemModel(9, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(10, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(11, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(12, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(13, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(14, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(15, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(16, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(17, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(18, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(19, R.drawable.pengu03))
-                demoList.add(ThemeItemModel(20, R.drawable.pengu03))
+            PENGU_THEME_KEY -> {
+                demoList.add(ThemeItemModel(R.drawable.pengu01))
+                demoList.add(ThemeItemModel(R.drawable.pengu02))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu01))
+                demoList.add(ThemeItemModel(R.drawable.pengu02))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu01))
+                demoList.add(ThemeItemModel(R.drawable.pengu02))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
+                demoList.add(ThemeItemModel(R.drawable.pengu03))
             }
         }
         mutableGifTheme.value = demoList

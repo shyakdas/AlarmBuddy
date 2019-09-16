@@ -91,7 +91,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/dp_5"
                     android:fontFamily="sans-serif"
-                    android:text="@string/kitty_party"
                     android:textSize="@dimen/sp_15"
                     app:layout_constraintStart_toStartOf="@+id/animation"
                     app:layout_constraintTop_toBottomOf="@id/animation"/>
@@ -144,7 +143,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/dp_5"
                     android:fontFamily="sans-serif"
-                    android:text="@string/medium"
                     android:textSize="@dimen/sp_15"
                     app:layout_constraintStart_toStartOf="@+id/difficulty"
                     app:layout_constraintTop_toBottomOf="@id/difficulty"/>

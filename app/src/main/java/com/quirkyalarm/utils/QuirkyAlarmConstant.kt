@@ -11,5 +11,14 @@ class QuirkyAlarmConstant {
         const val ACTIVATE_THEME_CONSTANT: Int = 101
         const val ACTIVATE_THEME: String = "activate_them_key"
         const val THEME_KEY: String = "theme_key"
+
+        const val CAT_THEME_KEY: Int = 101
+        const val HAMSTER_THEME_KEY: Int = 102
+        const val PENGU_THEME_KEY: Int = 103
+
+        const val CAT_THEME_NAME: String = "Cat Preview"
+        const val HAMSTER_THEME_NAME: String = "Hamster Preview"
+        const val PENGUE_THEME_NAME: String = "Pengu Preview"
+
     }
 }
