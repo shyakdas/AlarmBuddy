@@ -5,6 +5,7 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 import io.reactivex.Flowable
+import io.reactivex.Single
 
 @Dao
 interface QuirkyDao {
@@ -26,7 +27,7 @@ interface QuirkyDao {
     fun getThemeList(): Flowable<List<ThemeModel>>
 
     @Query("SELECT * FROM theme WHERE theme_id=:themeId")
-    fun getThemeItem(themeId: Int): ThemeModel
+    fun getThemeItem(themeId: Int): Single<ThemeModel>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertTheme(alarmItem: ArrayList<ThemeModel>)

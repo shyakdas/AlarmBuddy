@@ -85,7 +85,7 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
 
     // Initialize the Theme
     private fun initTheme() {
-        themeViewModel.theme(themeId).observe(this, Observer { theme ->
+        themeViewModel.getThemeItemData(themeId).observe(this, Observer { theme ->
             run {
                 if (theme != null) {
                     theme_recycler_view.adapter = AnimationAdapter(theme)

@@ -14,6 +14,7 @@ import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
+import com.quirkyalarm.utils.ThemeItemConverter
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -26,57 +27,21 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
         QuirkyAlarmDatabase.getAppDatabase(application)!!
     private var quirkyDao: QuirkyDao = quirkyAlarmDatabase.quirkyDao()
     private var compositeDisposable: CompositeDisposable = CompositeDisposable()
+    private var themeConverter: ThemeItemConverter = ThemeItemConverter()
 
 
-    fun getThemeItem(themeId: Int) {
-        quirkyDao.getThemeItem(themeId)
-    }
-
-    fun theme(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
-
-        val demoList: ArrayList<ThemeItemModel> = ArrayList()
-
-        when (themeId) {
-            CAT_THEME_KEY -> {
-                demoList.add(ThemeItemModel(R.drawable.cat01))
-                demoList.add(ThemeItemModel(R.drawable.cat02))
-                demoList.add(ThemeItemModel(R.drawable.cat03))
-                demoList.add(ThemeItemModel(R.drawable.cat01))
-                demoList.add(ThemeItemModel(R.drawable.cat02))
-                demoList.add(ThemeItemModel(R.drawable.cat03))
-                demoList.add(ThemeItemModel(R.drawable.cat01))
-                demoList.add(ThemeItemModel(R.drawable.cat02))
-                demoList.add(ThemeItemModel(R.drawable.cat03))
-            }
-
-            HAMSTER_THEME_KEY -> {
-                demoList.add(ThemeItemModel(R.drawable.hamster01))
-                demoList.add(ThemeItemModel(R.drawable.hamster02))
-                demoList.add(ThemeItemModel(R.drawable.hamster03))
-                demoList.add(ThemeItemModel(R.drawable.hamster01))
-                demoList.add(ThemeItemModel(R.drawable.hamster02))
-                demoList.add(ThemeItemModel(R.drawable.hamster03))
-                demoList.add(ThemeItemModel(R.drawable.hamster01))
-                demoList.add(ThemeItemModel(R.drawable.hamster02))
-                demoList.add(ThemeItemModel(R.drawable.hamster03))
-            }
-
-            PENGU_THEME_KEY -> {
-                demoList.add(ThemeItemModel(R.drawable.pengu01))
-                demoList.add(ThemeItemModel(R.drawable.pengu02))
-                demoList.add(ThemeItemModel(R.drawable.pengu03))
-                demoList.add(ThemeItemModel(R.drawable.pengu01))
-                demoList.add(ThemeItemModel(R.drawable.pengu02))
-                demoList.add(ThemeItemModel(R.drawable.pengu03))
-                demoList.add(ThemeItemModel(R.drawable.pengu01))
-                demoList.add(ThemeItemModel(R.drawable.pengu02))
-                demoList.add(ThemeItemModel(R.drawable.pengu03))
-            }
-        }
-        mutableGifTheme.value = demoList
+    fun getThemeItemData(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
+        compositeDisposable.add(quirkyAlarmDatabase.quirkyDao().getThemeItem(themeId).subscribeOn(
+            Schedulers.io()
+        )
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe { item ->
+                val itemList: ArrayList<ThemeItemModel> =
+                    themeConverter.jsonToList(item.mList) as ArrayList<ThemeItemModel>
+                mutableGifTheme.value = itemList
+            })
         return mutableGifTheme
     }
-
 
     fun themeDifficulty(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
 
