@@ -67,17 +67,55 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         return mutableDifficultyLevelList
     }
 
-
-    private fun insertThemeIntoDb() {
+    private fun insertDifficultyLevelIntoDb() {
         Single.fromCallable {
-            quirkyThemeDao.insertTheme(
-                getThemeList()
+            quirkyThemeDao.insertDifficultyLevel(
+                getDifficultyData()
             )
         }
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
     }
 
-    private fun getThemeList(): ArrayList<ThemeModel> {
+    private fun getDifficultyData(): ArrayList<DifficultyModel> {
+        val demoList: ArrayList<DifficultyModel> = ArrayList()
+        demoList.add(
+            DifficultyModel(
+                themeId = CAT_THEME_KEY,
+                label = "Easy",
+                isActive = true,
+                mList = converterL.listToJson(getCatItem())
+            )
+        )
+        demoList.add(
+            DifficultyModel(
+                themeId = HAMSTER_THEME_KEY,
+                label = "Medium",
+                isActive = false,
+                mList = converterL.listToJson(getHamsterItem())
+            )
+        )
+        demoList.add(
+            DifficultyModel(
+                themeId = PENGU_THEME_KEY,
+                label = "Hard",
+                isActive = false,
+                mList = converterL.listToJson(getPengueItem())
+            )
+        )
+
+        return demoList
+    }
+
+    private fun insertThemeIntoDb() {
+        Single.fromCallable {
+            quirkyThemeDao.insertTheme(
+                getThemeListData()
+            )
+        }
+            .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
+    }
+
+    private fun getThemeListData(): ArrayList<ThemeModel> {
         val demoList: ArrayList<ThemeModel> = ArrayList()
         demoList.add(
             ThemeModel(
@@ -153,16 +191,5 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03))
         return demoList
-    }
-
-    private fun insertDifficultyLevelIntoDb() {
-        Single.fromCallable {
-            quirkyThemeDao.insertDifficultyLevel(
-                DifficultyModel(themeId = CAT_THEME_KEY, label = "Easy", isActive = true),
-                DifficultyModel(themeId = HAMSTER_THEME_KEY, label = "Medium", isActive = false),
-                DifficultyModel(themeId = PENGU_THEME_KEY, label = "Hard", isActive = false)
-            )
-        }
-            .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
     }
 }

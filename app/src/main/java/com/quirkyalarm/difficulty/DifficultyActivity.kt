@@ -36,7 +36,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         initThemeData()
     }
 
-    open fun initView() {
+    private fun initView() {
         back_button.setOnClickListener(this)
     }
 
@@ -50,7 +50,6 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         homeViewModel.initDifficultyData().observe(this, Observer<List<DifficultyModel>> { mList ->
             initLabelTab(mList!! as ArrayList<DifficultyModel>)
         })
-
     }
 
     private fun initLabelTab(list: ArrayList<DifficultyModel>) {

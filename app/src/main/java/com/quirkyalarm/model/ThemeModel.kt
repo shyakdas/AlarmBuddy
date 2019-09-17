@@ -23,6 +23,7 @@ data class ThemeModel(
 
     @ColumnInfo(name = "is_active")
     var isActiveTheme: Boolean,
+
     @TypeConverters(ThemeItemConverter::class)
     @ColumnInfo(name = "theme_option_list")
     var mList: String

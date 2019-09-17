@@ -77,7 +77,7 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener {
 
     // Initialize the Theme
     private fun initTheme() {
-        themeViewModel.themeDifficulty(themeId).observe(this, Observer { theme ->
+        themeViewModel.getDifficultyData(themeId).observe(this, Observer { theme ->
             run {
                 if (theme != null) {
                     theme_recycler_view.adapter = AnimationAdapter(theme)

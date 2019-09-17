@@ -22,7 +22,8 @@ import io.reactivex.functions.Consumer
 import io.reactivex.schedulers.Schedulers
 
 open class ThemeViewModel(application: Application) : BaseViewModel(application) {
-    private var mutableGifTheme = MutableLiveData<ArrayList<ThemeItemModel>>()
+    private var mutableThemeItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
+    private var mutableDifficultyItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
     private var quirkyAlarmDatabase: QuirkyAlarmDatabase =
         QuirkyAlarmDatabase.getAppDatabase(application)!!
     private var quirkyDao: QuirkyDao = quirkyAlarmDatabase.quirkyDao()
@@ -38,9 +39,66 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
             .subscribe { item ->
                 val itemList: ArrayList<ThemeItemModel> =
                     themeConverter.jsonToList(item.mList) as ArrayList<ThemeItemModel>
-                mutableGifTheme.value = itemList
+                mutableThemeItemData.value = itemList
             })
-        return mutableGifTheme
+        return mutableThemeItemData
+    }
+
+    fun getDifficultyData(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
+        compositeDisposable.add(
+            quirkyAlarmDatabase.quirkyDao().getDifficultyItem(themeId).subscribeOn(
+                Schedulers.io()
+            ).observeOn(AndroidSchedulers.mainThread())
+                .subscribe { item ->
+                    val itemList: List<ThemeItemModel> =
+                        themeConverter.jsonToList(item.mList) as ArrayList<ThemeItemModel>
+                    mutableDifficultyItemData.value = itemList as ArrayList<ThemeItemModel>
+                }
+        )
+        return mutableDifficultyItemData
+    }
+
+    fun activatedTheme(mThemeList: ArrayList<ThemeModel>, themeId: Int) {
+
+        mThemeList.forEach {
+            if (it.themeId == themeId) {
+                Single.fromCallable {
+                    quirkyDao.updateTheme(isActive = true, themeId = themeId)
+                }
+                    .subscribeOn(Schedulers.io())
+                    .subscribe()
+            } else {
+                Single.fromCallable {
+                    quirkyDao.updateTheme(isActive = false, themeId = it.themeId)
+                }
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(Consumer {
+                        Log.e("tag", "abc")
+                    })
+            }
+        }
+    }
+
+
+    fun activatedDifficultyLevel(mThemeList: ArrayList<DifficultyModel>, themeId: Int) {
+
+        mThemeList.forEach {
+            if (it.themeId == themeId) {
+                Single.fromCallable {
+                    quirkyDao.updateDifficultyLevel(isActive = true, themeId = themeId)
+                }
+                    .subscribeOn(Schedulers.io())
+                    .subscribe()
+            } else {
+                Single.fromCallable {
+                    quirkyDao.updateDifficultyLevel(isActive = false, themeId = it.themeId)
+                }
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(Consumer {
+                        Log.e("tag", "abc")
+                    })
+            }
+        }
     }
 
     fun themeDifficulty(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
@@ -102,50 +160,7 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
                 demoList.add(ThemeItemModel(R.drawable.pengu03))
             }
         }
-        mutableGifTheme.value = demoList
-        return mutableGifTheme
-    }
-
-    fun activatedTheme(mThemeList: ArrayList<ThemeModel>, themeId: Int) {
-
-        mThemeList.forEach {
-            if (it.themeId == themeId) {
-                Single.fromCallable {
-                    quirkyDao.updateTheme(isActive = true, themeId = themeId)
-                }
-                    .subscribeOn(Schedulers.io())
-                    .subscribe()
-            } else {
-                Single.fromCallable {
-                    quirkyDao.updateTheme(isActive = false, themeId = it.themeId)
-                }
-                    .subscribeOn(Schedulers.io())
-                    .subscribe(Consumer {
-                        Log.e("tag", "abc")
-                    })
-            }
-        }
-    }
-
-
-    fun activatedDifficultyLevel(mThemeList: ArrayList<DifficultyModel>, themeId: Int) {
-
-        mThemeList.forEach {
-            if (it.themeId == themeId) {
-                Single.fromCallable {
-                    quirkyDao.updateDifficultyLevel(isActive = true, themeId = themeId)
-                }
-                    .subscribeOn(Schedulers.io())
-                    .subscribe()
-            } else {
-                Single.fromCallable {
-                    quirkyDao.updateDifficultyLevel(isActive = false, themeId = it.themeId)
-                }
-                    .subscribeOn(Schedulers.io())
-                    .subscribe(Consumer {
-                        Log.e("tag", "abc")
-                    })
-            }
-        }
+        mutableThemeItemData.value = demoList
+        return mutableThemeItemData
     }
 }

@@ -41,8 +41,11 @@ interface QuirkyDao {
     @Query("SELECT * FROM difficulty_level")
     fun getDifficultyList(): Flowable<List<DifficultyModel>>
 
+    @Query("SELECT * FROM difficulty_level WHERE theme_id=:themeId")
+    fun getDifficultyItem(themeId: Int): Single<DifficultyModel>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertDifficultyLevel(vararg difficultyModel: DifficultyModel)
+    fun insertDifficultyLevel(difficultyModel: ArrayList<DifficultyModel>)
 
     @Query("UPDATE difficulty_level SET is_active=:isActive WHERE theme_id=:themeId")
     fun updateDifficultyLevel(isActive: Boolean, themeId: Int)
