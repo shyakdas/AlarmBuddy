@@ -11,9 +11,13 @@ import android.widget.TextView
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.theme.AnimationAdapter
 import com.quirkyalarm.theme.ThemeViewModel
-import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.fragment_theme.*
 import kotlinx.android.synthetic.main.fragment_theme.view.*
 
@@ -23,17 +27,26 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener {
     private var position: Int = 0
     private var themeId: Int = 0
     private lateinit var mActivate: TextView
+    private lateinit var themeModel: ThemeModel
+    private lateinit var mEasyItemList: ArrayList<ThemeItemModel>
+    private lateinit var mMediumItemList: ArrayList<ThemeItemModel>
+    private lateinit var mHardItemList: ArrayList<ThemeItemModel>
 
     companion object {
 
         private var fragmentValue: Int = 0
 
-        fun newInstance(value: Int, list: ArrayList<DifficultyModel>): DifficultyFragment {
+        fun newInstance(
+            value: Int,
+            list: ArrayList<DifficultyModel>,
+            themeModel: ThemeModel
+        ): DifficultyFragment {
             fragmentValue = value
             val fragment = DifficultyFragment()
             val args = Bundle()
-            args.putInt(QuirkyAlarmConstant.FRAGMENT_POSITION, value)
-            args.putParcelableArrayList(QuirkyAlarmConstant.GIF_KEY, list)
+            args.putInt(FRAGMENT_POSITION, value)
+            args.putParcelableArrayList(GIF_KEY, list)
+            args.putParcelable(THEME_KEY, themeModel)
             fragment.arguments = args
             return fragment
         }
@@ -53,6 +66,9 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener {
 
     private fun initView(view: View) {
         mActivate = view.findViewById(R.id.activate)
+        mEasyItemList = ArrayList()
+        mMediumItemList = ArrayList()
+        mHardItemList = ArrayList()
         mActivate.setOnClickListener(this)
         when (themeId) {
             101 -> view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
@@ -67,8 +83,9 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener {
 
     // Initialize the Bundle data
     private fun initData() {
-        mDifficultyList = arguments?.getParcelableArrayList(QuirkyAlarmConstant.GIF_KEY)!!
-        position = arguments?.getInt(QuirkyAlarmConstant.FRAGMENT_POSITION)!!
+        mDifficultyList = arguments?.getParcelableArrayList(GIF_KEY)!!
+        position = arguments?.getInt(FRAGMENT_POSITION)!!
+        themeModel = arguments?.getParcelable(THEME_KEY)!!
         if (position >= 0 && position < mDifficultyList.size) {
             themeId = mDifficultyList[position].themeId
             initTheme()
@@ -77,10 +94,19 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener {
 
     // Initialize the Theme
     private fun initTheme() {
-        themeViewModel.getDifficultyData(themeId).observe(this, Observer { theme ->
+        themeViewModel.getDifficultyData(themeModel.themeId).observe(this, Observer { theme ->
             run {
                 if (theme != null) {
-                    theme_recycler_view.adapter = AnimationAdapter(theme)
+                    if (position == 0) {
+                        mEasyItemList.addAll(theme.subList(0, 9))
+                        theme_recycler_view.adapter = AnimationAdapter(mEasyItemList)
+                    } else if (position == 1) {
+                        mMediumItemList.addAll(theme.subList(0, 16))
+                        theme_recycler_view.adapter = AnimationAdapter(mMediumItemList)
+                    } else {
+                        mHardItemList.addAll(theme)
+                        theme_recycler_view.adapter = AnimationAdapter(mHardItemList)
+                    }
                 }
             }
         })

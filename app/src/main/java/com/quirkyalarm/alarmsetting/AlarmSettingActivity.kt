@@ -20,8 +20,10 @@ import com.quirkyalarm.home.HomeViewModel
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.model.SnoozeModel
+import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
@@ -38,6 +40,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     private lateinit var mRepeatList: ArrayList<RepeatModel>
     private lateinit var mSnoozeList: ArrayList<SnoozeModel>
     private lateinit var homeViewModel: HomeViewModel
+    private lateinit var themeModel: ThemeModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,7 +69,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         homeViewModel.initThemeData().observe(this, android.arch.lifecycle.Observer { themeList ->
             themeList?.forEach {
                 if (it.isActiveTheme) {
-                    val themeModel = it
+                    themeModel = it
                     animation_name.text = themeModel.themeName
                 }
             }
@@ -205,6 +208,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     // User can select the difficulty level of theme
     private fun navigateToAnimationDifficulty() {
         val intent = Intent(this, DifficultyActivity::class.java)
+        intent.putExtra(THEME_KEY, themeModel)
         startActivity(intent)
     }
 

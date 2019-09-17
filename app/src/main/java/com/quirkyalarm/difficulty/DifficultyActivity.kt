@@ -13,8 +13,10 @@ import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.home.HomeViewModel
 import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_label_tab.*
@@ -25,15 +27,21 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
 
     lateinit var themeViewModel: ThemeViewModel
     lateinit var homeViewModel: HomeViewModel
+    private lateinit var themeModel: ThemeModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_difficulty)
         viewVisibilityGone(delete)
         screen_name.text = getString(R.string.difficulty)
+        initData()
         initView()
         initViewModel()
         initThemeData()
+    }
+
+    private fun initData() {
+        themeModel = intent?.getParcelableExtra(THEME_KEY)!!
     }
 
     private fun initView() {
@@ -60,7 +68,12 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         }
 
         val adapter =
-            DifficultyLabelPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
+            DifficultyLabelPagerAdapter(
+                supportFragmentManager,
+                tabs_container.tabCount,
+                list,
+                themeModel
+            )
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
