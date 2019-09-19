@@ -43,7 +43,6 @@ class AlarmAdapter(
 
         fun bind(position: Int) {
             mAlarmTime.text = mAlarmList[position].mAlarmTime
-            mAlarmRepeat.text = mAlarmList[position].mAlarmRepeatDays
             mAlarmLabel.text = mAlarmList[position].mAlarmLabel
             mAlarmStatus.isChecked = mAlarmList[position].mAlarmStatus == true
         }

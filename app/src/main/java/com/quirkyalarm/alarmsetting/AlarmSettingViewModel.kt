@@ -5,6 +5,7 @@ import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
 import android.os.Build
 import com.quirkyalarm.base.BaseViewModel
+import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.model.SnoozeModel
 import java.text.SimpleDateFormat
@@ -14,36 +15,27 @@ import java.util.*
 import kotlin.collections.ArrayList
 
 class AlarmSettingViewModel(application: Application) : BaseViewModel(application) {
-
     private var mutableRepeatItem = MutableLiveData<ArrayList<RepeatModel>>()
     private var mutableSnoozeList = MutableLiveData<ArrayList<SnoozeModel>>()
 
-    /**
-     * This is repeat list
-     */
-
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
-        demoList.add(RepeatModel("M", true))
-        demoList.add(RepeatModel("T", false))
-        demoList.add(RepeatModel("W", true))
-        demoList.add(RepeatModel("T", false))
-        demoList.add(RepeatModel("F", false))
-        demoList.add(RepeatModel("S", false))
-        demoList.add(RepeatModel("S", false))
+        demoList.add(RepeatModel(days = "M", isSelected = true))
+        demoList.add(RepeatModel(days = "T", isSelected = false))
+        demoList.add(RepeatModel(days = "W", isSelected = true))
+        demoList.add(RepeatModel(days = "T", isSelected = false))
+        demoList.add(RepeatModel(days = "F", isSelected = false))
+        demoList.add(RepeatModel(days = "S", isSelected = false))
+        demoList.add(RepeatModel(days = "S", isSelected = false))
         mutableRepeatItem.value = demoList
         return mutableRepeatItem
     }
 
-    /**
-     * This is the snooze list
-     */
-
     fun snoozeList(): LiveData<ArrayList<SnoozeModel>> {
         val demoList: ArrayList<SnoozeModel> = ArrayList()
-        demoList.add(SnoozeModel("5 min", true))
-        demoList.add(SnoozeModel("10 min", false))
-        demoList.add(SnoozeModel("15 min", false))
+        demoList.add(SnoozeModel(snoozeTime = "5 min", isSelected = true))
+        demoList.add(SnoozeModel(snoozeTime = "10 min", isSelected = false))
+        demoList.add(SnoozeModel(snoozeTime = "15 min", isSelected = false))
         mutableSnoozeList.value = demoList
         return mutableSnoozeList
     }
@@ -61,5 +53,8 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
             val currentTime: String = formatter.format(date)
             currentTime
         }
+    }
+
+    fun saveAlarmIntoDB(alarmModel: AlarmModel) {
     }
 }
