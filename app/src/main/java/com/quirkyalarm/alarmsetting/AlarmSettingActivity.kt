@@ -17,6 +17,7 @@ import com.quirkyalarm.difficulty.DifficultyActivity
 import com.quirkyalarm.home.HomeActivity
 import com.quirkyalarm.home.HomeViewModel
 import com.quirkyalarm.listener.ItemClickListener
+import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
@@ -29,7 +30,8 @@ import net.cachapa.expandablelayout.ExpandableLayout
 import java.util.*
 
 
-class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
+class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickListener,
+    OnSnoozeListener {
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private val fragmentManager = supportFragmentManager
     private lateinit var expandableRepeatLayout: ExpandableLayout
@@ -41,6 +43,8 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     private lateinit var alarmModel: AlarmModel
     private lateinit var difficultyModel: DifficultyModel
     private var currentTimeInMillis: Long = System.currentTimeMillis()
+    private lateinit var snoozeModel: SnoozeModel
+    private var alarmNote: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,6 +61,13 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         initDifficultyTheme()
         initRepeatList()
         initSnoozeList()
+        initAlarmNote()
+    }
+
+    private fun initAlarmNote() {
+        alarmSettingViewModel.mutableNote.observe(this, android.arch.lifecycle.Observer { note ->
+            alarmNote = note!!
+        })
     }
 
     private fun initCurrentTime() {
@@ -223,8 +234,6 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         val calendar: Calendar = Calendar.getInstance()
         val mHour = calendar.get(Calendar.HOUR)
         val mMinute = calendar.get(Calendar.MINUTE)
-        val mSeconds = calendar.get(Calendar.SECOND)
-
         val timePickerDialog = TimePickerDialog(
             this,
             TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
@@ -285,6 +294,12 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     override fun onItemClick(position: Int) {
         if (position >= 0 && position <= mRepeatList.size) {
             mRepeatList[position].isSelected = !mRepeatList[position].isSelected
+        }
+    }
+
+    override fun onSnoozeClick(position: Int) {
+        if (position > 0 && position <= mSnoozeList.size) {
+            snoozeModel = mSnoozeList[position]
         }
     }
 }

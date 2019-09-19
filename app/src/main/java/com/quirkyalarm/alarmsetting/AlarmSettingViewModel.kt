@@ -17,6 +17,7 @@ import kotlin.collections.ArrayList
 class AlarmSettingViewModel(application: Application) : BaseViewModel(application) {
     private var mutableRepeatItem = MutableLiveData<ArrayList<RepeatModel>>()
     private var mutableSnoozeList = MutableLiveData<ArrayList<SnoozeModel>>()
+    var mutableNote = MutableLiveData<String>()
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
@@ -40,7 +41,6 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
         return mutableSnoozeList
     }
 
-
     fun getCurrentTime(): String {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val current = LocalDateTime.now()
@@ -56,5 +56,10 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     }
 
     fun saveAlarmIntoDB(alarmModel: AlarmModel) {
+    }
+
+    fun addNoteInAlarm(note: String): LiveData<String> {
+        mutableNote.value = note
+        return mutableNote
     }
 }
