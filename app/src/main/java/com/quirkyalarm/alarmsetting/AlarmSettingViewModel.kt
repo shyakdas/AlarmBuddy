@@ -5,9 +5,14 @@ import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
 import android.os.Build
 import com.quirkyalarm.base.BaseViewModel
+import com.quirkyalarm.database.QuirkyAlarmDatabase
+import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.model.SnoozeModel
+import io.reactivex.Single
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 import java.text.SimpleDateFormat
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -18,6 +23,9 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     private var mutableRepeatItem = MutableLiveData<ArrayList<RepeatModel>>()
     private var mutableSnoozeList = MutableLiveData<ArrayList<SnoozeModel>>()
     var mutableNote = MutableLiveData<String>()
+    private var quirkyDatabase: QuirkyAlarmDatabase =
+        QuirkyAlarmDatabase.getAppDatabase(application)!!
+    private var quirkyDao: QuirkyDao = quirkyDatabase.quirkyDao()
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
@@ -56,6 +64,12 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     }
 
     fun saveAlarmIntoDB(alarmModel: AlarmModel) {
+        Single.fromCallable {
+            quirkyDao.insertAlarm(
+                alarmModel
+            )
+        }
+            .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
     }
 
     fun addNoteInAlarm(note: String): LiveData<String> {

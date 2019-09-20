@@ -11,13 +11,13 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGUE_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
-import com.quirkyalarm.utils.ThemeItemConverter
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -31,11 +31,8 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
     private var mutableThemeList = MutableLiveData<List<ThemeModel>>()
     private var compositeDisposable = CompositeDisposable()
     private val mutableDifficultyLevelList = MutableLiveData<List<DifficultyModel>>()
-    private val converterL: ThemeItemConverter = ThemeItemConverter()
+    private val converterL: ConverterUtils = ConverterUtils()
 
-    fun alarmList(): LiveData<List<AlarmModel>> {
-        return mutableAlarmItem
-    }
 
     fun initThemeData(): LiveData<List<ThemeModel>> {
         compositeDisposable.add(quirkyAlarmDatabase.quirkyDao().getThemeList().subscribeOn(
@@ -50,6 +47,19 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                 }
             })
         return mutableThemeList
+    }
+
+    fun initAlarmData(): LiveData<List<AlarmModel>> {
+        compositeDisposable.add(quirkyAlarmDatabase.quirkyDao().getAlarmList().subscribeOn(
+            Schedulers.io()
+        ).observeOn(
+            AndroidSchedulers.mainThread()
+        )
+            .subscribe { alarmList ->
+                mutableAlarmItem.value = alarmList
+            })
+
+        return mutableAlarmItem
     }
 
     fun initDifficultyData(): LiveData<List<DifficultyModel>> {
@@ -83,7 +93,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                 themeId = CAT_THEME_KEY,
                 label = "Easy",
                 isActive = true,
-                mList = converterL.listToJson(getAllCatItems())
+                mList = converterL.themeItemListToJson(getAllCatItems())
             )
         )
         demoList.add(
@@ -91,7 +101,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                 themeId = HAMSTER_THEME_KEY,
                 label = "Medium",
                 isActive = false,
-                mList = converterL.listToJson(getAllHamsterItem())
+                mList = converterL.themeItemListToJson(getAllHamsterItem())
             )
         )
         demoList.add(
@@ -99,7 +109,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                 themeId = PENGU_THEME_KEY,
                 label = "Hard",
                 isActive = false,
-                mList = converterL.listToJson(getAllPengueItem())
+                mList = converterL.themeItemListToJson(getAllPengueItem())
             )
         )
 
@@ -123,7 +133,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                 themeResourceID = R.drawable.cat01,
                 themeName = CAT_THEME_NAME,
                 isActiveTheme = true,
-                mList = converterL.listToJson(getCatItem())
+                mList = converterL.themeItemListToJson(getCatItem())
             )
         )
 
@@ -133,7 +143,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                 themeResourceID = R.drawable.hamster01,
                 themeName = HAMSTER_THEME_NAME,
                 isActiveTheme = false,
-                mList = converterL.listToJson(getHamsterItem())
+                mList = converterL.themeItemListToJson(getHamsterItem())
             )
         )
 
@@ -143,7 +153,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                 themeResourceID = R.drawable.pengu01,
                 themeName = PENGUE_THEME_NAME,
                 isActiveTheme = false,
-                mList = converterL.listToJson(getPengueItem())
+                mList = converterL.themeItemListToJson(getPengueItem())
             )
         )
 

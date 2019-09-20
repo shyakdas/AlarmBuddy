@@ -10,7 +10,7 @@ import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.utils.ThemeItemConverter
+import com.quirkyalarm.utils.ConverterUtils
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -24,7 +24,7 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
         QuirkyAlarmDatabase.getAppDatabase(application)!!
     private var quirkyDao: QuirkyDao = quirkyAlarmDatabase.quirkyDao()
     private var compositeDisposable: CompositeDisposable = CompositeDisposable()
-    private var themeConverter: ThemeItemConverter = ThemeItemConverter()
+    private var themeConverter: ConverterUtils = ConverterUtils()
 
 
     fun getThemeItemData(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
@@ -34,7 +34,7 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe { item ->
                 val itemList: ArrayList<ThemeItemModel> =
-                    themeConverter.jsonToList(item.mList) as ArrayList<ThemeItemModel>
+                    themeConverter.jsonToThemeItemList(item.mList) as ArrayList<ThemeItemModel>
                 mutableThemeItemData.value = itemList
             })
         return mutableThemeItemData
@@ -47,7 +47,7 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
             ).observeOn(AndroidSchedulers.mainThread())
                 .subscribe { item ->
                     val itemList: List<ThemeItemModel> =
-                        themeConverter.jsonToList(item.mList) as ArrayList<ThemeItemModel>
+                        themeConverter.jsonToThemeItemList(item.mList) as ArrayList<ThemeItemModel>
                     mutableDifficultyItemData.value = itemList as ArrayList<ThemeItemModel>
                 }
         )

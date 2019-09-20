@@ -11,8 +11,10 @@ import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.BottomOffsetDecoration
+import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM__ITEM_MODEL
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
@@ -50,7 +52,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     //Getting the data from viewModel, and setting up to adapter
     private fun initData() {
-        homeViewModel.alarmList().observe(this, Observer<List<AlarmModel>> { mAlarmList ->
+        homeViewModel.initAlarmData().observe(this, Observer<List<AlarmModel>> { mAlarmList ->
             if (mAlarmList?.isEmpty()!!)
                 viewVisibilityIsVisible(alarm_empty_state)
             else {
@@ -75,7 +77,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
         homeViewModel.initThemeData()
     }
 
-    private fun initDifficultyData(){
+    private fun initDifficultyData() {
         homeViewModel.initDifficultyData()
     }
 

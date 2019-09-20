@@ -20,6 +20,7 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
 import com.quirkyalarm.theme.ThemeActivity
+import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
@@ -45,6 +46,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     private var currentTimeInMillis: Long = System.currentTimeMillis()
     private lateinit var snoozeModel: SnoozeModel
     private var alarmNote: String = ""
+    private lateinit var setAlarmTime: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,7 +79,8 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun initSetAlarmTime(alarmTime: String) {
-        alarm_time.text = alarmTime
+        setAlarmTime = alarmTime
+        alarm_time.text = setAlarmTime
     }
 
     private fun initTheme() {
@@ -134,6 +137,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         alarmSettingViewModel.snoozeList()
             .observe(this, android.arch.lifecycle.Observer { mSnoozeData ->
                 mSnoozeList = mSnoozeData!!
+                snoozeModel = mSnoozeList[0]
                 snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeData, this)
             })
     }
@@ -180,7 +184,17 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun onSaveAlarm() {
-        //   alarmModel = AlarmModel()
+        val converterUtils = ConverterUtils()
+        alarmModel = AlarmModel(
+            alarm_id = currentTimeInMillis,
+            mAlarmTime = setAlarmTime,
+            mAlarmRepeatDays = converterUtils.repeatItemListToJson(mRepeatList),
+            mAlarmLabel = alarmNote,
+            mAlarmStatus = true,
+            snoozeModel = snoozeModel.snoozeTime,
+            themeModel = themeModel.themeId,
+            difficultyModel = difficultyModel.themeId
+        )
         alarmSettingViewModel.saveAlarmIntoDB(alarmModel)
     }
 
@@ -302,4 +316,6 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             snoozeModel = mSnoozeList[position]
         }
     }
+
+
 }
