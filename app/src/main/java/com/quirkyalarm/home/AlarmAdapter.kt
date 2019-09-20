@@ -64,7 +64,11 @@ class AlarmAdapter(
                     selectedList.add(it.days)
                 }
             }
-            mAlarmRepeat.text = android.text.TextUtils.join("  ", selectedList)
+            if (selectedList.size == 7) {
+                mAlarmRepeat.text = context.getString(R.string.every_day)
+            } else {
+                mAlarmRepeat.text = android.text.TextUtils.join("  ", selectedList)
+            }
             selectedList.clear()
         }
     }
