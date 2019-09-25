@@ -13,7 +13,6 @@ import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.theme.AnimationAdapter
 import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
@@ -98,14 +97,17 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener {
             run {
                 if (theme != null) {
                     if (position == 0) {
-                        mEasyItemList.addAll(theme.subList(0, 9))
-                        theme_recycler_view.adapter = AnimationAdapter(mEasyItemList)
+                        mEasyItemList.addAll(theme.subList(0, 15))
+                        theme_recycler_view.adapter =
+                            DifficultyItemAdapter(mEasyItemList)
                     } else if (position == 1) {
-                        mMediumItemList.addAll(theme.subList(0, 16))
-                        theme_recycler_view.adapter = AnimationAdapter(mMediumItemList)
+                        mMediumItemList.addAll(theme.subList(0, 20))
+                        theme_recycler_view.adapter =
+                            DifficultyItemAdapter(mMediumItemList)
                     } else {
                         mHardItemList.addAll(theme)
-                        theme_recycler_view.adapter = AnimationAdapter(mHardItemList)
+                        theme_recycler_view.adapter =
+                            DifficultyItemAdapter(mHardItemList)
                     }
                 }
             }

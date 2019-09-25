@@ -20,5 +20,8 @@ class QuirkyAlarmConstant {
         const val HAMSTER_THEME_NAME: String = "Hamster Preview"
         const val PENGUE_THEME_NAME: String = "Pengu Preview"
 
+        const val LABEL_LOW: Int = 101
+        const val LABEL_MEDIUM: Int = 102
+        const val LABEL_HIGH: Int = 103
     }
 }

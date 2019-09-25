@@ -29,6 +29,7 @@ import kotlinx.android.synthetic.main.include_repeat.*
 import kotlinx.android.synthetic.main.include_snooze.*
 import net.cachapa.expandablelayout.ExpandableLayout
 import java.util.*
+import kotlin.collections.ArrayList
 
 
 class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickListener,
@@ -47,6 +48,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     private lateinit var snoozeModel: SnoozeModel
     private var alarmNote: String = ""
     private lateinit var setAlarmTime: String
+    private var selectedRepeatList: ArrayList<String> = ArrayList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,6 +66,26 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         initRepeatList()
         initSnoozeList()
         initAlarmNote()
+        initSetAlarmRepeatDaysText()
+        initSnoozeTimeText()
+    }
+
+    private fun initSetAlarmRepeatDaysText() {
+        mRepeatList.forEach {
+            if (it.isSelected) {
+                selectedRepeatList.add(it.days)
+            }
+        }
+        if (selectedRepeatList.size == 7) {
+            repeat_name.text = getString(R.string.every_day)
+        } else {
+            repeat_name.text = android.text.TextUtils.join(" , ", selectedRepeatList)
+        }
+        selectedRepeatList.clear()
+    }
+
+    private fun initSnoozeTimeText() {
+        snooze_name.text = snoozeModel.snoozeTime
     }
 
     private fun initAlarmNote() {
@@ -309,13 +331,13 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         if (position >= 0 && position <= mRepeatList.size) {
             mRepeatList[position].isSelected = !mRepeatList[position].isSelected
         }
+        initSetAlarmRepeatDaysText()
     }
 
     override fun onSnoozeClick(position: Int) {
         if (position > 0 && position <= mSnoozeList.size) {
             snoozeModel = mSnoozeList[position]
         }
+        initSnoozeTimeText()
     }
-
-
 }

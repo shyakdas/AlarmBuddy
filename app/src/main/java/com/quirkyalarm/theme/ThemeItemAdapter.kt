@@ -11,10 +11,9 @@ import com.quirkyalarm.R
 import com.quirkyalarm.model.ThemeItemModel
 import kotlinx.android.synthetic.main.item_theme.view.*
 
-class AnimationAdapter(
+class ThemeItemAdapter(
     private val mRepeatList: ArrayList<ThemeItemModel>
-) :
-    RecyclerView.Adapter<AnimationAdapter.ThemeViewHolder>() {
+) : RecyclerView.Adapter<ThemeItemAdapter.ThemeViewHolder>() {
 
     private lateinit var mContext: Context
 
@@ -38,7 +37,6 @@ class AnimationAdapter(
     }
 
     inner class ThemeViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-
         private val mThemeImage: ImageView = view.theme_image
 
         fun bind(position: Int) {
