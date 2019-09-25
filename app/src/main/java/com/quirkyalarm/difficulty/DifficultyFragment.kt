@@ -7,39 +7,55 @@ import android.support.v7.widget.GridLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
-import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.DifficultyLabel
-import com.quirkyalarm.theme.AnimationAdapter
+import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.theme.ThemeViewModel
-import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.fragment_theme.*
 import kotlinx.android.synthetic.main.fragment_theme.view.*
 
-class DifficultyFragment : BaseFragment(), ItemClickListener {
-
+class DifficultyFragment : BaseFragment(), View.OnClickListener {
     private lateinit var themeViewModel: ThemeViewModel
-    private lateinit var mGifList: ArrayList<DifficultyLabel>
+    private lateinit var mDifficultyList: ArrayList<DifficultyModel>
     private var position: Int = 0
     private var themeId: Int = 0
+    private lateinit var mActivate: TextView
+    private lateinit var themeModel: ThemeModel
+    private lateinit var mEasyItemList: ArrayList<ThemeItemModel>
+    private lateinit var mMediumItemList: ArrayList<ThemeItemModel>
+    private lateinit var mHardItemList: ArrayList<ThemeItemModel>
 
     companion object {
 
         private var fragmentValue: Int = 0
 
-        fun newInstance(value: Int, list: ArrayList<DifficultyLabel>): DifficultyFragment {
+        fun newInstance(
+            value: Int,
+            list: ArrayList<DifficultyModel>,
+            themeModel: ThemeModel
+        ): DifficultyFragment {
             fragmentValue = value
             val fragment = DifficultyFragment()
             val args = Bundle()
-            args.putInt(QuirkyAlarmConstant.FRAGMENT_POSITION, value)
-            args.putParcelableArrayList(QuirkyAlarmConstant.GIF_KEY, list)
+            args.putInt(FRAGMENT_POSITION, value)
+            args.putParcelableArrayList(GIF_KEY, list)
+            args.putParcelable(THEME_KEY, themeModel)
             fragment.arguments = args
             return fragment
         }
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         val view = inflater.inflate(R.layout.fragment_difficulty_label, container, false)
         initViewModel()
         initData()
@@ -48,6 +64,11 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
     }
 
     private fun initView(view: View) {
+        mActivate = view.findViewById(R.id.activate)
+        mEasyItemList = ArrayList()
+        mMediumItemList = ArrayList()
+        mHardItemList = ArrayList()
+        mActivate.setOnClickListener(this)
         when (themeId) {
             101 -> view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
             102 -> view.theme_recycler_view.layoutManager = GridLayoutManager(context, 4)
@@ -61,24 +82,48 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     // Initialize the Bundle data
     private fun initData() {
-        mGifList = arguments?.getParcelableArrayList(QuirkyAlarmConstant.GIF_KEY)!!
-        position = arguments?.getInt(QuirkyAlarmConstant.FRAGMENT_POSITION)!!
-        themeId = mGifList[position].themeId
-        initTheme()
+        mDifficultyList = arguments?.getParcelableArrayList(GIF_KEY)!!
+        position = arguments?.getInt(FRAGMENT_POSITION)!!
+        themeModel = arguments?.getParcelable(THEME_KEY)!!
+        if (position >= 0 && position < mDifficultyList.size) {
+            themeId = mDifficultyList[position].themeId
+            initTheme()
+        }
     }
 
     // Initialize the Theme
     private fun initTheme() {
-        themeViewModel.themeDifficulty(themeId).observe(this, Observer { theme ->
+        themeViewModel.getDifficultyData(themeModel.themeId).observe(this, Observer { theme ->
             run {
                 if (theme != null) {
-                    theme_recycler_view.adapter = AnimationAdapter(theme, this)
+                    if (position == 0) {
+                        mEasyItemList.addAll(theme.subList(0, 15))
+                        theme_recycler_view.adapter =
+                            DifficultyItemAdapter(mEasyItemList)
+                    } else if (position == 1) {
+                        mMediumItemList.addAll(theme.subList(0, 20))
+                        theme_recycler_view.adapter =
+                            DifficultyItemAdapter(mMediumItemList)
+                    } else {
+                        mHardItemList.addAll(theme)
+                        theme_recycler_view.adapter =
+                            DifficultyItemAdapter(mHardItemList)
+                    }
                 }
             }
         })
     }
 
-    override fun onItemClick(position: Int) {
+    override fun onClick(p0: View?) {
+        when (p0?.id) {
+            R.id.activate -> {
+                activateDifficulty()
+            }
+        }
+    }
 
+    private fun activateDifficulty() {
+        themeViewModel.activatedDifficultyLevel(mDifficultyList, themeId)
+        activity?.finish()
     }
 }

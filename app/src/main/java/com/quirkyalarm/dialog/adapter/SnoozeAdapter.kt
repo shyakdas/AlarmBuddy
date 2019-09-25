@@ -7,18 +7,23 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.quirkyalarm.R
-import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.Snooze
+import com.quirkyalarm.listener.OnSnoozeListener
+import com.quirkyalarm.model.SnoozeModel
 import kotlinx.android.synthetic.main.item_smooze.view.*
 
-class SnoozeAdapter(val mSnoozeList: ArrayList<Snooze>, val listener: ItemClickListener) :
+class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSnoozeListener) :
     RecyclerView.Adapter<SnoozeAdapter.SnoozeViewHolder>() {
-
     private lateinit var mContext: Context
 
     override fun onCreateViewHolder(parent: ViewGroup, p1: Int): SnoozeViewHolder {
         mContext = parent.context
-        return SnoozeViewHolder(LayoutInflater.from(mContext).inflate(R.layout.item_smooze, parent, false))
+        return SnoozeViewHolder(
+            LayoutInflater.from(mContext).inflate(
+                R.layout.item_smooze,
+                parent,
+                false
+            )
+        )
     }
 
     override fun getItemCount(): Int {
@@ -30,12 +35,11 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<Snooze>, val listener: ItemClickL
     }
 
     inner class SnoozeViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-
         private val mSnoozeTime = view.snooze_time
 
         init {
             itemView.setOnClickListener {
-                listener.onItemClick(adapterPosition)
+                listener.onSnoozeClick(adapterPosition)
                 if (mSnoozeList[adapterPosition].isSelected) {
                     onDeSelected()
                 } else {
@@ -47,7 +51,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<Snooze>, val listener: ItemClickL
         private fun onSelected() {
             updateList(false)
             mSnoozeList[adapterPosition].isSelected = true
-            listener.onItemClick(adapterPosition)
+            listener.onSnoozeClick(adapterPosition)
             mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_black)
             mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
             notifyDataSetChanged()
@@ -56,7 +60,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<Snooze>, val listener: ItemClickL
         private fun onDeSelected() {
             updateList(false)
             mSnoozeList[adapterPosition].isSelected = true
-            listener.onItemClick(adapterPosition)
+            listener.onSnoozeClick(adapterPosition)
             mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectange_white)
             mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorAccent))
             notifyDataSetChanged()

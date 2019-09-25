@@ -3,13 +3,21 @@ package com.quirkyalarm.database
 import android.arch.persistence.room.Database
 import android.arch.persistence.room.Room
 import android.arch.persistence.room.RoomDatabase
+import android.arch.persistence.room.TypeConverters
 import android.content.Context
-import com.quirkyalarm.model.AlarmItem
+import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.utils.ConverterUtils
 
-@Database(entities = [(AlarmItem::class)], version = 1)
+@Database(
+    entities = [(AlarmModel::class), (ThemeModel::class), (DifficultyModel::class)],
+    version = 1
+)
+@TypeConverters(ConverterUtils::class)
 abstract class QuirkyAlarmDatabase : RoomDatabase() {
 
-    abstract fun alarmListDao(): QuirkyDao
+    abstract fun quirkyDao(): QuirkyDao
 
     companion object {
         var INSTANCE: QuirkyAlarmDatabase? = null

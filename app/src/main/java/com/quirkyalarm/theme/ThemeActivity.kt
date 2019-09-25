@@ -10,7 +10,8 @@ import android.view.View
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.model.GifTab
+import com.quirkyalarm.home.HomeViewModel
+import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -18,8 +19,8 @@ import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 
 open class ThemeActivity : BaseActivity(), View.OnClickListener {
-
-    lateinit var themeViewModel: ThemeViewModel
+    private lateinit var themeViewModel: ThemeViewModel
+    private lateinit var homeViewModel: HomeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,28 +39,26 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     // Initialize the ViewModel
     private fun initViewModel() {
         themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
+        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
     }
 
     // Initialize the view model data
     open fun initThemeData() {
-        themeViewModel.themeTab().observe(this, Observer<ArrayList<GifTab>> { mGifList ->
-            if (mGifList != null) {
-                initTab(mGifList)
-            }
+        homeViewModel.initThemeData().observe(this, Observer<List<ThemeModel>> { mList ->
+            initTab(mList!! as ArrayList<ThemeModel>)
         })
     }
 
     // Init Tab { This is a dynamic viewpager}
-    private fun initTab(list: ArrayList<GifTab>) {
-        for (i in 0 until list.size) {
+    private fun initTab(list: ArrayList<ThemeModel>) {
+        list.forEach {
             val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_theme_tab, null)
             tabs_container.addTab(
                 tabs_container.newTab().setCustomView(tabView)
             )
-            Glide.with(this).asGif().load(list[i].themeResourceID!!).into(tabView.theme_image)
-            tabView.theme_name.text = list[i].themeName
+            Glide.with(this).asGif().load(it.themeResourceID).into(tabView.theme_image)
+            tabView.theme_name.text = it.themeName
         }
-
         val adapter = GifViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
@@ -86,16 +85,10 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.back_button ->
-                navigateBack()
+                onBackPressed()
         }
     }
 
-    // On Back press
-    private fun navigateBack() {
-        onBackPressed()
-    }
-
     override fun onPositiveButtonClick() {
-
     }
 }

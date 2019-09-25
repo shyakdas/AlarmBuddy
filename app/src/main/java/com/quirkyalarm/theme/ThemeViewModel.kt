@@ -1,145 +1,97 @@
 package com.quirkyalarm.theme
 
+import android.app.Application
 import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
-import com.quirkyalarm.R
+import android.util.Log
 import com.quirkyalarm.base.BaseViewModel
-import com.quirkyalarm.model.DifficultyLabel
-import com.quirkyalarm.model.GifTab
-import com.quirkyalarm.model.GifTheme
+import com.quirkyalarm.database.QuirkyAlarmDatabase
+import com.quirkyalarm.database.QuirkyDao
+import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.utils.ConverterUtils
+import io.reactivex.Single
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.functions.Consumer
+import io.reactivex.schedulers.Schedulers
 
-class ThemeViewModel : BaseViewModel() {
+open class ThemeViewModel(application: Application) : BaseViewModel(application) {
+    private var mutableThemeItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
+    private var mutableDifficultyItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
+    private var quirkyAlarmDatabase: QuirkyAlarmDatabase =
+        QuirkyAlarmDatabase.getAppDatabase(application)!!
+    private var quirkyDao: QuirkyDao = quirkyAlarmDatabase.quirkyDao()
+    private var compositeDisposable: CompositeDisposable = CompositeDisposable()
+    private var themeConverter: ConverterUtils = ConverterUtils()
 
-    private var mutableThemeTab = MutableLiveData<ArrayList<GifTab>>()
-    private var mutableGifTheme = MutableLiveData<ArrayList<GifTheme>>()
-    private var mutableDifficultyTab = MutableLiveData<ArrayList<DifficultyLabel>>()
 
-    fun themeTab(): LiveData<ArrayList<GifTab>> {
-        val demoList: ArrayList<GifTab> = ArrayList()
-        demoList.add(GifTab(101, R.drawable.cat01, "Cat Preview", true))
-        demoList.add(GifTab(102, R.drawable.hamster01, "Hamster Preview", false))
-        demoList.add(GifTab(103, R.drawable.pengu01, "Pengu Preview", false))
-        mutableThemeTab.value = demoList
-        return mutableThemeTab
+    fun getThemeItemData(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
+        compositeDisposable.add(quirkyAlarmDatabase.quirkyDao().getThemeItem(themeId).subscribeOn(
+            Schedulers.io()
+        )
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe { item ->
+                val itemList: ArrayList<ThemeItemModel> =
+                    themeConverter.jsonToThemeItemList(item.mList) as ArrayList<ThemeItemModel>
+                mutableThemeItemData.value = itemList
+            })
+        return mutableThemeItemData
     }
 
-    fun difficultylabel(): LiveData<ArrayList<DifficultyLabel>> {
-        val demoList: ArrayList<DifficultyLabel> = ArrayList()
-        demoList.add(DifficultyLabel(101, "Easy"))
-        demoList.add(DifficultyLabel(102, "Medium"))
-        demoList.add(DifficultyLabel(103, "Hard"))
-        mutableDifficultyTab.value = demoList
-        return mutableDifficultyTab
+    fun getDifficultyData(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
+        compositeDisposable.add(
+            quirkyAlarmDatabase.quirkyDao().getDifficultyItem(themeId).subscribeOn(
+                Schedulers.io()
+            ).observeOn(AndroidSchedulers.mainThread())
+                .subscribe { item ->
+                    val itemList: List<ThemeItemModel> =
+                        themeConverter.jsonToThemeItemList(item.mList) as ArrayList<ThemeItemModel>
+                    mutableDifficultyItemData.value = itemList as ArrayList<ThemeItemModel>
+                }
+        )
+        return mutableDifficultyItemData
     }
 
-    fun theme(themeId: Int): LiveData<ArrayList<GifTheme>> {
-
-        val demoList: ArrayList<GifTheme> = ArrayList()
-
-        when (themeId) {
-            101 -> {
-                demoList.add(GifTheme(1, R.drawable.cat01))
-                demoList.add(GifTheme(2, R.drawable.cat02))
-                demoList.add(GifTheme(3, R.drawable.cat03))
-                demoList.add(GifTheme(4, R.drawable.cat01))
-                demoList.add(GifTheme(5, R.drawable.cat02))
-                demoList.add(GifTheme(6, R.drawable.cat03))
-                demoList.add(GifTheme(7, R.drawable.cat01))
-                demoList.add(GifTheme(8, R.drawable.cat02))
-                demoList.add(GifTheme(9, R.drawable.cat03))
-            }
-
-            102 -> {
-                demoList.add(GifTheme(1, R.drawable.hamster01))
-                demoList.add(GifTheme(2, R.drawable.hamster02))
-                demoList.add(GifTheme(3, R.drawable.hamster03))
-                demoList.add(GifTheme(4, R.drawable.hamster01))
-                demoList.add(GifTheme(5, R.drawable.hamster02))
-                demoList.add(GifTheme(6, R.drawable.hamster03))
-                demoList.add(GifTheme(7, R.drawable.hamster01))
-                demoList.add(GifTheme(8, R.drawable.hamster02))
-                demoList.add(GifTheme(9, R.drawable.hamster03))
-            }
-
-            103 -> {
-                demoList.add(GifTheme(1, R.drawable.pengu01))
-                demoList.add(GifTheme(2, R.drawable.pengu02))
-                demoList.add(GifTheme(3, R.drawable.pengu03))
-                demoList.add(GifTheme(4, R.drawable.pengu01))
-                demoList.add(GifTheme(5, R.drawable.pengu02))
-                demoList.add(GifTheme(6, R.drawable.pengu03))
-                demoList.add(GifTheme(7, R.drawable.pengu01))
-                demoList.add(GifTheme(8, R.drawable.pengu02))
-                demoList.add(GifTheme(9, R.drawable.pengu03))
+    fun activatedTheme(mThemeList: ArrayList<ThemeModel>, themeId: Int) {
+        mThemeList.forEach {
+            if (it.themeId == themeId) {
+                Single.fromCallable {
+                    quirkyDao.updateTheme(isActive = true, themeId = themeId)
+                }
+                    .subscribeOn(Schedulers.io())
+                    .subscribe()
+            } else {
+                Single.fromCallable {
+                    quirkyDao.updateTheme(isActive = false, themeId = it.themeId)
+                }
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(Consumer {
+                        Log.e("tag", "abc")
+                    })
             }
         }
-        mutableGifTheme.value = demoList
-        return mutableGifTheme
     }
 
 
-    fun themeDifficulty(themeId: Int): LiveData<ArrayList<GifTheme>> {
-
-        val demoList: ArrayList<GifTheme> = ArrayList()
-
-        when (themeId) {
-            101 -> {
-                demoList.add(GifTheme(1, R.drawable.cat01))
-                demoList.add(GifTheme(2, R.drawable.cat02))
-                demoList.add(GifTheme(3, R.drawable.cat03))
-                demoList.add(GifTheme(4, R.drawable.cat01))
-                demoList.add(GifTheme(5, R.drawable.cat02))
-                demoList.add(GifTheme(6, R.drawable.cat03))
-                demoList.add(GifTheme(7, R.drawable.cat01))
-                demoList.add(GifTheme(8, R.drawable.cat02))
-                demoList.add(GifTheme(9, R.drawable.cat03))
-
-            }
-
-            102 -> {
-                demoList.add(GifTheme(1, R.drawable.hamster01))
-                demoList.add(GifTheme(2, R.drawable.hamster02))
-                demoList.add(GifTheme(3, R.drawable.hamster03))
-                demoList.add(GifTheme(4, R.drawable.hamster01))
-                demoList.add(GifTheme(5, R.drawable.hamster02))
-                demoList.add(GifTheme(6, R.drawable.hamster03))
-                demoList.add(GifTheme(7, R.drawable.hamster01))
-                demoList.add(GifTheme(8, R.drawable.hamster02))
-                demoList.add(GifTheme(9, R.drawable.hamster03))
-                demoList.add(GifTheme(10, R.drawable.hamster03))
-                demoList.add(GifTheme(11, R.drawable.hamster03))
-                demoList.add(GifTheme(12, R.drawable.hamster03))
-                demoList.add(GifTheme(13, R.drawable.hamster03))
-                demoList.add(GifTheme(14, R.drawable.hamster03))
-                demoList.add(GifTheme(15, R.drawable.hamster03))
-                demoList.add(GifTheme(16, R.drawable.hamster03))
-
-            }
-
-            103 -> {
-                demoList.add(GifTheme(1, R.drawable.pengu01))
-                demoList.add(GifTheme(2, R.drawable.pengu02))
-                demoList.add(GifTheme(3, R.drawable.pengu03))
-                demoList.add(GifTheme(4, R.drawable.pengu01))
-                demoList.add(GifTheme(5, R.drawable.pengu02))
-                demoList.add(GifTheme(6, R.drawable.pengu03))
-                demoList.add(GifTheme(7, R.drawable.pengu01))
-                demoList.add(GifTheme(8, R.drawable.pengu02))
-                demoList.add(GifTheme(9, R.drawable.pengu03))
-                demoList.add(GifTheme(10, R.drawable.pengu03))
-                demoList.add(GifTheme(11, R.drawable.pengu03))
-                demoList.add(GifTheme(12, R.drawable.pengu03))
-                demoList.add(GifTheme(13, R.drawable.pengu03))
-                demoList.add(GifTheme(14, R.drawable.pengu03))
-                demoList.add(GifTheme(15, R.drawable.pengu03))
-                demoList.add(GifTheme(16, R.drawable.pengu03))
-                demoList.add(GifTheme(17, R.drawable.pengu03))
-                demoList.add(GifTheme(18, R.drawable.pengu03))
-                demoList.add(GifTheme(19, R.drawable.pengu03))
-                demoList.add(GifTheme(20, R.drawable.pengu03))
+    fun activatedDifficultyLevel(mThemeList: ArrayList<DifficultyModel>, themeId: Int) {
+        mThemeList.forEach {
+            if (it.themeId == themeId) {
+                Single.fromCallable {
+                    quirkyDao.updateDifficultyLevel(isActive = true, themeId = themeId)
+                }
+                    .subscribeOn(Schedulers.io())
+                    .subscribe()
+            } else {
+                Single.fromCallable {
+                    quirkyDao.updateDifficultyLevel(isActive = false, themeId = it.themeId)
+                }
+                    .subscribeOn(Schedulers.io())
+                    .subscribe(Consumer {
+                        Log.e("tag", "abc")
+                    })
             }
         }
-        mutableGifTheme.value = demoList
-        return mutableGifTheme
     }
 }

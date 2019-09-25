@@ -14,10 +14,13 @@ import kotlinx.android.synthetic.main.dialog_add_label.*
 
 
 class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
-
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.dialog_add_label, container, false)
     }
 
@@ -37,7 +40,8 @@ class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
         label_edit_text.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
                 if (s!!.length > 30) {
-                    Toast.makeText(context, getString(R.string.label_message), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, getString(R.string.label_message), Toast.LENGTH_SHORT)
+                        .show()
                 } else {
                     word_count.text = s.length.toString().plus(getString(R.string.text_length))
                 }
@@ -66,7 +70,6 @@ class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
         dialog.window!!.attributes = params as android.view.WindowManager.LayoutParams
     }
 
-
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.ok_button -> submitLabelForAlarm()
@@ -75,6 +78,7 @@ class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
     }
 
     private fun submitLabelForAlarm() {
+        alarmSettingViewModel.addNoteInAlarm(label_edit_text.text.toString().trim())
         dismiss()
     }
 

@@ -1,52 +1,53 @@
 package com.quirkyalarm.alarmsetting
 
+import android.app.Application
 import android.arch.lifecycle.LiveData
 import android.arch.lifecycle.MutableLiveData
 import android.os.Build
 import com.quirkyalarm.base.BaseViewModel
-import com.quirkyalarm.model.Repeat
-import com.quirkyalarm.model.Snooze
+import com.quirkyalarm.database.QuirkyAlarmDatabase
+import com.quirkyalarm.database.QuirkyDao
+import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.RepeatModel
+import com.quirkyalarm.model.SnoozeModel
+import io.reactivex.Single
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers
 import java.text.SimpleDateFormat
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.*
 import kotlin.collections.ArrayList
 
-class AlarmSettingViewModel : BaseViewModel() {
+class AlarmSettingViewModel(application: Application) : BaseViewModel(application) {
+    private var mutableRepeatItem = MutableLiveData<ArrayList<RepeatModel>>()
+    private var mutableSnoozeList = MutableLiveData<ArrayList<SnoozeModel>>()
+    var mutableNote = MutableLiveData<String>()
+    private var quirkyDatabase: QuirkyAlarmDatabase =
+        QuirkyAlarmDatabase.getAppDatabase(application)!!
+    private var quirkyDao: QuirkyDao = quirkyDatabase.quirkyDao()
 
-    private var mutableRepeatItem = MutableLiveData<ArrayList<Repeat>>()
-    private var mutableSnoozeList = MutableLiveData<ArrayList<Snooze>>()
-
-    /**
-     * This is repeat list
-     */
-
-    fun repeatList(): LiveData<ArrayList<Repeat>> {
-        val demoList: ArrayList<Repeat> = ArrayList()
-        demoList.add(Repeat("M", true))
-        demoList.add(Repeat("T", false))
-        demoList.add(Repeat("W", true))
-        demoList.add(Repeat("T", false))
-        demoList.add(Repeat("F", false))
-        demoList.add(Repeat("S", false))
-        demoList.add(Repeat("S", false))
+    fun repeatList(): LiveData<ArrayList<RepeatModel>> {
+        val demoList: ArrayList<RepeatModel> = ArrayList()
+        demoList.add(RepeatModel(days = "M", isSelected = true))
+        demoList.add(RepeatModel(days = "T", isSelected = false))
+        demoList.add(RepeatModel(days = "W", isSelected = true))
+        demoList.add(RepeatModel(days = "T", isSelected = false))
+        demoList.add(RepeatModel(days = "F", isSelected = false))
+        demoList.add(RepeatModel(days = "S", isSelected = false))
+        demoList.add(RepeatModel(days = "S", isSelected = false))
         mutableRepeatItem.value = demoList
         return mutableRepeatItem
     }
 
-    /**
-     * This is the snooze list
-     */
-
-    fun snoozeList(): LiveData<ArrayList<Snooze>> {
-        val demoList: ArrayList<Snooze> = ArrayList()
-        demoList.add(Snooze("5 min", true))
-        demoList.add(Snooze("10 min", false))
-        demoList.add(Snooze("15 min", false))
+    fun snoozeList(): LiveData<ArrayList<SnoozeModel>> {
+        val demoList: ArrayList<SnoozeModel> = ArrayList()
+        demoList.add(SnoozeModel(snoozeTime = "5 min", isSelected = true))
+        demoList.add(SnoozeModel(snoozeTime = "10 min", isSelected = false))
+        demoList.add(SnoozeModel(snoozeTime = "15 min", isSelected = false))
         mutableSnoozeList.value = demoList
         return mutableSnoozeList
     }
-
 
     fun getCurrentTime(): String {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -60,5 +61,19 @@ class AlarmSettingViewModel : BaseViewModel() {
             val currentTime: String = formatter.format(date)
             currentTime
         }
+    }
+
+    fun saveAlarmIntoDB(alarmModel: AlarmModel) {
+        Single.fromCallable {
+            quirkyDao.insertAlarm(
+                alarmModel
+            )
+        }
+            .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
+    }
+
+    fun addNoteInAlarm(note: String): LiveData<String> {
+        mutableNote.value = note
+        return mutableNote
     }
 }
