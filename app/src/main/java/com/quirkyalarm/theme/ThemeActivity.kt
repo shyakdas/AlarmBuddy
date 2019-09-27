@@ -5,9 +5,22 @@ import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
 import android.support.design.widget.TabLayout
 import android.support.v4.view.ViewPager
+import android.support.v4.view.ViewPager.OnPageChangeListener
 import android.view.LayoutInflater
 import android.view.View
 import com.bumptech.glide.Glide
+import com.google.android.exoplayer2.DefaultLoadControl
+import com.google.android.exoplayer2.DefaultRenderersFactory
+import com.google.android.exoplayer2.ExoPlayerFactory
+import com.google.android.exoplayer2.SimpleExoPlayer
+import com.google.android.exoplayer2.extractor.DefaultExtractorsFactory
+import com.google.android.exoplayer2.source.ExtractorMediaSource
+import com.google.android.exoplayer2.trackselection.AdaptiveTrackSelection
+import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
+import com.google.android.exoplayer2.upstream.DataSource
+import com.google.android.exoplayer2.upstream.DataSpec
+import com.google.android.exoplayer2.upstream.DefaultBandwidthMeter
+import com.google.android.exoplayer2.upstream.RawResourceDataSource
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.home.HomeViewModel
@@ -17,10 +30,17 @@ import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
-
 open class ThemeActivity : BaseActivity(), View.OnClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var homeViewModel: HomeViewModel
+    private lateinit var simpleExoplayer: SimpleExoPlayer
+    private var playbackPosition = 0L
+    private val bandwidthMeter by lazy {
+        DefaultBandwidthMeter()
+    }
+    private val adaptiveTrackSelectionFactory by lazy {
+        AdaptiveTrackSelection.Factory(bandwidthMeter)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,6 +82,26 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         val adapter = GifViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
+        pager.addOnPageChangeListener(object : OnPageChangeListener {
+            override fun onPageScrollStateChanged(state: Int) {}
+            override fun onPageScrolled(
+                position: Int,
+                positionOffset: Float,
+                positionOffsetPixels: Int
+            ) {
+            }
+
+            override fun onPageSelected(position: Int) {
+                releaseExoPlayer()
+
+                when (position) {
+                    0 -> initializeExoPlayer(R.raw.kittyparty)
+                    1 -> initializeExoPlayer(R.raw.hamster)
+                    2 -> initializeExoPlayer(R.raw.penguine)
+                }
+            }
+        })
+
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
         tabs_container.setOnTabSelectedListener(onTabSelectedListener(pager))
     }
@@ -90,5 +130,43 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     }
 
     override fun onPositiveButtonClick() {
+    }
+
+    override fun onStart() {
+        super.onStart()
+        initializeExoPlayer(R.raw.kittyparty)
+    }
+
+    override fun onStop() {
+        releaseExoPlayer()
+        super.onStop()
+    }
+
+    private fun initializeExoPlayer(themeAudio: Int) {
+        simpleExoplayer = ExoPlayerFactory.newSimpleInstance(
+            DefaultRenderersFactory(this),
+            DefaultTrackSelector(adaptiveTrackSelectionFactory),
+            DefaultLoadControl()
+        )
+
+        prepareExoPlayer(themeAudio)
+        simpleExoplayer.playWhenReady = true
+    }
+
+    private fun releaseExoPlayer() {
+        playbackPosition = simpleExoplayer.currentPosition
+        simpleExoplayer.release()
+    }
+
+    private fun prepareExoPlayer(audio: Int) {
+        val dataSpec = DataSpec(RawResourceDataSource.buildRawResourceUri(audio))
+        val rawResourceDataSource = RawResourceDataSource(this)
+        rawResourceDataSource.open(dataSpec)
+        var factory = DataSource.Factory { rawResourceDataSource }
+        val audioSource = ExtractorMediaSource(
+            rawResourceDataSource.uri,
+            factory, DefaultExtractorsFactory(), null, null
+        )
+        simpleExoplayer.prepare(audioSource)
     }
 }
