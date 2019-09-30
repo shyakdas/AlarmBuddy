@@ -19,7 +19,6 @@ import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
-import kotlinx.android.synthetic.main.item_label_tab.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 
@@ -65,6 +64,12 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
             val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_label_tab, null)
             tabs_container.addTab(tabs_container.newTab().setCustomView(tabView))
             tabView.theme_name.text = list[i].label
+
+            if (i == 0) {
+                tabView.theme_name.background =
+                    ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_black)
+                tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
+            }
         }
 
         val adapter =
@@ -77,7 +82,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
-        tabs_container.setOnTabSelectedListener(onTabSelectedListener(pager, this))
+        tabs_container.addOnTabSelectedListener(onTabSelectedListener(pager, this))
     }
 
     private fun onTabSelectedListener(
@@ -86,16 +91,17 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
     ): TabLayout.OnTabSelectedListener {
         return object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
-                pager.currentItem = tab.position
-                theme_name.background =
+                val view = tab.customView
+                view!!.theme_name.background =
                     ContextCompat.getDrawable(context, R.drawable.background_text_rectangle_black)
-                theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary))
+                view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary))
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {
-                theme_name.background =
+                val view = tab.customView
+                view!!.theme_name.background =
                     ContextCompat.getDrawable(context, R.drawable.tab_item_selector)
-                theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorAccent))
+                view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorAccent))
             }
 
             override fun onTabReselected(tab: TabLayout.Tab) {
