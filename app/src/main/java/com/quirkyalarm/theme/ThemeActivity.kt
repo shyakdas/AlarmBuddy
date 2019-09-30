@@ -35,7 +35,7 @@ import kotlinx.android.synthetic.main.item_theme_tab.view.*
 open class ThemeActivity : BaseActivity(), View.OnClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var homeViewModel: HomeViewModel
-    private lateinit var simpleExoplayer: SimpleExoPlayer
+    private lateinit var simpleExoPlayer: SimpleExoPlayer
     private var playbackPosition = 0L
     private val bandwidthMeter by lazy {
         DefaultBandwidthMeter()
@@ -177,27 +177,27 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     private fun initMuteStatus() {
         themeViewModel.mutableMuteStatus.observe(this, Observer { muteStatus ->
             if (muteStatus != null && muteStatus) {
-                simpleExoplayer.volume = 0f
+                simpleExoPlayer.volume = 0f
             } else {
-                simpleExoplayer.volume = simpleExoplayer.volume
+                simpleExoPlayer.volume = simpleExoPlayer.volume
             }
         })
     }
 
     private fun initializeExoPlayer(themeAudio: Int) {
-        simpleExoplayer = ExoPlayerFactory.newSimpleInstance(
+        simpleExoPlayer = ExoPlayerFactory.newSimpleInstance(
             DefaultRenderersFactory(this),
             DefaultTrackSelector(adaptiveTrackSelectionFactory),
             DefaultLoadControl()
         )
 
         prepareExoPlayer(themeAudio)
-        simpleExoplayer.playWhenReady = true
+        simpleExoPlayer.playWhenReady = true
     }
 
     private fun releaseExoPlayer() {
-        playbackPosition = simpleExoplayer.currentPosition
-        simpleExoplayer.release()
+        playbackPosition = simpleExoPlayer.currentPosition
+        simpleExoPlayer.release()
     }
 
     private fun prepareExoPlayer(audio: Int) {
@@ -209,6 +209,6 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
             rawResourceDataSource.uri,
             factory, DefaultExtractorsFactory(), null, null
         )
-        simpleExoplayer.prepare(audioSource)
+        simpleExoPlayer.prepare(audioSource)
     }
 }
