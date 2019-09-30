@@ -23,7 +23,6 @@ import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 
 class DifficultyActivity : BaseActivity(), View.OnClickListener {
-
     lateinit var themeViewModel: ThemeViewModel
     lateinit var homeViewModel: HomeViewModel
     private lateinit var themeModel: ThemeModel

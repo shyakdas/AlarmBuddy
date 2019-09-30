@@ -111,18 +111,21 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
             }
 
             override fun onPageSelected(position: Int) {
-                releaseExoPlayer()
-
-                when (position) {
-                    0 -> initializeExoPlayer(R.raw.kittyparty)
-                    1 -> initializeExoPlayer(R.raw.hamster)
-                    2 -> initializeExoPlayer(R.raw.penguine)
-                }
+                setUpMusic(position)
             }
         })
 
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
         tabs_container.addOnTabSelectedListener(onTabSelectedListener(pager, this))
+    }
+
+    private fun setUpMusic(position: Int) {
+        releaseExoPlayer()
+        when (position) {
+            0 -> initializeExoPlayer(R.raw.kittyparty)
+            1 -> initializeExoPlayer(R.raw.hamster)
+            2 -> initializeExoPlayer(R.raw.penguine)
+        }
     }
 
     open fun onTabSelectedListener(
@@ -131,12 +134,14 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     ): TabLayout.OnTabSelectedListener {
         return object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
+                setUpMusic(tab.position)
                 val view = tab.customView
                 view!!.theme_image.background =
                     ContextCompat.getDrawable(context, R.drawable.background_circle_black)
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {
+                setUpMusic(tab.position)
                 val view = tab.customView
                 view!!.theme_image.background =
                     ContextCompat.getDrawable(context, R.drawable.background_circle_white)
