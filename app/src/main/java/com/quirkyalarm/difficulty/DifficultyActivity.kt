@@ -94,6 +94,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
                 view!!.theme_name.background =
                     ContextCompat.getDrawable(context, R.drawable.background_text_rectangle_black)
                 view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary))
+                pager.currentItem = tab.position
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {

@@ -138,6 +138,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
                 val view = tab.customView
                 view!!.theme_image.background =
                     ContextCompat.getDrawable(context, R.drawable.background_circle_black)
+                pager.currentItem = tab.position
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {
