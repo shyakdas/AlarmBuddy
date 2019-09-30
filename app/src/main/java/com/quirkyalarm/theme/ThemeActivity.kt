@@ -2,8 +2,10 @@ package com.quirkyalarm.theme
 
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
+import android.content.Context
 import android.os.Bundle
 import android.support.design.widget.TabLayout
+import android.support.v4.content.ContextCompat
 import android.support.v4.view.ViewPager
 import android.support.v4.view.ViewPager.OnPageChangeListener
 import android.view.LayoutInflater
@@ -72,16 +74,33 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     // Init Tab { This is a dynamic viewpager}
     private fun initTab(list: ArrayList<ThemeModel>) {
         list.forEach {
-            val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_theme_tab, null)
-            tabs_container.addTab(
-                tabs_container.newTab().setCustomView(tabView)
-            )
-            Glide.with(this).asGif().load(it.themeResourceID).into(tabView.theme_image)
-            tabView.theme_name.text = it.themeName
+            setUpTabs(it)
         }
+        setUpAdapter(list)
+        setUpPageAndTabListener()
+    }
+
+    private fun setUpTabs(themeModel: ThemeModel) {
+        val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_theme_tab, null)
+        tabs_container.addTab(
+            tabs_container.newTab().setCustomView(tabView)
+        )
+        Glide.with(this).asGif().load(themeModel.themeResourceID).into(tabView.theme_image)
+        tabView.theme_name.text = themeModel.themeName
+
+        if (themeModel.isActiveTheme) {
+            tabView.theme_image.background =
+                ContextCompat.getDrawable(this, R.drawable.background_circle_black)
+        }
+    }
+
+    private fun setUpAdapter(list: ArrayList<ThemeModel>) {
         val adapter = GifViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
+    }
+
+    private fun setUpPageAndTabListener() {
         pager.addOnPageChangeListener(object : OnPageChangeListener {
             override fun onPageScrollStateChanged(state: Int) {}
             override fun onPageScrolled(
@@ -103,17 +122,24 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         })
 
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
-        tabs_container.setOnTabSelectedListener(onTabSelectedListener(pager))
+        tabs_container.addOnTabSelectedListener(onTabSelectedListener(pager, this))
     }
 
-    open fun onTabSelectedListener(pager: ViewPager): TabLayout.OnTabSelectedListener {
+    open fun onTabSelectedListener(
+        pager: ViewPager,
+        context: Context
+    ): TabLayout.OnTabSelectedListener {
         return object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
-                pager.currentItem = tab.position
+                val view = tab.customView
+                view!!.theme_image.background =
+                    ContextCompat.getDrawable(context, R.drawable.background_circle_black)
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {
-
+                val view = tab.customView
+                view!!.theme_image.background =
+                    ContextCompat.getDrawable(context, R.drawable.background_circle_white)
             }
 
             override fun onTabReselected(tab: TabLayout.Tab) {
@@ -173,7 +199,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         val dataSpec = DataSpec(RawResourceDataSource.buildRawResourceUri(audio))
         val rawResourceDataSource = RawResourceDataSource(this)
         rawResourceDataSource.open(dataSpec)
-        var factory = DataSource.Factory { rawResourceDataSource }
+        val factory = DataSource.Factory { rawResourceDataSource }
         val audioSource = ExtractorMediaSource(
             rawResourceDataSource.uri,
             factory, DefaultExtractorsFactory(), null, null
