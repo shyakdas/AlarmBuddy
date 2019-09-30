@@ -135,11 +135,22 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     override fun onStart() {
         super.onStart()
         initializeExoPlayer(R.raw.kittyparty)
+        initMuteStatus()
     }
 
     override fun onStop() {
         releaseExoPlayer()
         super.onStop()
+    }
+
+    private fun initMuteStatus() {
+        themeViewModel.mutableMuteStatus.observe(this, Observer { muteStatus ->
+            if (muteStatus != null && muteStatus) {
+                simpleExoplayer.volume = 0f
+            } else {
+                simpleExoplayer.volume = simpleExoplayer.volume
+            }
+        })
     }
 
     private fun initializeExoPlayer(themeAudio: Int) {

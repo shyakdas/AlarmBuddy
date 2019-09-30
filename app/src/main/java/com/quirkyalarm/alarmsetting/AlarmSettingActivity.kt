@@ -91,6 +91,8 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     private fun initAlarmNote() {
         alarmSettingViewModel.mutableNote.observe(this, android.arch.lifecycle.Observer { note ->
             alarmNote = note!!
+            if (alarmNote.isEmpty()) label_name.text = getText(R.string.no_label)
+            else label_name.text = alarmNote
         })
     }
 
