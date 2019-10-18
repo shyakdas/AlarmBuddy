@@ -2,12 +2,27 @@ package com.quirkyalarm.theme
 
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
+import android.content.Context
 import android.os.Bundle
 import android.support.design.widget.TabLayout
+import android.support.v4.content.ContextCompat
 import android.support.v4.view.ViewPager
+import android.support.v4.view.ViewPager.OnPageChangeListener
 import android.view.LayoutInflater
 import android.view.View
 import com.bumptech.glide.Glide
+import com.google.android.exoplayer2.DefaultLoadControl
+import com.google.android.exoplayer2.DefaultRenderersFactory
+import com.google.android.exoplayer2.ExoPlayerFactory
+import com.google.android.exoplayer2.SimpleExoPlayer
+import com.google.android.exoplayer2.extractor.DefaultExtractorsFactory
+import com.google.android.exoplayer2.source.ExtractorMediaSource
+import com.google.android.exoplayer2.trackselection.AdaptiveTrackSelection
+import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
+import com.google.android.exoplayer2.upstream.DataSource
+import com.google.android.exoplayer2.upstream.DataSpec
+import com.google.android.exoplayer2.upstream.DefaultBandwidthMeter
+import com.google.android.exoplayer2.upstream.RawResourceDataSource
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.home.HomeViewModel
@@ -17,10 +32,17 @@ import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
-
 open class ThemeActivity : BaseActivity(), View.OnClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var homeViewModel: HomeViewModel
+    private lateinit var simpleExoPlayer: SimpleExoPlayer
+    private var playbackPosition = 0L
+    private val bandwidthMeter by lazy {
+        DefaultBandwidthMeter()
+    }
+    private val adaptiveTrackSelectionFactory by lazy {
+        AdaptiveTrackSelection.Factory(bandwidthMeter)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,28 +74,78 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     // Init Tab { This is a dynamic viewpager}
     private fun initTab(list: ArrayList<ThemeModel>) {
         list.forEach {
-            val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_theme_tab, null)
-            tabs_container.addTab(
-                tabs_container.newTab().setCustomView(tabView)
-            )
-            Glide.with(this).asGif().load(it.themeResourceID).into(tabView.theme_image)
-            tabView.theme_name.text = it.themeName
+            setUpTabs(it)
         }
+        setUpAdapter(list)
+        setUpPageAndTabListener()
+    }
+
+    private fun setUpTabs(themeModel: ThemeModel) {
+        val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_theme_tab, null)
+        tabs_container.addTab(
+            tabs_container.newTab().setCustomView(tabView)
+        )
+        Glide.with(this).asGif().load(themeModel.themeResourceID).into(tabView.theme_image)
+        tabView.theme_name.text = themeModel.themeName
+
+        if (themeModel.isActiveTheme) {
+            tabView.theme_image.background =
+                ContextCompat.getDrawable(this, R.drawable.background_circle_black)
+        }
+    }
+
+    private fun setUpAdapter(list: ArrayList<ThemeModel>) {
         val adapter = GifViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
-        pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
-        tabs_container.setOnTabSelectedListener(onTabSelectedListener(pager))
     }
 
-    open fun onTabSelectedListener(pager: ViewPager): TabLayout.OnTabSelectedListener {
+    private fun setUpPageAndTabListener() {
+        pager.addOnPageChangeListener(object : OnPageChangeListener {
+            override fun onPageScrollStateChanged(state: Int) {}
+            override fun onPageScrolled(
+                position: Int,
+                positionOffset: Float,
+                positionOffsetPixels: Int
+            ) {
+            }
+
+            override fun onPageSelected(position: Int) {
+                setUpMusic(position)
+            }
+        })
+
+        pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
+        tabs_container.addOnTabSelectedListener(onTabSelectedListener(pager, this))
+    }
+
+    private fun setUpMusic(position: Int) {
+        releaseExoPlayer()
+        when (position) {
+            0 -> initializeExoPlayer(R.raw.kittyparty)
+            1 -> initializeExoPlayer(R.raw.hamster)
+            2 -> initializeExoPlayer(R.raw.penguine)
+        }
+    }
+
+    open fun onTabSelectedListener(
+        pager: ViewPager,
+        context: Context
+    ): TabLayout.OnTabSelectedListener {
         return object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
+                setUpMusic(tab.position)
+                val view = tab.customView
+                view!!.theme_image.background =
+                    ContextCompat.getDrawable(context, R.drawable.background_circle_black)
                 pager.currentItem = tab.position
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {
-
+                setUpMusic(tab.position)
+                val view = tab.customView
+                view!!.theme_image.background =
+                    ContextCompat.getDrawable(context, R.drawable.background_circle_white)
             }
 
             override fun onTabReselected(tab: TabLayout.Tab) {
@@ -90,5 +162,54 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     }
 
     override fun onPositiveButtonClick() {
+    }
+
+    override fun onStart() {
+        super.onStart()
+        initializeExoPlayer(R.raw.kittyparty)
+        initMuteStatus()
+    }
+
+    override fun onStop() {
+        releaseExoPlayer()
+        super.onStop()
+    }
+
+    private fun initMuteStatus() {
+        themeViewModel.mutableMuteStatus.observe(this, Observer { muteStatus ->
+            if (muteStatus != null && muteStatus) {
+                simpleExoPlayer.volume = 0f
+            } else {
+                simpleExoPlayer.volume = simpleExoPlayer.volume
+            }
+        })
+    }
+
+    private fun initializeExoPlayer(themeAudio: Int) {
+        simpleExoPlayer = ExoPlayerFactory.newSimpleInstance(
+            DefaultRenderersFactory(this),
+            DefaultTrackSelector(adaptiveTrackSelectionFactory),
+            DefaultLoadControl()
+        )
+
+        prepareExoPlayer(themeAudio)
+        simpleExoPlayer.playWhenReady = true
+    }
+
+    private fun releaseExoPlayer() {
+        playbackPosition = simpleExoPlayer.currentPosition
+        simpleExoPlayer.release()
+    }
+
+    private fun prepareExoPlayer(audio: Int) {
+        val dataSpec = DataSpec(RawResourceDataSource.buildRawResourceUri(audio))
+        val rawResourceDataSource = RawResourceDataSource(this)
+        rawResourceDataSource.open(dataSpec)
+        val factory = DataSource.Factory { rawResourceDataSource }
+        val audioSource = ExtractorMediaSource(
+            rawResourceDataSource.uri,
+            factory, DefaultExtractorsFactory(), null, null
+        )
+        simpleExoPlayer.prepare(audioSource)
     }
 }

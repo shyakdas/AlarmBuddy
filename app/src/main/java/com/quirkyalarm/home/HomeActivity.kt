@@ -91,10 +91,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     // After Clicking the item
     override fun onItemClick(position: Int) {
-        val intent = Intent(this, AlarmSettingActivity::class.java)
-        intent.putExtra(ALARM__ITEM_MODEL, alarmList[position])
-        intent.putExtra(IS_ALARM_ITEM, true)
-        startActivity(intent)
+        //todo will handle later
     }
 
     override fun onBackPressed() {

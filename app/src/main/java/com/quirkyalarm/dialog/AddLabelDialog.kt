@@ -72,12 +72,12 @@ class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
 
     override fun onClick(v: View?) {
         when (v?.id) {
-            R.id.ok_button -> submitLabelForAlarm()
+            R.id.ok_button -> saveLabelForAlarm()
             R.id.cancel_button -> cancelDialog()
         }
     }
 
-    private fun submitLabelForAlarm() {
+    private fun saveLabelForAlarm() {
         alarmSettingViewModel.addNoteInAlarm(label_edit_text.text.toString().trim())
         dismiss()
     }

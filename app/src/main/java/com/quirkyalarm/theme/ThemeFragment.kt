@@ -108,6 +108,7 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
 
     private fun onToggleMute() {
         if (isMute) {
+            themeViewModel.muteAndUnMuteStatus(false)
             isMute = false
             mThemeTone.setImageDrawable(context?.let {
                 ContextCompat.getDrawable(
@@ -116,6 +117,7 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
                 )
             })
         } else {
+            themeViewModel.muteAndUnMuteStatus(true)
             isMute = true
             mThemeTone.setImageDrawable(context?.let {
                 ContextCompat.getDrawable(
