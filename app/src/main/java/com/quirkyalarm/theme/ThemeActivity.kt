@@ -98,6 +98,15 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         val adapter = GifViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
+        list.forEach {
+            if (it.isActiveTheme) {
+                when (it.themeId) {
+                    101 -> pager.currentItem = 0
+                    102 -> pager.currentItem = 1
+                    103 -> pager.currentItem = 2
+                }
+            }
+        }
     }
 
     private fun setUpPageAndTabListener() {
