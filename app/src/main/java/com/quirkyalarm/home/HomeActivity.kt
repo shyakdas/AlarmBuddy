@@ -11,19 +11,14 @@ import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.model.RepeatModel
-import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.BottomOffsetDecoration
-import com.quirkyalarm.utils.ConverterUtils
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM__ITEM_MODEL
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.activity_home.*
 
 class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var alarmList: ArrayList<AlarmModel>
-    private lateinit var themeList: ArrayList<ThemeModel>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,7 +37,6 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
         //setting toolbar
         setSupportActionBar(findViewById(R.id.toolbar))
         alarmList = ArrayList()
-        themeList = ArrayList()
     }
 
     // Initialize the viewModel
@@ -67,7 +61,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
         when (v?.id) {
             R.id.add_alarm -> {
                 initThemeData()
-                initDifficultyData();
+                initDifficultyData()
                 navigateToAlarmSetting()
             }
         }
@@ -83,15 +77,20 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     // Navigating to Alarm setting screen
     private fun navigateToAlarmSetting() {
-        val intent = Intent(this, AlarmSettingActivity::class.java)
-        intent.putExtra(IS_ALARM_ITEM, false)
-        intent.putParcelableArrayListExtra(THEME_KEY, themeList)
+        val intent = getAlarmSettingIntent()
         startActivity(intent)
     }
 
-    // After Clicking the item
+    // Navigate for update the Alarm
     override fun onItemClick(position: Int) {
-        //todo will handle later
+        val intent = getAlarmSettingIntent()
+        intent.putExtra(IS_ALARM_ITEM, true)
+        intent.putExtra(ALARM_KEY, alarmList[position].alarm_id)
+        startActivity(intent)
+    }
+
+    private fun getAlarmSettingIntent(): Intent {
+        return Intent(this, AlarmSettingActivity::class.java)
     }
 
     override fun onBackPressed() {
