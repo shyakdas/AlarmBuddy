@@ -42,4 +42,6 @@
     <string name="use_this">Use This</string>
     <string name="activate">Activate</string>
     <string name="every_day">Everyday</string>
+    <string name="find_the_noisy_one_to_stop">Find the noisy one to stop</string>
+    <string name="alarm">Alarm</string>
 </resources>

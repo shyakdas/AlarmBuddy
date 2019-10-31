@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
 import android.view.View
+import android.widget.Toast
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
@@ -30,6 +31,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
 
     private fun initView() {
         add_alarm.setOnClickListener(this)
+        menu_action_button.setOnClickListener(this)
         recycler_view.layoutManager = LinearLayoutManager(this)
         val offsetPx = resources.getDimension(R.dimen.dp_60)
         val bottomOffsetDecoration = BottomOffsetDecoration(offsetPx.toInt())
@@ -64,7 +66,14 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
                 initDifficultyData()
                 navigateToAlarmSetting()
             }
+
+            R.id.menu_action_button -> {
+                notificationScreenTest()
+            }
         }
+    }
+
+    private fun notificationScreenTest() {
     }
 
     private fun initThemeData() {
