@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
+import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
@@ -20,7 +21,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.fragment_theme.*
 import kotlinx.android.synthetic.main.fragment_theme.view.*
 
-class DifficultyFragment : BaseFragment(), View.OnClickListener {
+class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mDifficultyList: ArrayList<DifficultyModel>
     private var position: Int = 0
@@ -96,18 +97,22 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener {
         themeViewModel.getDifficultyData(themeModel.themeId).observe(this, Observer { theme ->
             run {
                 if (theme != null) {
-                    if (position == 0) {
-                        mEasyItemList.addAll(theme.subList(0, 15))
-                        theme_recycler_view.adapter =
-                            DifficultyItemAdapter(mEasyItemList)
-                    } else if (position == 1) {
-                        mMediumItemList.addAll(theme.subList(0, 20))
-                        theme_recycler_view.adapter =
-                            DifficultyItemAdapter(mMediumItemList)
-                    } else {
-                        mHardItemList.addAll(theme)
-                        theme_recycler_view.adapter =
-                            DifficultyItemAdapter(mHardItemList)
+                    when (position) {
+                        0 -> {
+                            mEasyItemList.addAll(theme.subList(0, 15))
+                            theme_recycler_view.adapter =
+                                DifficultyItemAdapter(mEasyItemList, this)
+                        }
+                        1 -> {
+                            mMediumItemList.addAll(theme.subList(0, 20))
+                            theme_recycler_view.adapter =
+                                DifficultyItemAdapter(mMediumItemList, this)
+                        }
+                        else -> {
+                            mHardItemList.addAll(theme)
+                            theme_recycler_view.adapter =
+                                DifficultyItemAdapter(mHardItemList, this)
+                        }
                     }
                 }
             }
@@ -125,5 +130,9 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener {
     private fun activateDifficulty() {
         themeViewModel.activatedDifficultyLevel(mDifficultyList, themeId)
         activity?.finish()
+    }
+
+    override fun onItemClick(position: Int) {
+        // Not Required
     }
 }

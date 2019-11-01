@@ -1,6 +1,8 @@
 package com.quirkyalarm.base
 
 import android.os.Bundle
+import android.support.v4.app.Fragment
+import android.support.v4.app.FragmentTransaction
 import android.support.v7.app.AppCompatActivity
 import android.view.View
 import com.quirkyalarm.listener.OnDialogClickListener
@@ -8,22 +10,12 @@ import com.quirkyalarm.utils.CustomDialog
 
 
 abstract class BaseActivity : AppCompatActivity(), OnDialogClickListener {
-
-    private val fragmentManager = supportFragmentManager.beginTransaction()
-    private lateinit var alertDialogListener: OnDialogClickListener
-    protected var customDialog: CustomDialog? = null
+    private val fragmentTransaction: FragmentTransaction = supportFragmentManager.beginTransaction()
+    private var customDialog: CustomDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initDialogs()
-    }
-
-    /**
-     * To invisible the View, use this method
-     */
-
-    fun viewVisibilityInvisible(view: View) {
-        view.visibility = View.INVISIBLE
     }
 
     /**
@@ -48,15 +40,16 @@ abstract class BaseActivity : AppCompatActivity(), OnDialogClickListener {
      */
     fun removeFragment(fragmentByTag: String) {
         val prefDialog = supportFragmentManager.findFragmentByTag(fragmentByTag)
-        if (prefDialog != null) fragmentManager.remove(prefDialog)
-        fragmentManager.addToBackStack(null)
+        if (prefDialog != null) fragmentTransaction.remove(prefDialog)
+        fragmentTransaction.addToBackStack(null)
     }
 
-    protected fun initDialogs() {
+    fun addFragment(id: Int, fragment: Fragment) {
+        fragmentTransaction.add(id, fragment)
+        fragmentTransaction.commitAllowingStateLoss()
+    }
+
+    private fun initDialogs() {
         customDialog = CustomDialog(this, this)
-    }
-
-    fun showConfirmDialog(title: String, message: String, positive: String, negative: String) {
-        customDialog?.showConfirmDialog(title, message, positive, negative);
     }
 }

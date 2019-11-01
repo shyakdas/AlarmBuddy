@@ -6,12 +6,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
 import android.view.View
-import android.widget.Toast
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.notification.NotificationActivity
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
@@ -73,7 +73,10 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
         }
     }
 
+    // Test the Code
     private fun notificationScreenTest() {
+        val intent = Intent(this, NotificationActivity::class.java)
+        startActivity(intent)
     }
 
     private fun initThemeData() {
