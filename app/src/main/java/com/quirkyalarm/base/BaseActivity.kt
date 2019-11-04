@@ -45,7 +45,7 @@ abstract class BaseActivity : AppCompatActivity(), OnDialogClickListener {
     }
 
     fun addFragment(id: Int, fragment: Fragment) {
-        fragmentTransaction.add(id, fragment)
+        fragmentTransaction.replace(id, fragment)
         fragmentTransaction.commitAllowingStateLoss()
     }
 

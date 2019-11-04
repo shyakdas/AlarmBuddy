@@ -1,21 +1,24 @@
 package com.quirkyalarm.notification
 
 import android.os.Bundle
+import android.support.v4.app.FragmentTransaction
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
-import kotlinx.android.synthetic.main.fragment_notification_setting.*
+import kotlinx.android.synthetic.main.fragment_notification_option.*
 
 class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
+    private lateinit var fragmentManager: FragmentTransaction
+    private lateinit var notificationStatusFragment: NotificationStatusFragment
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.fragment_notification_setting, container, false)
+        return inflater.inflate(R.layout.fragment_notification_option, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -26,16 +29,19 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
     private fun initView() {
         turn_off_layout.setOnClickListener(this)
         snooze_layout.setOnClickListener(this)
+        notificationStatusFragment = NotificationStatusFragment()
     }
 
     private fun navigateToOffAlarm() {
-        val notificationStatusFragment = NotificationStatusFragment()
-        //addFragment(R.id.notification_setting, notificationStatusFragment)
+        fragmentManager = childFragmentManager.beginTransaction()
+        fragmentManager.replace(R.id.notification_status, notificationStatusFragment)
+        fragmentManager.commitAllowingStateLoss()
     }
 
     private fun navigateToSnoozeAlarm() {
-        val notificationStatusFragment = NotificationStatusFragment()
-       // addFragment(R.id.notification_setting, notificationStatusFragment)
+        fragmentManager = childFragmentManager.beginTransaction()
+        fragmentManager.replace(R.id.notification_status, notificationStatusFragment)
+        fragmentManager.commitAllowingStateLoss()
     }
 
     override fun onClick(p0: View?) {

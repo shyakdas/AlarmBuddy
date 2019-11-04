@@ -13,13 +13,11 @@ import com.quirkyalarm.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.activity_notification.*
 
 class NotificationActivity : BaseActivity(), ItemClickListener {
-
     private lateinit var themeViewModel: ThemeViewModel
     private val position = 0
     private lateinit var mEasyItemList: ArrayList<ThemeItemModel>
     private lateinit var mMediumItemList: ArrayList<ThemeItemModel>
     private lateinit var mHardItemList: ArrayList<ThemeItemModel>
-    private lateinit var notificationOptionFragment: NotificationOptionFragment
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,7 +32,6 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         mEasyItemList = ArrayList()
         mMediumItemList = ArrayList()
         mHardItemList = ArrayList()
-        notificationOptionFragment = NotificationOptionFragment()
     }
 
     private fun initAdapter() {
@@ -74,12 +71,13 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     }
 
     override fun onPositiveButtonClick() {
-        // dont do any thing, Need to remove
+        // don't do any thing, Need to remove
     }
 
     override fun onItemClick(position: Int) {
         if (position >= 0) {
-            addFragment(R.id.notification_layout, notificationOptionFragment)
+            val notificationOptionFragment = NotificationOptionFragment()
+            addFragment(R.id.notification, notificationOptionFragment)
         }
     }
 }
