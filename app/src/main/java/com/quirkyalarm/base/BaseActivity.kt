@@ -38,7 +38,7 @@ abstract class BaseActivity : AppCompatActivity(), OnDialogClickListener {
      * Before create a dialog fragment, we are checking the fragment object is there or not,
      * If previous dialog is there, remove the fragment and add a new Dialog Fragment
      */
-    fun removeFragment(fragmentByTag: String) {
+    fun confirmDialog(fragmentByTag: String) {
         val prefDialog = supportFragmentManager.findFragmentByTag(fragmentByTag)
         if (prefDialog != null) fragmentTransaction.remove(prefDialog)
         fragmentTransaction.addToBackStack(null)

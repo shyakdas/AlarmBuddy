@@ -21,6 +21,9 @@ interface QuirkyDao {
     @Update(onConflict = OnConflictStrategy.REPLACE)
     fun updateAlarm(item: AlarmModel)
 
+    @Delete
+    fun deleteAlarm(item: AlarmModel)
+
     // Below DAO is for Theme
 
     @Query("SELECT * FROM theme")

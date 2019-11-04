@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
 import android.view.View
+import android.widget.Toast
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.dialog.AddLabelDialog
@@ -21,6 +22,7 @@ import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
@@ -68,6 +70,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         initAlarmNote()
         initSetAlarmRepeatDaysText()
         initSnoozeTimeText()
+        initOnSuccessDeleteAlarm()
     }
 
     private fun initSetAlarmRepeatDaysText() {
@@ -167,10 +170,12 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun initIntentData() {
-        if (intent.getBooleanExtra(IS_ALARM_ITEM, false))
+        if (intent.getBooleanExtra(IS_ALARM_ITEM, false)) {
             viewVisibilityIsVisible(delete)
-        else
+            alarmModel = intent.getParcelableExtra(ALARM_KEY)!!
+        } else {
             viewVisibilityGone(delete)
+        }
     }
 
     private fun initViewModel() {
@@ -223,9 +228,9 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun navigateToDelete() {
-        removeFragment(getString(R.string.delete_dialog))
+        confirmDialog(getString(R.string.delete_dialog))
         val deleteDialogFragment = DeleteDialog()
-        deleteDialogFragment.newInstance(alarmSettingViewModel)
+        deleteDialogFragment.newInstance(alarmSettingViewModel, alarmModel)
         deleteDialogFragment.show(fragmentManager, getString(R.string.delete_dialog))
     }
 
@@ -240,7 +245,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun navigateToAlarmLabel() {
-        removeFragment(getString(R.string.alarm_label_dialog))
+        confirmDialog(getString(R.string.alarm_label_dialog))
         val alarmLabelDialogFragment = AddLabelDialog()
         alarmLabelDialogFragment.newInstance(alarmSettingViewModel)
         alarmLabelDialogFragment.show(fragmentManager, getString(R.string.alarm_label_dialog))
@@ -341,5 +346,21 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             snoozeModel = mSnoozeList[position]
         }
         initSnoozeTimeText()
+    }
+
+    private fun initOnSuccessDeleteAlarm() {
+        alarmSettingViewModel.mutableOnAlarmDeleteSuccess.observe(
+            this,
+            android.arch.lifecycle.Observer { isSuccess ->
+                run {
+                    if (isSuccess!!) {
+                        val intent = Intent(this, HomeActivity::class.java)
+                        startActivity(intent)
+                        finish()
+                    } else {
+                        Toast.makeText(this, "Something went Wrong", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            })
     }
 }

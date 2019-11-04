@@ -12,12 +12,14 @@ import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.model.SnoozeModel
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
 import java.text.SimpleDateFormat
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.*
 import kotlin.collections.ArrayList
+
 
 class AlarmSettingViewModel(application: Application) : BaseViewModel(application) {
     private var mutableRepeatItem = MutableLiveData<ArrayList<RepeatModel>>()
@@ -26,6 +28,8 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     private var quirkyDatabase: QuirkyAlarmDatabase =
         QuirkyAlarmDatabase.getAppDatabase(application)!!
     private var quirkyDao: QuirkyDao = quirkyDatabase.quirkyDao()
+    private var compositeDisposable = CompositeDisposable()
+    var mutableOnAlarmDeleteSuccess = MutableLiveData<Boolean>()
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
@@ -75,5 +79,27 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     fun addNoteInAlarm(note: String): LiveData<String> {
         mutableNote.value = note
         return mutableNote
+    }
+
+    private fun deleteAlarm(alarmModel: AlarmModel) {
+        compositeDisposable.addAll(Single.fromCallable {
+            quirkyDao.deleteAlarm(
+                alarmModel
+            )
+        }
+            .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(
+                {
+                    mutableOnAlarmDeleteSuccess.value = true
+                }, {
+                    mutableOnAlarmDeleteSuccess.value = false
+                }
+
+            ))
+    }
+
+    fun confirmDelete(isToDelete: Boolean, alarmModel: AlarmModel) {
+        if (isToDelete) {
+            deleteAlarm(alarmModel)
+        }
     }
 }

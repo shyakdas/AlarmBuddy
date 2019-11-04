@@ -26,7 +26,6 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
         setContentView(R.layout.activity_home)
         initView()
         initViewModel()
-        initData()
     }
 
     private fun initView() {
@@ -49,14 +48,19 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
     //Getting the data from viewModel, and setting up to adapter
     private fun initData() {
         homeViewModel.initAlarmData().observe(this, Observer<List<AlarmModel>> { mAlarmList ->
-            if (mAlarmList?.isEmpty()!!)
+            if (mAlarmList?.isEmpty()!!) {
                 viewVisibilityIsVisible(alarm_empty_state)
-            else {
+            } else {
                 alarmList = mAlarmList as ArrayList<AlarmModel>
                 viewVisibilityGone(alarm_empty_state)
                 recycler_view.adapter = AlarmAdapter(mAlarmList, this, this)
             }
         })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        initData()
     }
 
     override fun onClick(v: View?) {
@@ -97,7 +101,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
     override fun onItemClick(position: Int) {
         val intent = getAlarmSettingIntent()
         intent.putExtra(IS_ALARM_ITEM, true)
-        intent.putExtra(ALARM_KEY, alarmList[position].alarm_id)
+        intent.putExtra(ALARM_KEY, alarmList[position])
         startActivity(intent)
     }
 
