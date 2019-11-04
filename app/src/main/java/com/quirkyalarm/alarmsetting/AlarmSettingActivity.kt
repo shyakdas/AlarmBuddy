@@ -358,7 +358,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
                         startActivity(intent)
                         finish()
                     } else {
-                        Toast.makeText(this, "Something went Wrong", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, getString(R.string.some_thing_went_wrong), Toast.LENGTH_SHORT).show()
                     }
                 }
             })
