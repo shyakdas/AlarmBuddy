@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.quirkyalarm.R
+import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
@@ -15,7 +16,8 @@ import kotlinx.android.synthetic.main.item_alarm.view.*
 class AlarmAdapter(
     val mAlarmList: ArrayList<AlarmModel>,
     private val context: Context,
-    var itemClickListener: ItemClickListener
+    var itemClickListener: ItemClickListener,
+    var alarmListener: AlarmListener
 ) :
     RecyclerView.Adapter<AlarmAdapter.AlarmViewHolder>() {
     private lateinit var repeatList: ArrayList<RepeatModel>
@@ -49,6 +51,10 @@ class AlarmAdapter(
         init {
             itemView.setOnClickListener {
                 itemClickListener.onItemClick(adapterPosition)
+            }
+            view.alarm_switch.setOnCheckedChangeListener { _, isChecked ->
+                mAlarmList[adapterPosition].mAlarmStatus = isChecked
+                alarmListener.onAlarmToogle(mAlarmList[adapterPosition])
             }
         }
 

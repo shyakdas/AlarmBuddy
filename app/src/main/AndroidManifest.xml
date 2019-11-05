@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.quirkyalarm">
 
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
     <application
         android:name=".QuirkyAlarm"
         android:allowBackup="false"
@@ -14,16 +16,18 @@
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup">
-        <activity android:name=".notification.NotificationActivity"></activity>
+        <activity
+            android:name=".notification.NotificationActivity"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".difficulty.DifficultyActivity"
-            android:screenOrientation="portrait" /> <!-- Alarm Setting Activity -->
+            android:screenOrientation="portrait" />
         <activity
             android:name=".alarmsetting.AlarmSettingActivity"
-            android:screenOrientation="portrait" /> <!-- Theme Activity -->
+            android:screenOrientation="portrait" />
         <activity
             android:name=".theme.ThemeActivity"
-            android:screenOrientation="portrait" /> <!-- Splash Activity -->
+            android:screenOrientation="portrait" />
         <activity
             android:name=".splash.SplashActivity"
             android:screenOrientation="portrait"
@@ -37,6 +41,12 @@
         <activity
             android:name=".home.HomeActivity"
             android:screenOrientation="portrait" />
+
+        <service
+            android:name=".notification.AlarmService"
+            android:enabled="true" />
+
+        <receiver android:name=".notification.AlarmReceiver" />
 
         <meta-data
             android:name="preloaded_fonts"

@@ -1,5 +1,7 @@
 package com.quirkyalarm.home
 
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
@@ -9,17 +11,21 @@ import android.view.View
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.notification.AlarmReceiver
 import com.quirkyalarm.notification.NotificationActivity
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import kotlinx.android.synthetic.main.activity_home.*
 
-class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
+class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, AlarmListener {
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var alarmList: ArrayList<AlarmModel>
+    private lateinit var alarmManager: AlarmManager
+    private lateinit var pendingIntent: PendingIntent
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,6 +44,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
         //setting toolbar
         setSupportActionBar(findViewById(R.id.toolbar))
         alarmList = ArrayList()
+        alarmManager = getSystemService(ALARM_SERVICE) as AlarmManager
     }
 
     // Initialize the viewModel
@@ -53,7 +60,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
             } else {
                 alarmList = mAlarmList as ArrayList<AlarmModel>
                 viewVisibilityGone(alarm_empty_state)
-                recycler_view.adapter = AlarmAdapter(mAlarmList, this, this)
+                recycler_view.adapter = AlarmAdapter(mAlarmList, this, this, this)
             }
         })
     }
@@ -115,5 +122,19 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener {
     }
 
     override fun onPositiveButtonClick() {
+    }
+
+    override fun onAlarmToogle(alarmModel: AlarmModel) {
+        if (alarmModel.mAlarmStatus) {
+            setUpAlarm(alarmModel)
+        } else {
+           // alarmManager.cancel(pendingIntent)
+        }
+    }
+
+    private fun setUpAlarm(alarmModel: AlarmModel) {
+        val intent = Intent(this, AlarmReceiver::class.java)
+        pendingIntent = PendingIntent.getBroadcast(this, 0, intent, 0)
+        alarmManager.set(AlarmManager.RTC, alarmModel.alarm_id, pendingIntent)
     }
 }

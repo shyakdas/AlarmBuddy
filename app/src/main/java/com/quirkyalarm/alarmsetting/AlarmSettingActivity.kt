@@ -319,8 +319,6 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         val calendar: Calendar = Calendar.getInstance()
         calendar.set(Calendar.HOUR_OF_DAY, hourOfDay)
         calendar.set(Calendar.MINUTE, minute)
-        calendar.set(Calendar.SECOND, 100)
-        calendar.set(Calendar.MILLISECOND, 100)
         currentTimeInMillis = calendar.timeInMillis
     }
 
