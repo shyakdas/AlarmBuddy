@@ -4,7 +4,6 @@
     package="com.quirkyalarm">
 
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.BIND_JO"
 
     <application
         android:name=".QuirkyAlarm"
@@ -45,7 +44,9 @@
 
         <service
             android:name=".notification.AlarmService"
-            android:enabled="true" />
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <receiver
             android:name=".notification.AlarmReceiver"
