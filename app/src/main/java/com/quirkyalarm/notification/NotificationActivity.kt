@@ -10,6 +10,7 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.difficulty.DifficultyItemAdapter
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.services.NotificationAlarmService
 import com.quirkyalarm.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.activity_notification.*
 
@@ -19,6 +20,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     private lateinit var mEasyItemList: ArrayList<ThemeItemModel>
     private lateinit var mMediumItemList: ArrayList<ThemeItemModel>
     private lateinit var mHardItemList: ArrayList<ThemeItemModel>
+    var isAlarmOff: Boolean = false
+    var isSnoozeOff: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,6 +30,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         initAdapter()
         initViewModel()
         initThemeData()
+        initAlarmOffViewModel()
+        initSnoozeViewModel()
     }
 
     private fun initView() {
@@ -88,7 +93,46 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     override fun onPause() {
         super.onPause()
-        val intent = Intent(this, NotificationAlarmService::class.java)
-        NotificationAlarmService.enqueueWork(this, intent)
+        if (isSnoozeOff){
+            val intent = Intent(this, NotificationAlarmService::class.java)
+            NotificationAlarmService.enqueueWork(this, intent)
+        }else if (!isAlarmOff){
+            val intent = Intent(this, NotificationAlarmService::class.java)
+            NotificationAlarmService.enqueueWork(this, intent)
+        }
+    }
+
+    private fun initAlarmOffViewModel() {
+        themeViewModel.mutableIsAlarmOff.observe(this, Observer { alarmOff ->
+            run {
+                if (!alarmOff!!) {
+                    isAlarmOff = false
+                    val intent = Intent(this, NotificationAlarmService::class.java)
+                    NotificationAlarmService.enqueueWork(this, intent)
+                } else if (alarmOff) {
+                    isAlarmOff = true
+                    // close the notification
+                    // close the service
+                    //close the application
+                }
+            }
+        })
+    }
+
+    private fun initSnoozeViewModel() {
+        themeViewModel.mutableSnoozeAlarm.observe(this, Observer { snoozeOff ->
+            run {
+                if (!snoozeOff!!) {
+                    isSnoozeOff = false
+                    val intent = Intent(this, NotificationAlarmService::class.java)
+                    NotificationAlarmService.enqueueWork(this, intent)
+                } else if (snoozeOff) {
+                    isSnoozeOff = true
+                    // close the notification
+                    //Start timer
+                    //after timer start the service
+                }
+            }
+        })
     }
 }

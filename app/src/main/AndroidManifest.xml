@@ -44,19 +44,19 @@
             android:screenOrientation="portrait" />
 
         <service
-            android:name=".notification.AlarmService"
+            android:name=".services.AlarmService"
             android:enabled="true"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <service
-            android:name=".notification.NotificationAlarmService"
+            android:name=".services.NotificationAlarmService"
             android:enabled="true"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <receiver
-            android:name=".notification.AlarmReceiver"
+            android:name=".services.AlarmReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>

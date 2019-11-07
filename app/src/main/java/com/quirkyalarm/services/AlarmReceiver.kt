@@ -1,4 +1,4 @@
-package com.quirkyalarm.notification
+package com.quirkyalarm.services
 
 import android.content.BroadcastReceiver
 import android.content.Context

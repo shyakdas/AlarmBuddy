@@ -1,13 +1,15 @@
 package com.quirkyalarm.notification
 
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 
-class NotificationStatusFragment : BaseFragment(), View.OnClickListener {
+class NotificationStatusFragment : BaseFragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -23,12 +25,10 @@ class NotificationStatusFragment : BaseFragment(), View.OnClickListener {
     }
 
     fun initView() {
-
-    }
-
-    override fun onClick(p0: View?) {
-        when (p0?.id) {
-
-        }
+        Handler().postDelayed({
+            run {
+                activity?.finish()
+            }
+        }, QuirkyAlarmConstant.ALARM_CONSTANT)
     }
 }

@@ -1,8 +1,9 @@
-package com.quirkyalarm.notification
+package com.quirkyalarm.services
 
 import android.content.Context
 import android.content.Intent
 import android.support.v4.app.JobIntentService
+import com.quirkyalarm.notification.NotificationActivity
 
 class AlarmService : JobIntentService() {
 

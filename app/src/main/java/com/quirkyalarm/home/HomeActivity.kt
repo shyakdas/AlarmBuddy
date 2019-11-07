@@ -14,8 +14,7 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.notification.AlarmReceiver
-import com.quirkyalarm.notification.NotificationActivity
+import com.quirkyalarm.services.AlarmReceiver
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
@@ -32,6 +31,8 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         setContentView(R.layout.activity_home)
         initView()
         initViewModel()
+        initThemeData()
+        initDifficultyData()
     }
 
     private fun initView() {
@@ -73,21 +74,13 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.add_alarm -> {
-                initThemeData()
-                initDifficultyData()
                 navigateToAlarmSetting()
             }
 
             R.id.menu_action_button -> {
-                notificationScreenTest()
+                //notificationScreenTest()
             }
         }
-    }
-
-    // Test the Code
-    private fun notificationScreenTest() {
-        val intent = Intent(this, NotificationActivity::class.java)
-        startActivity(intent)
     }
 
     private fun initThemeData() {
@@ -128,7 +121,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         if (alarmModel.mAlarmStatus) {
             setUpAlarm(alarmModel)
         } else {
-           // alarmManager.cancel(pendingIntent)
+            // alarmManager.cancel(pendingIntent)
         }
     }
 
