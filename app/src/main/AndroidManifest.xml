@@ -18,7 +18,8 @@
         tools:replace="android:allowBackup">
         <activity
             android:name=".notification.NotificationActivity"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen" />
         <activity
             android:name=".difficulty.DifficultyActivity"
             android:screenOrientation="portrait" />
@@ -44,6 +45,12 @@
 
         <service
             android:name=".notification.AlarmService"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <service
+            android:name=".notification.NotificationAlarmService"
             android:enabled="true"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />

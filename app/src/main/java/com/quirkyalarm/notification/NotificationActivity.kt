@@ -2,6 +2,7 @@ package com.quirkyalarm.notification
 
 import android.arch.lifecycle.Observer
 import android.arch.lifecycle.ViewModelProviders
+import android.content.Intent
 import android.os.Bundle
 import android.support.v7.widget.GridLayoutManager
 import com.quirkyalarm.R
@@ -79,5 +80,15 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             val notificationOptionFragment = NotificationOptionFragment()
             addFragment(R.id.notification, notificationOptionFragment)
         }
+    }
+
+    override fun onBackPressed() {
+        // Disable the back press
+    }
+
+    override fun onPause() {
+        super.onPause()
+        val intent = Intent(this, NotificationAlarmService::class.java)
+        NotificationAlarmService.enqueueWork(this, intent)
     }
 }
