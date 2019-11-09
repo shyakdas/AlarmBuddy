@@ -5,13 +5,31 @@ import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.widget.GridLayoutManager
+import com.google.android.exoplayer2.DefaultLoadControl
+import com.google.android.exoplayer2.DefaultRenderersFactory
+import com.google.android.exoplayer2.ExoPlayerFactory
+import com.google.android.exoplayer2.SimpleExoPlayer
+import com.google.android.exoplayer2.extractor.DefaultExtractorsFactory
+import com.google.android.exoplayer2.source.ExtractorMediaSource
+import com.google.android.exoplayer2.trackselection.AdaptiveTrackSelection
+import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
+import com.google.android.exoplayer2.upstream.DataSource
+import com.google.android.exoplayer2.upstream.DataSpec
+import com.google.android.exoplayer2.upstream.DefaultBandwidthMeter
+import com.google.android.exoplayer2.upstream.RawResourceDataSource
+import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.difficulty.DifficultyItemAdapter
 import com.quirkyalarm.listener.ItemClickListener
+import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.services.NotificationAlarmService
 import com.quirkyalarm.theme.ThemeViewModel
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import kotlinx.android.synthetic.main.activity_notification.*
 
 class NotificationActivity : BaseActivity(), ItemClickListener {
@@ -22,16 +40,34 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     private lateinit var mHardItemList: ArrayList<ThemeItemModel>
     var isAlarmOff: Boolean = false
     var isSnoozeOff: Boolean = false
+    private lateinit var alarmModel: AlarmModel
+    private lateinit var simpleExoPlayer: SimpleExoPlayer
+    private var playbackPosition = 0L
+    private val bandwidthMeter by lazy {
+        DefaultBandwidthMeter()
+    }
+    private val adaptiveTrackSelectionFactory by lazy {
+        AdaptiveTrackSelection.Factory(bandwidthMeter)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_notification)
         initView()
+        initData()
         initAdapter()
         initViewModel()
         initThemeData()
+        setUpMusic(alarmModel.themeId)
         initAlarmOffViewModel()
         initSnoozeViewModel()
+    }
+
+    private fun initData() {
+        if (intent != null) {
+            val intentData: String? = intent?.getStringExtra(ALARM_KEY)
+            alarmModel = Gson().fromJson(intentData, AlarmModel::class.java)
+        }
     }
 
     private fun initView() {
@@ -41,7 +77,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     }
 
     private fun initAdapter() {
-        when (101) {
+        when (alarmModel.themeId) {
             101 -> theme_recycler_view.layoutManager = GridLayoutManager(this, 3)
             102 -> theme_recycler_view.layoutManager = GridLayoutManager(this, 4)
             103 -> theme_recycler_view.layoutManager = GridLayoutManager(this, 5)
@@ -53,7 +89,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     }
 
     private fun initThemeData() {
-        themeViewModel.getDifficultyData(101).observe(this, Observer { theme ->
+        themeViewModel.getDifficultyData(alarmModel.themeId).observe(this, Observer { theme ->
             if (theme != null) {
                 when (position) {
                     0 -> {
@@ -93,10 +129,10 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     override fun onPause() {
         super.onPause()
-        if (isSnoozeOff){
+        if (isSnoozeOff) {
             val intent = Intent(this, NotificationAlarmService::class.java)
             NotificationAlarmService.enqueueWork(this, intent)
-        }else if (!isAlarmOff){
+        } else if (!isAlarmOff) {
             val intent = Intent(this, NotificationAlarmService::class.java)
             NotificationAlarmService.enqueueWork(this, intent)
         }
@@ -134,5 +170,46 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                 }
             }
         })
+    }
+
+    private fun setUpMusic(position: Int) {
+        when (position) {
+            CAT_THEME_KEY -> initializeExoPlayer(R.raw.kittyparty)
+            HAMSTER_THEME_KEY -> initializeExoPlayer(R.raw.hamster)
+            PENGU_THEME_KEY -> initializeExoPlayer(R.raw.penguine)
+        }
+    }
+
+    private fun releaseExoPlayer() {
+            playbackPosition = simpleExoPlayer.currentPosition
+            simpleExoPlayer.release()
+    }
+
+    private fun initializeExoPlayer(themeAudio: Int) {
+        simpleExoPlayer = ExoPlayerFactory.newSimpleInstance(
+            DefaultRenderersFactory(this),
+            DefaultTrackSelector(adaptiveTrackSelectionFactory),
+            DefaultLoadControl()
+        )
+
+        prepareExoPlayer(themeAudio)
+        simpleExoPlayer.playWhenReady = true
+    }
+
+    private fun prepareExoPlayer(audio: Int) {
+        val dataSpec = DataSpec(RawResourceDataSource.buildRawResourceUri(audio))
+        val rawResourceDataSource = RawResourceDataSource(this)
+        rawResourceDataSource.open(dataSpec)
+        val factory = DataSource.Factory { rawResourceDataSource }
+        val audioSource = ExtractorMediaSource(
+            rawResourceDataSource.uri,
+            factory, DefaultExtractorsFactory(), null, null
+        )
+        simpleExoPlayer.prepare(audioSource)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        releaseExoPlayer()
     }
 }

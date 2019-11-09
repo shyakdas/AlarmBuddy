@@ -8,6 +8,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.v7.widget.LinearLayoutManager
 import android.view.View
+import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
@@ -127,7 +128,10 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
 
     private fun setUpAlarm(alarmModel: AlarmModel) {
         val intent = Intent(this, AlarmReceiver::class.java)
-        pendingIntent = PendingIntent.getBroadcast(this, 0, intent, 0)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        pendingIntent =
+            PendingIntent.getBroadcast(this, 0, intent, 0)
         alarmManager.set(AlarmManager.RTC, alarmModel.alarm_id, pendingIntent)
     }
 }

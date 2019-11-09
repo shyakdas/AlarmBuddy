@@ -33,9 +33,9 @@ data class AlarmModel(
     var snoozeModel: String,
 
     @ColumnInfo(name = "activated_theme")
-    var themeModel: Int,
+    var themeId: Int,
 
     @ColumnInfo(name = "difficulty_level")
-    var difficultyModel: Int
+    var difficultyId: Int
 
 ) : Parcelable

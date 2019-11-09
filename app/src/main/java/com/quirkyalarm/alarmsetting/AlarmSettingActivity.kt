@@ -221,8 +221,8 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             mAlarmLabel = alarmNote,
             mAlarmStatus = true,
             snoozeModel = snoozeModel.snoozeTime,
-            themeModel = themeModel.themeId,
-            difficultyModel = difficultyModel.themeId
+            themeId = themeModel.themeId,
+            difficultyId = difficultyModel.themeId
         )
         alarmSettingViewModel.saveAlarmIntoDB(alarmModel)
     }
