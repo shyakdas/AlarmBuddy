@@ -24,7 +24,12 @@ class NotificationAlarmService : JobIntentService() {
     companion object {
         fun enqueueWork(context: Context?, intent: Intent) {
             if (context != null) {
-                enqueueWork(context, NotificationAlarmService::class.java, ALARM_NOTIFICATION_SERVICE, intent)
+                enqueueWork(
+                    context,
+                    NotificationAlarmService::class.java,
+                    ALARM_NOTIFICATION_SERVICE,
+                    intent
+                )
             }
         }
     }
@@ -36,6 +41,8 @@ class NotificationAlarmService : JobIntentService() {
     private fun sendNotification(dataIntent: Intent) {
         val alarmModel = dataIntent.getStringExtra(ALARM_KEY)
         val alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
+        startPlayMusic(alarmModelData)
+
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val channelId = CHANNEL_ID
 
@@ -51,14 +58,14 @@ class NotificationAlarmService : JobIntentService() {
         builder.setOngoing(true)
         builder.setWhen(System.currentTimeMillis())
         builder.priority = Notification.PRIORITY_HIGH
-        builder.setSmallIcon(android.R.drawable.btn_star)
+        builder.setSmallIcon(R.drawable.ic_logo)
         builder.setContentTitle("QuirkyAlarm")
         if (alarmModelData.mAlarmLabel.isNotEmpty())
             builder.setContentText(alarmModelData.mAlarmLabel)
         else {
             builder.setContentText("Play the game to OFF the alarm or snooze it")
         }
-        builder.setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher))
+        builder.setLargeIcon(BitmapFactory.decodeResource(resources, R.drawable.ic_logo))
         val intent = Intent(this, NotificationActivity::class.java)
         intent.putExtra(ALARM_KEY, alarmModel)
         val pendingIntent =
@@ -66,5 +73,11 @@ class NotificationAlarmService : JobIntentService() {
         builder.setContentIntent(pendingIntent)
         builder.setAutoCancel(true)
         manager.notify(115, builder.build())
+    }
+
+    private fun startPlayMusic(alarmModel: AlarmModel) {
+        val intent = Intent(this, NotificationSoundService::class.java)
+        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        NotificationSoundService.enqueueWork(this, intent)
     }
 }

@@ -25,7 +25,6 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.services.NotificationAlarmService
-import com.quirkyalarm.services.NotificationSoundService
 import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
@@ -151,7 +150,6 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             // stop the service
         } else {
             sendNotification()
-            startPlayMusic()
         }
     }
 
@@ -159,12 +157,6 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         val intent = Intent(this, NotificationAlarmService::class.java)
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
         NotificationAlarmService.enqueueWork(this, intent)
-    }
-
-    private fun startPlayMusic() {
-        val intent = Intent(this, NotificationSoundService::class.java)
-        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
-        NotificationSoundService.enqueueWork(this, intent)
     }
 
     private fun initAlarmOffViewModel() {
