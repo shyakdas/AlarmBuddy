@@ -34,7 +34,6 @@ import kotlinx.android.synthetic.main.activity_notification.*
 
 class NotificationActivity : BaseActivity(), ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
-    private val position = 0
     private lateinit var mEasyItemList: ArrayList<ThemeItemModel>
     private lateinit var mMediumItemList: ArrayList<ThemeItemModel>
     private lateinit var mHardItemList: ArrayList<ThemeItemModel>
@@ -60,6 +59,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         initThemeData()
         initAlarmOffViewModel()
         initSnoozeViewModel()
+        initTimeData()
     }
 
     override fun onResume() {
@@ -218,5 +218,9 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     override fun onDestroy() {
         super.onDestroy()
         releaseExoPlayer()
+    }
+
+    private fun initTimeData() {
+        alarm_time.text = alarmModel.mAlarmTime
     }
 }
