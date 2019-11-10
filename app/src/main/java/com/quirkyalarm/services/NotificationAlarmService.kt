@@ -7,7 +7,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
-import android.net.Uri
 import android.os.Build
 import android.support.v4.app.JobIntentService
 import android.support.v4.app.NotificationCompat
@@ -16,6 +15,7 @@ import com.quirkyalarm.R
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.notification.NotificationActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_NOTIFICATION_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_ID
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_NAME
 
@@ -24,7 +24,7 @@ class NotificationAlarmService : JobIntentService() {
     companion object {
         fun enqueueWork(context: Context?, intent: Intent) {
             if (context != null) {
-                enqueueWork(context, NotificationAlarmService::class.java, 101, intent)
+                enqueueWork(context, NotificationAlarmService::class.java, ALARM_NOTIFICATION_SERVICE, intent)
             }
         }
     }

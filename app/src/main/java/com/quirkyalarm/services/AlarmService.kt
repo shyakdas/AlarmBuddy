@@ -5,13 +5,14 @@ import android.content.Intent
 import android.support.v4.app.JobIntentService
 import com.quirkyalarm.notification.NotificationActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_SERVICE_JOB_ID
 
 class AlarmService : JobIntentService() {
 
     companion object {
         fun enqueueWork(context: Context?, p0: Intent) {
             if (context != null) {
-                enqueueWork(context, AlarmService::class.java, 101, p0)
+                enqueueWork(context, AlarmService::class.java, ALARM_SERVICE_JOB_ID, p0)
             }
         }
     }

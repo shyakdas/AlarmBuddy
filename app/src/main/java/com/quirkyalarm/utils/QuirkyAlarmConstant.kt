@@ -32,5 +32,9 @@ class QuirkyAlarmConstant {
 
         const val CHANNEL_NAME = "Quirky Alarm"
         const val CHANNEL_ID = "quirky_alarm_id"
+
+        const val ALARM_SERVICE_JOB_ID = 100
+        const val ALARM_NOTIFICATION_SERVICE = 101
+        const val ALARM_SOUND_SERVICE = 102
     }
 }

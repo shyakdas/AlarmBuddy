@@ -25,6 +25,7 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.services.NotificationAlarmService
+import com.quirkyalarm.services.NotificationSoundService
 import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
@@ -149,10 +150,21 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             // clear the notification
             // stop the service
         } else {
-            val intent = Intent(this, NotificationAlarmService::class.java)
-            intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
-            NotificationAlarmService.enqueueWork(this, intent)
+            sendNotification()
+            startPlayMusic()
         }
+    }
+
+    private fun sendNotification() {
+        val intent = Intent(this, NotificationAlarmService::class.java)
+        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        NotificationAlarmService.enqueueWork(this, intent)
+    }
+
+    private fun startPlayMusic() {
+        val intent = Intent(this, NotificationSoundService::class.java)
+        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        NotificationSoundService.enqueueWork(this, intent)
     }
 
     private fun initAlarmOffViewModel() {
@@ -160,13 +172,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             run {
                 if (!alarmOff!!) {
                     isAlarmOff = false
-                    val intent = Intent(this, NotificationAlarmService::class.java)
-                    NotificationAlarmService.enqueueWork(this, intent)
                 } else if (alarmOff) {
                     isAlarmOff = true
-                    // close the notification
-                    // close the service
-                    //close the application
                 }
             }
         })
@@ -177,13 +184,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             run {
                 if (!snoozeOff!!) {
                     isSnoozeOff = false
-                    val intent = Intent(this, NotificationAlarmService::class.java)
-                    NotificationAlarmService.enqueueWork(this, intent)
                 } else if (snoozeOff) {
                     isSnoozeOff = true
-                    // close the notification
-                    //Start timer
-                    //after timer start the service
                 }
             }
         })
