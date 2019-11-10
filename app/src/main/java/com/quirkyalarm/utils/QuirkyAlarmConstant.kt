@@ -15,6 +15,10 @@ class QuirkyAlarmConstant {
         const val HAMSTER_THEME_KEY: Int = 102
         const val PENGU_THEME_KEY: Int = 103
 
+        const val DIFFICULTY_LABEL_LOW = 101
+        const val DIFFICULTY_LABEL_MEDIUM = 102
+        const val DIFFICULTY_LABEL_HIGH = 103
+
         const val CAT_THEME_NAME: String = "Cat Preview"
         const val HAMSTER_THEME_NAME: String = "Hamster Preview"
         const val PENGUE_THEME_NAME: String = "Pengu Preview"

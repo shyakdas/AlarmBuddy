@@ -81,10 +81,10 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     }
 
     private fun initAdapter() {
-        when (alarmModel.themeId) {
-            101 -> theme_recycler_view.layoutManager = GridLayoutManager(this, 3)
-            102 -> theme_recycler_view.layoutManager = GridLayoutManager(this, 4)
-            103 -> theme_recycler_view.layoutManager = GridLayoutManager(this, 5)
+        when (alarmModel.difficultyId) {
+            CAT_THEME_KEY -> theme_recycler_view.layoutManager = GridLayoutManager(this, 3)
+            HAMSTER_THEME_KEY -> theme_recycler_view.layoutManager = GridLayoutManager(this, 4)
+            PENGU_THEME_KEY -> theme_recycler_view.layoutManager = GridLayoutManager(this, 5)
         }
     }
 
@@ -95,13 +95,13 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     private fun initThemeData() {
         themeViewModel.getDifficultyData(alarmModel.themeId).observe(this, Observer { theme ->
             if (theme != null) {
-                when (position) {
-                    0 -> {
+                when (alarmModel.difficultyId) {
+                    CAT_THEME_KEY -> {
                         mEasyItemList.addAll(theme.subList(0, 15))
                         theme_recycler_view.adapter =
                             DifficultyItemAdapter(mEasyItemList, this)
                     }
-                    1 -> {
+                    HAMSTER_THEME_KEY -> {
                         mMediumItemList.addAll(theme.subList(0, 20))
                         theme_recycler_view.adapter =
                             DifficultyItemAdapter(mMediumItemList, this)

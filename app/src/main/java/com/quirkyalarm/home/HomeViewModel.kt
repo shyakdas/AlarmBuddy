@@ -14,6 +14,9 @@ import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_NAME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_HIGH
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_LOW
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGUE_THEME_NAME
@@ -90,7 +93,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         val demoList: ArrayList<DifficultyModel> = ArrayList()
         demoList.add(
             DifficultyModel(
-                themeId = CAT_THEME_KEY,
+                themeId = DIFFICULTY_LABEL_LOW,
                 label = "Easy",
                 isActive = true,
                 mList = converterL.themeItemListToJson(getAllCatItems())
@@ -98,7 +101,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         )
         demoList.add(
             DifficultyModel(
-                themeId = HAMSTER_THEME_KEY,
+                themeId = DIFFICULTY_LABEL_MEDIUM,
                 label = "Medium",
                 isActive = false,
                 mList = converterL.themeItemListToJson(getAllHamsterItem())
@@ -106,7 +109,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         )
         demoList.add(
             DifficultyModel(
-                themeId = PENGU_THEME_KEY,
+                themeId = DIFFICULTY_LABEL_HIGH,
                 label = "Hard",
                 isActive = false,
                 mList = converterL.themeItemListToJson(getAllPengueItem())
