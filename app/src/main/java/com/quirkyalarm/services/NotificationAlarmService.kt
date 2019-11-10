@@ -12,6 +12,7 @@ import android.support.v4.app.JobIntentService
 import android.support.v4.app.NotificationCompat
 import com.quirkyalarm.R
 import com.quirkyalarm.notification.NotificationActivity
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 
 class NotificationAlarmService : JobIntentService() {
 
@@ -24,10 +25,11 @@ class NotificationAlarmService : JobIntentService() {
     }
 
     override fun onHandleWork(p0: Intent) {
-        sendNotification()
+        sendNotification(p0)
     }
 
-    private fun sendNotification() {
+    private fun sendNotification(dataIntent: Intent) {
+        val alarmModel = dataIntent.getStringExtra(ALARM_KEY)
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val channelId = "quirky_alarm_id"
 
@@ -48,6 +50,7 @@ class NotificationAlarmService : JobIntentService() {
         builder.setContentText("This is a notification Text")
         builder.setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher))
         val intent = Intent(this, NotificationActivity::class.java)
+        intent.putExtra(ALARM_KEY, alarmModel)
         val pendingIntent =
             PendingIntent.getActivity(this, 113, intent, PendingIntent.FLAG_UPDATE_CURRENT)
         builder.setContentIntent(pendingIntent)

@@ -58,9 +58,13 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         initAdapter()
         initViewModel()
         initThemeData()
-        setUpMusic(alarmModel.themeId)
         initAlarmOffViewModel()
         initSnoozeViewModel()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        setUpMusic(alarmModel.themeId)
     }
 
     private fun initData() {
@@ -118,6 +122,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     override fun onItemClick(position: Int) {
         if (position >= 0) {
+            releaseExoPlayer()
             val notificationOptionFragment = NotificationOptionFragment()
             addFragment(R.id.notification, notificationOptionFragment)
         }
@@ -129,11 +134,13 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     override fun onPause() {
         super.onPause()
+        releaseExoPlayer()
         if (isSnoozeOff) {
             val intent = Intent(this, NotificationAlarmService::class.java)
             NotificationAlarmService.enqueueWork(this, intent)
         } else if (!isAlarmOff) {
             val intent = Intent(this, NotificationAlarmService::class.java)
+            intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
             NotificationAlarmService.enqueueWork(this, intent)
         }
     }
@@ -181,8 +188,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     }
 
     private fun releaseExoPlayer() {
-            playbackPosition = simpleExoPlayer.currentPosition
-            simpleExoPlayer.release()
+        playbackPosition = simpleExoPlayer.currentPosition
+        simpleExoPlayer.release()
     }
 
     private fun initializeExoPlayer(themeAudio: Int) {
