@@ -39,6 +39,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     private lateinit var mHardItemList: ArrayList<ThemeItemModel>
     var isAlarmOff: Boolean = false
     var isSnoozeOff: Boolean = false
+    var isCorrectSelection = false
     private lateinit var alarmModel: AlarmModel
     private lateinit var simpleExoPlayer: SimpleExoPlayer
     private var playbackPosition = 0L
@@ -64,7 +65,9 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     override fun onResume() {
         super.onResume()
-        setUpMusic(alarmModel.themeId)
+        if (isCorrectSelection) releaseExoPlayer()
+        else
+            setUpMusic(alarmModel.themeId)
     }
 
     private fun initData() {
@@ -122,8 +125,12 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     override fun onItemClick(position: Int) {
         if (position >= 0) {
+            isCorrectSelection = true
             releaseExoPlayer()
             val notificationOptionFragment = NotificationOptionFragment()
+            val bundle = Bundle()
+            bundle.putParcelable(ALARM_KEY, alarmModel)
+            notificationOptionFragment.arguments = bundle
             addFragment(R.id.notification, notificationOptionFragment)
         }
     }
@@ -135,10 +142,13 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     override fun onPause() {
         super.onPause()
         releaseExoPlayer()
-        if (isSnoozeOff) {
-            val intent = Intent(this, NotificationAlarmService::class.java)
-            NotificationAlarmService.enqueueWork(this, intent)
-        } else if (!isAlarmOff) {
+        if (isAlarmOff || isSnoozeOff) {
+            finish()
+            // clear notification
+        } else if (isCorrectSelection) {
+            // clear the notification
+            // stop the service
+        } else {
             val intent = Intent(this, NotificationAlarmService::class.java)
             intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
             NotificationAlarmService.enqueueWork(this, intent)
@@ -198,7 +208,6 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             DefaultTrackSelector(adaptiveTrackSelectionFactory),
             DefaultLoadControl()
         )
-
         prepareExoPlayer(themeAudio)
         simpleExoPlayer.playWhenReady = true
     }
