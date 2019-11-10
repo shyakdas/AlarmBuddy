@@ -29,5 +29,8 @@ class QuirkyAlarmConstant {
 
         const val IS_ALARM_OFF = "is_alarm_off"
         const val IS_SNOOZE_ON = "is_snooze_on"
+
+        const val CHANNEL_NAME = "Quirky Alarm"
+        const val CHANNEL_ID = "quirky_alarm_id"
     }
 }

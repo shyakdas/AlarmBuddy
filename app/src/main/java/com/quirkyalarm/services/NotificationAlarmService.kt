@@ -7,12 +7,17 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Build
 import android.support.v4.app.JobIntentService
 import android.support.v4.app.NotificationCompat
+import com.google.gson.Gson
 import com.quirkyalarm.R
+import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.notification.NotificationActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_ID
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_NAME
 
 class NotificationAlarmService : JobIntentService() {
 
@@ -30,11 +35,12 @@ class NotificationAlarmService : JobIntentService() {
 
     private fun sendNotification(dataIntent: Intent) {
         val alarmModel = dataIntent.getStringExtra(ALARM_KEY)
+        val alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val channelId = "quirky_alarm_id"
+        val channelId = CHANNEL_ID
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channelName = "Quirky Alarm"
+            val channelName = CHANNEL_NAME
             val importance = NotificationManager.IMPORTANCE_HIGH
             val notificationChannel = NotificationChannel(channelId, channelName, importance)
             manager.createNotificationChannel(notificationChannel)
@@ -46,8 +52,12 @@ class NotificationAlarmService : JobIntentService() {
         builder.setWhen(System.currentTimeMillis())
         builder.priority = Notification.PRIORITY_HIGH
         builder.setSmallIcon(android.R.drawable.btn_star)
-        builder.setContentTitle("This is title of notification")
-        builder.setContentText("This is a notification Text")
+        builder.setContentTitle("QuirkyAlarm")
+        if (alarmModelData.mAlarmLabel.isNotEmpty())
+            builder.setContentText(alarmModelData.mAlarmLabel)
+        else {
+            builder.setContentText("Play the game to OFF the alarm or snooze it")
+        }
         builder.setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher))
         val intent = Intent(this, NotificationActivity::class.java)
         intent.putExtra(ALARM_KEY, alarmModel)
