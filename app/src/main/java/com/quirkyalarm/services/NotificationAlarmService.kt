@@ -41,7 +41,7 @@ class NotificationAlarmService : JobIntentService() {
     private fun sendNotification(dataIntent: Intent) {
         val alarmModel = dataIntent.getStringExtra(ALARM_KEY)
         val alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
-        startPlayMusic(alarmModelData)
+        startMusicService(alarmModelData)
 
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val channelId = CHANNEL_ID
@@ -75,9 +75,11 @@ class NotificationAlarmService : JobIntentService() {
         manager.notify(115, builder.build())
     }
 
-    private fun startPlayMusic(alarmModel: AlarmModel) {
+    private fun startMusicService(alarmModel: AlarmModel) {
         val intent = Intent(this, NotificationSoundService::class.java)
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
-        NotificationSoundService.enqueueWork(this, intent)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            startForegroundService(intent)
+        }
     }
 }
