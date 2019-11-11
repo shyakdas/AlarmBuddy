@@ -30,6 +30,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
 import kotlinx.android.synthetic.main.activity_notification.*
 
 class NotificationActivity : BaseActivity(), ItemClickListener {
@@ -37,9 +38,9 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     private lateinit var mEasyItemList: ArrayList<ThemeItemModel>
     private lateinit var mMediumItemList: ArrayList<ThemeItemModel>
     private lateinit var mHardItemList: ArrayList<ThemeItemModel>
-    var isAlarmOff: Boolean = false
-    var isSnoozeOff: Boolean = false
-    var isCorrectSelection = false
+    private var isAlarmOff: Boolean = false
+    private var isSnoozeOff: Boolean = false
+    private var isCorrectSelection = false
     private lateinit var alarmModel: AlarmModel
     private lateinit var simpleExoPlayer: SimpleExoPlayer
     private var playbackPosition = 0L
@@ -53,7 +54,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_notification)
-        stopService(Intent(this, NotificationAlarmService::class.java))
+        stopBackgroundService()
         initView()
         initData()
         initAdapter()
@@ -62,6 +63,12 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         initAlarmOffViewModel()
         initSnoozeViewModel()
         initTimeData()
+    }
+
+    private fun stopBackgroundService() {
+        val intent = Intent(this, NotificationAlarmService::class.java)
+        intent.putExtra("start_service", false)
+        startService(intent)
     }
 
     override fun onResume() {
@@ -126,7 +133,6 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     override fun onItemClick(position: Int) {
         if (position >= 0) {
-            stopService(Intent(this, NotificationAlarmService::class.java))
             isCorrectSelection = true
             releaseExoPlayer()
             val notificationOptionFragment = NotificationOptionFragment()
@@ -157,6 +163,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     private fun sendNotification() {
         val intent = Intent(this, NotificationAlarmService::class.java)
+        intent.putExtra(SOUND_SERVICE, true)
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
         startService(intent)
     }

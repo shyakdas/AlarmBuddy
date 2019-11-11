@@ -36,5 +36,7 @@ class QuirkyAlarmConstant {
         const val ALARM_SERVICE_JOB_ID = 100
         const val ALARM_NOTIFICATION_SERVICE = 101
         const val ALARM_SOUND_SERVICE = 102
+
+        const val SOUND_SERVICE: String = "sound_service"
     }
 }

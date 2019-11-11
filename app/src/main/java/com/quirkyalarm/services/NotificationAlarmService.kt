@@ -15,10 +15,11 @@ import com.quirkyalarm.notification.NotificationActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_ID
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_NAME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
 
 class NotificationAlarmService : Service() {
     private lateinit var alarmModelData: AlarmModel
-    private lateinit var player: MediaPlayer
+    private var player: MediaPlayer = MediaPlayer()
     private lateinit var alarmModel: String
 
     override fun onBind(p0: Intent?): IBinder? {
@@ -26,10 +27,16 @@ class NotificationAlarmService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        alarmModel = intent?.getStringExtra(ALARM_KEY)!!
-        alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
-        playBackgroundMusic()
-        sendNotification()
+        if (intent?.getBooleanExtra(SOUND_SERVICE, false)!!) {
+            alarmModel = intent.getStringExtra(ALARM_KEY)!!
+            alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
+            playBackgroundMusic()
+            sendNotification()
+        } else {
+            player.stop()
+            stopForeground(true)
+            stopSelf()
+        }
         return START_STICKY
     }
 
