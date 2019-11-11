@@ -204,8 +204,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             DefaultTrackSelector(adaptiveTrackSelectionFactory),
             DefaultLoadControl()
         )
-        //       prepareExoPlayer(themeAudio)
-//        simpleExoPlayer.playWhenReady = true
+        prepareExoPlayer(themeAudio)
+        simpleExoPlayer.playWhenReady = true
     }
 
     private fun prepareExoPlayer(audio: Int) {
