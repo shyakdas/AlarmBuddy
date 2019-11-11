@@ -62,7 +62,7 @@ class NotificationAlarmService : Service() {
         val pendingIntent =
             PendingIntent.getActivity(this, 113, intent, PendingIntent.FLAG_UPDATE_CURRENT)
         builder.setContentIntent(pendingIntent)
-        builder.setAutoCancel(false)
+        builder.setAutoCancel(true)
         builder.setCategory(NotificationCompat.CATEGORY_SERVICE)
         startForeground(1001, builder.build())
     }

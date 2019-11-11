@@ -53,7 +53,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_notification)
-        stopService(Intent(this,NotificationAlarmService::class.java))
+        stopService(Intent(this, NotificationAlarmService::class.java))
         initView()
         initData()
         initAdapter()
@@ -126,7 +126,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     override fun onItemClick(position: Int) {
         if (position >= 0) {
-            stopService(Intent(this,NotificationAlarmService::class.java))
+            stopService(Intent(this, NotificationAlarmService::class.java))
             isCorrectSelection = true
             releaseExoPlayer()
             val notificationOptionFragment = NotificationOptionFragment()
@@ -204,8 +204,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             DefaultTrackSelector(adaptiveTrackSelectionFactory),
             DefaultLoadControl()
         )
-        prepareExoPlayer(themeAudio)
-        simpleExoPlayer.playWhenReady = true
+        //       prepareExoPlayer(themeAudio)
+//        simpleExoPlayer.playWhenReady = true
     }
 
     private fun prepareExoPlayer(audio: Int) {
