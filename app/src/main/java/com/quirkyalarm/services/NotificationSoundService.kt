@@ -26,20 +26,19 @@ class NotificationSoundService : Service() {
             }
 
             102 -> {
-                player = MediaPlayer.create(this, R.raw.kittyparty)
+                player = MediaPlayer.create(this, R.raw.hamster)
             }
 
             103 -> {
-                player = MediaPlayer.create(this, R.raw.kittyparty)
+                player = MediaPlayer.create(this, R.raw.penguine)
             }
         }
-        player.start()
         player.isLooping = true
+        player.start()
         return START_STICKY
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        player.stop()
     }
 }
