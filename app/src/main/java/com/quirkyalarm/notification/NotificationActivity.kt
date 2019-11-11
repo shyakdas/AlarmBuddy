@@ -67,7 +67,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     private fun stopBackgroundService() {
         val intent = Intent(this, NotificationAlarmService::class.java)
-        intent.putExtra("start_service", false)
+        intent.putExtra(SOUND_SERVICE, false)
         startService(intent)
     }
 
