@@ -21,6 +21,9 @@ interface QuirkyDao {
     @Update(onConflict = OnConflictStrategy.REPLACE)
     fun updateAlarm(item: AlarmModel)
 
+    @Query("UPDATE quirky_alarm SET alarm_status=:alarmStatus WHERE alarm_id = :alarmId")
+    fun updateAlarmStatus(alarmStatus: Boolean, alarmId: Long)
+
     @Delete
     fun deleteAlarm(item: AlarmModel)
 

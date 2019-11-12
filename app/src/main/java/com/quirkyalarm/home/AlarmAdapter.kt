@@ -5,6 +5,7 @@ import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CompoundButton
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
@@ -42,7 +43,8 @@ class AlarmAdapter(
         holder.bind(position)
     }
 
-    inner class AlarmViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+    inner class AlarmViewHolder(view: View) : RecyclerView.ViewHolder(view),
+        CompoundButton.OnCheckedChangeListener {
         private val mAlarmTime = view.alarm_time
         private val mAlarmRepeat = view.alarm_repeat
         private val mAlarmLabel = view.alarm_label
@@ -52,10 +54,7 @@ class AlarmAdapter(
             itemView.setOnClickListener {
                 itemClickListener.onItemClick(adapterPosition)
             }
-            view.alarm_switch.setOnCheckedChangeListener { _, isChecked ->
-                mAlarmList[adapterPosition].mAlarmStatus = isChecked
-                alarmListener.onAlarmToogle(mAlarmList[adapterPosition])
-            }
+            mAlarmSwitch.setOnCheckedChangeListener(this)
         }
 
         fun bind(position: Int) {
@@ -75,6 +74,13 @@ class AlarmAdapter(
                 mAlarmRepeat.text = android.text.TextUtils.join("  ", selectedList)
             }
             selectedList.clear()
+        }
+
+        override fun onCheckedChanged(p0: CompoundButton?, p1: Boolean) {
+            if (p0?.isPressed!!) {
+                mAlarmList[adapterPosition].mAlarmStatus = p1
+                alarmListener.onAlarmToogle(mAlarmList[adapterPosition])
+            }
         }
     }
 }

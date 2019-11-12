@@ -89,6 +89,15 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
     }
 
+    fun updateAlarmStatus(alarmId: Long, alarmStatus: Boolean) {
+        compositeDisposable.addAll(
+            Single.fromCallable {
+                quirkyThemeDao.updateAlarmStatus(alarmStatus, alarmId)
+            }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
+                .subscribe()
+        )
+    }
+
     private fun getDifficultyData(): ArrayList<DifficultyModel> {
         val demoList: ArrayList<DifficultyModel> = ArrayList()
         demoList.add(

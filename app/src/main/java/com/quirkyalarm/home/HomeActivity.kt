@@ -67,9 +67,20 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         })
     }
 
+    private fun setAlarmForAll(mList: ArrayList<AlarmModel>) {
+        if (mList.isNotEmpty()) {
+            mList.forEach {
+                run {
+                    setAlarmManager(it)
+                }
+            }
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         initData()
+        setAlarmForAll(alarmList)
     }
 
     override fun onClick(v: View?) {
@@ -120,16 +131,21 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
 
     override fun onAlarmToogle(alarmModel: AlarmModel) {
         if (alarmModel.mAlarmStatus) {
-            setUpAlarm(alarmModel)
+            // Toogle to ON the alarm
+            setAlarmManager(alarmModel)
+            homeViewModel.updateAlarmStatus(alarmModel.alarm_id, true)
         } else {
+            // Toogle to OFF the alarm
+            homeViewModel.updateAlarmStatus(alarmModel.alarm_id, false)
             val intent = Intent(this, AlarmReceiver::class.java)
             pendingIntent =
                 PendingIntent.getBroadcast(this, 0, intent, 0)
             pendingIntent.cancel()
+            alarmManager.cancel(pendingIntent)
         }
     }
 
-    private fun setUpAlarm(alarmModel: AlarmModel) {
+    private fun setAlarmManager(alarmModel: AlarmModel) {
         val intent = Intent(this, AlarmReceiver::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
