@@ -219,7 +219,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             mAlarmTime = setAlarmTime,
             mAlarmRepeatDays = converterUtils.repeatItemListToJson(mRepeatList),
             mAlarmLabel = alarmNote,
-            mAlarmStatus = true,
+            mAlarmStatus = false,
             snoozeModel = snoozeModel.snoozeTime,
             themeId = themeModel.themeId,
             difficultyId = difficultyModel.themeId

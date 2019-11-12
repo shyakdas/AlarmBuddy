@@ -122,7 +122,10 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         if (alarmModel.mAlarmStatus) {
             setUpAlarm(alarmModel)
         } else {
-            // alarmManager.cancel(pendingIntent)
+            val intent = Intent(this, AlarmReceiver::class.java)
+            pendingIntent =
+                PendingIntent.getBroadcast(this, 0, intent, 0)
+            pendingIntent.cancel()
         }
     }
 

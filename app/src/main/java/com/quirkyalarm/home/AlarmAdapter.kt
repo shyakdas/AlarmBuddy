@@ -46,7 +46,7 @@ class AlarmAdapter(
         private val mAlarmTime = view.alarm_time
         private val mAlarmRepeat = view.alarm_repeat
         private val mAlarmLabel = view.alarm_label
-        private val mAlarmStatus = view.alarm_switch
+        private val mAlarmSwitch = view.alarm_switch
 
         init {
             itemView.setOnClickListener {
@@ -61,8 +61,7 @@ class AlarmAdapter(
         fun bind(position: Int) {
             mAlarmTime.text = mAlarmList[position].mAlarmTime
             mAlarmLabel.text = mAlarmList[position].mAlarmLabel
-            mAlarmStatus.isChecked = mAlarmList[position].mAlarmStatus == true
-
+            mAlarmSwitch.isChecked = mAlarmList[position].mAlarmStatus
             repeatList =
                 converterUtils.jsonToRepeatItemList(mAlarmList[position].mAlarmRepeatDays) as ArrayList<RepeatModel>
             repeatList.forEach {
