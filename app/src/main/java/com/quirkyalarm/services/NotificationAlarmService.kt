@@ -21,18 +21,21 @@ class NotificationAlarmService : Service() {
     private lateinit var alarmModelData: AlarmModel
     private var player: MediaPlayer = MediaPlayer()
     private lateinit var alarmModel: String
+    private lateinit var manager: NotificationManager
 
     override fun onBind(p0: Intent?): IBinder? {
         return null
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (intent?.getBooleanExtra(SOUND_SERVICE, false)!!) {
             alarmModel = intent.getStringExtra(ALARM_KEY)!!
             alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
             playBackgroundMusic()
             sendNotification()
         } else {
+            manager.cancelAll()
             player.stop()
             stopForeground(true)
             stopSelf()
@@ -41,7 +44,6 @@ class NotificationAlarmService : Service() {
     }
 
     private fun sendNotification() {
-        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val channelId = CHANNEL_ID
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

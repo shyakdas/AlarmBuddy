@@ -79,6 +79,11 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         }
     }
 
+    override fun onRestart() {
+        super.onRestart()
+        stopBackgroundService()
+    }
+
     private fun initData() {
         if (intent != null) {
             val intentData: String? = intent?.getStringExtra(ALARM_KEY)
@@ -202,8 +207,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     }
 
     private fun releaseExoPlayer() {
-        playbackPosition = simpleExoPlayer?.currentPosition
-        simpleExoPlayer?.release()
+        playbackPosition = simpleExoPlayer.currentPosition
+        simpleExoPlayer.release()
     }
 
     private fun initializeExoPlayer(themeAudio: Int) {
