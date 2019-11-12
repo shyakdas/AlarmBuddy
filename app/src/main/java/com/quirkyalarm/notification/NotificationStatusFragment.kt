@@ -39,7 +39,6 @@ class NotificationStatusFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         initData()
         initTimer()
-        alarmManager = activity?.getSystemService(AppCompatActivity.ALARM_SERVICE) as AlarmManager
     }
 
     private fun initData() {
@@ -48,6 +47,10 @@ class NotificationStatusFragment : BaseFragment() {
         if (isAlarmOff) {
             setAlarmOff()
         } else {
+            alarmManager =
+                activity?.getSystemService(AppCompatActivity.ALARM_SERVICE) as AlarmManager
+            alarmModel = arguments?.getParcelable(ALARM_KEY)!!
+            sendNotificationAfterSnooze()
             setResetText()
         }
     }
@@ -68,7 +71,6 @@ class NotificationStatusFragment : BaseFragment() {
     private fun setResetText() {
         reset_timer.visibility = View.VISIBLE
         alarm_status.text = getString(R.string.snooze_alarm)
-        alarmModel = arguments?.getParcelable(ALARM_KEY)!!
         alarm_status_icon.setImageDrawable(
             context?.let {
                 ContextCompat.getDrawable(
@@ -80,23 +82,33 @@ class NotificationStatusFragment : BaseFragment() {
     }
 
     private fun initTimer() {
-        object : CountDownTimer(1 * 60 * 1000, 1000) {
+        object : CountDownTimer(snoozeTime().toLong() * 60 * 1000, 1000) {
 
             override fun onTick(millisUntilFinished: Long) {
                 val min = (millisUntilFinished / 1000) / 60
                 val seconds = ((millisUntilFinished / 1000) % 60)
-                reset_timer.text = "$min:$seconds"
+                reset_timer?.text = "$min:$seconds"
             }
 
             override fun onFinish() {
-                activity?.finish()
-                val intent = Intent(activity, AlarmReceiver::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
-                pendingIntent =
-                    PendingIntent.getBroadcast(activity, 0, intent, 0)
-                alarmManager.set(AlarmManager.RTC, 1, pendingIntent)
+                // No need to do any thing
             }
         }.start()
+    }
+
+    private fun sendNotificationAfterSnooze() {
+        val intent = Intent(activity, AlarmReceiver::class.java)
+        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        pendingIntent =
+            PendingIntent.getBroadcast(activity, 0, intent, 0)
+
+        val currentTime = System.currentTimeMillis()
+        alarmModel.snoozeModel
+        val snoozeDuration = snoozeTime() * 60 * 1000
+        alarmManager.set(AlarmManager.RTC, currentTime + snoozeDuration, pendingIntent)
+    }
+
+    private fun snoozeTime(): Int {
+        return alarmModel.snoozeModel.replace("min", "").trim().toInt()
     }
 }
