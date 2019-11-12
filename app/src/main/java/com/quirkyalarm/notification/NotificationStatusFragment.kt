@@ -5,6 +5,7 @@ import android.app.PendingIntent
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.os.Handler
 import android.support.v4.content.ContextCompat
 import android.support.v7.app.AppCompatActivity
 import android.view.LayoutInflater
@@ -15,6 +16,7 @@ import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.services.AlarmReceiver
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_OFF
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_SNOOZE_ON
@@ -38,7 +40,6 @@ class NotificationStatusFragment : BaseFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initData()
-        initTimer()
     }
 
     private fun initData() {
@@ -47,9 +48,10 @@ class NotificationStatusFragment : BaseFragment() {
         if (isAlarmOff) {
             setAlarmOff()
         } else {
+            alarmModel = arguments?.getParcelable(ALARM_KEY)!!
             alarmManager =
                 activity?.getSystemService(AppCompatActivity.ALARM_SERVICE) as AlarmManager
-            alarmModel = arguments?.getParcelable(ALARM_KEY)!!
+            initTimer()
             sendNotificationAfterSnooze()
             setResetText()
         }
@@ -66,6 +68,12 @@ class NotificationStatusFragment : BaseFragment() {
                 )
             }
         )
+
+        Handler().postDelayed({
+            run {
+                activity?.finish()
+            }
+        }, QuirkyAlarmConstant.SPLASH_CONSTANT)
     }
 
     private fun setResetText() {

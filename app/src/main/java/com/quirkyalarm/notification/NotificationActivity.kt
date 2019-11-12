@@ -74,8 +74,9 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     override fun onResume() {
         super.onResume()
         if (isCorrectSelection) releaseExoPlayer()
-        else
+        else {
             setUpMusic(alarmModel.themeId)
+        }
     }
 
     private fun initData() {
@@ -201,8 +202,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     }
 
     private fun releaseExoPlayer() {
-        playbackPosition = simpleExoPlayer.currentPosition
-        simpleExoPlayer.release()
+        playbackPosition = simpleExoPlayer?.currentPosition
+        simpleExoPlayer?.release()
     }
 
     private fun initializeExoPlayer(themeAudio: Int) {
