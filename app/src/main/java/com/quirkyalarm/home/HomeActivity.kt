@@ -11,6 +11,7 @@ import android.view.View
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
+import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
@@ -19,10 +20,14 @@ import com.quirkyalarm.services.AlarmReceiver
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ON_SUCCESS_ALARM
 import kotlinx.android.synthetic.main.activity_home.*
+import java.util.*
+import kotlin.collections.ArrayList
 
 class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, AlarmListener {
     private lateinit var homeViewModel: HomeViewModel
+    private lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private lateinit var alarmList: ArrayList<AlarmModel>
     private lateinit var alarmManager: AlarmManager
     private lateinit var pendingIntent: PendingIntent
@@ -52,6 +57,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     // Initialize the viewModel
     private fun initViewModel() {
         homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
+        alarmSettingViewModel = ViewModelProviders.of(this).get(AlarmSettingViewModel::class.java)
     }
 
     //Getting the data from viewModel, and setting up to adapter
@@ -65,22 +71,16 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
                 recycler_view.adapter = AlarmAdapter(mAlarmList, this, this, this)
             }
         })
-    }
 
-    private fun setAlarmForAll(mList: ArrayList<AlarmModel>) {
-        if (mList.isNotEmpty()) {
-            mList.forEach {
-                run {
-                    setAlarmManager(it)
-                }
-            }
+        if (intent.getBooleanExtra(ON_SUCCESS_ALARM, false)) {
+            val alarmModel = intent.getParcelableExtra<AlarmModel>(ALARM_KEY)
+            setAlarmManager(alarmModel as AlarmModel)
         }
     }
 
     override fun onResume() {
         super.onResume()
         initData()
-        setAlarmForAll(alarmList)
     }
 
     override fun onClick(v: View?) {
@@ -146,11 +146,22 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     }
 
     private fun setAlarmManager(alarmModel: AlarmModel) {
-        val intent = Intent(this, AlarmReceiver::class.java)
-        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
-        pendingIntent =
-            PendingIntent.getBroadcast(this, 0, intent, 0)
-        alarmManager.set(AlarmManager.RTC, alarmModel.alarm_id, pendingIntent)
+        val alarmCalendar = Calendar.getInstance()
+        alarmCalendar.timeInMillis = alarmModel.alarm_id
+        val alarmHour = alarmCalendar.get(Calendar.HOUR_OF_DAY)
+        val alarmMin = alarmCalendar.get(Calendar.MINUTE)
+
+        val systemCalendar = Calendar.getInstance()
+        val hour = systemCalendar.get(Calendar.HOUR_OF_DAY)
+        val min = systemCalendar.get(Calendar.MINUTE)
+
+        if (alarmHour == hour && alarmMin == min) {
+            val intent = Intent(this, AlarmReceiver::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+            pendingIntent =
+                PendingIntent.getBroadcast(this, 0, intent, 0)
+            alarmManager.set(AlarmManager.RTC, alarmCalendar.timeInMillis, pendingIntent)
+        }
     }
 }

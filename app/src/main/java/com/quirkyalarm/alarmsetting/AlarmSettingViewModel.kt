@@ -68,12 +68,13 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     }
 
     fun saveAlarmIntoDB(alarmModel: AlarmModel) {
-        Single.fromCallable {
+
+        compositeDisposable.addAll(Single.fromCallable {
             quirkyDao.insertAlarm(
                 alarmModel
             )
         }
-            .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
+            .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe())
     }
 
     fun addNoteInAlarm(note: String): LiveData<String> {

@@ -24,6 +24,7 @@ import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ON_SUCCESS_ALARM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -328,6 +329,8 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
     override fun onPositiveButtonClick() {
         val intent = Intent(this, HomeActivity::class.java)
+        intent.putExtra(ON_SUCCESS_ALARM, true)
+        intent.putExtra(ALARM_KEY, alarmModel)
         startActivity(intent)
         finish()
     }
@@ -353,6 +356,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
                 run {
                     if (isSuccess!!) {
                         val intent = Intent(this, HomeActivity::class.java)
+                        intent.putExtra(ON_SUCCESS_ALARM, true)
                         startActivity(intent)
                         finish()
                     } else {
