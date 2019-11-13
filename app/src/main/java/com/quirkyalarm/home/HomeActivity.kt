@@ -3,12 +3,12 @@ package com.quirkyalarm.home
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.crashlytics.android.Crashlytics
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
@@ -75,7 +75,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
 
         if (intent.getBooleanExtra(ON_SUCCESS_ALARM, false)) {
             val alarmModel = intent.getParcelableExtra<AlarmModel>(ALARM_KEY)
-            setAlarmManager(alarmModel as AlarmModel)
+            //setAlarmManager(alarmModel as AlarmModel)
         }
     }
 
@@ -140,7 +140,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
             homeViewModel.updateAlarmStatus(alarmModel.alarm_id, false)
             val intent = Intent(this, AlarmReceiver::class.java)
             pendingIntent =
-                PendingIntent.getBroadcast(this, 0, intent, 0)
+                    PendingIntent.getBroadcast(this, 0, intent, 0)
             pendingIntent.cancel()
             alarmManager.cancel(pendingIntent)
         }
@@ -149,20 +149,14 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     private fun setAlarmManager(alarmModel: AlarmModel) {
         val alarmCalendar = Calendar.getInstance()
         alarmCalendar.timeInMillis = alarmModel.alarm_id
-        val alarmHour = alarmCalendar.get(Calendar.HOUR_OF_DAY)
-        val alarmMin = alarmCalendar.get(Calendar.MINUTE)
 
-        val systemCalendar = Calendar.getInstance()
-        val hour = systemCalendar.get(Calendar.HOUR_OF_DAY)
-        val min = systemCalendar.get(Calendar.MINUTE)
-
-        if (alarmHour == hour && alarmMin == min) {
-            val intent = Intent(this, AlarmReceiver::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
-            pendingIntent =
+        val intent = Intent(this, AlarmReceiver::class.java)
+        intent.action = "com.quirkyalarm.alarm.ACTION_INTENT_ALARM_NOTIFICATION"
+        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        pendingIntent =
                 PendingIntent.getBroadcast(this, 0, intent, 0)
-            alarmManager.set(AlarmManager.RTC, alarmCalendar.timeInMillis, pendingIntent)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+            alarmManager.setExact(AlarmManager.RTC_WAKEUP, alarmCalendar.timeInMillis, pendingIntent)
         }
     }
 }

@@ -23,8 +23,10 @@ import com.quirkyalarm.model.*
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.AM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ON_SUCCESS_ALARM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -107,7 +109,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun initSetAlarmTime(alarmTime: String) {
-        setAlarmTime = alarmTime
+        setAlarmTime = alarmTime.toUpperCase()
         alarm_time.text = setAlarmTime
     }
 
@@ -228,7 +230,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             mAlarmTime = setAlarmTime,
             mAlarmRepeatDays = converterUtils.repeatItemListToJson(mRepeatList),
             mAlarmLabel = alarmNote,
-            mAlarmStatus = true,
+            mAlarmStatus = false,
             snoozeModel = snoozeModel.snoozeTime,
             themeId = themeModel.themeId,
             difficultyId = difficultyModel.themeId
@@ -284,8 +286,9 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     private fun navigateToClock() {
         // Get Current time
         val calendar: Calendar = Calendar.getInstance()
-        val mHour = calendar.get(Calendar.HOUR)
+        val mHour = calendar.get(Calendar.HOUR_OF_DAY)
         val mMinute = calendar.get(Calendar.MINUTE)
+        val timeSet = calendar.get(Calendar.AM_PM)
         val timePickerDialog = TimePickerDialog(
             this,
             TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
@@ -299,35 +302,28 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun calculateTime(hourOfDay: Int, minute: Int) {
-        var hour: Int = hourOfDay
-        val minutes: Int = minute
-        val timeSet: String
-        when {
-            hour > 12 -> {
-                hour -= 12
-                timeSet = "PM"
-            }
-            hour == 0 -> {
-                hour += 12
-                timeSet = "AM"
-            }
-            hour == 12 -> timeSet = "PM"
-            else -> timeSet = "AM"
-        }
-        val min: String
-        min = if (minutes < 10)
-            "0$minutes"
-        else
-            minutes.toString()
-
-        val selectedTime: String =
-            StringBuilder().append(hour).append(':').append(min).append(" ").append(timeSet)
-                .toString()
-        initSetAlarmTime(selectedTime)
-
         val calendar: Calendar = Calendar.getInstance()
         calendar.set(Calendar.HOUR_OF_DAY, hourOfDay)
         calendar.set(Calendar.MINUTE, minute)
+        val setHour = calendar.get(Calendar.HOUR)
+        val hour: String
+        hour = if (setHour < 9) {
+            "0$setHour"
+        } else {
+            setHour.toString()
+        }
+        val setMin = calendar.get(Calendar.MINUTE)
+        val timeSet = calendar.get(Calendar.AM_PM)
+        val amOrPM: String
+        amOrPM = if (timeSet == 0) {
+            AM
+        } else {
+            PM
+        }
+        val selectedTime: String =
+            StringBuilder().append(hour).append(':').append(setMin).append(" ").append(amOrPM)
+                .toString()
+        initSetAlarmTime(selectedTime)
         currentTimeInMillis = calendar.timeInMillis
     }
 
