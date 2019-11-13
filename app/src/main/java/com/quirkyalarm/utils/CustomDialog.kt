@@ -2,8 +2,8 @@ package com.quirkyalarm.utils
 
 import android.R
 import android.content.Context
-import android.support.v7.app.AlertDialog
-import android.support.v7.view.ContextThemeWrapper
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.view.ContextThemeWrapper
 import com.quirkyalarm.listener.OnDialogClickListener
 
 class CustomDialog(context: Context, dialogClickListener: OnDialogClickListener) {

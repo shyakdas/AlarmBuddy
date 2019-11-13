@@ -1,8 +1,8 @@
 package com.quirkyalarm.utils
 
-import android.support.v4.app.Fragment
-import android.support.v4.app.FragmentManager
-import android.support.v4.app.FragmentStatePagerAdapter
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentStatePagerAdapter
 import com.quirkyalarm.difficulty.DifficultyFragment
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
@@ -18,7 +18,7 @@ class DifficultyLabelPagerAdapter(
 
 
     override fun getItem(position: Int): Fragment {
-        return DifficultyFragment.newInstance(position, list,themeModel)
+        return DifficultyFragment.newInstance(position, list, themeModel)
     }
 
     override fun getCount(): Int {

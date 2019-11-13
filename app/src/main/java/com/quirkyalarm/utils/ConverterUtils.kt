@@ -1,6 +1,6 @@
 package com.quirkyalarm.utils
 
-import android.arch.persistence.room.TypeConverter
+import androidx.room.TypeConverter
 import com.google.gson.Gson
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.model.ThemeItemModel

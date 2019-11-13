@@ -1,7 +1,7 @@
 package com.quirkyalarm.model
 
-import android.arch.persistence.room.TypeConverters
 import android.os.Parcelable
+import androidx.room.TypeConverters
 import com.quirkyalarm.utils.ConverterUtils
 import kotlinx.android.parcel.Parcelize
 

@@ -7,7 +7,7 @@ import android.graphics.BitmapFactory
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.IBinder
-import android.support.v4.app.NotificationCompat
+import androidx.core.app.NotificationCompat
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.model.AlarmModel

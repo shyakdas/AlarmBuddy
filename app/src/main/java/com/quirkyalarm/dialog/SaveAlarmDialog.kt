@@ -15,7 +15,11 @@ class SaveAlarmDialog : BaseDialogHelper() {
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private lateinit var mRepeatList: ArrayList<RepeatModel>
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.dialog_save_alarm, container, false)
     }
 

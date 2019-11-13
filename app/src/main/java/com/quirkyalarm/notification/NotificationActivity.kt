@@ -1,10 +1,10 @@
 package com.quirkyalarm.notification
 
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
-import android.support.v7.widget.GridLayoutManager
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.GridLayoutManager
 import com.google.android.exoplayer2.DefaultLoadControl
 import com.google.android.exoplayer2.DefaultRenderersFactory
 import com.google.android.exoplayer2.ExoPlayerFactory
@@ -99,9 +99,12 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     private fun initAdapter() {
         when (alarmModel.difficultyId) {
-            CAT_THEME_KEY -> theme_recycler_view.layoutManager = GridLayoutManager(this, 3)
-            HAMSTER_THEME_KEY -> theme_recycler_view.layoutManager = GridLayoutManager(this, 4)
-            PENGU_THEME_KEY -> theme_recycler_view.layoutManager = GridLayoutManager(this, 5)
+            CAT_THEME_KEY -> theme_recycler_view.layoutManager =
+                GridLayoutManager(this, 3)
+            HAMSTER_THEME_KEY -> theme_recycler_view.layoutManager =
+                GridLayoutManager(this, 4)
+            PENGU_THEME_KEY -> theme_recycler_view.layoutManager =
+                GridLayoutManager(this, 5)
         }
     }
 

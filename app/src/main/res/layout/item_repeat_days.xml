@@ -1,28 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/dp_10"
-        android:layout_marginRight="@dimen/dp_10">
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/dp_10"
+    android:layout_marginRight="@dimen/dp_10">
 
     <TextView
-            android:id="@+id/repeat_days"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:layout_marginStart="@dimen/dp_20"
-            android:fontFamily="sans-serif-medium"
-            android:background="@drawable/background_text_circle_black"
-            android:paddingTop="@dimen/dp_10"
-            app:fontFamily="@font/roboto"
-            android:gravity="center"
-            android:padding="@dimen/dp_10"
-            android:text="@string/m"
-            android:textSize="@dimen/sp_15"
-            android:textColor="@android:color/white"
-            android:layout_marginTop="@dimen/dp_20"/>
+        android:id="@+id/repeat_days"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dp_20"
+        android:layout_marginTop="@dimen/dp_20"
+        android:background="@drawable/background_text_circle_black"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:padding="@dimen/dp_10"
+        android:paddingTop="@dimen/dp_10"
+        android:text="@string/m"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/sp_15"
+        app:fontFamily="@font/roboto"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,16 +1,16 @@
 package com.quirkyalarm.theme
 
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
-import android.support.v4.content.ContextCompat
-import android.support.v7.widget.GridLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.GridLayoutManager
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.model.ThemeModel
@@ -65,7 +65,8 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
         mActivateTheme = view.findViewById(R.id.add_theme)
         mActivateTheme.setOnClickListener(this)
         mThemeTone.setOnClickListener(this)
-        view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
+        view.theme_recycler_view.layoutManager =
+            GridLayoutManager(context, 3)
     }
 
     private fun initViewModel() {

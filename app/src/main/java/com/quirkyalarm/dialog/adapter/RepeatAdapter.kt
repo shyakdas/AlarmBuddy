@@ -1,11 +1,11 @@
 package com.quirkyalarm.dialog.adapter
 
 import android.content.Context
-import android.support.v4.content.ContextCompat
-import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.RepeatModel
@@ -18,7 +18,13 @@ class RepeatAdapter(val mRepeatList: ArrayList<RepeatModel>, val listener: ItemC
 
     override fun onCreateViewHolder(parent: ViewGroup, p1: Int): RepeatViewHolder {
         mContext = parent.context
-        return RepeatViewHolder(LayoutInflater.from(mContext).inflate(R.layout.item_repeat_days, parent, false))
+        return RepeatViewHolder(
+            LayoutInflater.from(mContext).inflate(
+                R.layout.item_repeat_days,
+                parent,
+                false
+            )
+        )
     }
 
     override fun getItemCount(): Int {

@@ -1,13 +1,13 @@
 package com.quirkyalarm.difficulty
 
-import android.arch.lifecycle.Observer
-import android.arch.lifecycle.ViewModelProviders
 import android.os.Bundle
-import android.support.v7.widget.GridLayoutManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.GridLayoutManager
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.listener.ItemClickListener
@@ -71,9 +71,12 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListen
         mHardItemList = ArrayList()
         mActivate.setOnClickListener(this)
         when (themeId) {
-            101 -> view.theme_recycler_view.layoutManager = GridLayoutManager(context, 3)
-            102 -> view.theme_recycler_view.layoutManager = GridLayoutManager(context, 4)
-            103 -> view.theme_recycler_view.layoutManager = GridLayoutManager(context, 5)
+            101 -> view.theme_recycler_view.layoutManager =
+                GridLayoutManager(context, 3)
+            102 -> view.theme_recycler_view.layoutManager =
+                GridLayoutManager(context, 4)
+            103 -> view.theme_recycler_view.layoutManager =
+                GridLayoutManager(context, 5)
         }
     }
 

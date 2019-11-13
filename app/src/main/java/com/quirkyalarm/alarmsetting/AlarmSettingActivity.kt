@@ -2,12 +2,12 @@ package com.quirkyalarm.alarmsetting
 
 import android.app.AlertDialog
 import android.app.TimePickerDialog
-import android.arch.lifecycle.ViewModelProviders
 import android.content.Intent
 import android.os.Bundle
-import android.support.v7.widget.LinearLayoutManager
 import android.view.View
 import android.widget.Toast
+import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.dialog.AddLabelDialog
@@ -93,7 +93,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun initAlarmNote() {
-        alarmSettingViewModel.mutableNote.observe(this, android.arch.lifecycle.Observer { note ->
+        alarmSettingViewModel.mutableNote.observe(this, androidx.lifecycle.Observer { note ->
             alarmNote = note!!
             if (alarmNote.isEmpty()) label_name.text = getText(R.string.no_label)
             else label_name.text = alarmNote
@@ -112,7 +112,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun initTheme() {
-        homeViewModel.initThemeData().observe(this, android.arch.lifecycle.Observer { themeList ->
+        homeViewModel.initThemeData().observe(this, androidx.lifecycle.Observer { themeList ->
             themeList?.forEach {
                 if (it.isActiveTheme) {
                     themeModel = it
@@ -124,7 +124,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
     private fun initDifficultyTheme() {
         homeViewModel.initDifficultyData()
-            .observe(this, android.arch.lifecycle.Observer { difficultyList ->
+            .observe(this, androidx.lifecycle.Observer { difficultyList ->
                 difficultyList?.forEach {
                     if (it.isActive) {
                         difficultyModel = it
@@ -138,9 +138,17 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         expandableRepeatLayout = findViewById(R.id.expandable_repeat_layout)
         expandableSnoozeLayout = findViewById(R.id.expandable_snooze_layout)
         repeat_recycler_view.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+            LinearLayoutManager(
+                this,
+                LinearLayoutManager.HORIZONTAL,
+                false
+            )
         snooze_recycler_view.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+            LinearLayoutManager(
+                this,
+                LinearLayoutManager.HORIZONTAL,
+                false
+            )
         expandableRepeatLayout.setOnClickListener(this)
         back_button.setOnClickListener(this)
         alarm_time_layout.setOnClickListener(this)
@@ -155,7 +163,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
     private fun initRepeatList() {
         alarmSettingViewModel.repeatList()
-            .observe(this, android.arch.lifecycle.Observer { mRepeatData ->
+            .observe(this, androidx.lifecycle.Observer { mRepeatData ->
                 mRepeatList = mRepeatData!!
                 repeat_recycler_view.adapter = RepeatAdapter(mRepeatData, this)
             })
@@ -163,7 +171,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
     private fun initSnoozeList() {
         alarmSettingViewModel.snoozeList()
-            .observe(this, android.arch.lifecycle.Observer { mSnoozeData ->
+            .observe(this, androidx.lifecycle.Observer { mSnoozeData ->
                 mSnoozeList = mSnoozeData!!
                 snoozeModel = mSnoozeList[0]
                 snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeData, this)
@@ -352,7 +360,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     private fun initOnSuccessDeleteAlarm() {
         alarmSettingViewModel.mutableOnAlarmDeleteSuccess.observe(
             this,
-            android.arch.lifecycle.Observer { isSuccess ->
+            androidx.lifecycle.Observer { isSuccess ->
                 run {
                     if (isSuccess!!) {
                         val intent = Intent(this, HomeActivity::class.java)

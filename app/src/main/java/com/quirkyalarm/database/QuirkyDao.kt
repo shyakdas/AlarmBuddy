@@ -1,6 +1,6 @@
 package com.quirkyalarm.database
 
-import android.arch.persistence.room.*
+import androidx.room.*
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
