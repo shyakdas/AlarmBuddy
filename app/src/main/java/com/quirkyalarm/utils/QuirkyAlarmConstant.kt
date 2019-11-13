@@ -4,7 +4,6 @@ class QuirkyAlarmConstant {
 
     companion object {
         const val SPLASH_CONSTANT: Long = 1000
-        const val ALARM_CONSTANT: Long = 1000
         const val IS_ALARM_ITEM: String = "is_alarm_item"
         const val FRAGMENT_POSITION: String = "fragment_position"
         const val GIF_KEY: String = "gif_key"
@@ -34,12 +33,10 @@ class QuirkyAlarmConstant {
         const val CHANNEL_ID = "quirky_alarm_id"
 
         const val ALARM_SERVICE_JOB_ID = 100
-        const val ALARM_NOTIFICATION_SERVICE = 101
-        const val ALARM_SOUND_SERVICE = 102
 
         const val SOUND_SERVICE: String = "sound_service"
 
-        const val ON_SUCCESS_ALARM: String = "on_success_alarm"
+        const val NOTIFICATION_OPTION = "notification_option"
 
         const val AM: String = "AM"
         const val PM: String = "PM"

@@ -21,7 +21,6 @@ import com.quirkyalarm.services.AlarmReceiver
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ON_SUCCESS_ALARM
 import kotlinx.android.synthetic.main.activity_home.*
 import java.util.*
 import kotlin.collections.ArrayList
@@ -72,11 +71,6 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
                 recycler_view.adapter = AlarmAdapter(mAlarmList, this, this, this)
             }
         })
-
-        if (intent.getBooleanExtra(ON_SUCCESS_ALARM, false)) {
-            val alarmModel = intent.getParcelableExtra<AlarmModel>(ALARM_KEY)
-            //setAlarmManager(alarmModel as AlarmModel)
-        }
     }
 
     override fun onResume() {
@@ -140,7 +134,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
             homeViewModel.updateAlarmStatus(alarmModel.alarm_id, false)
             val intent = Intent(this, AlarmReceiver::class.java)
             pendingIntent =
-                    PendingIntent.getBroadcast(this, 0, intent, 0)
+                PendingIntent.getBroadcast(this, alarmModel.alarm_id.hashCode(), intent, 0)
             pendingIntent.cancel()
             alarmManager.cancel(pendingIntent)
         }
@@ -154,9 +148,13 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         intent.action = "com.quirkyalarm.alarm.ACTION_INTENT_ALARM_NOTIFICATION"
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
         pendingIntent =
-                PendingIntent.getBroadcast(this, 0, intent, 0)
+            PendingIntent.getBroadcast(this, alarmModel.alarm_id.hashCode(), intent, 0)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-            alarmManager.setExact(AlarmManager.RTC_WAKEUP, alarmCalendar.timeInMillis, pendingIntent)
+            alarmManager.setExact(
+                AlarmManager.RTC_WAKEUP,
+                alarmCalendar.timeInMillis,
+                pendingIntent
+            )
         }
     }
 }
