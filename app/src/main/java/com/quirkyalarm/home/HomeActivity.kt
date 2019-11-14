@@ -143,18 +143,23 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     private fun setAlarmManager(alarmModel: AlarmModel) {
         val alarmCalendar = Calendar.getInstance()
         alarmCalendar.timeInMillis = alarmModel.alarm_id
+        var time: Long
+        time = (alarmCalendar.timeInMillis - (alarmCalendar.timeInMillis % 60000))
+        if (System.currentTimeMillis() > time) {
 
+            if (alarmCalendar.get(Calendar.AM_PM) == 0) {
+                time += (1000 * 60 * 60 * 12)
+            } else {
+                time + (1000 * 60 * 60 * 24)
+            }
+        }
         val intent = Intent(this, AlarmReceiver::class.java)
         intent.action = "com.quirkyalarm.alarm.ACTION_INTENT_ALARM_NOTIFICATION"
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
         pendingIntent =
             PendingIntent.getBroadcast(this, alarmModel.alarm_id.hashCode(), intent, 0)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-            alarmManager.setExact(
-                AlarmManager.RTC_WAKEUP,
-                alarmCalendar.timeInMillis,
-                pendingIntent
-            )
+            alarmManager.setExact(AlarmManager.RTC_WAKEUP, time, pendingIntent)
         }
     }
 }

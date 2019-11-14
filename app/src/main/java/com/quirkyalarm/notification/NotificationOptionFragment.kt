@@ -13,6 +13,7 @@ import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_OFF
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_SNOOZE_ON
+import com.quirkyalarm.utils.WakeLocker
 import kotlinx.android.synthetic.main.fragment_notification_option.*
 
 class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
@@ -57,6 +58,7 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun navigateToOffAlarm() {
+        WakeLocker.release()
         val bundle = Bundle()
         bundle.putBoolean(IS_ALARM_OFF, true)
         notificationStatusFragment.arguments = bundle
@@ -67,6 +69,7 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun navigateToSnoozeAlarm() {
+        WakeLocker.release()
         val bundle = Bundle()
         bundle.putBoolean(IS_SNOOZE_ON, true)
         bundle.putParcelable(ALARM_KEY, alarmModel)

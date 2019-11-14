@@ -2,6 +2,7 @@ package com.quirkyalarm.services
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.core.app.JobIntentService
 import com.quirkyalarm.notification.NotificationActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
@@ -11,6 +12,7 @@ class AlarmService : JobIntentService() {
 
     companion object {
         fun enqueueWork(context: Context?, p0: Intent) {
+            Log.e("TAG","onReceiveEnQue")
             if (context != null) {
                 enqueueWork(context, AlarmService::class.java, ALARM_SERVICE_JOB_ID, p0)
             }
@@ -22,6 +24,7 @@ class AlarmService : JobIntentService() {
     }
 
     private fun sendNotification(dataIntent: Intent) {
+        Log.e("TAG","onReceiveNotification")
         val alarmModel = dataIntent.getStringExtra(ALARM_KEY)
         val intent = Intent(this, NotificationActivity::class.java)
         intent.putExtra(ALARM_KEY, alarmModel)

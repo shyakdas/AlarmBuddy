@@ -3,12 +3,16 @@ package com.quirkyalarm.services
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.WakeLocker
 
 
 class AlarmReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context?, p1: Intent?) {
+        Log.e("TAG", "onReceiveCalled")
+        context?.let { WakeLocker.acquire(it) }
         val alarmModel = p1?.getStringExtra(ALARM_KEY)
         val intent = Intent(context, AlarmService::class.java)
         intent.putExtra(ALARM_KEY, alarmModel)

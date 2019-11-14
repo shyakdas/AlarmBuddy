@@ -51,6 +51,10 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         AdaptiveTrackSelection.Factory(bandwidthMeter)
     }
 
+    companion object {
+        val TAG = NotificationActivity::class.java.name
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_notification)

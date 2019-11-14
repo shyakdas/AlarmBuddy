@@ -287,7 +287,6 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         val calendar: Calendar = Calendar.getInstance()
         val mHour = calendar.get(Calendar.HOUR_OF_DAY)
         val mMinute = calendar.get(Calendar.MINUTE)
-        val timeSet = calendar.get(Calendar.AM_PM)
         val timePickerDialog = TimePickerDialog(
             this,
             TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
