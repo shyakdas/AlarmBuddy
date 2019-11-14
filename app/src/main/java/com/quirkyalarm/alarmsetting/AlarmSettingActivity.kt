@@ -60,11 +60,11 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         initView()
         initIntentData()
         initViewModel()
+        initCurrentTime()
     }
 
     override fun onResume() {
         super.onResume()
-        initCurrentTime()
         initTheme()
         initDifficultyTheme()
         initRepeatList()
@@ -311,6 +311,13 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             setHour.toString()
         }
         val setMin = calendar.get(Calendar.MINUTE)
+        val min: String
+        min = if (setMin < 9) {
+            "0$setMin"
+        } else {
+            setMin.toString()
+        }
+
         val timeSet = calendar.get(Calendar.AM_PM)
         val amOrPM: String
         amOrPM = if (timeSet == 0) {
@@ -319,7 +326,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             PM
         }
         val selectedTime: String =
-            StringBuilder().append(hour).append(':').append(setMin).append(" ").append(amOrPM)
+            StringBuilder().append(hour).append(':').append(min).append(" ").append(amOrPM)
                 .toString()
         initSetAlarmTime(selectedTime)
         currentTimeInMillis = calendar.timeInMillis
