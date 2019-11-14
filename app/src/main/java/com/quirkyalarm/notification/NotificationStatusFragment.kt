@@ -71,7 +71,7 @@ class NotificationStatusFragment : BaseFragment() {
 
         Handler().postDelayed({
             run {
-                activity?.finish()
+                activity?.finishAffinity()
             }
         }, QuirkyAlarmConstant.SPLASH_CONSTANT)
     }
