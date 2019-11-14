@@ -61,6 +61,7 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
         WakeLocker.release()
         val bundle = Bundle()
         bundle.putBoolean(IS_ALARM_OFF, true)
+        bundle.putParcelable(ALARM_KEY, alarmModel)
         notificationStatusFragment.arguments = bundle
         themeViewModel.setTurnOffAlarm(true)
         fragmentManager = childFragmentManager.beginTransaction()

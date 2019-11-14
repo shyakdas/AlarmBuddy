@@ -20,6 +20,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_OFF
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_SNOOZE_ON
+import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.fragment_alarm_status.*
 
 class NotificationStatusFragment : BaseFragment() {
@@ -45,10 +46,10 @@ class NotificationStatusFragment : BaseFragment() {
     private fun initData() {
         isAlarmOff = arguments?.getBoolean(IS_ALARM_OFF) ?: false
         isSnoozeOn = arguments?.getBoolean(IS_SNOOZE_ON) ?: false
+        alarmModel = arguments?.getParcelable(ALARM_KEY)!!
         if (isAlarmOff) {
             setAlarmOff()
         } else {
-            alarmModel = arguments?.getParcelable(ALARM_KEY)!!
             alarmManager =
                 activity?.getSystemService(AppCompatActivity.ALARM_SERVICE) as AlarmManager
             initTimer()
@@ -58,6 +59,7 @@ class NotificationStatusFragment : BaseFragment() {
     }
 
     private fun setAlarmOff() {
+        activity?.let { QuirkyAlarmManager.cancelAlarmManager(it, alarmModel) }
         alarm_status.text = getString(R.string.alarm_off)
         reset_timer.visibility = View.GONE
         alarm_status_icon.setImageDrawable(
