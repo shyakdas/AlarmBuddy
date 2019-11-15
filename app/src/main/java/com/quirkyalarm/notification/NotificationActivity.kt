@@ -35,9 +35,7 @@ import kotlinx.android.synthetic.main.activity_notification.*
 
 class NotificationActivity : BaseActivity(), ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
-    private lateinit var mEasyItemList: ArrayList<ThemeItemModel>
-    private lateinit var mMediumItemList: ArrayList<ThemeItemModel>
-    private lateinit var mHardItemList: ArrayList<ThemeItemModel>
+    private lateinit var mMasterList: ArrayList<ThemeItemModel>
     private var isAlarmOff: Boolean = false
     private var isSnoozeOff: Boolean = false
     private var isCorrectSelection = false
@@ -96,9 +94,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     }
 
     private fun initView() {
-        mEasyItemList = ArrayList()
-        mMediumItemList = ArrayList()
-        mHardItemList = ArrayList()
+        mMasterList = ArrayList()
     }
 
     private fun initAdapter() {
@@ -121,19 +117,22 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             if (theme != null) {
                 when (alarmModel.difficultyId) {
                     CAT_THEME_KEY -> {
-                        mEasyItemList.addAll(theme.subList(0, 15))
+                        mMasterList.clear()
+                        mMasterList.addAll(theme.subList(0, 15))
                         theme_recycler_view.adapter =
-                            DifficultyItemAdapter(mEasyItemList, this)
+                            DifficultyItemAdapter(mMasterList, this)
                     }
                     HAMSTER_THEME_KEY -> {
-                        mMediumItemList.addAll(theme.subList(0, 20))
+                        mMasterList.clear()
+                        mMasterList.addAll(theme.subList(0, 20))
                         theme_recycler_view.adapter =
-                            DifficultyItemAdapter(mMediumItemList, this)
+                            DifficultyItemAdapter(mMasterList, this)
                     }
                     else -> {
-                        mHardItemList.addAll(theme)
+                        mMasterList.clear()
+                        mMasterList.addAll(theme)
                         theme_recycler_view.adapter =
-                            DifficultyItemAdapter(mHardItemList, this)
+                            DifficultyItemAdapter(mMasterList, this)
                     }
                 }
             }
@@ -146,13 +145,18 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     override fun onItemClick(position: Int) {
         if (position >= 0) {
-            isCorrectSelection = true
-            releaseExoPlayer()
-            val notificationOptionFragment = NotificationOptionFragment()
-            val bundle = Bundle()
-            bundle.putParcelable(ALARM_KEY, alarmModel)
-            notificationOptionFragment.arguments = bundle
-            addFragment(R.id.notification, notificationOptionFragment)
+            if (mMasterList[position].isActiveTheme) {
+                isCorrectSelection = true
+                releaseExoPlayer()
+                val notificationOptionFragment = NotificationOptionFragment()
+                val bundle = Bundle()
+                bundle.putParcelable(ALARM_KEY, alarmModel)
+                notificationOptionFragment.arguments = bundle
+                addFragment(R.id.notification, notificationOptionFragment)
+            } else {
+                mMasterList.shuffle()
+                theme_recycler_view.adapter?.notifyDataSetChanged()
+            }
         }
     }
 

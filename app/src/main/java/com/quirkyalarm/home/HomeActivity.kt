@@ -97,10 +97,12 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
 
     // Navigate for update the Alarm
     override fun onItemClick(position: Int) {
-        val intent = getAlarmSettingIntent()
-        intent.putExtra(IS_ALARM_ITEM, true)
-        intent.putExtra(ALARM_KEY, alarmList[position])
-        startActivity(intent)
+        if (position >= 0 && position < alarmList.size) {
+            val intent = getAlarmSettingIntent()
+            intent.putExtra(IS_ALARM_ITEM, true)
+            intent.putExtra(ALARM_KEY, alarmList[position])
+            startActivity(intent)
+        }
     }
 
     private fun getAlarmSettingIntent(): Intent {

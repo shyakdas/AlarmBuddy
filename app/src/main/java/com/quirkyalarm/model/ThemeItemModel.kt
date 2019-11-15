@@ -7,4 +7,4 @@ import kotlinx.android.parcel.Parcelize
 
 @TypeConverters(ConverterUtils::class)
 @Parcelize
-data class ThemeItemModel(var themeResourceID: Int) : Parcelable
+data class ThemeItemModel(var themeResourceID: Int, var isActiveTheme: Boolean) : Parcelable
