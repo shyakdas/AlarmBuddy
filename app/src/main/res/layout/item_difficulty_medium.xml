@@ -10,7 +10,7 @@
         android:layout_height="80dp"
         android:layout_marginStart="@dimen/dp_10"
         android:layout_marginTop="@dimen/dp_10"
-        android:background="@drawable/background_theme_item_circle"
+        android:background="?selectableItemBackgroundBorderless"
         android:padding="@dimen/dp_8"
         android:src="@drawable/hamster01"
         app:layout_constraintStart_toStartOf="parent"
