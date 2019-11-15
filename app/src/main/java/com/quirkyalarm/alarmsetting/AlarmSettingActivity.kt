@@ -27,6 +27,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.AM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
@@ -229,7 +230,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             mAlarmTime = setAlarmTime,
             mAlarmRepeatDays = converterUtils.repeatItemListToJson(mRepeatList),
             mAlarmLabel = alarmNote,
-            mAlarmStatus = false,
+            mAlarmStatus = true,
             snoozeModel = snoozeModel.snoozeTime,
             themeId = themeModel.themeId,
             difficultyId = difficultyModel.themeId
@@ -337,6 +338,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     override fun onPositiveButtonClick() {
+        QuirkyAlarmManager.setAlarmManager(this, alarmModel)
         val intent = Intent(this, HomeActivity::class.java)
         startActivity(intent)
         finish()
