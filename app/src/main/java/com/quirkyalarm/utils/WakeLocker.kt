@@ -8,7 +8,7 @@ import com.quirkyalarm.notification.NotificationActivity
 abstract class WakeLocker {
 
     companion object {
-        lateinit var wakeLocker: PowerManager.WakeLock
+        private lateinit var wakeLocker: PowerManager.WakeLock
 
         fun acquire(context: Context) {
             val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
@@ -21,8 +21,9 @@ abstract class WakeLocker {
         }
 
         fun release() {
-            if (wakeLocker != null) wakeLocker.release()
-            false
+            if (wakeLocker.isHeld) {
+                wakeLocker.release()
+            }
         }
     }
 }

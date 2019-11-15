@@ -16,6 +16,7 @@ import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.services.AlarmReceiver
+import com.quirkyalarm.services.NotificationAlarmService
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_OFF
@@ -54,7 +55,7 @@ class NotificationStatusFragment : BaseFragment() {
                 activity?.getSystemService(AppCompatActivity.ALARM_SERVICE) as AlarmManager
             initTimer()
             sendNotificationAfterSnooze()
-            setResetText()
+            setSnoozeText()
         }
     }
 
@@ -78,7 +79,7 @@ class NotificationStatusFragment : BaseFragment() {
         }, QuirkyAlarmConstant.SPLASH_CONSTANT)
     }
 
-    private fun setResetText() {
+    private fun setSnoozeText() {
         reset_timer.visibility = View.VISIBLE
         alarm_status.text = getString(R.string.snooze_alarm)
         alarm_status_icon.setImageDrawable(
@@ -89,6 +90,13 @@ class NotificationStatusFragment : BaseFragment() {
                 )
             }
         )
+
+        Handler().postDelayed({
+            run {
+                startBackgroundService()
+                activity?.finishAffinity()
+            }
+        }, QuirkyAlarmConstant.SNOOZE_CONSTAST)
     }
 
     private fun initTimer() {
@@ -120,5 +128,12 @@ class NotificationStatusFragment : BaseFragment() {
 
     private fun snoozeTime(): Int {
         return alarmModel.snoozeModel.replace("min", "").trim().toInt()
+    }
+
+    private fun startBackgroundService() {
+        val intent = Intent(activity, NotificationAlarmService::class.java)
+        intent.putExtra(QuirkyAlarmConstant.SOUND_SERVICE, true)
+        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        activity?.startService(intent)
     }
 }
