@@ -78,7 +78,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSno
                 mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
             } else {
                 mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectange_white)
-                mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorAccent))
+                mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.black))
             }
             mSnoozeTime.text = mSnoozeList[position].snoozeTime
         }

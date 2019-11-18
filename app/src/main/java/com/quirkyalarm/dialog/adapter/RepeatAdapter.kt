@@ -57,7 +57,7 @@ class RepeatAdapter(val mRepeatList: ArrayList<RepeatModel>, val listener: ItemC
 
         private fun onDeSelected() {
             mRepeatDay.setBackgroundResource(R.drawable.background_text_circle_white)
-            mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.colorAccent))
+            mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.text_color))
         }
 
         fun bind(position: Int) {
@@ -66,7 +66,7 @@ class RepeatAdapter(val mRepeatList: ArrayList<RepeatModel>, val listener: ItemC
                 mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
             } else {
                 mRepeatDay.setBackgroundResource(R.drawable.background_text_circle_white)
-                mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.colorAccent))
+                mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.text_color))
             }
             mRepeatDay.text = mRepeatList[position].days
         }

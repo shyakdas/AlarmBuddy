@@ -213,7 +213,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     private fun onSaveClick() {
         val builder = AlertDialog.Builder(this)
         builder.setMessage(getString(R.string.save_this_alarm))
-        builder.setPositiveButton(getString(R.string.save)) { _, _ ->
+        builder.setPositiveButton(getString(R.string.discard)) { _, _ ->
             onSaveAlarm()
             onPositiveButtonClick()
         }

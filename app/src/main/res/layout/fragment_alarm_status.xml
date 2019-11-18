@@ -35,7 +35,7 @@
         android:layout_marginTop="@dimen/dp_10"
         android:fontFamily="@font/roboto_medium"
         android:text="Resets in 10:59"
-        android:textColor="@color/colorAccent"
+        android:textColor="@color/black"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

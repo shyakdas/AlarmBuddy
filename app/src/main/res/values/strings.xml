@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Quirky Alarm</string>
-    <string name="welcome">Welcome</string>
+    <string name="welcome">Welcome!</string>
     <string name="empty_image">empty_image</string>
     <string name="start_by_setting_up_your_alarm">Start by setting up your 1st alarm</string>
     <string name="add">Add</string>
@@ -9,6 +9,7 @@
     <string name="add_label">Add Label</string>
     <string name="type_here">Type here</string>
     <string name="cancel">CANCEL</string>
+    <style name="discard">DISCARD</style>
     <string name="ok">OK</string>
     <string name="delete">DELETE</string>
     <string name="are_you_sure">Are You Sure?</string>
@@ -25,9 +26,10 @@
     <string name="alarm_label_dialog">Alarm Label Fragment</string>
     <string name="alarm_repeat_dialog">Alarm Repeat Fragment</string>
     <string name="_6_30">6:30</string>
-    <string name="animation">Animation</string>
+    <string name="animation">Animations</string>
     <string name="kitty_party">Kitty Party</string>
-    <string name="difficulty">Difficulty</string>
+    <string name="difficulty">Difficulty </string>
+    <string name="difficulty_level">Difficulty Level</string>
     <string name="medium">Medium</string>
     <string name="repeat">Repeat</string>
     <string name="m_t_w_t_f_s">M , T , W , T , F , S</string>

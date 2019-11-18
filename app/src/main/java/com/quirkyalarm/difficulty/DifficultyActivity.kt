@@ -31,7 +31,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_difficulty)
         viewVisibilityGone(delete)
-        screen_name.text = getString(R.string.difficulty)
+        screen_name.text = getString(R.string.difficulty_level)
         initData()
         initView()
         initViewModel()

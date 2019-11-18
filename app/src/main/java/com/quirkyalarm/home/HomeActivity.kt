@@ -6,6 +6,7 @@ import android.view.View
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
@@ -18,6 +19,8 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.activity_home.*
+import kotlinx.android.synthetic.main.alarm_empty_state.*
+import kotlinx.android.synthetic.main.alarm_empty_state.view.*
 
 class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, AlarmListener {
     private lateinit var homeViewModel: HomeViewModel
@@ -56,6 +59,8 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         homeViewModel.initAlarmData().observe(this, Observer<List<AlarmModel>> { mAlarmList ->
             if (mAlarmList?.isEmpty()!!) {
                 viewVisibilityIsVisible(alarm_empty_state)
+                Glide.with(this).asGif().load(R.drawable.empty_state)
+                    .into(empty_image)
             } else {
                 alarmList = mAlarmList as ArrayList<AlarmModel>
                 viewVisibilityGone(alarm_empty_state)
