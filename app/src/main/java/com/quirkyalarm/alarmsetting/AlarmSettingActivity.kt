@@ -2,16 +2,18 @@ package com.quirkyalarm.alarmsetting
 
 import android.app.AlertDialog
 import android.app.TimePickerDialog
+import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Button
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.dialog.AddLabelDialog
-import com.quirkyalarm.dialog.DeleteDialog
 import com.quirkyalarm.dialog.adapter.RepeatAdapter
 import com.quirkyalarm.dialog.adapter.SnoozeAdapter
 import com.quirkyalarm.difficulty.DifficultyActivity
@@ -212,15 +214,20 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
     private fun onSaveClick() {
         val builder = AlertDialog.Builder(this)
-        builder.setMessage(getString(R.string.save_this_alarm))
-        builder.setPositiveButton(getString(R.string.discard)) { _, _ ->
+        builder.setTitle(getString(R.string.save_this_alarm))
+        builder.setPositiveButton(getString(R.string.save)) { _, _ ->
             onSaveAlarm()
             onPositiveButtonClick()
         }
-        builder.setNegativeButton(getString(R.string.cancel)) { dialog, _ ->
+        builder.setNegativeButton(getString(R.string.discard)) { dialog, _ ->
             dialog.dismiss()
         }
-        builder.show()
+        val alert = builder.create()
+        alert.show()
+        val mNegativeButton: Button = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
+        mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
+        val mPositiveButton: Button = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+        mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
     }
 
     private fun onSaveAlarm() {
@@ -239,10 +246,25 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun navigateToDelete() {
-        confirmDialog(getString(R.string.delete_dialog))
-        val deleteDialogFragment = DeleteDialog()
-        deleteDialogFragment.newInstance(alarmSettingViewModel, alarmModel)
-        deleteDialogFragment.show(fragmentManager, getString(R.string.delete_dialog))
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle(getString(R.string.are_you_sure))
+        builder.setPositiveButton(getString(R.string.delete)) { _, _ ->
+            deleteAlarm()
+            navigateBackToHomeActivity()
+        }
+        builder.setNegativeButton(getString(R.string.cancel)) { dialog, _ ->
+            dialog.dismiss()
+        }
+        val alert = builder.create()
+        alert.show()
+        val mNegativeButton: Button = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
+        mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
+        val mPositiveButton: Button = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+        mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
+    }
+
+    private fun deleteAlarm() {
+        alarmSettingViewModel.confirmDelete(true, alarmModel)
     }
 
     private fun navigateToSnooze() {
@@ -298,6 +320,10 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             false
         )
         timePickerDialog.show()
+        val mNegativeButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_NEGATIVE)
+        mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
+        val mPositiveButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_POSITIVE)
+        mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
     }
 
     private fun calculateTime(hourOfDay: Int, minute: Int) {
@@ -339,6 +365,10 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
     override fun onPositiveButtonClick() {
         QuirkyAlarmManager.setAlarmManager(this, alarmModel)
+        navigateBackToHomeActivity()
+    }
+
+    private fun navigateBackToHomeActivity() {
         val intent = Intent(this, HomeActivity::class.java)
         startActivity(intent)
         finish()
