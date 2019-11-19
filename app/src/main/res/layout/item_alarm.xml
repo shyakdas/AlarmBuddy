@@ -14,7 +14,7 @@
         android:layout_marginTop="@dimen/dp_20"
         android:fontFamily="@font/roboto_medium"
         android:text="@string/_6_30_am"
-        android:textColor="@android:color/black"
+        android:textColor="@color/text_color"
         android:textSize="@dimen/sp_25"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
@@ -41,6 +41,7 @@
         android:fontFamily="@font/roboto_medium"
         android:text="@string/morning_run"
         android:textSize="@dimen/sp_14"
+        android:textColor="@color/light_grey"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/alarm_time" />
