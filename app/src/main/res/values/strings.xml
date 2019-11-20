@@ -49,4 +49,5 @@
     <string name="some_thing_went_wrong">Something went Wrong</string>
     <string name="alarm_off">Alarm Off</string>
     <string name="snooze_alarm">Snooze Alarm</string>
+    <string name="reset">Resets in:</string>
 </resources>

@@ -87,7 +87,6 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         )
         Glide.with(this).asGif().load(themeModel.themeResourceID).into(tabView.theme_image)
         tabView.theme_name.text = themeModel.themeName
-
         if (themeModel.isActiveTheme) {
             tabView.theme_image.background =
                 ContextCompat.getDrawable(this, R.drawable.background_circle_black)
@@ -147,6 +146,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
                 val view = tab.customView
                 view!!.theme_image.background =
                     ContextCompat.getDrawable(context, R.drawable.background_circle_black)
+                view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.black))
                 pager.currentItem = tab.position
             }
 
@@ -155,6 +155,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
                 val view = tab.customView
                 view!!.theme_image.background =
                     ContextCompat.getDrawable(context, R.drawable.background_circle_white)
+                view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.grey))
             }
 
             override fun onTabReselected(tab: TabLayout.Tab) {
