@@ -9,7 +9,9 @@
     <string name="add_label">Add Label</string>
     <string name="type_here">Type here</string>
     <string name="cancel">CANCEL</string>
+
     <style name="discard">DISCARD</style>
+
     <string name="ok">OK</string>
     <string name="delete">DELETE</string>
     <string name="are_you_sure">Are You Sure?</string>
@@ -50,4 +52,5 @@
     <string name="alarm_off">Alarm Off</string>
     <string name="snooze_alarm">Snooze Alarm</string>
     <string name="reset">Resets in:</string>
+    <string name="currently_using_this">Currently Using This</string>
 </resources>

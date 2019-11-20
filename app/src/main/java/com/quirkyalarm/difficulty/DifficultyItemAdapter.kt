@@ -69,9 +69,9 @@ class DifficultyItemAdapter(
     }
 
     override fun getItemViewType(position: Int): Int {
-        if (mRepeatList.size == 15) {
+        if (mRepeatList.size == 9) {
             return LABEL_LOW
-        } else if (mRepeatList.size == 20)
+        } else if (mRepeatList.size == 16)
             return LABEL_MEDIUM
         else
             return LABEL_HIGH

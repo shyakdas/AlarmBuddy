@@ -208,11 +208,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
         return demoList
     }
 
@@ -238,11 +233,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
         return demoList
     }
 
@@ -268,11 +258,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
         return demoList
     }
 
