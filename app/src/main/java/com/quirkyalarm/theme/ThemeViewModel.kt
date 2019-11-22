@@ -98,7 +98,7 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
     }
 
     fun muteAndUnMuteStatus(isToMute: Boolean): LiveData<Boolean> {
-        mutableMuteStatus.value = isToMute
+        mutableMuteStatus.postValue(isToMute)
         return mutableMuteStatus
     }
 

@@ -27,6 +27,7 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListen
     private var position: Int = 0
     private var themeId: Int = 0
     private lateinit var mActivate: TextView
+    private lateinit var mCurrentActivate: TextView
     private lateinit var themeModel: ThemeModel
     private lateinit var mEasyItemList: ArrayList<ThemeItemModel>
     private lateinit var mMediumItemList: ArrayList<ThemeItemModel>
@@ -66,6 +67,7 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListen
 
     private fun initView(view: View) {
         mActivate = view.findViewById(R.id.activate)
+        mCurrentActivate = view.findViewById(R.id.currently_active)
         mEasyItemList = ArrayList()
         mMediumItemList = ArrayList()
         mHardItemList = ArrayList()

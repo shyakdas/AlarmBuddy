@@ -52,6 +52,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         viewVisibilityGone(delete)
         initViewModel()
         initThemeData()
+        initMuteStatus()
     }
 
     open fun initView() {
@@ -87,6 +88,9 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         )
         Glide.with(this).asGif().load(themeModel.themeResourceID).into(tabView.theme_image)
         tabView.theme_name.text = themeModel.themeName
+        if (themeModel.isActiveTheme){
+            tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
+        }
         if (themeModel.isActiveTheme) {
             tabView.theme_image.background =
                 ContextCompat.getDrawable(this, R.drawable.background_circle_black)
