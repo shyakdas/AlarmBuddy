@@ -54,8 +54,8 @@ open class RateUsPopUp : AddLabelDialog() {
     }
 
     private fun isToDismissPopup() {
-       if (ApplicationUtils.isUserRated(context as Context)){
-           dismiss()
-       }
+        if (ApplicationUtils.isUserRated(context as Context)) {
+            dismiss()
+        }
     }
 }

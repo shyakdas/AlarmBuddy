@@ -45,10 +45,10 @@
         android:background="@drawable/gradient_background"
         android:fontFamily="@font/roboto"
         android:gravity="center"
-        android:visibility="gone"
         android:text="@string/currently_using_this"
         android:textColor="@color/black"
         android:textSize="@dimen/sp_14"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

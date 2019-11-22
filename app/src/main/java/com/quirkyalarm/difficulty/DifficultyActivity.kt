@@ -68,7 +68,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
                 tabView.theme_name.background =
                     ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_black)
                 tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
-            }else{
+            } else {
                 tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
             }
         }

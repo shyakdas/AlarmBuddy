@@ -88,7 +88,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         )
         Glide.with(this).asGif().load(themeModel.themeResourceID).into(tabView.theme_image)
         tabView.theme_name.text = themeModel.themeName
-        if (themeModel.isActiveTheme){
+        if (themeModel.isActiveTheme) {
             tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
         }
         if (themeModel.isActiveTheme) {

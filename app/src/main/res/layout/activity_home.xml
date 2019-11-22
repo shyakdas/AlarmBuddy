@@ -13,10 +13,10 @@
         android:layout_height="wrap_content"
         android:background="@color/light_blue"
         android:minHeight="?attr/actionBarSize"
+        android:theme="@style/ThemeOverlay.AppCompat.Light"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:theme="@style/ThemeOverlay.AppCompat.Light">
+        app:layout_constraintTop_toTopOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -38,10 +38,11 @@
                 android:id="@+id/app_logo"
                 android:layout_width="@dimen/dp_45"
                 android:layout_height="@dimen/dp_45"
+                android:background="@null"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@mipmap/ic_app_logo" />
+                app:srcCompat="@drawable/ic_home_app" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
