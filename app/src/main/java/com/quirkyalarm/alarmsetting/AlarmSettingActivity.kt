@@ -4,9 +4,11 @@ import android.app.AlertDialog
 import android.app.TimePickerDialog
 import android.content.DialogInterface
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProviders
@@ -214,7 +216,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
     private fun onSaveClick() {
         val builder = AlertDialog.Builder(this)
-        builder.setTitle(getString(R.string.save_this_alarm))
+        builder.setMessage(getString(R.string.save_this_alarm))
         builder.setPositiveButton(getString(R.string.save)) { _, _ ->
             onSaveAlarm()
             onPositiveButtonClick()
@@ -224,10 +226,20 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         }
         val alert = builder.create()
         alert.show()
+
+        val messageView = alert.findViewById<TextView>(android.R.id.message)
+
         val mNegativeButton: Button = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
         mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
+
         val mPositiveButton: Button = alert.getButton(DialogInterface.BUTTON_POSITIVE)
         mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            mPositiveButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
+            mNegativeButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
+            messageView.typeface = resources.getFont(R.font.open_sans_semi_bold)
+        }
     }
 
     private fun onSaveAlarm() {
@@ -247,7 +259,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
 
     private fun navigateToDelete() {
         val builder = AlertDialog.Builder(this)
-        builder.setTitle(getString(R.string.are_you_sure))
+        builder.setMessage(getString(R.string.are_you_sure))
         builder.setPositiveButton(getString(R.string.delete)) { _, _ ->
             deleteAlarm()
             navigateBackToHomeActivity()
@@ -257,10 +269,18 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         }
         val alert = builder.create()
         alert.show()
+        val messageView = alert.findViewById<TextView>(android.R.id.message)
+
         val mNegativeButton: Button = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
         mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
         val mPositiveButton: Button = alert.getButton(DialogInterface.BUTTON_POSITIVE)
         mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            mPositiveButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
+            mNegativeButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
+            messageView.typeface = resources.getFont(R.font.open_sans_semi_bold)
+        }
     }
 
     private fun deleteAlarm() {
@@ -311,7 +331,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         val mHour = calendar.get(Calendar.HOUR_OF_DAY)
         val mMinute = calendar.get(Calendar.MINUTE)
         val timePickerDialog = TimePickerDialog(
-            this,
+            this, R.style.TimePickerStyle,
             TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
                 calculateTime(hourOfDay, minute)
             },
@@ -324,6 +344,11 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
         val mPositiveButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_POSITIVE)
         mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            mPositiveButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
+            mNegativeButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
+        }
     }
 
     private fun calculateTime(hourOfDay: Int, minute: Int) {
