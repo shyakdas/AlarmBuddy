@@ -33,6 +33,15 @@
         app:tabSelectedTextColor="@android:color/black"
         app:tabTextColor="@android:color/black" />
 
+    <ImageView
+        android:id="@+id/mute_tone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/dp_20"
+        android:src="@drawable/ic_unmute"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tabs_container" />
+
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/pager"
         android:layout_width="match_parent"
@@ -40,6 +49,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tabs_container" />
+        app:layout_constraintTop_toBottomOf="@id/mute_tone" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

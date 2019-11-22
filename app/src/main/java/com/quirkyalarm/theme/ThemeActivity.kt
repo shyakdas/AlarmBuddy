@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
@@ -36,6 +37,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var simpleExoPlayer: SimpleExoPlayer
+    private lateinit var mThemeTone: ImageView
     private var playbackPosition = 0L
     private val bandwidthMeter by lazy {
         DefaultBandwidthMeter()
@@ -43,6 +45,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     private val adaptiveTrackSelectionFactory by lazy {
         AdaptiveTrackSelection.Factory(bandwidthMeter)
     }
+    private var isMute: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,11 +55,12 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         viewVisibilityGone(delete)
         initViewModel()
         initThemeData()
-        initMuteStatus()
     }
 
     open fun initView() {
         back_button.setOnClickListener(this)
+        mThemeTone = findViewById(R.id.mute_tone)
+        mThemeTone.setOnClickListener(this)
     }
 
     // Initialize the ViewModel
@@ -172,6 +176,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         when (v?.id) {
             R.id.back_button ->
                 onBackPressed()
+            R.id.mute_tone -> onToggleMute()
         }
     }
 
@@ -181,22 +186,11 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     override fun onStart() {
         super.onStart()
         initializeExoPlayer(R.raw.kittyparty)
-        initMuteStatus()
     }
 
     override fun onStop() {
         releaseExoPlayer()
         super.onStop()
-    }
-
-    private fun initMuteStatus() {
-        themeViewModel.mutableMuteStatus.observe(this, Observer { muteStatus ->
-            if (muteStatus != null && muteStatus) {
-                simpleExoPlayer.volume = 0f
-            } else {
-                simpleExoPlayer.volume = simpleExoPlayer.volume
-            }
-        })
     }
 
     private fun initializeExoPlayer(themeAudio: Int) {
@@ -207,7 +201,11 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         )
 
         prepareExoPlayer(themeAudio)
-        simpleExoPlayer.playWhenReady = true
+        if (isMute) {
+            simpleExoPlayer.playWhenReady = false
+        } else {
+            simpleExoPlayer.playWhenReady = true
+        }
     }
 
     private fun releaseExoPlayer() {
@@ -225,5 +223,28 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
             factory, DefaultExtractorsFactory(), null, null
         )
         simpleExoPlayer.prepare(audioSource)
+    }
+
+    private fun onToggleMute() {
+        if (isMute) {
+            isMute = false
+            mThemeTone.setImageDrawable(this.let {
+                ContextCompat.getDrawable(
+                    it,
+                    R.drawable.ic_unmute
+                )
+            })
+            simpleExoPlayer.volume = simpleExoPlayer.volume
+            simpleExoPlayer.playWhenReady = true
+        } else {
+            isMute = true
+            mThemeTone.setImageDrawable(this.let {
+                ContextCompat.getDrawable(
+                    it,
+                    R.drawable.ic_mute
+                )
+            })
+            simpleExoPlayer.volume = 0f
+        }
     }
 }
