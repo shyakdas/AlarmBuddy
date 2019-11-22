@@ -14,7 +14,7 @@
         android:textColor="@color/text_color"
         android:textSize="@dimen/sp_25"
         android:textStyle="bold"
-        app:fontFamily="@font/roboto"
+        android:fontFamily="@font/proza_libre_semi_bold"
         app:layout_constraintBottom_toTopOf="@id/empty_image"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -35,10 +35,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/dp_30"
+        android:fontFamily="@font/open_sans_semi_bold"
         android:text="@string/start_by_setting_up_your_alarm"
         android:textColor="@color/light_grey"
         android:textSize="@dimen/sp_15"
-        app:fontFamily="@font/roboto"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/empty_image" />

@@ -28,9 +28,9 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/dp_10"
         android:text="@string/add"
+        android:fontFamily="@font/proza_libre_semi_bold"
         android:textColor="@android:color/white"
         android:textSize="@dimen/sp_20"
-        app:fontFamily="@font/roboto_medium"
         app:layout_constraintStart_toEndOf="@+id/add_icon"
         app:layout_constraintTop_toTopOf="parent" />
 

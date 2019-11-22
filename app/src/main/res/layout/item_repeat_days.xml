@@ -13,14 +13,13 @@
         android:layout_marginStart="@dimen/dp_20"
         android:layout_marginTop="@dimen/dp_20"
         android:background="@drawable/background_text_circle_black"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/proza_libre_semi_bold"
         android:gravity="center"
         android:padding="@dimen/dp_10"
         android:paddingTop="@dimen/dp_10"
         android:text="@string/m"
         android:textColor="@android:color/white"
         android:textSize="@dimen/sp_15"
-        app:fontFamily="@font/roboto"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
