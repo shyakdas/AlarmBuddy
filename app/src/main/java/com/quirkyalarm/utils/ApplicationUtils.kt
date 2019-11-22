@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.USER_RATED
 
 
 class ApplicationUtils {
@@ -29,6 +30,20 @@ class ApplicationUtils {
                     )
                 )
             }
+        }
+
+        fun isUserRated(context: Context): Boolean {
+            var isUserRate: Boolean
+            val sharedPreferenceUtils = SharedPreferenceUtils.getInstance(context)
+            sharedPreferenceUtils.apply {
+                isUserRate = this?.getBoolanValue(USER_RATED, false) ?: false
+            }
+            return isUserRate
+        }
+
+        fun setUserRated(context: Context, isToRate: Boolean) {
+            val sharedPreferenceUtils = SharedPreferenceUtils.getInstance(context)
+            sharedPreferenceUtils.run { this?.setValue(USER_RATED, isToRate) }
         }
     }
 }

@@ -17,10 +17,12 @@ import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.privacy.PrivacyActivity
+import com.quirkyalarm.rateus.RateUsPopUp
 import com.quirkyalarm.utils.ApplicationUtils
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SHOW_POP_UP_COUNT
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.activity_home.*
 import kotlinx.android.synthetic.main.alarm_empty_state.*
@@ -29,6 +31,8 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private lateinit var alarmList: ArrayList<AlarmModel>
+    private val fragmentManager = supportFragmentManager
+    private var isPopUpVisible = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +41,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         initViewModel()
         initThemeData()
         initDifficultyData()
+        initData()
     }
 
     private fun initView() {
@@ -88,13 +93,23 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
                 alarmList = mAlarmList as ArrayList<AlarmModel>
                 viewVisibilityGone(alarm_empty_state)
                 recycler_view.adapter = AlarmAdapter(mAlarmList, this, this, this)
+                showRateUsPopUp()
             }
         })
     }
 
     override fun onResume() {
         super.onResume()
-        initData()
+        showRateUsPopUp()
+    }
+
+    private fun showRateUsPopUp() {
+        if (alarmList.size == SHOW_POP_UP_COUNT) {
+            if (!ApplicationUtils.isUserRated(this) && !isPopUpVisible) {
+                isPopUpVisible = true
+                initToRateUs()
+            }
+        }
     }
 
     override fun onClick(v: View?) {
@@ -147,5 +162,11 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
             homeViewModel.updateAlarmStatus(alarmModel.alarm_id, false)
             QuirkyAlarmManager.cancelAlarmManager(this, alarmModel)
         }
+    }
+
+    private fun initToRateUs() {
+        val alarmLabelDialogFragment = RateUsPopUp()
+        alarmLabelDialogFragment.newInstance(alarmSettingViewModel)
+        alarmLabelDialogFragment.show(fragmentManager, getString(R.string.alarm_label_dialog))
     }
 }

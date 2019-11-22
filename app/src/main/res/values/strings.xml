@@ -53,7 +53,9 @@
     <string name="snooze_alarm">Snooze Alarm</string>
     <string name="reset">Resets in:</string>
     <string name="currently_using_this">Currently Using This</string>
-    <string name="rate_us">Rate us</string>
+    <string name="rate_us">Rate Us</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="app_version">Quirky Alarm 1.0.0</string>
+    <string name="rate_us_title">Like using Quirky Alarm?</string>
+    <string name="rate_us_message">Recomment us to others by \n&#160;&#160;&#160;&#160;&#160;rating us on Play Store</string>
 </resources>
