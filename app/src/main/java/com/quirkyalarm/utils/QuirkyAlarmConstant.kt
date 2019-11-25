@@ -39,6 +39,9 @@ class QuirkyAlarmConstant {
 
         const val NOTIFICATION_OPTION = "notification_option"
 
+        const val USER_RATED = "USER_RATED"
+        const val SHOW_POP_UP_COUNT = 5
+
         const val AM: String = "AM"
         const val PM: String = "PM"
     }

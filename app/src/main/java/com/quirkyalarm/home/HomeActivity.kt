@@ -2,10 +2,13 @@ package com.quirkyalarm.home
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import android.view.View
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
@@ -13,16 +16,23 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.privacy.PrivacyActivity
+import com.quirkyalarm.rateus.RateUsPopUp
+import com.quirkyalarm.utils.ApplicationUtils
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SHOW_POP_UP_COUNT
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.activity_home.*
+import kotlinx.android.synthetic.main.alarm_empty_state.*
 
 class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, AlarmListener {
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private lateinit var alarmList: ArrayList<AlarmModel>
+    private val fragmentManager = supportFragmentManager
+    private var isPopUpVisible = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,52 +41,81 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         initViewModel()
         initThemeData()
         initDifficultyData()
+        initData()
     }
 
     private fun initView() {
         add_alarm.setOnClickListener(this)
-        menu_action_button.setOnClickListener(this)
         recycler_view.layoutManager = LinearLayoutManager(this)
         val offsetPx = resources.getDimension(R.dimen.dp_60)
         val bottomOffsetDecoration = BottomOffsetDecoration(offsetPx.toInt())
         recycler_view.addItemDecoration(bottomOffsetDecoration)
-        //setting toolbar
         setSupportActionBar(findViewById(R.id.toolbar))
         alarmList = ArrayList()
     }
 
-    // Initialize the viewModel
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.home_option_menu, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.rate_us -> {
+                ApplicationUtils.navigateToPlayStore(this)
+                return true
+            }
+            R.id.privacy_policy -> {
+                navigateToPrivacy()
+                return true
+            }
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    private fun navigateToPrivacy() {
+        val intent = Intent(this, PrivacyActivity::class.java)
+        startActivity(intent)
+    }
+
     private fun initViewModel() {
         homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
         alarmSettingViewModel = ViewModelProviders.of(this).get(AlarmSettingViewModel::class.java)
     }
 
-    //Getting the data from viewModel, and setting up to adapter
     private fun initData() {
         homeViewModel.initAlarmData().observe(this, Observer<List<AlarmModel>> { mAlarmList ->
             if (mAlarmList?.isEmpty()!!) {
                 viewVisibilityIsVisible(alarm_empty_state)
+                Glide.with(this).asGif().load(R.drawable.empty_state)
+                    .into(empty_image)
             } else {
                 alarmList = mAlarmList as ArrayList<AlarmModel>
                 viewVisibilityGone(alarm_empty_state)
                 recycler_view.adapter = AlarmAdapter(mAlarmList, this, this, this)
+                showRateUsPopUp()
             }
         })
     }
 
     override fun onResume() {
         super.onResume()
-        initData()
+        showRateUsPopUp()
+    }
+
+    private fun showRateUsPopUp() {
+        if (alarmList.size == SHOW_POP_UP_COUNT) {
+            if (!ApplicationUtils.isUserRated(this) && !isPopUpVisible) {
+                isPopUpVisible = true
+                initToRateUs()
+            }
+        }
     }
 
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.add_alarm -> {
                 navigateToAlarmSetting()
-            }
-
-            R.id.menu_action_button -> {
-                //notificationScreenTest()
             }
         }
     }
@@ -89,13 +128,11 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         homeViewModel.initDifficultyData()
     }
 
-    // Navigating to Alarm setting screen
     private fun navigateToAlarmSetting() {
         val intent = getAlarmSettingIntent()
         startActivity(intent)
     }
 
-    // Navigate for update the Alarm
     override fun onItemClick(position: Int) {
         if (position >= 0 && position < alarmList.size) {
             val intent = getAlarmSettingIntent()
@@ -119,13 +156,17 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
 
     override fun onAlarmToogle(alarmModel: AlarmModel) {
         if (alarmModel.mAlarmStatus) {
-            // Toogle to ON the alarm
             homeViewModel.updateAlarmStatus(alarmModel.alarm_id, true)
             QuirkyAlarmManager.setAlarmManager(this, alarmModel)
         } else {
-            // Toogle to OFF the alarm
             homeViewModel.updateAlarmStatus(alarmModel.alarm_id, false)
             QuirkyAlarmManager.cancelAlarmManager(this, alarmModel)
         }
+    }
+
+    private fun initToRateUs() {
+        val alarmLabelDialogFragment = RateUsPopUp()
+        alarmLabelDialogFragment.newInstance(alarmSettingViewModel)
+        alarmLabelDialogFragment.show(fragmentManager, getString(R.string.alarm_label_dialog))
     }
 }

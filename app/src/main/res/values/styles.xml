@@ -8,8 +8,8 @@
         <item name="colorAccent">@color/colorAccent</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
+        <item name="android:textColorSecondary">@color/black</item>
     </style>
-
 
     <style name="SplashTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowNoTitle">true</item>
@@ -17,6 +17,11 @@
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
+
+    <style name="TimePickerStyle" parent="@style/Theme.AppCompat.Light.Dialog">
+        <item name="android:fontFamily">@font/proza_libre_semi_bold</item>
+        <item name="colorAccent">@color/colorAccent</item>
     </style>
 
     <style name="Theme.AppCompat.Light.NoActionBar.FullScreen" parent="@style/Theme.AppCompat.Light.NoActionBar">
@@ -39,7 +44,7 @@
 
     <style name="SelectionSwitch" parent="Theme.AppCompat.Light">
         <!-- active thumb & track color (30% transparency) -->
-        <item name="colorControlActivated">@color/switch_color</item>
+        <item name="colorControlActivated">@color/colorAccent</item>
 
         <!-- inactive thumb color -->
         <item name="colorSwitchThumbNormal">#42221f1f</item>

@@ -28,9 +28,7 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
     private var position: Int = 0
     private var themeId: Int = 0
     private lateinit var mThemeName: TextView
-    private lateinit var mThemeTone: ImageView
     private lateinit var mActivateTheme: Button
-    private var isMute: Boolean = false
 
     companion object {
 
@@ -61,10 +59,8 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
 
     private fun initView(view: View) {
         mThemeName = view.findViewById(R.id.theme_name)
-        mThemeTone = view.findViewById(R.id.mute_tone)
         mActivateTheme = view.findViewById(R.id.add_theme)
         mActivateTheme.setOnClickListener(this)
-        mThemeTone.setOnClickListener(this)
         view.theme_recycler_view.layoutManager =
             GridLayoutManager(context, 3)
     }
@@ -97,7 +93,6 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
 
     override fun onClick(v: View?) {
         when (v?.id) {
-            R.id.mute_tone -> onToggleMute()
             R.id.add_theme -> activateTheme()
         }
     }
@@ -105,27 +100,5 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
     private fun activateTheme() {
         themeViewModel.activatedTheme(mGifList, themeId)
         activity?.finish()
-    }
-
-    private fun onToggleMute() {
-        if (isMute) {
-            themeViewModel.muteAndUnMuteStatus(false)
-            isMute = false
-            mThemeTone.setImageDrawable(context?.let {
-                ContextCompat.getDrawable(
-                    it,
-                    R.drawable.ic_unmute
-                )
-            })
-        } else {
-            themeViewModel.muteAndUnMuteStatus(true)
-            isMute = true
-            mThemeTone.setImageDrawable(context?.let {
-                ContextCompat.getDrawable(
-                    it,
-                    R.drawable.ic_mute
-                )
-            })
-        }
     }
 }

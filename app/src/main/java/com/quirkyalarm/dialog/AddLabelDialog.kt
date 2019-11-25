@@ -13,8 +13,8 @@ import com.quirkyalarm.base.BaseDialogHelper
 import kotlinx.android.synthetic.main.dialog_add_label.*
 
 
-class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
-    private lateinit var alarmSettingViewModel: AlarmSettingViewModel
+open class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
+    open lateinit var alarmSettingViewModel: AlarmSettingViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -30,13 +30,13 @@ class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
         initLabel()
     }
 
-    fun newInstance(viewModel: AlarmSettingViewModel): AddLabelDialog {
+    open fun newInstance(viewModel: AlarmSettingViewModel): AddLabelDialog {
         val frag = AddLabelDialog()
         alarmSettingViewModel = viewModel
         return frag
     }
 
-    private fun initLabel() {
+    open fun initLabel() {
         label_edit_text.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
                 if (s!!.length > 30) {
@@ -56,7 +56,7 @@ class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
         })
     }
 
-    private fun initView() {
+    open fun initView() {
         ok_button.setOnClickListener(this)
         cancel_button.setOnClickListener(this)
         word_count.text = getString(R.string.default_text_length)
@@ -64,10 +64,10 @@ class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
-        val params = dialog.window!!.attributes
+        val params = dialog?.window!!.attributes
         params.width = ViewGroup.LayoutParams.MATCH_PARENT
         params.height = ViewGroup.LayoutParams.WRAP_CONTENT
-        dialog.window!!.attributes = params as android.view.WindowManager.LayoutParams
+        dialog?.window!!.attributes = params as android.view.WindowManager.LayoutParams
     }
 
     override fun onClick(v: View?) {

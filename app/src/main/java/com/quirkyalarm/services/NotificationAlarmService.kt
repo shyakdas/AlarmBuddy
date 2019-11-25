@@ -58,14 +58,14 @@ class NotificationAlarmService : Service() {
         builder.setOngoing(true)
         builder.setWhen(System.currentTimeMillis())
         builder.priority = Notification.PRIORITY_HIGH
-        builder.setSmallIcon(R.drawable.ic_logo)
+        builder.setSmallIcon(R.mipmap.ic_app_logo)
         builder.setContentTitle("QuirkyAlarm")
         if (alarmModelData.mAlarmLabel.isNotEmpty())
             builder.setContentText(alarmModelData.mAlarmLabel)
         else {
             builder.setContentText("Play the game to OFF the alarm or snooze it")
         }
-        builder.setLargeIcon(BitmapFactory.decodeResource(resources, R.drawable.ic_logo))
+        builder.setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_app_logo))
         val intent = Intent(this, NotificationActivity::class.java)
         intent.putExtra(ALARM_KEY, alarmModel)
         val pendingIntent =

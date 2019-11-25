@@ -31,7 +31,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_difficulty)
         viewVisibilityGone(delete)
-        screen_name.text = getString(R.string.difficulty)
+        screen_name.text = getString(R.string.difficulty_level)
         initData()
         initView()
         initViewModel()
@@ -68,6 +68,8 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
                 tabView.theme_name.background =
                     ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_black)
                 tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
+            } else {
+                tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
             }
         }
 
@@ -101,7 +103,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
                 val view = tab.customView
                 view!!.theme_name.background =
                     ContextCompat.getDrawable(context, R.drawable.tab_item_selector)
-                view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorAccent))
+                view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.black))
             }
 
             override fun onTabReselected(tab: TabLayout.Tab) {

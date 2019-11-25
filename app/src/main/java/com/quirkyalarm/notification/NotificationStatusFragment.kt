@@ -105,7 +105,7 @@ class NotificationStatusFragment : BaseFragment() {
             override fun onTick(millisUntilFinished: Long) {
                 val min = (millisUntilFinished / 1000) / 60
                 val seconds = ((millisUntilFinished / 1000) % 60)
-                reset_timer?.text = "$min:$seconds"
+                reset_timer?.text = "Resets in: $min:$seconds"
             }
 
             override fun onFinish() {

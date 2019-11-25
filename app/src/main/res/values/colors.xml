@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimary">#ffffff</color>
-    <color name="colorPrimaryDark">#ffffff</color>
-    <color name="colorAccent">#000000</color>
+    <color name="colorPrimaryDark">#e5e7f4</color>
+    <color name="colorAccent">#746df8</color>
     <color name="colorTransparent">#43000000</color>
     <color name="edit_text">#E0E0E0</color>
     <color name="border_color">#979797</color>
@@ -11,4 +11,13 @@
     <color name="alarm_border_color">#dadada</color>
     <color name="text_color">#de000000</color>
     <color name="switch_color">#009688</color>
+    <color name="light_grey">#de7a7d88</color>
+    <color name="light_blue">#e5e7f4</color>
+    <color name="darker_grey">#7a7d88</color>
+    <color name="black">#000000</color>
+    <color name="stoke">#aeb1bd</color>
+    <color name="white">#ffffff</color>
+    <color name="grey">#8a000000</color>
+    <color name="lighter_blue">#f2f3ff</color>
+    <color name="rate_us_text_color">#393939</color>
 </resources>

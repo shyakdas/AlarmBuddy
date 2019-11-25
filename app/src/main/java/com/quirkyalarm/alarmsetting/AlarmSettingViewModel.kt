@@ -46,9 +46,9 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
 
     fun snoozeList(): LiveData<ArrayList<SnoozeModel>> {
         val demoList: ArrayList<SnoozeModel> = ArrayList()
-        demoList.add(SnoozeModel(snoozeTime = "5 min", isSelected = true))
-        demoList.add(SnoozeModel(snoozeTime = "10 min", isSelected = false))
-        demoList.add(SnoozeModel(snoozeTime = "15 min", isSelected = false))
+        demoList.add(SnoozeModel(snoozeTime = "5 mins", isSelected = true))
+        demoList.add(SnoozeModel(snoozeTime = "10 mins", isSelected = false))
+        demoList.add(SnoozeModel(snoozeTime = "15 mins", isSelected = false))
         mutableSnoozeList.value = demoList
         return mutableSnoozeList
     }

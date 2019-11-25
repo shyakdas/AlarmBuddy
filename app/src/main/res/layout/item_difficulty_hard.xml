@@ -6,12 +6,11 @@
 
     <ImageView
         android:id="@+id/theme_image"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_marginStart="@dimen/dp_10"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginStart="@dimen/dp_5"
         android:layout_marginTop="@dimen/dp_10"
-        android:background="@drawable/background_theme_item_circle"
-        android:padding="@dimen/dp_8"
+        android:layout_marginEnd="@dimen/dp_5"
         android:src="@drawable/hamster01"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

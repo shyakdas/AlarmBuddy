@@ -118,13 +118,13 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                 when (alarmModel.difficultyId) {
                     CAT_THEME_KEY -> {
                         mMasterList.clear()
-                        mMasterList.addAll(theme.subList(0, 15))
+                        mMasterList.addAll(theme.subList(0, 9))
                         theme_recycler_view.adapter =
                             DifficultyItemAdapter(mMasterList, this)
                     }
                     HAMSTER_THEME_KEY -> {
                         mMasterList.clear()
-                        mMasterList.addAll(theme.subList(0, 20))
+                        mMasterList.addAll(theme.subList(0, 16))
                         theme_recycler_view.adapter =
                             DifficultyItemAdapter(mMasterList, this)
                     }

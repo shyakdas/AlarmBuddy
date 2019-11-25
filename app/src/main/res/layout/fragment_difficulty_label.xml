@@ -32,7 +32,23 @@
         android:textColor="@android:color/white"
         android:textSize="@dimen/sp_18"
         android:textStyle="bold"
-        app:fontFamily="@font/roboto"
+        android:visibility="gone"
+        app:fontFamily="@font/proza_libre_semi_bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/currently_active"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_50"
+        android:background="@drawable/gradient_background"
+        android:fontFamily="@font/proza_libre_semi_bold"
+        android:gravity="center"
+        android:text="@string/currently_using_this"
+        android:textColor="@color/black"
+        android:textSize="@dimen/sp_14"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

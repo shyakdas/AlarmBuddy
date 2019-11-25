@@ -25,7 +25,6 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
     private var quirkyDao: QuirkyDao = quirkyAlarmDatabase.quirkyDao()
     private var compositeDisposable: CompositeDisposable = CompositeDisposable()
     private var themeConverter: ConverterUtils = ConverterUtils()
-    var mutableMuteStatus = MutableLiveData<Boolean>()
     var mutableIsAlarmOff = MutableLiveData<Boolean>()
     var mutableSnoozeAlarm = MutableLiveData<Boolean>()
 
@@ -95,11 +94,6 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
                     })
             }
         }
-    }
-
-    fun muteAndUnMuteStatus(isToMute: Boolean): LiveData<Boolean> {
-        mutableMuteStatus.value = isToMute
-        return mutableMuteStatus
     }
 
     fun setTurnOffAlarm(isTurnOff: Boolean) {
