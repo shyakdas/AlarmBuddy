@@ -129,6 +129,8 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     }
 
     private fun navigateToAlarmSetting() {
+        homeViewModel.deleteThemeData()
+        homeViewModel.deleteDifficulty()
         val intent = getAlarmSettingIntent()
         startActivity(intent)
     }

@@ -32,7 +32,7 @@
         android:textColor="@android:color/white"
         android:textSize="@dimen/sp_18"
         android:textStyle="bold"
-        android:visibility="gone"
+        android:visibility="visible"
         app:fontFamily="@font/proza_libre_semi_bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

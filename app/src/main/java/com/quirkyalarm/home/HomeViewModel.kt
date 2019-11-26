@@ -24,6 +24,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.functions.Consumer
 import io.reactivex.schedulers.Schedulers
 
 class HomeViewModel(application: Application) : BaseViewModel(application) {
@@ -135,6 +136,29 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             )
         }
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
+    }
+
+    public fun deleteThemeData() {
+        compositeDisposable.add(
+            Single.fromCallable {
+                quirkyThemeDao.deleteTheme()
+            }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
+                .subscribe(Consumer {
+                    run {
+                        insertThemeIntoDb()
+                    }
+                })
+        )
+    }
+
+    public fun deleteDifficulty() {
+        compositeDisposable.add(Single.fromCallable {
+            quirkyThemeDao.deleteDifficultyData()
+        }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(Consumer {
+            run {
+                insertDifficultyLevelIntoDb()
+            }
+        }))
     }
 
     private fun getThemeListData(): ArrayList<ThemeModel> {

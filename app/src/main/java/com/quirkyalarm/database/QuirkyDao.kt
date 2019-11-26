@@ -41,6 +41,9 @@ interface QuirkyDao {
     @Query("UPDATE theme SET is_active=:isActive WHERE theme_id=:themeId")
     fun updateTheme(isActive: Boolean, themeId: Int)
 
+    @Query("DELETE FROM theme")
+    fun deleteTheme()
+
 
     // Below Dao is for Difficulty level
 
@@ -55,4 +58,7 @@ interface QuirkyDao {
 
     @Query("UPDATE difficulty_level SET is_active=:isActive WHERE theme_id=:themeId")
     fun updateDifficultyLevel(isActive: Boolean, themeId: Int)
+
+    @Query("DELETE FROM difficulty_level")
+    fun deleteDifficultyData()
 }
