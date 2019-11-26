@@ -6,13 +6,10 @@ import androidx.lifecycle.MutableLiveData
 import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
-import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.utils.ConverterUtils
-import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.functions.Consumer
 import io.reactivex.schedulers.Schedulers
 
 open class ThemeViewModel(application: Application) : BaseViewModel(application) {
@@ -51,29 +48,6 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
                 }
         )
         return mutableDifficultyItemData
-    }
-
-
-    fun activatedDifficultyLevel(mThemeList: ArrayList<DifficultyModel>, themeId: Int) {
-        mThemeList.forEach {
-            if (it.difficultyId == themeId) {
-                Single.fromCallable {
-                    quirkyDao.updateDifficultyLevel(isActive = true, difficultyId = themeId)
-                }
-                    .subscribeOn(Schedulers.io())
-                    .subscribe()
-            } else {
-                Single.fromCallable {
-                    quirkyDao.updateDifficultyLevel(
-                        isActive = false,
-                        difficultyId = it.difficultyId
-                    )
-                }
-                    .subscribeOn(Schedulers.io())
-                    .subscribe(Consumer {
-                    })
-            }
-        }
     }
 
     fun setTurnOffAlarm(isTurnOff: Boolean) {

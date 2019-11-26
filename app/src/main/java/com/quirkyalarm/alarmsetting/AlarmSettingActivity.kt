@@ -26,9 +26,11 @@ import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_DIFFICULTY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.AM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.REQUEST_CODE_FOR_DIFFICULTY_LEVEL
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.REQUEST_CODE_FOR_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmManager
@@ -65,6 +67,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         initView()
         initViewModel()
         alarmSettingViewModel.getThemeForUpdate(101)
+        alarmSettingViewModel.getDifficultyForUpdate(101)
     }
 
     override fun onResume() {
@@ -129,13 +132,11 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     open fun initDifficultyTheme() {
-        homeViewModel.initDifficultyData()
-            .observe(this, androidx.lifecycle.Observer { difficultyList ->
-                difficultyList?.forEach {
-                    if (it.isActive) {
-                        difficultyModel = it
-                        difficulty_name.text = difficultyModel.label
-                    }
+        alarmSettingViewModel.updateDifficultyModel
+            .observe(this, androidx.lifecycle.Observer { difficultyData ->
+                run {
+                    difficultyModel = difficultyData
+                    difficulty_name.text = difficultyModel.label
                 }
             })
     }
@@ -276,7 +277,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     private fun navigateToAnimationDifficulty() {
         val intent = Intent(this, DifficultyActivity::class.java)
         intent.putExtra(THEME_KEY, themeModel)
-        startActivity(intent)
+        startActivityForResult(intent, REQUEST_CODE_FOR_DIFFICULTY_LEVEL)
     }
 
     private fun navigateToAnimation() {
@@ -289,6 +290,9 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         if (requestCode == REQUEST_CODE_FOR_THEME) {
             val activateThemeId = data?.getIntExtra(ACTIVATE_THEME, 101)
             activateThemeId?.let { alarmSettingViewModel.getThemeForUpdate(it) }
+        } else if (requestCode == REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
+            val activateDifficultyId = data?.getIntExtra(ACTIVATE_DIFFICULTY, 101)
+            activateDifficultyId?.let { alarmSettingViewModel.getDifficultyForUpdate(it) }
         }
     }
 

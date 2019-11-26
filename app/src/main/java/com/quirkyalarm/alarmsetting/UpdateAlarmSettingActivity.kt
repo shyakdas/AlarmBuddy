@@ -46,15 +46,6 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         initCurrentTime()
     }
 
-    override fun initDifficultyTheme() {
-        alarmSettingViewModel.updateDifficultyModel.observe(this, Observer { updateDiffcultyData ->
-            run {
-                difficultyModel = updateDiffcultyData
-                difficulty_name.text = difficultyModel.label
-            }
-        })
-    }
-
     override fun initRepeatList() {
         mRepeatList =
             converterUtils.jsonToRepeatItemList(alarmModel.mAlarmRepeatDays) as ArrayList<RepeatModel>
