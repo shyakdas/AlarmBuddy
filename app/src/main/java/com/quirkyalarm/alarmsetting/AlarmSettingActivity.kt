@@ -296,7 +296,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         }
     }
 
-    private fun navigateToClock() {
+    open fun navigateToClock() {
         // Get Current time
         val calendar: Calendar = Calendar.getInstance()
         val mHour = calendar.get(Calendar.HOUR_OF_DAY)
@@ -311,6 +311,10 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             false
         )
         timePickerDialog.show()
+        setClockView(timePickerDialog)
+    }
+
+    open fun setClockView(timePickerDialog: TimePickerDialog) {
         val mNegativeButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_NEGATIVE)
         mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
         val mPositiveButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -322,7 +326,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         }
     }
 
-    private fun calculateTime(hourOfDay: Int, minute: Int) {
+    open fun calculateTime(hourOfDay: Int, minute: Int) {
         val calendar: Calendar = Calendar.getInstance()
         calendar.set(Calendar.HOUR_OF_DAY, hourOfDay)
         calendar.set(Calendar.MINUTE, minute)

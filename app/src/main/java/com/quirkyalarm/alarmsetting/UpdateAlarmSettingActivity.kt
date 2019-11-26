@@ -1,6 +1,7 @@
 package com.quirkyalarm.alarmsetting
 
 import android.app.AlertDialog
+import android.app.TimePickerDialog
 import android.content.DialogInterface
 import android.os.Build
 import android.os.Bundle
@@ -17,10 +18,10 @@ import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmManager
-import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
 import kotlinx.android.synthetic.main.include_snooze.*
+import java.util.*
 
 class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     private lateinit var alarmModel: AlarmModel
@@ -109,5 +110,23 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     override fun onPositiveButtonClick() {
         QuirkyAlarmManager.setAlarmManager(this, alarmModel)
         navigateBackToHomeActivity()
+    }
+
+    override fun navigateToClock() {
+        val calendar: Calendar = Calendar.getInstance()
+        calendar.timeInMillis = alarmModel.alarm_id
+        val mHour = calendar.get(Calendar.HOUR_OF_DAY)
+        val mMinute = calendar.get(Calendar.MINUTE)
+        val timePickerDialog = TimePickerDialog(
+            this, R.style.TimePickerStyle,
+            TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
+                calculateTime(hourOfDay, minute)
+            },
+            mHour,
+            mMinute,
+            false
+        )
+        timePickerDialog.show()
+        setClockView(timePickerDialog)
     }
 }
