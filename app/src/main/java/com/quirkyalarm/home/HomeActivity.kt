@@ -12,6 +12,7 @@ import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
+import com.quirkyalarm.alarmsetting.UpdateAlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
@@ -131,21 +132,17 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     private fun navigateToAlarmSetting() {
         homeViewModel.deleteThemeData()
         homeViewModel.deleteDifficulty()
-        val intent = getAlarmSettingIntent()
+        val intent = Intent(this, AlarmSettingActivity::class.java)
         startActivity(intent)
     }
 
     override fun onItemClick(position: Int) {
         if (position >= 0 && position < alarmList.size) {
-            val intent = getAlarmSettingIntent()
+            val intent = Intent(this, UpdateAlarmSettingActivity::class.java)
             intent.putExtra(IS_ALARM_ITEM, true)
             intent.putExtra(ALARM_KEY, alarmList[position])
             startActivity(intent)
         }
-    }
-
-    private fun getAlarmSettingIntent(): Intent {
-        return Intent(this, AlarmSettingActivity::class.java)
     }
 
     override fun onBackPressed() {
