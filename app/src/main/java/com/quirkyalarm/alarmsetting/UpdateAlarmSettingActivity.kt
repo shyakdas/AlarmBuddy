@@ -46,15 +46,6 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         initCurrentTime()
     }
 
-    override fun initTheme() {
-        alarmSettingViewModel.updateThemeModel.observe(this, Observer { updateThemeModel ->
-            run {
-                themeModel = updateThemeModel
-                animation_name.text = themeModel.themeName
-            }
-        })
-    }
-
     override fun initDifficultyTheme() {
         alarmSettingViewModel.updateDifficultyModel.observe(this, Observer { updateDiffcultyData ->
             run {

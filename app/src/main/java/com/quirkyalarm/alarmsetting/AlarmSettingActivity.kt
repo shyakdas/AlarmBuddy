@@ -26,8 +26,10 @@ import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.AM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.REQUEST_CODE_FOR_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
@@ -62,6 +64,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         setContentView(R.layout.activity_alarm_setting)
         initView()
         initViewModel()
+        alarmSettingViewModel.getThemeForUpdate(101)
     }
 
     override fun onResume() {
@@ -115,14 +118,14 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     open fun initTheme() {
-        homeViewModel.initThemeData().observe(this, androidx.lifecycle.Observer { themeList ->
-            themeList?.forEach {
-                if (it.isActiveTheme) {
-                    themeModel = it
+        alarmSettingViewModel.updateThemeModel.observe(
+            this,
+            androidx.lifecycle.Observer { themeData ->
+                run {
+                    themeModel = themeData
                     animation_name.text = themeModel.themeName
                 }
-            }
-        })
+            })
     }
 
     open fun initDifficultyTheme() {
@@ -278,7 +281,15 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
 
     private fun navigateToAnimation() {
         val intent = Intent(this, ThemeActivity::class.java)
-        startActivity(intent)
+        startActivityForResult(intent, REQUEST_CODE_FOR_THEME)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_CODE_FOR_THEME) {
+            val activateThemeId = data?.getIntExtra(ACTIVATE_THEME, 101)
+            activateThemeId?.let { alarmSettingViewModel.getThemeForUpdate(it) }
+        }
     }
 
     private fun navigateToClock() {

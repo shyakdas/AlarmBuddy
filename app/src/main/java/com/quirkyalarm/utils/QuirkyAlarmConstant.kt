@@ -44,5 +44,9 @@ class QuirkyAlarmConstant {
 
         const val AM: String = "AM"
         const val PM: String = "PM"
+        const val ACTIVATE_THEME: String = "activate_theme"
+
+
+        const val REQUEST_CODE_FOR_THEME = 1001
     }
 }

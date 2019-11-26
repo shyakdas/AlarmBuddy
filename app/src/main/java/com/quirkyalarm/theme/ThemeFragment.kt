@@ -1,21 +1,23 @@
 package com.quirkyalarm.theme
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.ImageView
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
 import com.quirkyalarm.R
+import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.REQUEST_CODE_FOR_THEME
 import kotlinx.android.synthetic.main.fragment_theme.*
 import kotlinx.android.synthetic.main.fragment_theme.view.*
 
@@ -98,7 +100,9 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun activateTheme() {
-        themeViewModel.activatedTheme(mGifList, themeId)
+        val intent = Intent(activity, AlarmSettingActivity::class.java)
+        intent.putExtra(ACTIVATE_THEME, themeId)
+        activity?.setResult(REQUEST_CODE_FOR_THEME, intent)
         activity?.finish()
     }
 }
