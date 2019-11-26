@@ -165,7 +165,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
 
     private fun initToRateUs() {
         val alarmLabelDialogFragment = RateUsPopUp()
-        alarmLabelDialogFragment.newInstance(alarmSettingViewModel)
+        alarmLabelDialogFragment.newInstance(alarmSettingViewModel, "")
         alarmLabelDialogFragment.show(fragmentManager, getString(R.string.alarm_label_dialog))
     }
 }

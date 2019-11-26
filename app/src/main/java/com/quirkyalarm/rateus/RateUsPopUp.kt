@@ -38,7 +38,7 @@ open class RateUsPopUp : AddLabelDialog() {
         // No Need
     }
 
-    override fun newInstance(viewModel: AlarmSettingViewModel): RateUsPopUp {
+    override fun newInstance(viewModel: AlarmSettingViewModel,text:String): RateUsPopUp {
         val frag = RateUsPopUp()
         alarmSettingViewModel = viewModel
         return frag

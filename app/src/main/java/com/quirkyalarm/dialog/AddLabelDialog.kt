@@ -15,6 +15,7 @@ import kotlinx.android.synthetic.main.dialog_add_label.*
 
 open class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
     open lateinit var alarmSettingViewModel: AlarmSettingViewModel
+    private var alarmText = ""
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -30,9 +31,13 @@ open class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
         initLabel()
     }
 
-    open fun newInstance(viewModel: AlarmSettingViewModel): AddLabelDialog {
+    open fun newInstance(
+        viewModel: AlarmSettingViewModel,
+        updateAlarmText: String
+    ): AddLabelDialog {
         val frag = AddLabelDialog()
         alarmSettingViewModel = viewModel
+        alarmText = updateAlarmText
         return frag
     }
 
@@ -60,6 +65,7 @@ open class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
         ok_button.setOnClickListener(this)
         cancel_button.setOnClickListener(this)
         word_count.text = getString(R.string.default_text_length)
+        label_edit_text.setText(alarmText)
     }
 
     override fun onResume() {

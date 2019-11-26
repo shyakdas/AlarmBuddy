@@ -257,10 +257,10 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         }
     }
 
-    private fun navigateToAlarmLabel() {
+    open fun navigateToAlarmLabel() {
         confirmDialog(getString(R.string.alarm_label_dialog))
         val alarmLabelDialogFragment = AddLabelDialog()
-        alarmLabelDialogFragment.newInstance(alarmSettingViewModel)
+        alarmLabelDialogFragment.newInstance(alarmSettingViewModel, alarmNote)
         alarmLabelDialogFragment.show(fragmentManager, getString(R.string.alarm_label_dialog))
     }
 
