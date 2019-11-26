@@ -32,19 +32,18 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         delete.setOnClickListener(this)
     }
 
-    override fun onResume() {
-        super.onResume()
-        alarmSettingViewModel.getThemeForUpdate(alarmModel.themeId)
-        alarmSettingViewModel.getDifficultyForUpdate(alarmModel.difficultyId)
+    override fun initCurrentTime() {
+        val currentTime: String = alarmModel.mAlarmTime
+        initSetAlarmTime(currentTime)
     }
 
     private fun initData() {
-        if (intent.getBooleanExtra(QuirkyAlarmConstant.IS_ALARM_ITEM, false)) {
-            viewVisibilityIsVisible(delete)
-            alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY)!!
-        } else {
-            viewVisibilityGone(delete)
-        }
+        viewVisibilityIsVisible(delete)
+        alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY)!!
+        alarmSettingViewModel.getThemeForUpdate(alarmModel.themeId)
+        alarmSettingViewModel.getDifficultyForUpdate(alarmModel.difficultyId)
+        alarmSettingViewModel.addNoteInAlarm(alarmModel.mAlarmLabel)
+        initCurrentTime()
     }
 
     override fun initTheme() {

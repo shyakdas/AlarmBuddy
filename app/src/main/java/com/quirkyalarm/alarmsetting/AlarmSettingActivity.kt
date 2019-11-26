@@ -62,7 +62,6 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         setContentView(R.layout.activity_alarm_setting)
         initView()
         initViewModel()
-        initCurrentTime()
     }
 
     override fun onResume() {
@@ -75,6 +74,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         initSetAlarmRepeatDaysText()
         initSnoozeTimeText()
         initOnSuccessDeleteAlarm()
+        initCurrentTime()
     }
 
     private fun initSetAlarmRepeatDaysText() {
@@ -92,10 +92,10 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     private fun initSnoozeTimeText() {
-        snooze_name.text = snoozeModel.snoozeTime.toString().plus(getString(R.string.min))
+        snooze_name.text = snoozeModel.snoozeTime.toString().plus(" min")
     }
 
-    private fun initAlarmNote() {
+    open fun initAlarmNote() {
         alarmSettingViewModel.mutableNote.observe(this, androidx.lifecycle.Observer { note ->
             alarmNote = note!!
             if (alarmNote.isEmpty()) label_name.text = getText(R.string.no_label)
@@ -103,13 +103,13 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         })
     }
 
-    private fun initCurrentTime() {
+    open fun initCurrentTime() {
         val currentTime: String = alarmSettingViewModel.getCurrentTime()
         val formattedTime = currentTime.substring(0, 5).plus(currentTime.substring(8, 11))
         initSetAlarmTime(formattedTime)
     }
 
-    private fun initSetAlarmTime(alarmTime: String) {
+    open fun initSetAlarmTime(alarmTime: String) {
         setAlarmTime = alarmTime.toUpperCase()
         alarm_time.text = setAlarmTime
     }

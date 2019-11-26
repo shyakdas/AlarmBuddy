@@ -86,11 +86,13 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
                     .subscribe()
             } else {
                 Single.fromCallable {
-                    quirkyDao.updateDifficultyLevel(isActive = false, difficultyId = it.difficultyId)
+                    quirkyDao.updateDifficultyLevel(
+                        isActive = false,
+                        difficultyId = it.difficultyId
+                    )
                 }
                     .subscribeOn(Schedulers.io())
                     .subscribe(Consumer {
-                        Log.e("tag", "abc")
                     })
             }
         }
