@@ -78,15 +78,15 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
 
     fun activatedDifficultyLevel(mThemeList: ArrayList<DifficultyModel>, themeId: Int) {
         mThemeList.forEach {
-            if (it.themeId == themeId) {
+            if (it.difficultyId == themeId) {
                 Single.fromCallable {
-                    quirkyDao.updateDifficultyLevel(isActive = true, themeId = themeId)
+                    quirkyDao.updateDifficultyLevel(isActive = true, difficultyId = themeId)
                 }
                     .subscribeOn(Schedulers.io())
                     .subscribe()
             } else {
                 Single.fromCallable {
-                    quirkyDao.updateDifficultyLevel(isActive = false, themeId = it.themeId)
+                    quirkyDao.updateDifficultyLevel(isActive = false, difficultyId = it.difficultyId)
                 }
                     .subscribeOn(Schedulers.io())
                     .subscribe(Consumer {

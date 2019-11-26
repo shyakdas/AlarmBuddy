@@ -8,15 +8,19 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Observer
 import com.quirkyalarm.R
 import com.quirkyalarm.dialog.adapter.RepeatAdapter
+import com.quirkyalarm.dialog.adapter.SnoozeAdapter
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmManager
+import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
+import kotlinx.android.synthetic.main.include_snooze.*
 
 class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     private lateinit var alarmModel: AlarmModel
@@ -26,6 +30,12 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         super.onCreate(savedInstanceState)
         initData()
         delete.setOnClickListener(this)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        alarmSettingViewModel.getThemeForUpdate(alarmModel.themeId)
+        alarmSettingViewModel.getDifficultyForUpdate(alarmModel.difficultyId)
     }
 
     private fun initData() {
@@ -38,11 +48,21 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     override fun initTheme() {
-
+        alarmSettingViewModel.updateThemeModel.observe(this, Observer { updateThemeModel ->
+            run {
+                themeModel = updateThemeModel
+                animation_name.text = themeModel.themeName
+            }
+        })
     }
 
     override fun initDifficultyTheme() {
-
+        alarmSettingViewModel.updateDifficultyModel.observe(this, Observer { updateDiffcultyData ->
+            run {
+                difficultyModel = updateDiffcultyData
+                difficulty_name.text = difficultyModel.label
+            }
+        })
     }
 
     override fun initRepeatList() {
@@ -52,7 +72,20 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     override fun initSnoozeList() {
-
+        alarmSettingViewModel.snoozeList().observe(this, Observer { snoozeData ->
+            mSnoozeList = snoozeData!!
+            run {
+                mSnoozeList.forEach {
+                    if (it.snoozeTime == alarmModel.snoozeTime) {
+                        it.isSelected = true
+                        snoozeModel = it
+                    } else {
+                        it.isSelected = false
+                    }
+                }
+                snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeList, this)
+            }
+        })
     }
 
     private fun deleteAlarm() {
@@ -86,6 +119,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     override fun onClick(v: View?) {
+        super.onClick(v)
         when (v?.id) {
             R.id.delete -> navigateToDelete()
         }

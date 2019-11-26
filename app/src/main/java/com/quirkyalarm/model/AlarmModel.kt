@@ -30,7 +30,7 @@ data class AlarmModel(
     var mAlarmStatus: Boolean,
 
     @ColumnInfo(name = "snooze")
-    var snoozeModel: String,
+    var snoozeTime: Int,
 
     @ColumnInfo(name = "activated_theme")
     var themeId: Int,

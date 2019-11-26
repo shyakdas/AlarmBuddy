@@ -7,12 +7,11 @@ import androidx.lifecycle.MutableLiveData
 import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
-import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.model.RepeatModel
-import com.quirkyalarm.model.SnoozeModel
+import com.quirkyalarm.model.*
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.functions.Consumer
 import io.reactivex.schedulers.Schedulers
 import java.text.SimpleDateFormat
 import java.time.LocalDateTime
@@ -30,6 +29,8 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     private var quirkyDao: QuirkyDao = quirkyDatabase.quirkyDao()
     private var compositeDisposable = CompositeDisposable()
     var mutableOnAlarmDeleteSuccess = MutableLiveData<Boolean>()
+    var updateThemeModel = MutableLiveData<ThemeModel>()
+    var updateDifficultyModel = MutableLiveData<DifficultyModel>()
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
@@ -46,9 +47,9 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
 
     fun snoozeList(): LiveData<ArrayList<SnoozeModel>> {
         val demoList: ArrayList<SnoozeModel> = ArrayList()
-        demoList.add(SnoozeModel(snoozeTime = "5 mins", isSelected = true))
-        demoList.add(SnoozeModel(snoozeTime = "10 mins", isSelected = false))
-        demoList.add(SnoozeModel(snoozeTime = "15 mins", isSelected = false))
+        demoList.add(SnoozeModel(snoozeTime = 5, isSelected = true))
+        demoList.add(SnoozeModel(snoozeTime = 10, isSelected = false))
+        demoList.add(SnoozeModel(snoozeTime = 15, isSelected = false))
         mutableSnoozeList.value = demoList
         return mutableSnoozeList
     }
@@ -102,5 +103,25 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
         if (isToDelete) {
             deleteAlarm(alarmModel)
         }
+    }
+
+    fun getThemeForUpdate(themeId: Int) {
+        compositeDisposable.addAll(Single.fromCallable {
+            quirkyDao.getThemeById(themeId)
+        }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe { themeModel ->
+            run {
+                updateThemeModel.value = themeModel
+            }
+        })
+    }
+
+    fun getDifficultyForUpdate(difficultyId: Int) {
+        compositeDisposable.addAll(Single.fromCallable {
+            quirkyDao.getDifficultyLabelById(difficultyId)
+        }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe { difficultyModel ->
+            run {
+                updateDifficultyModel.value = difficultyModel
+            }
+        })
     }
 }

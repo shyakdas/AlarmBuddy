@@ -92,7 +92,7 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListen
         position = arguments?.getInt(FRAGMENT_POSITION)!!
         themeModel = arguments?.getParcelable(THEME_KEY)!!
         if (position >= 0 && position < mDifficultyList.size) {
-            themeId = mDifficultyList[position].themeId
+            themeId = mDifficultyList[position].difficultyId
             initTheme()
         }
     }

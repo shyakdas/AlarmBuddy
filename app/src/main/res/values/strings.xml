@@ -59,4 +59,5 @@
     <string name="rate_us_title">Like using Quirky Alarm?</string>
     <string name="rate_us_message">Recomment us to others by \n&#160;&#160;&#160;&#160;&#160;rating us on Play Store</string>
     <string name="turn_off">Turn Off</string>
+    <string name="min"> min</string>
 </resources>

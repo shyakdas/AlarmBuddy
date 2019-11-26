@@ -103,7 +103,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         val demoList: ArrayList<DifficultyModel> = ArrayList()
         demoList.add(
             DifficultyModel(
-                themeId = DIFFICULTY_LABEL_LOW,
+                difficultyId = DIFFICULTY_LABEL_LOW,
                 label = "Easy",
                 isActive = true,
                 mList = converterL.themeItemListToJson(getAllCatItems())
@@ -111,7 +111,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         )
         demoList.add(
             DifficultyModel(
-                themeId = DIFFICULTY_LABEL_MEDIUM,
+                difficultyId = DIFFICULTY_LABEL_MEDIUM,
                 label = "Medium",
                 isActive = false,
                 mList = converterL.themeItemListToJson(getAllHamsterItem())
@@ -119,7 +119,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         )
         demoList.add(
             DifficultyModel(
-                themeId = DIFFICULTY_LABEL_HIGH,
+                difficultyId = DIFFICULTY_LABEL_HIGH,
                 label = "Hard",
                 isActive = false,
                 mList = converterL.themeItemListToJson(getAllPengueItem())
@@ -138,7 +138,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
     }
 
-    public fun deleteThemeData() {
+    fun deleteThemeData() {
         compositeDisposable.add(
             Single.fromCallable {
                 quirkyThemeDao.deleteTheme()
@@ -151,7 +151,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         )
     }
 
-    public fun deleteDifficulty() {
+    fun deleteDifficulty() {
         compositeDisposable.add(Single.fromCallable {
             quirkyThemeDao.deleteDifficultyData()
         }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(Consumer {
@@ -192,7 +192,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                 mList = converterL.themeItemListToJson(getPengueItem())
             )
         )
-
         return demoList
     }
 
