@@ -244,6 +244,10 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             themeId = themeModel.themeId,
             difficultyId = difficultyModel.difficultyId
         )
+        createORUpdateAlarm()
+    }
+
+    open fun createORUpdateAlarm() {
         alarmSettingViewModel.saveAlarmIntoDB(alarmModel)
     }
 

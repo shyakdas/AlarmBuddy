@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import com.quirkyalarm.R
@@ -128,5 +129,9 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         )
         timePickerDialog.show()
         setClockView(timePickerDialog)
+    }
+
+    override fun createORUpdateAlarm() {
+        Toast.makeText(this, "Update Alarm", Toast.LENGTH_SHORT).show()
     }
 }
