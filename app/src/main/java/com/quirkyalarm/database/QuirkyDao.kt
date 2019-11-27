@@ -18,7 +18,20 @@ interface QuirkyDao {
     @Insert
     fun insertAlarm(vararg alarmItem: AlarmModel)
 
-    @Query("UPDATE quirky_alarm SET alarm_status=:alarmStatus WHERE alarm_id = :alarmId")
+    @Query("UPDATE quirky_alarm SET alarm_time_millis=:alarmTimeMillis, alarm_time=:alarmTime,alarm_repeat=:alarmRepeatDays,alarm_label=:alarmLevel,alarm_status=:alarmStatus,snooze=:snoozeTime,activated_theme=:themeId,difficulty_level=:difficultyId WHERE alarmId=:id")
+    fun updateAlarm(
+        id: Long,
+        alarmTimeMillis: Long,
+        alarmTime: String,
+        alarmRepeatDays: String,
+        alarmLevel: String,
+        alarmStatus: Boolean,
+        snoozeTime: Int,
+        themeId: Int,
+        difficultyId: Int
+    )
+
+    @Query("UPDATE quirky_alarm SET alarm_status=:alarmStatus WHERE alarm_time_millis = :alarmId")
     fun updateAlarmStatus(alarmStatus: Boolean, alarmId: Long)
 
     @Delete

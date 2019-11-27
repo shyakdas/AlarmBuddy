@@ -8,13 +8,11 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import com.quirkyalarm.R
 import com.quirkyalarm.dialog.adapter.RepeatAdapter
 import com.quirkyalarm.dialog.adapter.SnoozeAdapter
-import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -25,7 +23,6 @@ import kotlinx.android.synthetic.main.include_snooze.*
 import java.util.*
 
 class UpdateAlarmSettingActivity : AlarmSettingActivity() {
-    private lateinit var alarmModel: AlarmModel
     private val converterUtils = ConverterUtils()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -115,7 +112,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
 
     override fun navigateToClock() {
         val calendar: Calendar = Calendar.getInstance()
-        calendar.timeInMillis = alarmModel.alarm_id
+        calendar.timeInMillis = alarmModel.alarm_time_millis
         val mHour = calendar.get(Calendar.HOUR_OF_DAY)
         val mMinute = calendar.get(Calendar.MINUTE)
         val timePickerDialog = TimePickerDialog(
@@ -132,6 +129,6 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     override fun createORUpdateAlarm() {
-
+        alarmSettingViewModel.updateAlarmIntoDB(alarmModel)
     }
 }

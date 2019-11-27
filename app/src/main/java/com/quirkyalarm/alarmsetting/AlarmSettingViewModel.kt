@@ -2,6 +2,7 @@ package com.quirkyalarm.alarmsetting
 
 import android.app.Application
 import android.os.Build
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.quirkyalarm.base.BaseViewModel
@@ -76,6 +77,30 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
             )
         }
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe())
+    }
+
+    fun updateAlarmIntoDB(alarmModel: AlarmModel) {
+        compositeDisposable.addAll(Single.fromCallable {
+            quirkyDao.updateAlarm(
+                id = alarmModel.alarmId,
+                alarmTimeMillis = alarmModel.alarm_time_millis,
+                alarmTime = alarmModel.mAlarmTime,
+                alarmRepeatDays = alarmModel.mAlarmRepeatDays,
+                alarmLevel = alarmModel.mAlarmLabel,
+                alarmStatus = alarmModel.mAlarmStatus,
+                snoozeTime = alarmModel.snoozeTime,
+                themeId = alarmModel.themeId,
+                difficultyId = alarmModel.difficultyId
+            )
+        }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(Consumer { onSucess ->
+            run {
+                Log.e("TAG", "sucess $onSucess")
+            }
+        }, Consumer { error ->
+            run {
+                Log.e("TAG", "sucess ${error.localizedMessage}")
+            }
+        }))
     }
 
     fun addNoteInAlarm(note: String): LiveData<String> {

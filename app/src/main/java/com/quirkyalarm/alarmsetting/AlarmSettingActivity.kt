@@ -53,7 +53,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open lateinit var mSnoozeList: ArrayList<SnoozeModel>
     private lateinit var homeViewModel: HomeViewModel
     open lateinit var themeModel: ThemeModel
-    private lateinit var alarmModel: AlarmModel
+    open lateinit var alarmModel: AlarmModel
     open lateinit var difficultyModel: DifficultyModel
     private var currentTimeInMillis: Long = System.currentTimeMillis()
     open lateinit var snoozeModel: SnoozeModel
@@ -235,7 +235,8 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     private fun onSaveAlarm() {
         val converterUtils = ConverterUtils()
         alarmModel = AlarmModel(
-            alarm_id = currentTimeInMillis,
+            alarmId = currentTimeInMillis,
+            alarm_time_millis = currentTimeInMillis,
             mAlarmTime = setAlarmTime,
             mAlarmRepeatDays = converterUtils.repeatItemListToJson(mRepeatList),
             mAlarmLabel = alarmNote,
