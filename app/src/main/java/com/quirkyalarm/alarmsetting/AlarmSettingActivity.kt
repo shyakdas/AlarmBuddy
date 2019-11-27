@@ -53,12 +53,12 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open lateinit var mSnoozeList: ArrayList<SnoozeModel>
     private lateinit var homeViewModel: HomeViewModel
     open lateinit var themeModel: ThemeModel
-    open lateinit var alarmModel: AlarmModel
+    private lateinit var alarmModel: AlarmModel
     open lateinit var difficultyModel: DifficultyModel
-    private var currentTimeInMillis: Long = System.currentTimeMillis()
+    open var currentTimeInMillis: Long = System.currentTimeMillis()
     open lateinit var snoozeModel: SnoozeModel
-    private var alarmNote: String = ""
-    private lateinit var setAlarmTime: String
+    open var alarmNote: String = ""
+    open lateinit var setAlarmTime: String
     private var selectedRepeatList: ArrayList<String> = ArrayList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,14 +68,18 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         initViewModel()
         alarmSettingViewModel.getThemeForUpdate(101)
         alarmSettingViewModel.getDifficultyForUpdate(101)
+        initDataList()
+    }
+
+    open fun initDataList() {
+        initRepeatList()
+        initSnoozeList()
     }
 
     override fun onResume() {
         super.onResume()
         initTheme()
         initDifficultyTheme()
-        initRepeatList()
-        initSnoozeList()
         initAlarmNote()
         initSetAlarmRepeatDaysText()
         initSnoozeTimeText()

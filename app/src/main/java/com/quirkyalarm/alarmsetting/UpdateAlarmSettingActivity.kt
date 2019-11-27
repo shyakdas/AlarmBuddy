@@ -13,6 +13,7 @@ import androidx.lifecycle.Observer
 import com.quirkyalarm.R
 import com.quirkyalarm.dialog.adapter.RepeatAdapter
 import com.quirkyalarm.dialog.adapter.SnoozeAdapter
+import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -24,11 +25,16 @@ import java.util.*
 
 class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     private val converterUtils = ConverterUtils()
+    private lateinit var alarmModel: AlarmModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initData()
         delete.setOnClickListener(this)
+    }
+
+    override fun initDataList() {
+        // No Need
     }
 
     override fun initCurrentTime() {
@@ -43,6 +49,8 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         alarmSettingViewModel.getDifficultyForUpdate(alarmModel.difficultyId)
         alarmSettingViewModel.addNoteInAlarm(alarmModel.mAlarmLabel)
         initCurrentTime()
+        initRepeatList()
+        initSnoozeList()
     }
 
     override fun initRepeatList() {
@@ -129,6 +137,17 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     override fun createORUpdateAlarm() {
-        alarmSettingViewModel.updateAlarmIntoDB(alarmModel)
+        val updateAlarmModel = AlarmModel(
+            alarmId = alarmModel.alarmId,
+            alarm_time_millis = currentTimeInMillis,
+            mAlarmTime = setAlarmTime,
+            mAlarmRepeatDays = converterUtils.repeatItemListToJson(mRepeatList),
+            mAlarmLabel = alarmNote,
+            mAlarmStatus = true,
+            snoozeTime = snoozeModel.snoozeTime,
+            themeId = themeModel.themeId,
+            difficultyId = difficultyModel.difficultyId
+        )
+        alarmSettingViewModel.saveAlarmIntoDB(updateAlarmModel)
     }
 }

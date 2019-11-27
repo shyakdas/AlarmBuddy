@@ -79,30 +79,6 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe())
     }
 
-    fun updateAlarmIntoDB(alarmModel: AlarmModel) {
-        compositeDisposable.addAll(Single.fromCallable {
-            quirkyDao.updateAlarm(
-                id = alarmModel.alarmId,
-                alarmTimeMillis = alarmModel.alarm_time_millis,
-                alarmTime = alarmModel.mAlarmTime,
-                alarmRepeatDays = alarmModel.mAlarmRepeatDays,
-                alarmLevel = alarmModel.mAlarmLabel,
-                alarmStatus = alarmModel.mAlarmStatus,
-                snoozeTime = alarmModel.snoozeTime,
-                themeId = alarmModel.themeId,
-                difficultyId = alarmModel.difficultyId
-            )
-        }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(Consumer { onSucess ->
-            run {
-                Log.e("TAG", "sucess $onSucess")
-            }
-        }, Consumer { error ->
-            run {
-                Log.e("TAG", "sucess ${error.localizedMessage}")
-            }
-        }))
-    }
-
     fun addNoteInAlarm(note: String): LiveData<String> {
         mutableNote.value = note
         return mutableNote
