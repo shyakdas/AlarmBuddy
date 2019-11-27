@@ -5,7 +5,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
-import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.utils.ConverterUtils
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -17,7 +16,6 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
     private var mutableDifficultyItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
     private var quirkyAlarmDatabase: QuirkyAlarmDatabase =
         QuirkyAlarmDatabase.getAppDatabase(application)!!
-    private var quirkyDao: QuirkyDao = quirkyAlarmDatabase.quirkyDao()
     private var compositeDisposable: CompositeDisposable = CompositeDisposable()
     private var themeConverter: ConverterUtils = ConverterUtils()
     var mutableIsAlarmOff = MutableLiveData<Boolean>()

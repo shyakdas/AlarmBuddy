@@ -132,6 +132,6 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     override fun createORUpdateAlarm() {
-        Toast.makeText(this, "Update Alarm", Toast.LENGTH_SHORT).show()
+
     }
 }

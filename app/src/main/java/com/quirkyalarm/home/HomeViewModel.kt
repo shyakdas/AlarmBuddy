@@ -138,29 +138,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
     }
 
-    fun deleteThemeData() {
-        compositeDisposable.add(
-            Single.fromCallable {
-                quirkyThemeDao.deleteTheme()
-            }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
-                .subscribe(Consumer {
-                    run {
-                        insertThemeIntoDb()
-                    }
-                })
-        )
-    }
-
-    fun deleteDifficulty() {
-        compositeDisposable.add(Single.fromCallable {
-            quirkyThemeDao.deleteDifficultyData()
-        }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(Consumer {
-            run {
-                insertDifficultyLevelIntoDb()
-            }
-        }))
-    }
-
     private fun getThemeListData(): ArrayList<ThemeModel> {
         val demoList: ArrayList<ThemeModel> = ArrayList()
         demoList.add(

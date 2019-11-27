@@ -18,9 +18,6 @@ interface QuirkyDao {
     @Insert
     fun insertAlarm(vararg alarmItem: AlarmModel)
 
-    @Update(onConflict = OnConflictStrategy.REPLACE)
-    fun updateAlarm(item: AlarmModel)
-
     @Query("UPDATE quirky_alarm SET alarm_status=:alarmStatus WHERE alarm_id = :alarmId")
     fun updateAlarmStatus(alarmStatus: Boolean, alarmId: Long)
 
@@ -38,12 +35,6 @@ interface QuirkyDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertTheme(alarmItem: ArrayList<ThemeModel>)
 
-    @Query("UPDATE theme SET is_active=:isActive WHERE theme_id=:themeId")
-    fun updateTheme(isActive: Boolean, themeId: Int)
-
-    @Query("DELETE FROM theme")
-    fun deleteTheme()
-
     @Query("SELECT * FROM theme WHERE theme_id=:themeId")
     fun getThemeById(themeId: Int): ThemeModel
 
@@ -57,12 +48,6 @@ interface QuirkyDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertDifficultyLevel(difficultyModel: ArrayList<DifficultyModel>)
-
-    @Query("UPDATE difficulty_level SET is_active=:isActive WHERE difficulty_id=:difficultyId")
-    fun updateDifficultyLevel(isActive: Boolean, difficultyId: Int)
-
-    @Query("DELETE FROM difficulty_level")
-    fun deleteDifficultyData()
 
     @Query("SELECT * FROM difficulty_level WHERE difficulty_id=:difficultyId")
     fun getDifficultyLabelById(difficultyId: Int): DifficultyModel
