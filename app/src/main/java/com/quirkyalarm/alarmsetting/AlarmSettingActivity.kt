@@ -60,6 +60,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open var alarmNote: String = ""
     open lateinit var setAlarmTime: String
     private var selectedRepeatList: ArrayList<String> = ArrayList()
+    private var activateThemeId = 101
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -289,19 +290,23 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         startActivityForResult(intent, REQUEST_CODE_FOR_DIFFICULTY_LEVEL)
     }
 
-    private fun navigateToAnimation() {
+    open fun navigateToAnimation() {
         val intent = Intent(this, ThemeActivity::class.java)
+        intent.putExtra(ACTIVATE_THEME, activateThemeId)
         startActivityForResult(intent, REQUEST_CODE_FOR_THEME)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQUEST_CODE_FOR_THEME) {
-            val activateThemeId = data?.getIntExtra(ACTIVATE_THEME, 101)
-            activateThemeId?.let { alarmSettingViewModel.getThemeForUpdate(it) }
-        } else if (requestCode == REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
-            val activateDifficultyId = data?.getIntExtra(ACTIVATE_DIFFICULTY, 101)
-            activateDifficultyId?.let { alarmSettingViewModel.getDifficultyForUpdate(it) }
+        if (data != null) {
+            if (requestCode == REQUEST_CODE_FOR_THEME) {
+                activateThemeId = data.getIntExtra(ACTIVATE_THEME, 101)
+                activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
+
+            } else if (requestCode == REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
+                val activateDifficultyId = data.getIntExtra(ACTIVATE_DIFFICULTY, 101)
+                activateDifficultyId.let { alarmSettingViewModel.getDifficultyForUpdate(it) }
+            }
         }
     }
 

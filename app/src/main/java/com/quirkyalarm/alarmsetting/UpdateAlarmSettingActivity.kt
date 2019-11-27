@@ -3,6 +3,7 @@ package com.quirkyalarm.alarmsetting
 import android.app.AlertDialog
 import android.app.TimePickerDialog
 import android.content.DialogInterface
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -15,9 +16,12 @@ import com.quirkyalarm.dialog.adapter.RepeatAdapter
 import com.quirkyalarm.dialog.adapter.SnoozeAdapter
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
+import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
 import com.quirkyalarm.utils.QuirkyAlarmManager
+import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
 import kotlinx.android.synthetic.main.include_snooze.*
@@ -30,6 +34,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initData()
+        save_alarm.text = getString(R.string.update_alarm)
         delete.setOnClickListener(this)
     }
 
@@ -149,5 +154,11 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
             difficultyId = difficultyModel.difficultyId
         )
         alarmSettingViewModel.saveAlarmIntoDB(updateAlarmModel)
+    }
+
+    override fun navigateToAnimation() {
+        val intent = Intent(this, ThemeActivity::class.java)
+        intent.putExtra(ACTIVATE_THEME, alarmModel.themeId)
+        startActivityForResult(intent, QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME)
     }
 }
