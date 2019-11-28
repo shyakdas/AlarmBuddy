@@ -95,7 +95,6 @@ ext {
             room               : "androidx.room:room-runtime:${room}",
             databinding        : "androidx.databinding:databinding-compiler:${databinding}",
             roomCompiler       : "androidx.room:room-compiler:${room}",
-            roomProcessor      : "androidx.room:room-compiler:${room}",
             roomTesting        : "androidx.room:room-testing:${room}",
             androidTesting     : "androidx.arch.core:core-testing:${testing}",
             kotlin             : "org.jetbrains.kotlin:kotlin-stdlib-jdk7:${kotlin_version}"

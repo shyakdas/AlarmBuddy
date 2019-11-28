@@ -91,7 +91,6 @@ dependencies {
     implementation config.commonDependency.room
     kapt config.commonDependency.databinding
     kapt config.commonDependency.roomCompiler
-    annotationProcessor config.commonDependency.roomProcessor
     androidTestImplementation config.commonDependency.roomTesting
     androidTestImplementation config.commonDependency.androidTesting
     implementation config.commonDependency.rxjava
@@ -102,7 +101,7 @@ dependencies {
     implementation config.commonDependency.exoCore
     implementation config.commonDependency.exoDash
     implementation config.commonDependency.exoUI
-//    implementation config.commonDependency.firebaseAnalytics
-//    implementation config.commonDependency.firebaseCrashlytics
+    implementation config.commonDependency.firebaseAnalytics
+    implementation config.commonDependency.firebaseCrashlytics
 }
 apply plugin: 'com.google.gms.google-services'
