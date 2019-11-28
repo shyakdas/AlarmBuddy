@@ -12,9 +12,9 @@ import kotlinx.android.parcel.Parcelize
 @Parcelize
 data class DifficultyModel(
 
-    @ColumnInfo(name = "theme_id")
+    @ColumnInfo(name = "difficulty_id")
     @PrimaryKey
-    var themeId: Int,
+    var difficultyId: Int,
 
     @ColumnInfo(name = "difficulty_label")
     var label: String,

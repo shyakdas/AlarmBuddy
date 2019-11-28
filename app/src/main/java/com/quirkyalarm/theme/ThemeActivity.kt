@@ -29,6 +29,7 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.home.HomeViewModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
@@ -39,6 +40,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     private lateinit var simpleExoPlayer: SimpleExoPlayer
     private lateinit var mThemeTone: ImageView
     private var playbackPosition = 0L
+    private var activateThemeId = 101
     private val bandwidthMeter by lazy {
         DefaultBandwidthMeter()
     }
@@ -57,6 +59,15 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         initThemeData()
     }
 
+    private fun initData() {
+        activateThemeId = intent.getIntExtra(ACTIVATE_THEME, 101)
+        when (activateThemeId) {
+            101 -> initializeExoPlayer(R.raw.kittyparty)
+            102 -> initializeExoPlayer(R.raw.hamster)
+            103 -> initializeExoPlayer(R.raw.penguine)
+        }
+    }
+
     open fun initView() {
         back_button.setOnClickListener(this)
         mThemeTone = findViewById(R.id.mute_tone)
@@ -72,6 +83,9 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     // Initialize the view model data
     open fun initThemeData() {
         homeViewModel.initThemeData().observe(this, Observer<List<ThemeModel>> { mList ->
+            mList.forEach {
+                it.isActiveTheme = activateThemeId == it.themeId
+            }
             initTab(mList!! as ArrayList<ThemeModel>)
         })
     }
@@ -185,7 +199,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
 
     override fun onStart() {
         super.onStart()
-        initializeExoPlayer(R.raw.kittyparty)
+        initData()
     }
 
     override fun onStop() {
@@ -201,11 +215,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         )
 
         prepareExoPlayer(themeAudio)
-        if (isMute) {
-            simpleExoPlayer.playWhenReady = false
-        } else {
-            simpleExoPlayer.playWhenReady = true
-        }
+        simpleExoPlayer.playWhenReady = !isMute
     }
 
     private fun releaseExoPlayer() {
@@ -236,6 +246,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
             })
             simpleExoPlayer.volume = simpleExoPlayer.volume
             simpleExoPlayer.playWhenReady = true
+            simpleExoPlayer.volume = 100f
         } else {
             isMute = true
             mThemeTone.setImageDrawable(this.let {

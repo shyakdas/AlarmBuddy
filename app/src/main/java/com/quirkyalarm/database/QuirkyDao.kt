@@ -15,13 +15,10 @@ interface QuirkyDao {
     @Query("SELECT * FROM quirky_alarm")
     fun getAlarmList(): Flowable<List<AlarmModel>>
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAlarm(vararg alarmItem: AlarmModel)
 
-    @Update(onConflict = OnConflictStrategy.REPLACE)
-    fun updateAlarm(item: AlarmModel)
-
-    @Query("UPDATE quirky_alarm SET alarm_status=:alarmStatus WHERE alarm_id = :alarmId")
+    @Query("UPDATE quirky_alarm SET alarm_status=:alarmStatus WHERE alarm_time_millis = :alarmId")
     fun updateAlarmStatus(alarmStatus: Boolean, alarmId: Long)
 
     @Delete
@@ -38,21 +35,20 @@ interface QuirkyDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertTheme(alarmItem: ArrayList<ThemeModel>)
 
-    @Query("UPDATE theme SET is_active=:isActive WHERE theme_id=:themeId")
-    fun updateTheme(isActive: Boolean, themeId: Int)
-
+    @Query("SELECT * FROM theme WHERE theme_id=:themeId")
+    fun getThemeById(themeId: Int): ThemeModel
 
     // Below Dao is for Difficulty level
 
     @Query("SELECT * FROM difficulty_level")
     fun getDifficultyList(): Flowable<List<DifficultyModel>>
 
-    @Query("SELECT * FROM difficulty_level WHERE theme_id=:themeId")
-    fun getDifficultyItem(themeId: Int): Single<DifficultyModel>
+    @Query("SELECT * FROM difficulty_level WHERE difficulty_id=:difficultyId")
+    fun getDifficultyItem(difficultyId: Int): Single<DifficultyModel>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertDifficultyLevel(difficultyModel: ArrayList<DifficultyModel>)
 
-    @Query("UPDATE difficulty_level SET is_active=:isActive WHERE theme_id=:themeId")
-    fun updateDifficultyLevel(isActive: Boolean, themeId: Int)
+    @Query("SELECT * FROM difficulty_level WHERE difficulty_id=:difficultyId")
+    fun getDifficultyLabelById(difficultyId: Int): DifficultyModel
 }

@@ -24,6 +24,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.functions.Consumer
 import io.reactivex.schedulers.Schedulers
 
 class HomeViewModel(application: Application) : BaseViewModel(application) {
@@ -102,7 +103,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         val demoList: ArrayList<DifficultyModel> = ArrayList()
         demoList.add(
             DifficultyModel(
-                themeId = DIFFICULTY_LABEL_LOW,
+                difficultyId = DIFFICULTY_LABEL_LOW,
                 label = "Easy",
                 isActive = true,
                 mList = converterL.themeItemListToJson(getAllCatItems())
@@ -110,7 +111,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         )
         demoList.add(
             DifficultyModel(
-                themeId = DIFFICULTY_LABEL_MEDIUM,
+                difficultyId = DIFFICULTY_LABEL_MEDIUM,
                 label = "Medium",
                 isActive = false,
                 mList = converterL.themeItemListToJson(getAllHamsterItem())
@@ -118,7 +119,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         )
         demoList.add(
             DifficultyModel(
-                themeId = DIFFICULTY_LABEL_HIGH,
+                difficultyId = DIFFICULTY_LABEL_HIGH,
                 label = "Hard",
                 isActive = false,
                 mList = converterL.themeItemListToJson(getAllPengueItem())
@@ -168,7 +169,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                 mList = converterL.themeItemListToJson(getPengueItem())
             )
         )
-
         return demoList
     }
 

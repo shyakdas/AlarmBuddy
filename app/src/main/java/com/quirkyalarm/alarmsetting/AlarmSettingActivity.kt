@@ -26,10 +26,12 @@ import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_DIFFICULTY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.AM
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.REQUEST_CODE_FOR_DIFFICULTY_LEVEL
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.REQUEST_CODE_FOR_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
@@ -41,43 +43,49 @@ import java.util.*
 import kotlin.collections.ArrayList
 
 
-class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickListener,
+open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickListener,
     OnSnoozeListener {
-    private lateinit var alarmSettingViewModel: AlarmSettingViewModel
+    open lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private val fragmentManager = supportFragmentManager
     private lateinit var expandableRepeatLayout: ExpandableLayout
     private lateinit var expandableSnoozeLayout: ExpandableLayout
-    private lateinit var mRepeatList: ArrayList<RepeatModel>
-    private lateinit var mSnoozeList: ArrayList<SnoozeModel>
+    open lateinit var mRepeatList: ArrayList<RepeatModel>
+    open lateinit var mSnoozeList: ArrayList<SnoozeModel>
     private lateinit var homeViewModel: HomeViewModel
-    private lateinit var themeModel: ThemeModel
+    open lateinit var themeModel: ThemeModel
     private lateinit var alarmModel: AlarmModel
-    private lateinit var difficultyModel: DifficultyModel
-    private var currentTimeInMillis: Long = System.currentTimeMillis()
-    private lateinit var snoozeModel: SnoozeModel
-    private var alarmNote: String = ""
-    private lateinit var setAlarmTime: String
+    open lateinit var difficultyModel: DifficultyModel
+    open var currentTimeInMillis: Long = System.currentTimeMillis()
+    open lateinit var snoozeModel: SnoozeModel
+    open var alarmNote: String = ""
+    open lateinit var setAlarmTime: String
     private var selectedRepeatList: ArrayList<String> = ArrayList()
+    private var activateThemeId = 101
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_alarm_setting)
         initView()
-        initIntentData()
         initViewModel()
-        initCurrentTime()
+        alarmSettingViewModel.getThemeForUpdate(101)
+        alarmSettingViewModel.getDifficultyForUpdate(101)
+        initDataList()
+    }
+
+    open fun initDataList() {
+        initRepeatList()
+        initSnoozeList()
     }
 
     override fun onResume() {
         super.onResume()
         initTheme()
         initDifficultyTheme()
-        initRepeatList()
-        initSnoozeList()
         initAlarmNote()
         initSetAlarmRepeatDaysText()
         initSnoozeTimeText()
         initOnSuccessDeleteAlarm()
+        initCurrentTime()
     }
 
     private fun initSetAlarmRepeatDaysText() {
@@ -95,10 +103,10 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     }
 
     private fun initSnoozeTimeText() {
-        snooze_name.text = snoozeModel.snoozeTime
+        snooze_name.text = snoozeModel.snoozeTime.toString().plus(" min")
     }
 
-    private fun initAlarmNote() {
+    open fun initAlarmNote() {
         alarmSettingViewModel.mutableNote.observe(this, androidx.lifecycle.Observer { note ->
             alarmNote = note!!
             if (alarmNote.isEmpty()) label_name.text = getText(R.string.no_label)
@@ -106,36 +114,34 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         })
     }
 
-    private fun initCurrentTime() {
+    open fun initCurrentTime() {
         val currentTime: String = alarmSettingViewModel.getCurrentTime()
         val formattedTime = currentTime.substring(0, 5).plus(currentTime.substring(8, 11))
         initSetAlarmTime(formattedTime)
     }
 
-    private fun initSetAlarmTime(alarmTime: String) {
+    open fun initSetAlarmTime(alarmTime: String) {
         setAlarmTime = alarmTime.toUpperCase()
         alarm_time.text = setAlarmTime
     }
 
-    private fun initTheme() {
-        homeViewModel.initThemeData().observe(this, androidx.lifecycle.Observer { themeList ->
-            themeList?.forEach {
-                if (it.isActiveTheme) {
-                    themeModel = it
+    open fun initTheme() {
+        alarmSettingViewModel.updateThemeModel.observe(
+            this,
+            androidx.lifecycle.Observer { themeData ->
+                run {
+                    themeModel = themeData
                     animation_name.text = themeModel.themeName
                 }
-            }
-        })
+            })
     }
 
-    private fun initDifficultyTheme() {
-        homeViewModel.initDifficultyData()
-            .observe(this, androidx.lifecycle.Observer { difficultyList ->
-                difficultyList?.forEach {
-                    if (it.isActive) {
-                        difficultyModel = it
-                        difficulty_name.text = difficultyModel.label
-                    }
+    open fun initDifficultyTheme() {
+        alarmSettingViewModel.updateDifficultyModel
+            .observe(this, androidx.lifecycle.Observer { difficultyData ->
+                run {
+                    difficultyModel = difficultyData
+                    difficulty_name.text = difficultyModel.label
                 }
             })
     }
@@ -164,10 +170,9 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         label_layout.setOnClickListener(this)
         snooze_layout.setOnClickListener(this)
         save_alarm.setOnClickListener(this)
-        delete.setOnClickListener(this)
     }
 
-    private fun initRepeatList() {
+    open fun initRepeatList() {
         alarmSettingViewModel.repeatList()
             .observe(this, androidx.lifecycle.Observer { mRepeatData ->
                 mRepeatList = mRepeatData!!
@@ -175,22 +180,13 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             })
     }
 
-    private fun initSnoozeList() {
+    open fun initSnoozeList() {
         alarmSettingViewModel.snoozeList()
             .observe(this, androidx.lifecycle.Observer { mSnoozeData ->
                 mSnoozeList = mSnoozeData!!
                 snoozeModel = mSnoozeList[0]
-                snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeData, this)
+                snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeList, this)
             })
-    }
-
-    private fun initIntentData() {
-        if (intent.getBooleanExtra(IS_ALARM_ITEM, false)) {
-            viewVisibilityIsVisible(delete)
-            alarmModel = intent.getParcelableExtra(ALARM_KEY)!!
-        } else {
-            viewVisibilityGone(delete)
-        }
     }
 
     private fun initViewModel() {
@@ -207,7 +203,6 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             R.id.repeat_layout -> navigateToAlarmRepeat()
             R.id.label_layout -> navigateToAlarmLabel()
             R.id.snooze_layout -> navigateToSnooze()
-            R.id.delete -> navigateToDelete()
             R.id.save_alarm -> onSaveClick()
             R.id.expandable_repeat_layout -> navigateToAlarmRepeat()
             R.id.expandable_snooze_layout -> navigateToSnooze()
@@ -245,46 +240,21 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     private fun onSaveAlarm() {
         val converterUtils = ConverterUtils()
         alarmModel = AlarmModel(
-            alarm_id = currentTimeInMillis,
+            alarmId = currentTimeInMillis,
+            alarm_time_millis = currentTimeInMillis,
             mAlarmTime = setAlarmTime,
             mAlarmRepeatDays = converterUtils.repeatItemListToJson(mRepeatList),
             mAlarmLabel = alarmNote,
             mAlarmStatus = true,
-            snoozeModel = snoozeModel.snoozeTime,
+            snoozeTime = snoozeModel.snoozeTime,
             themeId = themeModel.themeId,
-            difficultyId = difficultyModel.themeId
+            difficultyId = difficultyModel.difficultyId
         )
+        createORUpdateAlarm()
+    }
+
+    open fun createORUpdateAlarm() {
         alarmSettingViewModel.saveAlarmIntoDB(alarmModel)
-    }
-
-    private fun navigateToDelete() {
-        val builder = AlertDialog.Builder(this)
-        builder.setMessage(getString(R.string.are_you_sure))
-        builder.setPositiveButton(getString(R.string.delete)) { _, _ ->
-            deleteAlarm()
-            navigateBackToHomeActivity()
-        }
-        builder.setNegativeButton(getString(R.string.cancel)) { dialog, _ ->
-            dialog.dismiss()
-        }
-        val alert = builder.create()
-        alert.show()
-        val messageView = alert.findViewById<TextView>(android.R.id.message)
-
-        val mNegativeButton: Button = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
-        mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
-        val mPositiveButton: Button = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-        mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            mPositiveButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
-            mNegativeButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
-            messageView.typeface = resources.getFont(R.font.open_sans_semi_bold)
-        }
-    }
-
-    private fun deleteAlarm() {
-        alarmSettingViewModel.confirmDelete(true, alarmModel)
     }
 
     private fun navigateToSnooze() {
@@ -297,10 +267,10 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         }
     }
 
-    private fun navigateToAlarmLabel() {
+    open fun navigateToAlarmLabel() {
         confirmDialog(getString(R.string.alarm_label_dialog))
         val alarmLabelDialogFragment = AddLabelDialog()
-        alarmLabelDialogFragment.newInstance(alarmSettingViewModel)
+        alarmLabelDialogFragment.newInstance(alarmSettingViewModel, alarmNote)
         alarmLabelDialogFragment.show(fragmentManager, getString(R.string.alarm_label_dialog))
     }
 
@@ -317,15 +287,30 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
     private fun navigateToAnimationDifficulty() {
         val intent = Intent(this, DifficultyActivity::class.java)
         intent.putExtra(THEME_KEY, themeModel)
-        startActivity(intent)
+        startActivityForResult(intent, REQUEST_CODE_FOR_DIFFICULTY_LEVEL)
     }
 
-    private fun navigateToAnimation() {
+    open fun navigateToAnimation() {
         val intent = Intent(this, ThemeActivity::class.java)
-        startActivity(intent)
+        intent.putExtra(ACTIVATE_THEME, activateThemeId)
+        startActivityForResult(intent, REQUEST_CODE_FOR_THEME)
     }
 
-    private fun navigateToClock() {
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (data != null) {
+            if (requestCode == REQUEST_CODE_FOR_THEME) {
+                activateThemeId = data.getIntExtra(ACTIVATE_THEME, 101)
+                activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
+
+            } else if (requestCode == REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
+                val activateDifficultyId = data.getIntExtra(ACTIVATE_DIFFICULTY, 101)
+                activateDifficultyId.let { alarmSettingViewModel.getDifficultyForUpdate(it) }
+            }
+        }
+    }
+
+    open fun navigateToClock() {
         // Get Current time
         val calendar: Calendar = Calendar.getInstance()
         val mHour = calendar.get(Calendar.HOUR_OF_DAY)
@@ -340,6 +325,10 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
             false
         )
         timePickerDialog.show()
+        setClockView(timePickerDialog)
+    }
+
+    open fun setClockView(timePickerDialog: TimePickerDialog) {
         val mNegativeButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_NEGATIVE)
         mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
         val mPositiveButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -351,7 +340,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         }
     }
 
-    private fun calculateTime(hourOfDay: Int, minute: Int) {
+    open fun calculateTime(hourOfDay: Int, minute: Int) {
         val calendar: Calendar = Calendar.getInstance()
         calendar.set(Calendar.HOUR_OF_DAY, hourOfDay)
         calendar.set(Calendar.MINUTE, minute)
@@ -393,7 +382,7 @@ class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickList
         navigateBackToHomeActivity()
     }
 
-    private fun navigateBackToHomeActivity() {
+    open fun navigateBackToHomeActivity() {
         val intent = Intent(this, HomeActivity::class.java)
         startActivity(intent)
         finish()

@@ -100,7 +100,7 @@ class NotificationStatusFragment : BaseFragment() {
     }
 
     private fun initTimer() {
-        object : CountDownTimer(snoozeTime().toLong() * 60 * 1000, 1000) {
+        object : CountDownTimer(alarmModel.snoozeTime.toLong() * 60 * 1000, 1000) {
 
             override fun onTick(millisUntilFinished: Long) {
                 val min = (millisUntilFinished / 1000) / 60
@@ -121,13 +121,8 @@ class NotificationStatusFragment : BaseFragment() {
             PendingIntent.getBroadcast(activity, 0, intent, 0)
 
         val currentTime = System.currentTimeMillis()
-        alarmModel.snoozeModel
-        val snoozeDuration = snoozeTime() * 60 * 1000
+        val snoozeDuration = alarmModel.snoozeTime * 60 * 1000
         alarmManager.set(AlarmManager.RTC, currentTime + snoozeDuration, pendingIntent)
-    }
-
-    private fun snoozeTime(): Int {
-        return alarmModel.snoozeModel.replace("min", "").trim().toInt()
     }
 
     private fun startBackgroundService() {

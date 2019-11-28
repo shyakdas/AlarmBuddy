@@ -12,9 +12,11 @@ import kotlinx.android.parcel.Parcelize
 @Parcelize
 data class AlarmModel(
 
-    @PrimaryKey
-    @ColumnInfo(name = "alarm_id")
-    var alarm_id: Long,
+    @PrimaryKey(autoGenerate = true)
+    var alarmId: Long,
+
+    @ColumnInfo(name = "alarm_time_millis")
+    var alarm_time_millis: Long,
 
     @ColumnInfo(name = "alarm_time")
     var mAlarmTime: String,
@@ -30,7 +32,7 @@ data class AlarmModel(
     var mAlarmStatus: Boolean,
 
     @ColumnInfo(name = "snooze")
-    var snoozeModel: String,
+    var snoozeTime: Int,
 
     @ColumnInfo(name = "activated_theme")
     var themeId: Int,

@@ -19,7 +19,7 @@ class QuirkyAlarmManager {
 
         fun setAlarmManager(activity: Activity, alarmModel: AlarmModel) {
             val alarmCalendar = Calendar.getInstance()
-            alarmCalendar.timeInMillis = alarmModel.alarm_id
+            alarmCalendar.timeInMillis = alarmModel.alarm_time_millis
             var time: Long
             time = (alarmCalendar.timeInMillis - (alarmCalendar.timeInMillis % 60000))
             if (System.currentTimeMillis() > time) {
@@ -36,7 +36,7 @@ class QuirkyAlarmManager {
             intent.action = "com.quirkyalarm.alarm.ACTION_INTENT_ALARM_NOTIFICATION"
             intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(alarmModel))
             pendingIntent =
-                PendingIntent.getBroadcast(activity, alarmModel.alarm_id.hashCode(), intent, 0)
+                PendingIntent.getBroadcast(activity, alarmModel.alarm_time_millis.hashCode(), intent, 0)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
                 alarmManager.setExact(AlarmManager.RTC_WAKEUP, time, pendingIntent)
             }
@@ -46,7 +46,7 @@ class QuirkyAlarmManager {
             alarmManager = activity.getSystemService(ALARM_SERVICE) as AlarmManager
             val intent = Intent(activity, AlarmReceiver::class.java)
             pendingIntent =
-                PendingIntent.getBroadcast(activity, alarmModel.alarm_id.hashCode(), intent, 0)
+                PendingIntent.getBroadcast(activity, alarmModel.alarm_time_millis.hashCode(), intent, 0)
             pendingIntent.cancel()
             alarmManager.cancel(pendingIntent)
         }

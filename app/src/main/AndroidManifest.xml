@@ -17,22 +17,34 @@
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup">
-        <activity android:name=".privacy.PrivacyActivity"></activity>
+
+        <activity
+            android:name=".alarmsetting.UpdateAlarmSettingActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".privacy.PrivacyActivity"
+            android:screenOrientation="portrait" />
+
         <activity
             android:name=".notification.NotificationActivity"
             android:screenOrientation="portrait"
             android:showWhenLocked="true"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen"
             android:turnScreenOn="true" />
+
         <activity
             android:name=".difficulty.DifficultyActivity"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".alarmsetting.AlarmSettingActivity"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".theme.ThemeActivity"
             android:screenOrientation="portrait" />
+
         <activity
             android:name=".splash.SplashActivity"
             android:screenOrientation="portrait"
@@ -42,7 +54,8 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity> <!-- Main Activity -->
+        </activity>
+
         <activity
             android:name=".home.HomeActivity"
             android:screenOrientation="portrait" />
@@ -66,7 +79,5 @@
                 <action android:name="com.quirkyalarm.alarm.ACTION_INTENT_ALARM_NOTIFICATION" />
             </intent-filter>
         </receiver>
-
     </application>
-
 </manifest>

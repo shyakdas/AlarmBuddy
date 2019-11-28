@@ -80,7 +80,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSno
                 mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectange_white)
                 mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.black))
             }
-            mSnoozeTime.text = mSnoozeList[position].snoozeTime
+            mSnoozeTime.text = mSnoozeList[position].snoozeTime.toString().plus(" min")
         }
     }
 }
