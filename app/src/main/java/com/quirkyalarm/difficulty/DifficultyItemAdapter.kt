@@ -2,60 +2,62 @@ package com.quirkyalarm.difficulty
 
 import android.content.Context
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.quirkyalarm.R
+import com.quirkyalarm.base.BaseThemeViewHolder
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_HIGH
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
-import kotlinx.android.synthetic.main.item_theme.view.*
 
-class DifficultyItemAdapter(
-    private val mRepeatList: ArrayList<ThemeItemModel>, listener: ItemClickListener
+open class DifficultyItemAdapter(
+    open val mRepeatList: ArrayList<ThemeItemModel>,
+    listener: ItemClickListener
 ) :
-    RecyclerView.Adapter<DifficultyItemAdapter.ThemeViewHolder>() {
+    RecyclerView.Adapter<BaseThemeViewHolder>() {
 
-    private lateinit var mContext: Context
-    private var itemClickListener: ItemClickListener = listener
+    open lateinit var mContext: Context
+    open var itemClickListener: ItemClickListener = listener
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ThemeViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BaseThemeViewHolder {
         mContext = parent.context
         when (viewType) {
-            LABEL_LOW -> return ThemeViewHolder(
+            LABEL_LOW -> return BaseThemeViewHolder(
                 LayoutInflater.from(mContext).inflate(
                     R.layout.item_difficulty_low,
                     parent,
                     false
                 )
+                , itemClickListener
             )
 
-            LABEL_MEDIUM -> return ThemeViewHolder(
+            LABEL_MEDIUM -> return BaseThemeViewHolder(
                 LayoutInflater.from(mContext).inflate(
                     R.layout.item_difficulty_medium,
                     parent,
                     false
                 )
+                , itemClickListener
             )
 
-            LABEL_HIGH -> return ThemeViewHolder(
+            LABEL_HIGH -> return BaseThemeViewHolder(
                 LayoutInflater.from(mContext).inflate(
                     R.layout.item_difficulty_hard,
                     parent,
                     false
                 )
+                , itemClickListener
             )
 
-            else -> return ThemeViewHolder(
+            else -> return BaseThemeViewHolder(
                 LayoutInflater.from(mContext).inflate(
                     R.layout.item_difficulty_low,
                     parent,
                     false
                 )
+                , itemClickListener
             )
         }
     }
@@ -64,32 +66,17 @@ class DifficultyItemAdapter(
         return mRepeatList.size
     }
 
-    override fun onBindViewHolder(holder: ThemeViewHolder, position: Int) {
-        holder.bind(position)
+    override fun onBindViewHolder(holder: BaseThemeViewHolder, position: Int) {
+        holder.bind(mRepeatList[position], mContext)
     }
 
     override fun getItemViewType(position: Int): Int {
-        if (mRepeatList.size == 9) {
-            return LABEL_LOW
-        } else if (mRepeatList.size == 16)
-            return LABEL_MEDIUM
-        else
-            return LABEL_HIGH
-    }
-
-    inner class ThemeViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-
-        private val mThemeImage: ImageView = view.theme_image
-
-        init {
-            itemView.setOnClickListener {
-                itemClickListener.onItemClick(adapterPosition)
+        return when (mRepeatList.size) {
+            9 -> {
+                LABEL_LOW
             }
-        }
-
-        fun bind(position: Int) {
-            Glide.with(mContext).asGif().load(mRepeatList[position].themeResourceID)
-                .into(mThemeImage)
+            16 -> LABEL_MEDIUM
+            else -> LABEL_HIGH
         }
     }
 }

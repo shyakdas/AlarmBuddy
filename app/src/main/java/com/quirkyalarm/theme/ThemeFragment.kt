@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseFragment
+import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
@@ -24,7 +25,7 @@ import kotlinx.android.synthetic.main.fragment_theme.view.*
 /**
  * This class is our dynamic class, Data is getting load from View Model, with the pager alarm_id.
  */
-class ThemeFragment : BaseFragment(), View.OnClickListener {
+class ThemeFragment : BaseFragment(), View.OnClickListener, ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mGifList: ArrayList<ThemeModel>
     private var position: Int = 0
@@ -87,7 +88,7 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
         themeViewModel.getThemeItemData(themeId).observe(this, Observer { theme ->
             run {
                 if (theme != null) {
-                    theme_recycler_view.adapter = ThemeItemAdapter(theme)
+                    theme_recycler_view.adapter = ThemeItemAdapter(this, theme)
                 }
             }
         })
@@ -104,5 +105,9 @@ class ThemeFragment : BaseFragment(), View.OnClickListener {
         intent.putExtra(ACTIVATE_THEME, themeId)
         activity?.setResult(REQUEST_CODE_FOR_THEME, intent)
         activity?.finish()
+    }
+
+    override fun onItemClick(position: Int) {
+        // No Need
     }
 }

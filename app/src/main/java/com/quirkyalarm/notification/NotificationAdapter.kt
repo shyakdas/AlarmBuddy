@@ -1,0 +1,58 @@
+package com.quirkyalarm.notification
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import com.quirkyalarm.R
+import com.quirkyalarm.difficulty.DifficultyItemAdapter
+import com.quirkyalarm.listener.ItemClickListener
+import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.utils.QuirkyAlarmConstant
+
+class NotificationAdapter(mRepeatList: ArrayList<ThemeItemModel>, listener: ItemClickListener) :
+    DifficultyItemAdapter(mRepeatList, listener) {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NotificationItemViewHolder {
+        mContext = parent.context
+        when (viewType) {
+            QuirkyAlarmConstant.LABEL_LOW -> return NotificationItemViewHolder(
+                LayoutInflater.from(mContext).inflate(
+                    R.layout.item_difficulty_low,
+                    parent,
+                    false
+                )
+                , itemClickListener
+                , mContext
+            )
+
+            QuirkyAlarmConstant.LABEL_MEDIUM -> return NotificationItemViewHolder(
+                LayoutInflater.from(mContext).inflate(
+                    R.layout.item_difficulty_medium,
+                    parent,
+                    false
+                )
+                , itemClickListener
+                , mContext
+            )
+
+            QuirkyAlarmConstant.LABEL_HIGH -> return NotificationItemViewHolder(
+                LayoutInflater.from(mContext).inflate(
+                    R.layout.item_difficulty_hard,
+                    parent,
+                    false
+                )
+                , itemClickListener
+                , mContext
+            )
+
+            else -> return NotificationItemViewHolder(
+                LayoutInflater.from(mContext).inflate(
+                    R.layout.item_difficulty_low,
+                    parent,
+                    false
+                )
+                , itemClickListener
+                , mContext
+            )
+        }
+    }
+}

@@ -20,7 +20,6 @@ import com.google.android.exoplayer2.upstream.RawResourceDataSource
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.difficulty.DifficultyItemAdapter
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
@@ -122,21 +121,21 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                         mMasterList.addAll(theme.subList(0, 9))
                         mMasterList.shuffle()
                         theme_recycler_view.adapter =
-                            DifficultyItemAdapter(mMasterList, this)
+                            NotificationAdapter(mMasterList, this)
                     }
                     HAMSTER_THEME_KEY -> {
                         mMasterList.clear()
                         mMasterList.addAll(theme.subList(0, 16))
                         mMasterList.shuffle()
                         theme_recycler_view.adapter =
-                            DifficultyItemAdapter(mMasterList, this)
+                            NotificationAdapter(mMasterList, this)
                     }
                     else -> {
                         mMasterList.clear()
                         mMasterList.addAll(theme)
                         mMasterList.shuffle()
                         theme_recycler_view.adapter =
-                            DifficultyItemAdapter(mMasterList, this)
+                            NotificationAdapter(mMasterList, this)
                     }
                 }
             }
