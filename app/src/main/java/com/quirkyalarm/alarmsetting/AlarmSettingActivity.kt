@@ -146,7 +146,8 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             })
     }
 
-    private fun initView() {
+    open fun initView() {
+        delete.visibility = View.GONE
         expandableRepeatLayout = findViewById(R.id.expandable_repeat_layout)
         expandableSnoozeLayout = findViewById(R.id.expandable_snooze_layout)
         repeat_recycler_view.layoutManager =

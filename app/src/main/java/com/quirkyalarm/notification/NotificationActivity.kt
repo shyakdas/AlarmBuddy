@@ -31,6 +31,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
+import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
 import kotlinx.android.synthetic.main.activity_notification.*
 
 class NotificationActivity : BaseActivity(), ItemClickListener {
@@ -119,18 +120,21 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                     CAT_THEME_KEY -> {
                         mMasterList.clear()
                         mMasterList.addAll(theme.subList(0, 9))
+                        mMasterList.shuffle()
                         theme_recycler_view.adapter =
                             DifficultyItemAdapter(mMasterList, this)
                     }
                     HAMSTER_THEME_KEY -> {
                         mMasterList.clear()
                         mMasterList.addAll(theme.subList(0, 16))
+                        mMasterList.shuffle()
                         theme_recycler_view.adapter =
                             DifficultyItemAdapter(mMasterList, this)
                     }
                     else -> {
                         mMasterList.clear()
                         mMasterList.addAll(theme)
+                        mMasterList.shuffle()
                         theme_recycler_view.adapter =
                             DifficultyItemAdapter(mMasterList, this)
                     }
@@ -154,7 +158,11 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                 notificationOptionFragment.arguments = bundle
                 addFragment(R.id.notification, notificationOptionFragment)
             } else {
-                mMasterList.shuffle()
+                QuirkyAlarmUtilsUtils.snackBar(
+                    this,
+                    getString(R.string.try_again),
+                    notification_view
+                )
                 theme_recycler_view.adapter?.notifyDataSetChanged()
             }
         }
@@ -170,9 +178,6 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         if (isAlarmOff || isSnoozeOff) {
             finish()
             // clear notification
-        } else if (isCorrectSelection) {
-            // clear the notification
-            // stop the service
         } else {
             sendNotification()
         }

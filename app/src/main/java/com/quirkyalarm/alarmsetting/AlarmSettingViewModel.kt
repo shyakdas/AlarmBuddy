@@ -2,7 +2,6 @@ package com.quirkyalarm.alarmsetting
 
 import android.app.Application
 import android.os.Build
-import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.quirkyalarm.base.BaseViewModel
@@ -12,7 +11,6 @@ import com.quirkyalarm.model.*
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.functions.Consumer
 import io.reactivex.schedulers.Schedulers
 import java.text.SimpleDateFormat
 import java.time.LocalDateTime
@@ -35,9 +33,9 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
-        demoList.add(RepeatModel(days = "M", isSelected = true))
+        demoList.add(RepeatModel(days = "M", isSelected = false))
         demoList.add(RepeatModel(days = "T", isSelected = false))
-        demoList.add(RepeatModel(days = "W", isSelected = true))
+        demoList.add(RepeatModel(days = "W", isSelected = false))
         demoList.add(RepeatModel(days = "T", isSelected = false))
         demoList.add(RepeatModel(days = "F", isSelected = false))
         demoList.add(RepeatModel(days = "S", isSelected = false))

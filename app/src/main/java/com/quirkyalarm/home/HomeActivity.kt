@@ -19,7 +19,7 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.privacy.PrivacyActivity
 import com.quirkyalarm.rateus.RateUsPopUp
-import com.quirkyalarm.utils.ApplicationUtils
+import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
@@ -63,7 +63,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.rate_us -> {
-                ApplicationUtils.navigateToPlayStore(this)
+                QuirkyAlarmUtilsUtils.navigateToPlayStore(this)
                 return true
             }
             R.id.privacy_policy -> {
@@ -106,7 +106,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
 
     private fun showRateUsPopUp() {
         if (alarmList.size == SHOW_POP_UP_COUNT) {
-            if (!ApplicationUtils.isUserRated(this) && !isPopUpVisible) {
+            if (!QuirkyAlarmUtilsUtils.isUserRated(this) && !isPopUpVisible) {
                 isPopUpVisible = true
                 initToRateUs()
             }

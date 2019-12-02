@@ -32,13 +32,8 @@
 
             <TextView
                 android:id="@+id/alarm_time"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_20"
-                android:fontFamily="@font/proza_libre_semi_bold"
+                style="@style/QuirkyAlarmTextStyleDark"
                 android:text="@string/_6_30"
-                android:textColor="@color/black"
-                android:textSize="@dimen/sp_25"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="@id/view_one"
                 app:layout_constraintStart_toStartOf="parent"
@@ -77,12 +72,8 @@
 
             <TextView
                 android:id="@+id/animation"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_20"
-                android:fontFamily="@font/proza_libre_semi_bold"
+                style="@style/QuirkyAlarmTextStyleDark"
                 android:text="@string/animation"
-                android:textColor="@color/black"
                 android:textSize="@dimen/sp_20"
                 app:layout_constraintBottom_toBottomOf="@id/animation_name"
                 app:layout_constraintStart_toStartOf="parent"
@@ -132,12 +123,8 @@
 
             <TextView
                 android:id="@+id/difficulty"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_20"
-                android:fontFamily="@font/proza_libre_semi_bold"
+                style="@style/QuirkyAlarmTextStyleDark"
                 android:text="@string/difficulty"
-                android:textColor="@color/black"
                 android:textSize="@dimen/sp_20"
                 app:layout_constraintBottom_toBottomOf="@id/difficulty_name"
                 app:layout_constraintStart_toStartOf="parent"
@@ -187,12 +174,8 @@
 
             <TextView
                 android:id="@+id/repeat"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_20"
-                android:fontFamily="@font/proza_libre_semi_bold"
+                style="@style/QuirkyAlarmTextStyleDark"
                 android:text="@string/repeat"
-                android:textColor="@color/black"
                 android:textSize="@dimen/sp_20"
                 app:layout_constraintBottom_toBottomOf="@id/repeat_name"
                 app:layout_constraintStart_toStartOf="parent"
@@ -258,13 +241,8 @@
 
             <TextView
                 android:id="@+id/label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_20"
-                android:fontFamily="@font/proza_libre_semi_bold"
+                style="@style/QuirkyAlarmTextStyleDark"
                 android:text="@string/label"
-                android:textColor="@color/black"
-                android:textSize="@dimen/sp_20"
                 app:layout_constraintBottom_toBottomOf="@id/label_name"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -317,13 +295,8 @@
 
             <TextView
                 android:id="@+id/snooze"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dp_20"
-                android:fontFamily="@font/proza_libre_semi_bold"
+                style="@style/QuirkyAlarmTextStyleDark"
                 android:text="@string/snooze"
-                android:textColor="@color/black"
-                android:textSize="@dimen/sp_20"
                 app:layout_constraintBottom_toBottomOf="@id/snooze_name"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

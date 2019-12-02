@@ -42,6 +42,11 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         // No Need
     }
 
+    override fun initView() {
+        super.initView()
+        delete.visibility = View.VISIBLE
+    }
+
     override fun initCurrentTime() {
         val currentTime: String = alarmModel.mAlarmTime
         initSetAlarmTime(currentTime)

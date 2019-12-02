@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.dialog.AddLabelDialog
-import com.quirkyalarm.utils.ApplicationUtils
+import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
 import kotlinx.android.synthetic.main.dialog_rate_us.*
 
 open class RateUsPopUp : AddLabelDialog() {
@@ -47,14 +47,14 @@ open class RateUsPopUp : AddLabelDialog() {
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.rate_application -> context?.let {
-                ApplicationUtils.setUserRated(context!!, true)
-                ApplicationUtils.navigateToPlayStore(it)
+                QuirkyAlarmUtilsUtils.setUserRated(context!!, true)
+                QuirkyAlarmUtilsUtils.navigateToPlayStore(it)
             }
         }
     }
 
     private fun isToDismissPopup() {
-        if (ApplicationUtils.isUserRated(context as Context)) {
+        if (QuirkyAlarmUtilsUtils.isUserRated(context as Context)) {
             dismiss()
         }
     }
