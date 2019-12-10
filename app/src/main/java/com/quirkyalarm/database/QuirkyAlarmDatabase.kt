@@ -34,9 +34,5 @@ abstract class QuirkyAlarmDatabase : RoomDatabase() {
             }
             return INSTANCE
         }
-
-        fun destroyDatabase() {
-            INSTANCE = null
-        }
     }
 }

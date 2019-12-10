@@ -13,8 +13,12 @@ import com.quirkyalarm.R
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.notification.NotificationActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_ID
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_NAME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_REQUEST_CODE
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
 
 class NotificationAlarmService : Service() {
@@ -57,19 +61,26 @@ class NotificationAlarmService : Service() {
         builder.setDefaults(Notification.DEFAULT_ALL)
         builder.setOngoing(true)
         builder.setWhen(System.currentTimeMillis())
-        builder.priority = Notification.PRIORITY_HIGH
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            builder.priority = NotificationManager.IMPORTANCE_HIGH
+        }
         builder.setSmallIcon(R.mipmap.ic_app_logo)
-        builder.setContentTitle("QuirkyAlarm")
+        builder.setContentTitle(getString(R.string.app_name))
         if (alarmModelData.mAlarmLabel.isNotEmpty())
             builder.setContentText(alarmModelData.mAlarmLabel)
         else {
-            builder.setContentText("Play the game to OFF the alarm or snooze it")
+            builder.setContentText(getString(R.string.notification_message))
         }
         builder.setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_app_logo))
         val intent = Intent(this, NotificationActivity::class.java)
         intent.putExtra(ALARM_KEY, alarmModel)
         val pendingIntent =
-            PendingIntent.getActivity(this, 113, intent, PendingIntent.FLAG_UPDATE_CURRENT)
+            PendingIntent.getActivity(
+                this,
+                NOTIFICATION_REQUEST_CODE,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT
+            )
         builder.setContentIntent(pendingIntent)
         builder.setAutoCancel(true)
         builder.setCategory(NotificationCompat.CATEGORY_SERVICE)
@@ -78,13 +89,13 @@ class NotificationAlarmService : Service() {
 
     private fun playBackgroundMusic() {
         when (alarmModelData.themeId) {
-            101 -> {
+            CAT_THEME_KEY -> {
                 player = MediaPlayer.create(this, R.raw.kittyparty)
             }
-            102 -> {
+            HAMSTER_THEME_KEY -> {
                 player = MediaPlayer.create(this, R.raw.hamster)
             }
-            103 -> {
+            PENGU_THEME_KEY -> {
                 player = MediaPlayer.create(this, R.raw.penguine)
             }
         }

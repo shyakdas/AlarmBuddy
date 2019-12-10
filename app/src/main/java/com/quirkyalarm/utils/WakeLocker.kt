@@ -13,7 +13,7 @@ abstract class WakeLocker {
         fun acquire(context: Context) {
             val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
             wakeLocker = pm.newWakeLock(
-                PowerManager.FULL_WAKE_LOCK or
+                PowerManager.PARTIAL_WAKE_LOCK or
                         PowerManager.ACQUIRE_CAUSES_WAKEUP or
                         PowerManager.ON_AFTER_RELEASE, NotificationActivity.TAG
             )

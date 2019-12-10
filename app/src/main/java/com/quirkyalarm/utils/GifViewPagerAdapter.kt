@@ -11,7 +11,7 @@ class GifViewPagerAdapter(
     private var mNumOfTabs: Int,
     private var list: ArrayList<ThemeModel>
 ) :
-    FragmentStatePagerAdapter(fm) {
+    FragmentStatePagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
 
 
     override fun getItem(position: Int): Fragment {

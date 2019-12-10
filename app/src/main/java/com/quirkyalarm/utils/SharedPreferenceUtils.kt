@@ -5,7 +5,6 @@ import android.content.SharedPreferences
 
 
 open class SharedPreferenceUtils private constructor(context: Context) {
-    protected var mContext: Context = context
     private val mSharedPreferences: SharedPreferences =
         context.getSharedPreferences("ClipJoyPreference", Context.MODE_PRIVATE)
     private val mSharedPreferencesEditor: SharedPreferences.Editor?
@@ -43,7 +42,7 @@ open class SharedPreferenceUtils private constructor(context: Context) {
      * @param value value for that key
      */
     fun setValue(key: String?, value: Double) {
-        setValue(key, java.lang.Double.toString(value))
+        setValue(key, value.toString())
     }
 
     /**
@@ -69,36 +68,6 @@ open class SharedPreferenceUtils private constructor(context: Context) {
     }
 
     /**
-     * Retrieves String value from preference
-     *
-     * @param key          key of preference
-     * @param defaultValue default value if no key found
-     */
-    fun getStringValue(key: String?, defaultValue: String?): String? {
-        return mSharedPreferences.getString(key, defaultValue)
-    }
-
-    /**
-     * Retrieves int value from preference
-     *
-     * @param key          key of preference
-     * @param defaultValue default value if no key found
-     */
-    fun getIntValue(key: String?, defaultValue: Int): Int {
-        return mSharedPreferences.getInt(key, defaultValue)
-    }
-
-    /**
-     * Retrieves long value from preference
-     *
-     * @param key          key of preference
-     * @param defaultValue default value if no key found
-     */
-    fun getLongValue(key: String?, defaultValue: Long): Long {
-        return mSharedPreferences.getLong(key, defaultValue)
-    }
-
-    /**
      * Retrieves boolean value from preference
      *
      * @param keyFlag      key of preference
@@ -108,28 +77,10 @@ open class SharedPreferenceUtils private constructor(context: Context) {
         return mSharedPreferences.getBoolean(keyFlag, defaultValue)
     }
 
-    /**
-     * Removes key from preference
-     *
-     * @param key key of preference that is to be deleted
-     */
-    fun removeKey(key: String?) {
-        if (mSharedPreferencesEditor != null) {
-            mSharedPreferencesEditor.remove(key)
-            mSharedPreferencesEditor.commit()
-        }
-    }
-
     operator fun contains(key: String?): Boolean {
         return mSharedPreferences.contains(key)
     }
 
-    /**
-     * Clears all the preferences stored
-     */
-    fun clear() {
-        mSharedPreferencesEditor!!.clear().commit()
-    }
 
     companion object {
         private var mSharedPreferenceUtils: SharedPreferenceUtils? = null
@@ -143,7 +94,7 @@ open class SharedPreferenceUtils private constructor(context: Context) {
         fun getInstance(context: Context): SharedPreferenceUtils? {
             if (mSharedPreferenceUtils == null) {
                 mSharedPreferenceUtils =
-                    SharedPreferenceUtils(context.getApplicationContext())
+                    SharedPreferenceUtils(context.applicationContext)
             }
             return mSharedPreferenceUtils
         }

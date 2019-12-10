@@ -96,7 +96,7 @@ class NotificationStatusFragment : BaseFragment() {
                 startBackgroundService()
                 activity?.finishAffinity()
             }
-        }, QuirkyAlarmConstant.SNOOZE_CONSTAST)
+        }, QuirkyAlarmConstant.SNOOZE_CONSTANT)
     }
 
     private fun initTimer() {

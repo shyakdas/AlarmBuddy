@@ -49,7 +49,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSno
         }
 
         private fun onSelected() {
-            updateList(false)
+            updateList()
             mSnoozeList[adapterPosition].isSelected = true
             listener.onSnoozeClick(adapterPosition)
             mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_black)
@@ -58,7 +58,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSno
         }
 
         private fun onDeSelected() {
-            updateList(false)
+            updateList()
             mSnoozeList[adapterPosition].isSelected = true
             listener.onSnoozeClick(adapterPosition)
             mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectange_white)
@@ -66,9 +66,9 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSno
             notifyDataSetChanged()
         }
 
-        private fun updateList(selectionStatus: Boolean) {
+        private fun updateList() {
             for (i in 0 until mSnoozeList.size) {
-                mSnoozeList[i].isSelected = selectionStatus
+                mSnoozeList[i].isSelected = false
             }
         }
 
