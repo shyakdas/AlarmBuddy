@@ -124,7 +124,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     override fun onPositiveButtonClick() {
-        QuirkyAlarmManager.setAlarmManager(this, alarmModel)
+        QuirkyAlarmManager.setAlarmManager(applicationContext, alarmModel)
         navigateBackToHomeActivity()
     }
 

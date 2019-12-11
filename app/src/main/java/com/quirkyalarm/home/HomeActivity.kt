@@ -154,10 +154,10 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     override fun onAlarmToogle(alarmModel: AlarmModel) {
         if (alarmModel.mAlarmStatus) {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, true)
-            QuirkyAlarmManager.setAlarmManager(this, alarmModel)
+            QuirkyAlarmManager.setAlarmManager(applicationContext, alarmModel)
         } else {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, false)
-            QuirkyAlarmManager.cancelAlarmManager(this, alarmModel)
+            QuirkyAlarmManager.cancelAlarmManager(this)
         }
     }
 
