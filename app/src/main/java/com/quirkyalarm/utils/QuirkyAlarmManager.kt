@@ -11,6 +11,7 @@ import com.google.gson.Gson
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.services.AlarmReceiver
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_RECEIVER_ACTION
 import java.util.*
 
 class QuirkyAlarmManager {
@@ -21,17 +22,17 @@ class QuirkyAlarmManager {
 
         fun setAlarmManager(context: Context, alarmModel: AlarmModel) {
             val alarmCalendar = Calendar.getInstance()
-            var time: Long
+            val time: Long
             alarmCalendar.timeInMillis = alarmModel.alarm_time_millis
 
             alarmManager = context.getSystemService(ALARM_SERVICE) as AlarmManager
             val intent = Intent(context, AlarmReceiver::class.java)
-            intent.action = "com.quirkyalarm.alarm.ACTION_INTENT_ALARM_NOTIFICATION"
+            intent.action = ALARM_RECEIVER_ACTION
             intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
             pendingIntent =
                 PendingIntent.getBroadcast(
                     context,
-                    101,
+                    alarmModel.alarm_time_millis.hashCode(),
                     intent,
                     PendingIntent.FLAG_CANCEL_CURRENT
                 )
@@ -44,10 +45,8 @@ class QuirkyAlarmManager {
 
             val now = Calendar.getInstance()
             time = if (now.before(calendar)) {
-                // it's not 14:00 yet, start today
                 calendar.timeInMillis
             } else {
-                // start 14:00 tomorrow
                 calendar.add(Calendar.DATE, 1)
                 calendar.timeInMillis
             }
@@ -61,13 +60,13 @@ class QuirkyAlarmManager {
             }
         }
 
-        fun cancelAlarmManager(activity: Activity) {
+        fun cancelAlarmManager(activity: Activity, alarmModel: AlarmModel) {
             alarmManager = activity.getSystemService(ALARM_SERVICE) as AlarmManager
             val intent = Intent(activity, AlarmReceiver::class.java)
             pendingIntent =
                 PendingIntent.getBroadcast(
                     activity,
-                    101,
+                    alarmModel.alarm_time_millis.hashCode(),
                     intent,
                     0
                 )

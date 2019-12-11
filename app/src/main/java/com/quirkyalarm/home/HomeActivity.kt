@@ -157,7 +157,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
             QuirkyAlarmManager.setAlarmManager(applicationContext, alarmModel)
         } else {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, false)
-            QuirkyAlarmManager.cancelAlarmManager(this)
+            QuirkyAlarmManager.cancelAlarmManager(this,alarmModel)
         }
     }
 

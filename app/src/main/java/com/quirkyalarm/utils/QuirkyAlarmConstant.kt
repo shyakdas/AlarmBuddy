@@ -38,5 +38,6 @@ class QuirkyAlarmConstant {
         const val REQUEST_CODE_FOR_THEME = 1001
         const val REQUEST_CODE_FOR_DIFFICULTY_LEVEL = 1002
         const val NOTIFICATION_REQUEST_CODE = 113
+        const val ALARM_RECEIVER_ACTION = "com.quirkyalarm.alarm.ACTION_INTENT_ALARM_NOTIFICATION"
     }
 }
