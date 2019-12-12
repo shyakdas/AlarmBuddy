@@ -32,7 +32,7 @@ class QuirkyAlarmManager {
             pendingIntent =
                 PendingIntent.getBroadcast(
                     context,
-                    alarmModel.alarm_time_millis.hashCode(),
+                    103,
                     intent,
                     PendingIntent.FLAG_CANCEL_CURRENT
                 )
@@ -51,12 +51,16 @@ class QuirkyAlarmManager {
                 calendar.timeInMillis
             }
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-                alarmManager.setExact(
-                    AlarmManager.RTC_WAKEUP,
-                    time,
-                    pendingIntent
-                )
+            when {
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.M -> {
+                    alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time, pendingIntent)
+                }
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT -> {
+                    alarmManager.setExact(AlarmManager.RTC_WAKEUP, time, pendingIntent)
+                }
+                else -> {
+                    alarmManager.set(AlarmManager.RTC_WAKEUP, time, pendingIntent)
+                }
             }
         }
 
