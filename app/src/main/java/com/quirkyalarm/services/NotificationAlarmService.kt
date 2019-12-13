@@ -19,6 +19,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_REQUEST_CODE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
 
 class NotificationAlarmService : Service() {
@@ -33,16 +34,24 @@ class NotificationAlarmService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (intent?.getBooleanExtra(SOUND_SERVICE, false)!!) {
-            alarmModel = intent.getStringExtra(ALARM_KEY)!!
-            alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
-            playBackgroundMusic()
-            sendNotification()
-        } else {
-            manager.cancelAll()
-            player.stop()
-            stopForeground(true)
-            stopSelf()
+        when {
+            intent?.getBooleanExtra(SOUND_SERVICE, false)!! -> {
+                alarmModel = intent.getStringExtra(ALARM_KEY)!!
+                alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
+                playBackgroundMusic()
+                sendNotification()
+            }
+            intent.getBooleanExtra(SNOOZE_SERVICE, false) -> {
+                alarmModel = intent.getStringExtra(ALARM_KEY)!!
+                alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
+                sendNotification()
+            }
+            else -> {
+                manager.cancelAll()
+                player.stop()
+                stopForeground(true)
+                stopSelf()
+            }
         }
         return START_STICKY
     }

@@ -21,6 +21,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_OFF
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_SNOOZE_ON
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.fragment_alarm_status.*
 
@@ -127,7 +128,7 @@ class NotificationStatusFragment : BaseFragment() {
 
     private fun startBackgroundService() {
         val intent = Intent(activity, NotificationAlarmService::class.java)
-        intent.putExtra(QuirkyAlarmConstant.SOUND_SERVICE, true)
+        intent.putExtra(SNOOZE_SERVICE, true)
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
         activity?.startService(intent)
     }
