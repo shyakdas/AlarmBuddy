@@ -119,12 +119,12 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                 when (alarmModel.difficultyId) {
                     CAT_THEME_KEY -> {
                         val activateTheme = (0..9).random()
-                        mMasterList.addAll(theme.subList(0, 8))
+                        mMasterList.addAll(theme.subList(0, 9))
                         mMasterList[activateTheme].isActiveTheme = true
                     }
                     HAMSTER_THEME_KEY -> {
                         val activateTheme = (0..16).random()
-                        mMasterList.addAll(theme.subList(0, 15))
+                        mMasterList.addAll(theme.subList(0, 16))
                         mMasterList[activateTheme].isActiveTheme = true
                     }
                     else -> {
