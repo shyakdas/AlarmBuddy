@@ -9,7 +9,7 @@ apply plugin: 'kotlin-kapt'
 apply plugin: 'io.fabric'
 
 def config = rootProject.extensions.getByName("ext")
-String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.0.1"
+String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.0.2"
 
 android {
     signingConfigs {

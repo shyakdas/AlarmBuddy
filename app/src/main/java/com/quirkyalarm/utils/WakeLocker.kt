@@ -8,7 +8,7 @@ import com.quirkyalarm.notification.NotificationActivity
 abstract class WakeLocker {
 
     companion object {
-        private lateinit var wakeLocker: PowerManager.WakeLock
+        private var wakeLocker: PowerManager.WakeLock? = null
 
         fun acquire(context: Context) {
             val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
@@ -17,12 +17,12 @@ abstract class WakeLocker {
                         PowerManager.ACQUIRE_CAUSES_WAKEUP or
                         PowerManager.ON_AFTER_RELEASE, NotificationActivity.TAG
             )
-            wakeLocker.acquire(10 * 60 * 1000L /*10 minutes*/)
+            wakeLocker?.acquire(10 * 60 * 1000L /*10 minutes*/)
         }
 
         fun release() {
-            if (wakeLocker.isHeld) {
-                wakeLocker.release()
+            if (wakeLocker != null && wakeLocker?.isHeld as Boolean) {
+                wakeLocker?.release()
             }
         }
     }
