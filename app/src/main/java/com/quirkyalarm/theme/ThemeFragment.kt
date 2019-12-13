@@ -88,6 +88,7 @@ class ThemeFragment : BaseFragment(), View.OnClickListener, ItemClickListener {
         themeViewModel.getThemeItemData(themeId).observe(this, Observer { theme ->
             run {
                 if (theme != null) {
+                    theme.shuffle()
                     theme_recycler_view.adapter = ThemeItemAdapter(this, theme)
                 }
             }

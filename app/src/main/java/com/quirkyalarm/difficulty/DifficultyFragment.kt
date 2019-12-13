@@ -109,16 +109,19 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListen
                     when (position) {
                         0 -> {
                             mEasyItemList.addAll(theme.subList(0, 9))
+                            mEasyItemList.shuffle()
                             theme_recycler_view.adapter =
                                 DifficultyItemAdapter(mEasyItemList, this)
                         }
                         1 -> {
                             mMediumItemList.addAll(theme.subList(0, 16))
+                            mMediumItemList.shuffle()
                             theme_recycler_view.adapter =
                                 DifficultyItemAdapter(mMediumItemList, this)
                         }
                         else -> {
                             mHardItemList.addAll(theme)
+                            mHardItemList.shuffle()
                             theme_recycler_view.adapter =
                                 DifficultyItemAdapter(mHardItemList, this)
                         }
