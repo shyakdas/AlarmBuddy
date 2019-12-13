@@ -33,9 +33,7 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListen
     private lateinit var mActivate: TextView
     private lateinit var mCurrentActivate: TextView
     private lateinit var themeModel: ThemeModel
-    private lateinit var mEasyItemList: ArrayList<ThemeItemModel>
-    private lateinit var mMediumItemList: ArrayList<ThemeItemModel>
-    private lateinit var mHardItemList: ArrayList<ThemeItemModel>
+    private lateinit var mMasterList: ArrayList<ThemeItemModel>
 
     companion object {
 
@@ -72,9 +70,7 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListen
     private fun initView(view: View) {
         mActivate = view.findViewById(R.id.activate)
         mCurrentActivate = view.findViewById(R.id.currently_active)
-        mEasyItemList = ArrayList()
-        mMediumItemList = ArrayList()
-        mHardItemList = ArrayList()
+        mMasterList = ArrayList()
         mActivate.setOnClickListener(this)
         when (difficultiesId) {
             101 -> view.theme_recycler_view.layoutManager =
@@ -108,27 +104,26 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListen
                 if (theme != null) {
                     when (position) {
                         0 -> {
-                            mEasyItemList.addAll(theme.subList(0, 9))
-                            mEasyItemList.shuffle()
-                            theme_recycler_view.adapter =
-                                DifficultyItemAdapter(mEasyItemList, this)
+                            mMasterList.addAll(theme.subList(0, 9))
                         }
                         1 -> {
-                            mMediumItemList.addAll(theme.subList(0, 16))
-                            mMediumItemList.shuffle()
-                            theme_recycler_view.adapter =
-                                DifficultyItemAdapter(mMediumItemList, this)
+                            mMasterList.addAll(theme.subList(0, 16))
                         }
                         else -> {
-                            mHardItemList.addAll(theme)
-                            mHardItemList.shuffle()
-                            theme_recycler_view.adapter =
-                                DifficultyItemAdapter(mHardItemList, this)
+                            mMasterList.addAll(theme)
                         }
                     }
+
+                    updateList(mMasterList)
                 }
             }
         })
+    }
+
+    private fun updateList(themeList: ArrayList<ThemeItemModel>) {
+        themeList.shuffle()
+        theme_recycler_view.adapter =
+            DifficultyItemAdapter(themeList, this)
     }
 
     override fun onClick(p0: View?) {

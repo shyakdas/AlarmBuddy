@@ -189,7 +189,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
 
     private fun getAllCatItems(): List<ThemeItemModel> {
         val demoList: ArrayList<ThemeItemModel> = ArrayList()
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = true))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
 
@@ -220,7 +220,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
 
     private fun getAllHamsterItem(): List<ThemeItemModel> {
         val demoList: ArrayList<ThemeItemModel> = ArrayList()
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = true))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
 
@@ -251,7 +251,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
 
     private fun getAllPengueItem(): List<ThemeItemModel> {
         val demoList: ArrayList<ThemeItemModel> = ArrayList()
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = true))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
 

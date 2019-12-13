@@ -115,31 +115,33 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     private fun initThemeData() {
         themeViewModel.getDifficultyData(alarmModel.themeId).observe(this, Observer { theme ->
             if (theme != null) {
+                mMasterList.clear()
                 when (alarmModel.difficultyId) {
                     CAT_THEME_KEY -> {
-                        mMasterList.clear()
-                        mMasterList.addAll(theme.subList(0, 9))
-                        mMasterList.shuffle()
-                        theme_recycler_view.adapter =
-                            NotificationAdapter(mMasterList, this)
+                        val activateTheme = (0..9).random()
+                        mMasterList.addAll(theme.subList(0, 8))
+                        mMasterList[activateTheme].isActiveTheme = true
                     }
                     HAMSTER_THEME_KEY -> {
-                        mMasterList.clear()
-                        mMasterList.addAll(theme.subList(0, 16))
-                        mMasterList.shuffle()
-                        theme_recycler_view.adapter =
-                            NotificationAdapter(mMasterList, this)
+                        val activateTheme = (0..16).random()
+                        mMasterList.addAll(theme.subList(0, 15))
+                        mMasterList[activateTheme].isActiveTheme = true
                     }
                     else -> {
-                        mMasterList.clear()
+                        val activateTheme = (0..19).random()
                         mMasterList.addAll(theme)
-                        mMasterList.shuffle()
-                        theme_recycler_view.adapter =
-                            NotificationAdapter(mMasterList, this)
+                        mMasterList[activateTheme].isActiveTheme = true
                     }
                 }
+                updateList(mMasterList)
             }
         })
+    }
+
+    private fun updateList(themeList: ArrayList<ThemeItemModel>) {
+        themeList.shuffle()
+        theme_recycler_view.adapter =
+            NotificationAdapter(themeList, this)
     }
 
     override fun onPositiveButtonClick() {
