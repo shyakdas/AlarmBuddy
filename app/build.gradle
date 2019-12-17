@@ -101,7 +101,7 @@ dependencies {
     implementation config.commonDependency.exoCore
     implementation config.commonDependency.exoDash
     implementation config.commonDependency.exoUI
-    implementation config.commonDependency.firebaseAnalytics
-    implementation config.commonDependency.firebaseCrashlytics
+//    implementation config.commonDependency.firebaseAnalytics
+//    implementation config.commonDependency.firebaseCrashlytics
 }
 apply plugin: 'com.google.gms.google-services'
