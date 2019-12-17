@@ -1,6 +1,7 @@
 package com.quirkyalarm.difficulty
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,14 +11,18 @@ import androidx.lifecycle.ViewModelProviders
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
+import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.home.HomeViewModel
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
-import kotlinx.android.synthetic.main.activity_theme.*
+import kotlinx.android.synthetic.main.activity_difficulty.*
+import kotlinx.android.synthetic.main.activity_theme.pager
+import kotlinx.android.synthetic.main.activity_theme.tabs_container
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
@@ -26,6 +31,8 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var themeModel: ThemeModel
+    private var position = 0
+    private lateinit var difficultyLabelList: ArrayList<DifficultyModel>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,6 +51,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
 
     private fun initView() {
         back_button.setOnClickListener(this)
+        activate.setOnClickListener(this)
     }
 
     // Initialize the ViewModel
@@ -54,7 +62,8 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
 
     private fun initThemeData() {
         homeViewModel.initDifficultyData().observe(this, Observer<List<DifficultyModel>> { mList ->
-            initLabelTab(mList!! as ArrayList<DifficultyModel>)
+            difficultyLabelList = mList as ArrayList<DifficultyModel>
+            initLabelTab(difficultyLabelList)
         })
     }
 
@@ -97,6 +106,8 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
                     ContextCompat.getDrawable(context, R.drawable.background_text_rectangle_black)
                 view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary))
                 pager.currentItem = tab.position
+                position = tab.position
+                initButton(difficultyLabelList[position])
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {
@@ -116,6 +127,9 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         when (v?.id) {
             R.id.back_button ->
                 navigateBack()
+            R.id.activate -> {
+                activateDifficulty()
+            }
         }
     }
 
@@ -126,5 +140,33 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
 
     override fun onPositiveButtonClick() {
 
+    }
+
+    private fun activateDifficulty() {
+        val intent = Intent(this, AlarmSettingActivity::class.java)
+        when (position) {
+            0 -> {
+                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, 101)
+            }
+            1 -> {
+                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, 102)
+            }
+
+            2 -> {
+                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, 103)
+            }
+        }
+        setResult(QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL, intent)
+        finish()
+    }
+
+    private fun initButton(difficultyModel: DifficultyModel) {
+        if (difficultyModel.isActive) {
+            activate.visibility = View.GONE
+            currently_active.visibility = View.VISIBLE
+        } else {
+            activate.visibility = View.VISIBLE
+            currently_active.visibility = View.GONE
+        }
     }
 }

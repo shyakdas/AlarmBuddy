@@ -1,6 +1,5 @@
 package com.quirkyalarm.difficulty
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,28 +9,24 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
 import com.quirkyalarm.R
-import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.theme.ThemeViewModel
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_DIFFICULTY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.REQUEST_CODE_FOR_DIFFICULTY_LEVEL
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.fragment_theme.*
 import kotlinx.android.synthetic.main.fragment_theme.view.*
 
-class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListener {
+class DifficultyFragment : BaseFragment(), ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mDifficultyList: ArrayList<DifficultyModel>
     private var position: Int = 0
     private var difficultiesId: Int = 0
     private lateinit var mActivate: TextView
-    private lateinit var mCurrentActivate: TextView
     private lateinit var themeModel: ThemeModel
     private lateinit var mMasterList: ArrayList<ThemeItemModel>
 
@@ -68,10 +63,7 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListen
     }
 
     private fun initView(view: View) {
-        mActivate = view.findViewById(R.id.activate)
-        mCurrentActivate = view.findViewById(R.id.currently_active)
         mMasterList = ArrayList()
-        mActivate.setOnClickListener(this)
         when (difficultiesId) {
             101 -> view.theme_recycler_view.layoutManager =
                 GridLayoutManager(context, 3)
@@ -124,21 +116,6 @@ class DifficultyFragment : BaseFragment(), View.OnClickListener, ItemClickListen
         themeList.shuffle()
         theme_recycler_view.adapter =
             DifficultyItemAdapter(themeList, this)
-    }
-
-    override fun onClick(p0: View?) {
-        when (p0?.id) {
-            R.id.activate -> {
-                activateDifficulty()
-            }
-        }
-    }
-
-    private fun activateDifficulty() {
-        val intent = Intent(activity, AlarmSettingActivity::class.java)
-        intent.putExtra(ACTIVATE_DIFFICULTY, difficultiesId)
-        activity?.setResult(REQUEST_CODE_FOR_DIFFICULTY_LEVEL, intent)
-        activity?.finish()
     }
 
     override fun onItemClick(position: Int) {
