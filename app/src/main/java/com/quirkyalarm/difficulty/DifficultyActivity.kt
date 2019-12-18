@@ -68,32 +68,68 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun initLabelTab(list: ArrayList<DifficultyModel>) {
-        for (i in 0 until list.size) {
-            val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_label_tab, null)
-            tabs_container.addTab(tabs_container.newTab().setCustomView(tabView))
-            tabView.theme_name.text = list[i].label
-
-            if (i == 0) {
-                tabView.theme_name.background =
-                    ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_black)
-                tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
-            } else {
-                tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
-            }
+        list.forEach {
+            setUpTabs(it)
         }
+        setUpAdapter(list)
+        setUpPageAndTabListener()
+    }
 
-        val adapter =
-            DifficultyLabelPagerAdapter(
-                supportFragmentManager,
-                tabs_container.tabCount,
-                list,
-                themeModel
-            )
+    private fun setUpTabs(difficultyModel: DifficultyModel) {
+        val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_label_tab, null)
+        tabs_container.addTab(
+            tabs_container.newTab().setCustomView(tabView)
+        )
+        tabView.theme_name.text = difficultyModel.label
+        if (difficultyModel.isActive) {
+            initButton(difficultyModel)
+            tabView.theme_name.background =
+                ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_black)
+            tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
+        } else {
+            tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
+        }
+    }
+
+    private fun setUpAdapter(list: ArrayList<DifficultyModel>) {
+        val adapter = DifficultyLabelPagerAdapter(
+            supportFragmentManager,
+            tabs_container.tabCount,
+            list,
+            themeModel
+        )
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
+        list.forEach {
+            if (it.isActive) {
+                when (it.difficultyId) {
+                    101 -> pager.currentItem = 0
+                    102 -> pager.currentItem = 1
+                    103 -> pager.currentItem = 2
+                }
+            }
+        }
+    }
+
+    private fun setUpPageAndTabListener() {
+        pager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
+            override fun onPageScrollStateChanged(state: Int) {}
+            override fun onPageScrolled(
+                position: Int,
+                positionOffset: Float,
+                positionOffsetPixels: Int
+            ) {
+            }
+
+            override fun onPageSelected(position: Int) {
+                // setUpMusic(position)
+            }
+        })
+
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
         tabs_container.addOnTabSelectedListener(onTabSelectedListener(pager, this))
     }
+
 
     private fun onTabSelectedListener(
         pager: ViewPager,
