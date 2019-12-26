@@ -33,6 +33,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
     private lateinit var themeModel: ThemeModel
     private var position = 0
     private lateinit var difficultyLabelList: ArrayList<DifficultyModel>
+    private var difficultyModel: DifficultyModel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,6 +48,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
 
     private fun initData() {
         themeModel = intent?.getParcelableExtra(THEME_KEY)!!
+        difficultyModel = intent?.getParcelableExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY)
     }
 
     private fun initView() {
@@ -63,6 +65,12 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
     private fun initThemeData() {
         homeViewModel.initDifficultyData().observe(this, Observer<List<DifficultyModel>> { mList ->
             difficultyLabelList = mList as ArrayList<DifficultyModel>
+            if (difficultyModel != null) {
+                difficultyLabelList.forEach {
+                    it.isActive = it == difficultyModel
+                }
+
+            }
             initLabelTab(difficultyLabelList)
         })
     }
@@ -142,6 +150,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
                     ContextCompat.getDrawable(context, R.drawable.background_text_rectangle_black)
                 view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary))
                 pager.currentItem = tab.position
+
                 position = tab.position
                 initButton(difficultyLabelList[position])
             }

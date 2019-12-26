@@ -288,6 +288,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     private fun navigateToAnimationDifficulty() {
         val intent = Intent(this, DifficultyActivity::class.java)
         intent.putExtra(THEME_KEY, themeModel)
+        intent.putExtra(ACTIVATE_DIFFICULTY, difficultyModel)
         startActivityForResult(intent, REQUEST_CODE_FOR_DIFFICULTY_LEVEL)
     }
 
