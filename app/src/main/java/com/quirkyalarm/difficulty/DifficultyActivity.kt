@@ -34,10 +34,12 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
     private var position = 0
     private lateinit var difficultyLabelList: ArrayList<DifficultyModel>
     private var difficultyModel: DifficultyModel? = null
+    private var tabView: View? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_difficulty)
+        tabView = LayoutInflater.from(this).inflate(R.layout.item_label_tab, null)
         viewVisibilityGone(delete)
         screen_name.text = getString(R.string.difficulty_level)
         initData()
@@ -84,18 +86,17 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun setUpTabs(difficultyModel: DifficultyModel) {
-        val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_label_tab, null)
         tabs_container.addTab(
             tabs_container.newTab().setCustomView(tabView)
         )
-        tabView.theme_name.text = difficultyModel.label
+        tabView?.theme_name?.text = difficultyModel.label
         if (difficultyModel.isActive) {
             initButton(difficultyModel)
-            tabView.theme_name.background =
+            tabView?.theme_name?.background =
                 ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_black)
-            tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
+            tabView?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
         } else {
-            tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
+            tabView?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.black))
         }
     }
 
@@ -117,11 +118,16 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
                 }
             }
         }
+         tabs_container.setupWithViewPager(pager)
     }
 
     private fun setUpPageAndTabListener() {
         pager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-            override fun onPageScrollStateChanged(state: Int) {}
+
+            override fun onPageScrollStateChanged(state: Int) {
+
+            }
+
             override fun onPageScrolled(
                 position: Int,
                 positionOffset: Float,
@@ -130,7 +136,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
             }
 
             override fun onPageSelected(position: Int) {
-                // setUpMusic(position)
+
             }
         })
 
@@ -146,20 +152,24 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         return object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 val view = tab.customView
-                view!!.theme_name.background =
+                view?.theme_name?.background =
                     ContextCompat.getDrawable(context, R.drawable.background_text_rectangle_black)
-                view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary))
+                view?.theme_name?.setTextColor(
+                    ContextCompat.getColor(
+                        context,
+                        R.color.colorPrimary
+                    )
+                )
                 pager.currentItem = tab.position
-
                 position = tab.position
                 initButton(difficultyLabelList[position])
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {
                 val view = tab.customView
-                view!!.theme_name.background =
+                view?.theme_name?.background =
                     ContextCompat.getDrawable(context, R.drawable.tab_item_selector)
-                view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.black))
+                view?.theme_name?.setTextColor(ContextCompat.getColor(context, R.color.black))
             }
 
             override fun onTabReselected(tab: TabLayout.Tab) {
