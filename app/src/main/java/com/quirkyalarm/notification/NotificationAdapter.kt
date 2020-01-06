@@ -10,8 +10,12 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_HIGH
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
 
-class NotificationAdapter(mRepeatList: ArrayList<ThemeItemModel>, listener: ItemClickListener) :
-    DifficultyItemAdapter(mRepeatList, listener) {
+class NotificationAdapter(
+    mRepeatList: ArrayList<ThemeItemModel>,
+    listener: ItemClickListener,
+    itemHeight: Int
+) :
+    DifficultyItemAdapter(mRepeatList, listener, itemHeight) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NotificationItemViewHolder {
         mContext = parent.context
@@ -23,7 +27,8 @@ class NotificationAdapter(mRepeatList: ArrayList<ThemeItemModel>, listener: Item
                     false
                 )
                 , itemClickListener
-                , mContext
+                , mContext,
+                item
             )
 
             LABEL_MEDIUM -> return NotificationItemViewHolder(
@@ -33,7 +38,8 @@ class NotificationAdapter(mRepeatList: ArrayList<ThemeItemModel>, listener: Item
                     false
                 )
                 , itemClickListener
-                , mContext
+                , mContext,
+                item
             )
 
             LABEL_HIGH -> return NotificationItemViewHolder(
@@ -43,7 +49,8 @@ class NotificationAdapter(mRepeatList: ArrayList<ThemeItemModel>, listener: Item
                     false
                 )
                 , itemClickListener
-                , mContext
+                , mContext,
+                item
             )
 
             else -> return NotificationItemViewHolder(
@@ -53,7 +60,8 @@ class NotificationAdapter(mRepeatList: ArrayList<ThemeItemModel>, listener: Item
                     false
                 )
                 , itemClickListener
-                , mContext
+                , mContext,
+                item
             )
         }
     }

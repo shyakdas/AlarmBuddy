@@ -10,9 +10,10 @@ import com.quirkyalarm.listener.ItemClickListener
 class NotificationItemViewHolder(
     view: View,
     itemClickListener: ItemClickListener,
-    context: Context
+    context: Context,
+    itemHeight:Int
 ) :
-    BaseThemeViewHolder(view, itemClickListener) {
+    BaseThemeViewHolder(view, itemClickListener,itemHeight) {
 
     private val itemAnimation = AnimationUtils.loadAnimation(context, R.anim.shake)
 

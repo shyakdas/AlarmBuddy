@@ -20,7 +20,7 @@ import kotlinx.android.synthetic.main.fragment_theme.view.*
 /**
  * This class is our dynamic class, Data is getting load from View Model, with the pager alarm_id.
  */
-class ThemeFragment : BaseFragment(),ItemClickListener {
+class ThemeFragment : BaseFragment(), ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mGifList: ArrayList<ThemeModel>
     private var position: Int = 0
@@ -81,7 +81,8 @@ class ThemeFragment : BaseFragment(),ItemClickListener {
             run {
                 if (theme != null) {
                     theme.shuffle()
-                    theme_recycler_view.adapter = ThemeItemAdapter(this, theme)
+                    theme_recycler_view.adapter =
+                        ThemeItemAdapter(this, theme, getVerticalHeight(3))
                 }
             }
         })
@@ -89,5 +90,10 @@ class ThemeFragment : BaseFragment(),ItemClickListener {
 
     override fun onItemClick(position: Int) {
         // No Need
+    }
+
+    private fun getVerticalHeight(rows: Int): Int {
+        val height = theme_recycler_view.measuredHeight
+        return height / rows
     }
 }

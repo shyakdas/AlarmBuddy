@@ -20,7 +20,6 @@
     </style>
 
     <style name="TimePickerStyle" parent="@style/Theme.AppCompat.Light.Dialog">
-        <item name="android:fontFamily">@font/proza_libre_semi_bold</item>
         <item name="colorAccent">@color/colorAccent</item>
     </style>
 

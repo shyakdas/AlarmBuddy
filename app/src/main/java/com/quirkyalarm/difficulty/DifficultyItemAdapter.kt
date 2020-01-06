@@ -14,12 +14,14 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
 
 open class DifficultyItemAdapter(
     open val mRepeatList: ArrayList<ThemeItemModel>,
-    listener: ItemClickListener
+    listener: ItemClickListener,
+    itemHieght: Int
 ) :
     RecyclerView.Adapter<BaseThemeViewHolder>() {
 
     open lateinit var mContext: Context
     open var itemClickListener: ItemClickListener = listener
+    open var item: Int = itemHieght
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BaseThemeViewHolder {
         mContext = parent.context
@@ -30,7 +32,7 @@ open class DifficultyItemAdapter(
                     parent,
                     false
                 )
-                , itemClickListener
+                , itemClickListener, item
             )
 
             LABEL_MEDIUM -> return BaseThemeViewHolder(
@@ -39,7 +41,7 @@ open class DifficultyItemAdapter(
                     parent,
                     false
                 )
-                , itemClickListener
+                , itemClickListener, item
             )
 
             LABEL_HIGH -> return BaseThemeViewHolder(
@@ -48,7 +50,7 @@ open class DifficultyItemAdapter(
                     parent,
                     false
                 )
-                , itemClickListener
+                , itemClickListener, item
             )
 
             else -> return BaseThemeViewHolder(
@@ -57,7 +59,7 @@ open class DifficultyItemAdapter(
                     parent,
                     false
                 )
-                , itemClickListener
+                , itemClickListener,item
             )
         }
     }

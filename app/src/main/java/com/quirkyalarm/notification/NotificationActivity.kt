@@ -121,27 +121,34 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                         val activateTheme = (0..9).random()
                         mMasterList.addAll(theme.subList(0, 9))
                         mMasterList[activateTheme].isActiveTheme = true
+                        updateList(mMasterList, 3)
                     }
                     HAMSTER_THEME_KEY -> {
                         val activateTheme = (0..16).random()
                         mMasterList.addAll(theme.subList(0, 16))
                         mMasterList[activateTheme].isActiveTheme = true
+                        updateList(mMasterList, 4)
                     }
                     else -> {
                         val activateTheme = (0..19).random()
                         mMasterList.addAll(theme)
                         mMasterList[activateTheme].isActiveTheme = true
+                        updateList(mMasterList, 4)
                     }
                 }
-                updateList(mMasterList)
             }
         })
     }
 
-    private fun updateList(themeList: ArrayList<ThemeItemModel>) {
+    private fun updateList(themeList: ArrayList<ThemeItemModel>, rows: Int) {
         themeList.shuffle()
         theme_recycler_view.adapter =
-            NotificationAdapter(themeList, this)
+            NotificationAdapter(themeList, this, getVerticalHeight(rows))
+    }
+
+    private fun getVerticalHeight(rows: Int): Int {
+        val height = theme_recycler_view.measuredHeight
+        return height / rows
     }
 
     override fun onPositiveButtonClick() {

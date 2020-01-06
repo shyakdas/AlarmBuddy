@@ -16,13 +16,10 @@ import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.theme.ThemeViewModel
-import com.quirkyalarm.utils.DimensUtils
-import com.quirkyalarm.utils.ItemVerticalDividerDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.fragment_theme.*
-import kotlinx.android.synthetic.main.fragment_theme.view.*
 
 class DifficultyFragment : BaseFragment(), ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
@@ -65,7 +62,7 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
         return view
     }
 
-    private fun getLayoutManager() : RecyclerView.LayoutManager {
+    private fun getLayoutManager(): RecyclerView.LayoutManager {
         when (difficultiesId) {
             101 ->
                 return GridLayoutManager(context, 3)
@@ -89,7 +86,7 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
         themeModel = arguments?.getParcelable(THEME_KEY)!!
     }
 
-    private fun initList(){
+    private fun initList() {
         if (position >= 0 && position < mDifficultyList.size) {
             difficultiesId = mDifficultyList[position].difficultyId
             initTheme()
@@ -104,42 +101,36 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
                     when (position) {
                         0 -> {
                             mMasterList.addAll(theme.subList(0, 9))
+                            updateList(mMasterList, 3)
                         }
                         1 -> {
                             mMasterList.addAll(theme.subList(0, 16))
+                            updateList(mMasterList, 4)
                         }
                         else -> {
                             mMasterList.addAll(theme)
+                            updateList(mMasterList, 4)
                         }
                     }
 
-                    updateList(mMasterList)
                 }
             }
         })
     }
 
-    private fun updateList(themeList: ArrayList<ThemeItemModel>) {
+    private fun updateList(themeList: ArrayList<ThemeItemModel>, rows: Int) {
         themeList.shuffle()
-        theme_recycler_view.layoutManager= getLayoutManager();
-        theme_recycler_view.adapter = DifficultyItemAdapter(themeList, this)
-        theme_recycler_view.addItemDecoration(ItemVerticalDividerDecoration(getHorizontalHeight(themeList.size/3)))
+        theme_recycler_view.layoutManager = getLayoutManager()
+        theme_recycler_view.adapter =
+            DifficultyItemAdapter(themeList, this, getVerticalHeight(rows))
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-    }
     override fun onItemClick(position: Int) {
         // Not Required
     }
 
-    private fun getVerticleHeight(cols : Int = 3): Int{
-        return 1;
-    }
-
-    private fun getHorizontalHeight(rows : Int): Int{
+    private fun getVerticalHeight(rows: Int): Int {
         val height = theme_recycler_view.measuredHeight
-        val dividerSize = (height-DimensUtils.convertDpToPixel(100)*rows)/3
-        return dividerSize;
+        return height / rows
     }
 }

@@ -313,7 +313,6 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     open fun navigateToClock() {
-        // Get Current time
         val calendar: Calendar = Calendar.getInstance()
         val mHour = calendar.get(Calendar.HOUR_OF_DAY)
         val mMinute = calendar.get(Calendar.MINUTE)
