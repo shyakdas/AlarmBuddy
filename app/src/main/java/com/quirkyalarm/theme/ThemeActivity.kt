@@ -31,6 +31,12 @@ import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ONE_POSITION
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TWO_POSITION
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ZERO_POSITION
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
@@ -91,18 +97,18 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
             mList.forEach {
                 it.isActiveTheme = activateThemeId == it.themeId
             }
-            initTab(mList as ArrayList<ThemeModel>)
+            initTab()
         })
     }
 
     // Init Tab { This is a dynamic viewpager}
-    private fun initTab(list: ArrayList<ThemeModel>) {
-        list.forEach {
+    private fun initTab() {
+        themeList.forEach {
             setUpTabs(it)
         }
-        setUpAdapter(list)
+        setUpAdapter()
         setUpPageAndTabListener()
-        preSelectTab(list)
+        preSelectTab()
     }
 
     private fun setUpTabs(themeModel: ThemeModel) {
@@ -122,19 +128,20 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         }
     }
 
-    private fun setUpAdapter(list: ArrayList<ThemeModel>) {
-        val adapter = GifViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
+    private fun setUpAdapter() {
+        val adapter =
+            GifViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, themeList)
         pager.adapter = adapter
-        pager.offscreenPageLimit = list.size
+        pager.offscreenPageLimit = themeList.size
     }
 
-    private fun preSelectTab(list: ArrayList<ThemeModel>) {
-        list.forEach {
+    private fun preSelectTab() {
+        themeList.forEach {
             if (it.isActiveTheme) {
                 when (it.themeId) {
-                    101 -> tabs_container.getTabAt(0)?.select()
-                    102 -> tabs_container.getTabAt(1)?.select()
-                    103 -> tabs_container.getTabAt(2)?.select()
+                    CAT_THEME_KEY -> tabs_container.getTabAt(ZERO_POSITION)?.select()
+                    HAMSTER_THEME_KEY -> tabs_container.getTabAt(ONE_POSITION)?.select()
+                    PENGU_THEME_KEY -> tabs_container.getTabAt(TWO_POSITION)?.select()
                 }
             }
         }
@@ -162,9 +169,9 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     private fun setUpMusic(position: Int) {
         releaseExoPlayer()
         when (position) {
-            0 -> initializeExoPlayer(R.raw.kittyparty)
-            1 -> initializeExoPlayer(R.raw.hamster)
-            2 -> initializeExoPlayer(R.raw.penguine)
+            ZERO_POSITION -> initializeExoPlayer(R.raw.kittyparty)
+            ONE_POSITION -> initializeExoPlayer(R.raw.hamster)
+            TWO_POSITION -> initializeExoPlayer(R.raw.penguine)
         }
     }
 
@@ -280,15 +287,14 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     private fun activateTheme() {
         val intent = Intent(this, AlarmSettingActivity::class.java)
         when (position) {
-            0 -> {
-                intent.putExtra(ACTIVATE_THEME, 101)
+            ZERO_POSITION -> {
+                intent.putExtra(ACTIVATE_THEME, CAT_THEME_KEY)
             }
-            1 -> {
-                intent.putExtra(ACTIVATE_THEME, 102)
+            ONE_POSITION -> {
+                intent.putExtra(ACTIVATE_THEME, HAMSTER_THEME_KEY)
             }
-
-            2 -> {
-                intent.putExtra(ACTIVATE_THEME, 103)
+            TWO_POSITION -> {
+                intent.putExtra(ACTIVATE_THEME, PENGU_THEME_KEY)
             }
         }
         setResult(QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME, intent)

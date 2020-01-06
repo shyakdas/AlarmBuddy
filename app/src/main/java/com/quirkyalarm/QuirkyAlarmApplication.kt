@@ -3,14 +3,14 @@ package com.quirkyalarm
 import android.app.Application
 import android.content.Context
 
-class QuirkyAlarm : Application() {
+class QuirkyAlarmApplication : Application() {
 
     init {
         instance = this
     }
 
     companion object {
-        private var instance: QuirkyAlarm? = null
+        private var instance: QuirkyAlarmApplication? = null
 
         fun applicationContext(): Context {
             return instance!!.applicationContext
