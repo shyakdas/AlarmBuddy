@@ -8,7 +8,6 @@ import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.bumptech.glide.Glide
 import com.google.android.exoplayer2.DefaultLoadControl
 import com.google.android.exoplayer2.DefaultRenderersFactory
@@ -107,7 +106,8 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
             setUpTabs(it)
         }
         setUpAdapter()
-        setUpPageAndTabListener()
+        pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
+        tabs_container.addOnTabSelectedListener(this)
         preSelectTab()
     }
 
@@ -145,25 +145,6 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
                 }
             }
         }
-    }
-
-    private fun setUpPageAndTabListener() {
-        pager.addOnPageChangeListener(object : OnPageChangeListener {
-            override fun onPageScrollStateChanged(state: Int) {}
-            override fun onPageScrolled(
-                position: Int,
-                positionOffset: Float,
-                positionOffsetPixels: Int
-            ) {
-            }
-
-            override fun onPageSelected(position: Int) {
-                setUpMusic(position)
-            }
-        })
-
-        pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
-        tabs_container.addOnTabSelectedListener(this)
     }
 
     private fun setUpMusic(position: Int) {
@@ -272,6 +253,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         pager.currentItem = tab.position
         position = tab.position
         initButton(themeList[position])
+        setUpMusic(position)
     }
 
     private fun initButton(themeModel: ThemeModel) {
