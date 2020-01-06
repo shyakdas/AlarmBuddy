@@ -1,6 +1,5 @@
 package com.quirkyalarm.difficulty
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -27,19 +26,17 @@ import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 
-class DifficultyActivity : BaseActivity(), View.OnClickListener {
+class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTabSelectedListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var themeModel: ThemeModel
     private var position = 0
     private lateinit var difficultyLabelList: ArrayList<DifficultyModel>
     private var difficultyModel: DifficultyModel? = null
-    private var tabView: View? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_difficulty)
-        tabView = LayoutInflater.from(this).inflate(R.layout.item_label_tab, null)
         viewVisibilityGone(delete)
         screen_name.text = getString(R.string.difficulty_level)
         initData()
@@ -83,9 +80,11 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         }
         setUpAdapter(list)
         setUpPageAndTabListener()
+        preSelectTab(list);
     }
 
     private fun setUpTabs(difficultyModel: DifficultyModel) {
+        val tabView = LayoutInflater.from(this).inflate(R.layout.item_label_tab, null)
         tabs_container.addTab(
             tabs_container.newTab().setCustomView(tabView)
         )
@@ -109,16 +108,24 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         )
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
+    }
+
+    private fun preSelectTab(list: ArrayList<DifficultyModel>) {
         list.forEach {
             if (it.isActive) {
                 when (it.difficultyId) {
-                    101 -> pager.currentItem = 0
-                    102 -> pager.currentItem = 1
-                    103 -> pager.currentItem = 2
+                    101 -> {
+                        tabs_container.getTabAt(0)?.select()
+                    }
+                    102 -> {
+                        tabs_container.getTabAt(1)?.select()
+                    }
+                    103 -> {
+                        tabs_container.getTabAt(2)?.select()
+                    }
                 }
             }
         }
-         tabs_container.setupWithViewPager(pager)
     }
 
     private fun setUpPageAndTabListener() {
@@ -139,43 +146,8 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
 
             }
         })
-
+        tabs_container.addOnTabSelectedListener(this)
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
-        tabs_container.addOnTabSelectedListener(onTabSelectedListener(pager, this))
-    }
-
-
-    private fun onTabSelectedListener(
-        pager: ViewPager,
-        context: Context
-    ): TabLayout.OnTabSelectedListener {
-        return object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                val view = tab.customView
-                view?.theme_name?.background =
-                    ContextCompat.getDrawable(context, R.drawable.background_text_rectangle_black)
-                view?.theme_name?.setTextColor(
-                    ContextCompat.getColor(
-                        context,
-                        R.color.colorPrimary
-                    )
-                )
-                pager.currentItem = tab.position
-                position = tab.position
-                initButton(difficultyLabelList[position])
-            }
-
-            override fun onTabUnselected(tab: TabLayout.Tab) {
-                val view = tab.customView
-                view?.theme_name?.background =
-                    ContextCompat.getDrawable(context, R.drawable.tab_item_selector)
-                view?.theme_name?.setTextColor(ContextCompat.getColor(context, R.color.black))
-            }
-
-            override fun onTabReselected(tab: TabLayout.Tab) {
-
-            }
-        }
     }
 
     override fun onClick(v: View?) {
@@ -188,13 +160,12 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
-    // On Back press
     private fun navigateBack() {
         onBackPressed()
     }
 
     override fun onPositiveButtonClick() {
-
+        // No Need
     }
 
     private fun activateDifficulty() {
@@ -223,5 +194,31 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener {
             activate.visibility = View.VISIBLE
             currently_active.visibility = View.GONE
         }
+    }
+
+    override fun onTabReselected(tab: TabLayout.Tab?) {
+
+    }
+
+    override fun onTabUnselected(tab: TabLayout.Tab?) {
+        val view = tab?.customView
+        view?.theme_name?.background =
+            ContextCompat.getDrawable(this, R.drawable.tab_item_selector)
+        view?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.black))
+    }
+
+    override fun onTabSelected(tab: TabLayout.Tab?) {
+        val view = tab?.customView
+        view?.theme_name?.background =
+            ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_black)
+        view?.theme_name?.setTextColor(
+            ContextCompat.getColor(
+                this,
+                R.color.colorPrimary
+            )
+        )
+        pager.currentItem = tab?.position as Int
+        position = tab.position
+        initButton(difficultyLabelList[position])
     }
 }

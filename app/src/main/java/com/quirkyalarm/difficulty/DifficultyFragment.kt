@@ -8,6 +8,7 @@ import android.widget.TextView
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.listener.ItemClickListener
@@ -15,6 +16,8 @@ import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.theme.ThemeViewModel
+import com.quirkyalarm.utils.DimensUtils
+import com.quirkyalarm.utils.ItemVerticalDividerDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
@@ -58,20 +61,20 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
         val view = inflater.inflate(R.layout.fragment_difficulty_label, container, false)
         initViewModel()
         initData()
-        initView(view)
+        initList()
         return view
     }
 
-    private fun initView(view: View) {
-        mMasterList = ArrayList()
+    private fun getLayoutManager() : RecyclerView.LayoutManager {
         when (difficultiesId) {
-            101 -> view.theme_recycler_view.layoutManager =
-                GridLayoutManager(context, 3)
-            102 -> view.theme_recycler_view.layoutManager =
-                GridLayoutManager(context, 4)
-            103 -> view.theme_recycler_view.layoutManager =
-                GridLayoutManager(context, 5)
+            101 ->
+                return GridLayoutManager(context, 3)
+            102 ->
+                return GridLayoutManager(context, 4)
+            103 ->
+                return GridLayoutManager(context, 5)
         }
+        return GridLayoutManager(context, 3)
     }
 
     private fun initViewModel() {
@@ -80,9 +83,13 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     // Initialize the Bundle data
     private fun initData() {
+        mMasterList = ArrayList()
         mDifficultyList = arguments?.getParcelableArrayList(GIF_KEY)!!
         position = arguments?.getInt(FRAGMENT_POSITION)!!
         themeModel = arguments?.getParcelable(THEME_KEY)!!
+    }
+
+    private fun initList(){
         if (position >= 0 && position < mDifficultyList.size) {
             difficultiesId = mDifficultyList[position].difficultyId
             initTheme()
@@ -114,11 +121,25 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     private fun updateList(themeList: ArrayList<ThemeItemModel>) {
         themeList.shuffle()
-        theme_recycler_view.adapter =
-            DifficultyItemAdapter(themeList, this)
+        theme_recycler_view.layoutManager= getLayoutManager();
+        theme_recycler_view.adapter = DifficultyItemAdapter(themeList, this)
+        theme_recycler_view.addItemDecoration(ItemVerticalDividerDecoration(getHorizontalHeight(themeList.size/3)))
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+    }
     override fun onItemClick(position: Int) {
         // Not Required
+    }
+
+    private fun getVerticleHeight(cols : Int = 3): Int{
+        return 1;
+    }
+
+    private fun getHorizontalHeight(rows : Int): Int{
+        val height = theme_recycler_view.measuredHeight
+        val dividerSize = (height-DimensUtils.convertDpToPixel(100)*rows)/3
+        return dividerSize;
     }
 }
