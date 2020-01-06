@@ -51,4 +51,42 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/mute_tone" />
 
+    <Button
+        android:id="@+id/activate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/dp_15"
+        android:background="@drawable/background_text_rectangle_black"
+        android:elevation="@dimen/dp_10"
+        android:foreground="?attr/selectableItemBackground"
+        android:paddingStart="@dimen/dp_40"
+        android:paddingTop="@dimen/dp_15"
+        android:paddingEnd="@dimen/dp_40"
+        android:paddingBottom="@dimen/dp_15"
+        android:text="@string/activate"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/sp_18"
+        android:textStyle="bold"
+        android:visibility="visible"
+        app:fontFamily="@font/proza_libre_semi_bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/currently_active"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_50"
+        android:background="@drawable/gradient_background"
+        android:fontFamily="@font/proza_libre_semi_bold"
+        android:gravity="center"
+        android:text="@string/currently_using_this"
+        android:textColor="@color/black"
+        android:textSize="@dimen/sp_14"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

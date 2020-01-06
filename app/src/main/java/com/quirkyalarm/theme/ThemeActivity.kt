@@ -1,6 +1,6 @@
 package com.quirkyalarm.theme
 
-import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,7 +8,6 @@ import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.bumptech.glide.Glide
 import com.google.android.exoplayer2.DefaultLoadControl
@@ -25,22 +24,26 @@ import com.google.android.exoplayer2.upstream.DefaultBandwidthMeter
 import com.google.android.exoplayer2.upstream.RawResourceDataSource
 import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
+import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.home.HomeViewModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
-open class ThemeActivity : BaseActivity(), View.OnClickListener {
+open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTabSelectedListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var simpleExoPlayer: SimpleExoPlayer
     private lateinit var mThemeTone: ImageView
     private var playbackPosition = 0L
     private var activateThemeId = 101
+    private var position = 0
+    private var themeList = ArrayList<ThemeModel>()
     private val bandwidthMeter by lazy {
         DefaultBandwidthMeter()
     }
@@ -72,6 +75,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         back_button.setOnClickListener(this)
         mThemeTone = findViewById(R.id.mute_tone)
         mThemeTone.setOnClickListener(this)
+        activate.setOnClickListener(this)
     }
 
     // Initialize the ViewModel
@@ -83,10 +87,11 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
     // Initialize the view model data
     open fun initThemeData() {
         homeViewModel.initThemeData().observe(this, Observer<List<ThemeModel>> { mList ->
+            themeList = mList as ArrayList<ThemeModel>
             mList.forEach {
                 it.isActiveTheme = activateThemeId == it.themeId
             }
-            initTab(mList!! as ArrayList<ThemeModel>)
+            initTab(mList as ArrayList<ThemeModel>)
         })
     }
 
@@ -97,6 +102,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         }
         setUpAdapter(list)
         setUpPageAndTabListener()
+        preSelectTab(list)
     }
 
     private fun setUpTabs(themeModel: ThemeModel) {
@@ -107,6 +113,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         Glide.with(this).asGif().load(themeModel.themeResourceID).into(tabView.theme_image)
         tabView.theme_name.text = themeModel.themeName
         if (themeModel.isActiveTheme) {
+            initButton(themeModel)
             tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
         }
         if (themeModel.isActiveTheme) {
@@ -119,12 +126,15 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         val adapter = GifViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, list)
         pager.adapter = adapter
         pager.offscreenPageLimit = list.size
+    }
+
+    private fun preSelectTab(list: ArrayList<ThemeModel>) {
         list.forEach {
             if (it.isActiveTheme) {
                 when (it.themeId) {
-                    101 -> pager.currentItem = 0
-                    102 -> pager.currentItem = 1
-                    103 -> pager.currentItem = 2
+                    101 -> tabs_container.getTabAt(0)?.select()
+                    102 -> tabs_container.getTabAt(1)?.select()
+                    103 -> tabs_container.getTabAt(2)?.select()
                 }
             }
         }
@@ -146,7 +156,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         })
 
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
-        tabs_container.addOnTabSelectedListener(onTabSelectedListener(pager, this))
+        tabs_container.addOnTabSelectedListener(this)
     }
 
     private fun setUpMusic(position: Int) {
@@ -158,39 +168,14 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
         }
     }
 
-    open fun onTabSelectedListener(
-        pager: ViewPager,
-        context: Context
-    ): TabLayout.OnTabSelectedListener {
-        return object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                setUpMusic(tab.position)
-                val view = tab.customView
-                view!!.theme_image.background =
-                    ContextCompat.getDrawable(context, R.drawable.background_circle_black)
-                view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.black))
-                pager.currentItem = tab.position
-            }
-
-            override fun onTabUnselected(tab: TabLayout.Tab) {
-                setUpMusic(tab.position)
-                val view = tab.customView
-                view!!.theme_image.background =
-                    ContextCompat.getDrawable(context, R.drawable.background_circle_white)
-                view.theme_name.setTextColor(ContextCompat.getColor(context, R.color.grey))
-            }
-
-            override fun onTabReselected(tab: TabLayout.Tab) {
-
-            }
-        }
-    }
-
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.back_button ->
                 onBackPressed()
             R.id.mute_tone -> onToggleMute()
+            R.id.activate -> {
+                activateTheme()
+            }
         }
     }
 
@@ -257,5 +242,56 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener {
             })
             simpleExoPlayer.volume = 0f
         }
+    }
+
+    override fun onTabReselected(p0: TabLayout.Tab?) {
+
+    }
+
+    override fun onTabUnselected(tab: TabLayout.Tab?) {
+        tab?.position?.let { setUpMusic(it) }
+        val view = tab?.customView
+        view!!.theme_image.background =
+            ContextCompat.getDrawable(this, R.drawable.background_circle_white)
+        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.grey))
+    }
+
+    override fun onTabSelected(tab: TabLayout.Tab?) {
+        tab?.position?.let { setUpMusic(it) }
+        val view = tab?.customView
+        view!!.theme_image.background =
+            ContextCompat.getDrawable(this, R.drawable.background_circle_black)
+        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
+        pager.currentItem = tab.position
+        position = tab.position
+        initButton(themeList[position])
+    }
+
+    private fun initButton(themeModel: ThemeModel) {
+        if (themeModel.isActiveTheme) {
+            activate.visibility = View.GONE
+            currently_active.visibility = View.VISIBLE
+        } else {
+            activate.visibility = View.VISIBLE
+            currently_active.visibility = View.GONE
+        }
+    }
+
+    private fun activateTheme() {
+        val intent = Intent(this, AlarmSettingActivity::class.java)
+        when (position) {
+            0 -> {
+                intent.putExtra(ACTIVATE_THEME, 101)
+            }
+            1 -> {
+                intent.putExtra(ACTIVATE_THEME, 102)
+            }
+
+            2 -> {
+                intent.putExtra(ACTIVATE_THEME, 103)
+            }
+        }
+        setResult(QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME, intent)
+        finish()
     }
 }

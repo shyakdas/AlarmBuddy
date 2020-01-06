@@ -7,7 +7,6 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
-import androidx.viewpager.widget.ViewPager
 import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
@@ -79,8 +78,9 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
             setUpTabs(it)
         }
         setUpAdapter(list)
-        setUpPageAndTabListener()
-        preSelectTab(list);
+        tabs_container.addOnTabSelectedListener(this)
+        pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
+        preSelectTab(list)
     }
 
     private fun setUpTabs(difficultyModel: DifficultyModel) {
@@ -126,28 +126,6 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
                 }
             }
         }
-    }
-
-    private fun setUpPageAndTabListener() {
-        pager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-
-            override fun onPageScrollStateChanged(state: Int) {
-
-            }
-
-            override fun onPageScrolled(
-                position: Int,
-                positionOffset: Float,
-                positionOffsetPixels: Int
-            ) {
-            }
-
-            override fun onPageSelected(position: Int) {
-
-            }
-        })
-        tabs_container.addOnTabSelectedListener(this)
-        pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
     }
 
     override fun onClick(v: View?) {
