@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
@@ -26,7 +25,6 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
     private lateinit var mDifficultyList: ArrayList<DifficultyModel>
     private var position: Int = 0
     private var difficultiesId: Int = 0
-    private lateinit var mActivate: TextView
     private lateinit var themeModel: ThemeModel
     private lateinit var mMasterList: ArrayList<ThemeItemModel>
 

@@ -63,7 +63,7 @@
         android:paddingTop="@dimen/dp_15"
         android:paddingEnd="@dimen/dp_40"
         android:paddingBottom="@dimen/dp_15"
-        android:text="@string/activate"
+        android:text="@string/use_this"
         android:textAllCaps="false"
         android:textColor="@android:color/white"
         android:textSize="@dimen/sp_18"
