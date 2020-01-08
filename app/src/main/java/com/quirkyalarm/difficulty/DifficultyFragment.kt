@@ -79,7 +79,6 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
         themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
     }
 
-    // Initialize the Bundle data
     private fun initData() {
         mMasterList = ArrayList()
         mDifficultyList = arguments?.getParcelableArrayList(GIF_KEY)!!
@@ -94,7 +93,6 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
         }
     }
 
-    // Initialize the Theme
     private fun initTheme() {
         themeViewModel.getDifficultyData(themeModel.themeId).observe(this, Observer { theme ->
             run {
@@ -113,7 +111,6 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
                             updateList(mMasterList, 4)
                         }
                     }
-
                 }
             }
         })

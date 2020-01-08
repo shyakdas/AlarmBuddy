@@ -1,9 +1,13 @@
 package com.quirkyalarm.utils
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.google.android.material.snackbar.Snackbar
@@ -54,6 +58,20 @@ class QuirkyAlarmUtilsUtils {
             val snackBar = Snackbar.make(rootView, message, Snackbar.LENGTH_SHORT)
             snackBar.view.setBackgroundColor(ContextCompat.getColor(context, R.color.colorAccent))
             snackBar.show()
+        }
+
+        fun onVibration(activity: Activity) {
+            val vibrator: Vibrator = activity.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+            if (Build.VERSION.SDK_INT >= 26) {
+                vibrator.vibrate(
+                    VibrationEffect.createOneShot(
+                        QuirkyAlarmConstant.VIBRATION_TIME,
+                        VibrationEffect.DEFAULT_AMPLITUDE
+                    )
+                )
+            } else {
+                vibrator.vibrate(QuirkyAlarmConstant.VIBRATION_TIME)
+            }
         }
     }
 }

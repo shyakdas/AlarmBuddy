@@ -16,7 +16,7 @@ open class BaseThemeViewHolder(view: View, itemClickListener: ItemClickListener,
     open val mThemeImage: ImageView = view.theme_image
     open lateinit var themeModel: ThemeItemModel
     open lateinit var context: Context
-    open var item = view.item
+    var item = view.item
 
     init {
         item.layoutParams.height = itemHeight
