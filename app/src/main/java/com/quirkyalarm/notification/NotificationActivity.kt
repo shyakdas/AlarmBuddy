@@ -121,29 +121,29 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                         val activateTheme = (0..9).random()
                         mMasterList.addAll(theme.subList(0, 9))
                         mMasterList[activateTheme].isActiveTheme = true
-                        updateList(mMasterList, 3)
+                        updateList(3)
                     }
                     HAMSTER_THEME_KEY -> {
                         val activateTheme = (0..16).random()
                         mMasterList.addAll(theme.subList(0, 16))
                         mMasterList[activateTheme].isActiveTheme = true
-                        updateList(mMasterList, 4)
+                        updateList(4)
                     }
                     else -> {
                         val activateTheme = (0..19).random()
                         mMasterList.addAll(theme)
                         mMasterList[activateTheme].isActiveTheme = true
-                        updateList(mMasterList, 4)
+                        updateList(4)
                     }
                 }
             }
         })
     }
 
-    private fun updateList(themeList: ArrayList<ThemeItemModel>, rows: Int) {
-        themeList.shuffle()
+    private fun updateList(rows: Int) {
+        mMasterList.shuffle()
         theme_recycler_view.adapter =
-            NotificationAdapter(themeList, this, getVerticalHeight(rows))
+            NotificationAdapter(mMasterList, this, getVerticalHeight(rows))
     }
 
     private fun getVerticalHeight(rows: Int): Int {

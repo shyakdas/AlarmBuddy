@@ -18,6 +18,7 @@ class NotificationItemViewHolder(
     private val itemAnimation = AnimationUtils.loadAnimation(context, R.anim.shake)
 
     init {
+        item.layoutParams.height = itemHeight
         itemView.setOnClickListener {
             if (themeModel.isActiveTheme) {
                 stopAnimation()

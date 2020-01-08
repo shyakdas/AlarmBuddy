@@ -3,6 +3,7 @@ package com.quirkyalarm.base
 import android.content.Context
 import android.view.View
 import android.widget.ImageView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.quirkyalarm.listener.ItemClickListener
@@ -16,7 +17,7 @@ open class BaseThemeViewHolder(view: View, itemClickListener: ItemClickListener,
     open val mThemeImage: ImageView = view.theme_image
     open lateinit var themeModel: ThemeItemModel
     open lateinit var context: Context
-    var item = view.item
+    var item: ConstraintLayout = view.item
 
     init {
         item.layoutParams.height = itemHeight

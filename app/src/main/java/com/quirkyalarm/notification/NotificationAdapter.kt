@@ -13,7 +13,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
 class NotificationAdapter(
     mRepeatList: ArrayList<ThemeItemModel>,
     listener: ItemClickListener,
-    itemHeight: Int
+    private var itemHeight: Int
 ) :
     DifficultyItemAdapter(mRepeatList, listener, itemHeight) {
 
@@ -28,7 +28,7 @@ class NotificationAdapter(
                 )
                 , itemClickListener
                 , mContext,
-                item
+                itemHeight
             )
 
             LABEL_MEDIUM -> return NotificationItemViewHolder(
@@ -39,7 +39,7 @@ class NotificationAdapter(
                 )
                 , itemClickListener
                 , mContext,
-                item
+                itemHeight
             )
 
             LABEL_HIGH -> return NotificationItemViewHolder(
@@ -50,7 +50,7 @@ class NotificationAdapter(
                 )
                 , itemClickListener
                 , mContext,
-                item
+                itemHeight
             )
 
             else -> return NotificationItemViewHolder(
@@ -61,7 +61,7 @@ class NotificationAdapter(
                 )
                 , itemClickListener
                 , mContext,
-                item
+                itemHeight
             )
         }
     }
