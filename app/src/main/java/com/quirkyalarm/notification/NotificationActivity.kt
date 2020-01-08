@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.exoplayer2.DefaultLoadControl
 import com.google.android.exoplayer2.DefaultRenderersFactory
 import com.google.android.exoplayer2.ExoPlayerFactory
@@ -42,6 +43,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     private lateinit var alarmModel: AlarmModel
     private lateinit var simpleExoPlayer: SimpleExoPlayer
     private var playbackPosition = 0L
+    private lateinit var mRecyclerView: RecyclerView
     private val bandwidthMeter by lazy {
         DefaultBandwidthMeter()
     }
@@ -119,18 +121,18 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                 when (alarmModel.difficultyId) {
                     CAT_THEME_KEY -> {
                         val activateTheme = (0..9).random()
-                        mMasterList.addAll(theme.subList(0, 9))
+                        mMasterList.addAll(theme.subList(0, 8))
                         mMasterList[activateTheme].isActiveTheme = true
                         updateList(3)
                     }
                     HAMSTER_THEME_KEY -> {
-                        val activateTheme = (0..16).random()
+                        val activateTheme = (0..15).random()
                         mMasterList.addAll(theme.subList(0, 16))
                         mMasterList[activateTheme].isActiveTheme = true
                         updateList(4)
                     }
                     else -> {
-                        val activateTheme = (0..19).random()
+                        val activateTheme = (0..18).random()
                         mMasterList.addAll(theme)
                         mMasterList[activateTheme].isActiveTheme = true
                         updateList(4)
@@ -147,8 +149,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     }
 
     private fun getVerticalHeight(rows: Int): Int {
-        val height = theme_recycler_view.measuredHeight
-        return height / rows
+        return theme_recycler_view.height
     }
 
     override fun onPositiveButtonClick() {
