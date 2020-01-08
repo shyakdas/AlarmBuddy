@@ -17,6 +17,9 @@ import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_HIGH
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import kotlinx.android.synthetic.main.fragment_theme.*
 
@@ -62,11 +65,11 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     private fun getLayoutManager(): RecyclerView.LayoutManager {
         when (difficultiesId) {
-            101 ->
+            LABEL_LOW ->
                 return GridLayoutManager(context, 3)
-            102 ->
+            LABEL_MEDIUM ->
                 return GridLayoutManager(context, 4)
-            103 ->
+            LABEL_HIGH ->
                 return GridLayoutManager(context, 5)
         }
         return GridLayoutManager(context, 3)

@@ -29,6 +29,8 @@ import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_DIFFICULTY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.AM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.REQUEST_CODE_FOR_DIFFICULTY_LEVEL
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.REQUEST_CODE_FOR_THEME
@@ -67,8 +69,8 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         setContentView(R.layout.activity_alarm_setting)
         initView()
         initViewModel()
-        alarmSettingViewModel.getThemeForUpdate(101)
-        alarmSettingViewModel.getDifficultyForUpdate(101)
+        alarmSettingViewModel.getThemeForUpdate(CAT_THEME_KEY)
+        alarmSettingViewModel.getDifficultyForUpdate(LABEL_LOW)
         initDataList()
     }
 
@@ -302,11 +304,11 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         super.onActivityResult(requestCode, resultCode, data)
         if (data != null) {
             if (requestCode == REQUEST_CODE_FOR_THEME) {
-                activateThemeId = data.getIntExtra(ACTIVATE_THEME, 101)
+                activateThemeId = data.getIntExtra(ACTIVATE_THEME, CAT_THEME_KEY)
                 activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
 
             } else if (requestCode == REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
-                val activateDifficultyId = data.getIntExtra(ACTIVATE_DIFFICULTY, 101)
+                val activateDifficultyId = data.getIntExtra(ACTIVATE_DIFFICULTY, LABEL_LOW)
                 activateDifficultyId.let { alarmSettingViewModel.getDifficultyForUpdate(it) }
             }
         }

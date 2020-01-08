@@ -68,11 +68,11 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     }
 
     private fun initData() {
-        activateThemeId = intent.getIntExtra(ACTIVATE_THEME, 101)
+        activateThemeId = intent.getIntExtra(ACTIVATE_THEME, CAT_THEME_KEY)
         when (activateThemeId) {
-            101 -> initializeExoPlayer(R.raw.kittyparty)
-            102 -> initializeExoPlayer(R.raw.hamster)
-            103 -> initializeExoPlayer(R.raw.penguine)
+            CAT_THEME_KEY -> initializeExoPlayer(R.raw.kittyparty)
+            HAMSTER_THEME_KEY -> initializeExoPlayer(R.raw.hamster)
+            PENGU_THEME_KEY -> initializeExoPlayer(R.raw.penguine)
         }
     }
 
