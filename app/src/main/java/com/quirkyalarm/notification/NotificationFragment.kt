@@ -104,7 +104,7 @@ class NotificationFragment : BaseFragment(), ItemClickListener {
             QuirkyAlarmConstant.LABEL_MEDIUM ->
                 return GridLayoutManager(context, 4)
             QuirkyAlarmConstant.LABEL_HIGH ->
-                return GridLayoutManager(context, 5)
+                return GridLayoutManager(context, 4)
         }
         return GridLayoutManager(context, 3)
     }
@@ -136,7 +136,7 @@ class NotificationFragment : BaseFragment(), ItemClickListener {
                             val activateTheme = (0..18).random()
                             mMasterList.addAll(theme)
                             mMasterList[activateTheme].isActiveTheme = true
-                            updateList(4)
+                            updateList(5)
                         }
                     }
                 }

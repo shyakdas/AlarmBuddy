@@ -70,7 +70,7 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
             LABEL_MEDIUM ->
                 return GridLayoutManager(context, 4)
             LABEL_HIGH ->
-                return GridLayoutManager(context, 5)
+                return GridLayoutManager(context, 4)
         }
         return GridLayoutManager(context, 3)
     }
@@ -108,7 +108,7 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
                         }
                         else -> {
                             mMasterList.addAll(theme)
-                            updateList(mMasterList, 4)
+                            updateList(mMasterList, 5)
                         }
                     }
                 }
