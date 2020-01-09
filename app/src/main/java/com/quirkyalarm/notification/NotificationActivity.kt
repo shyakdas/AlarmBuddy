@@ -90,7 +90,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         }
     }
 
-    override fun onPositiveButtonClick() {
+    override fun initAlarmManager() {
 
     }
 

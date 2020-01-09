@@ -148,7 +148,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         finishAffinity()
     }
 
-    override fun onPositiveButtonClick() {
+    override fun initAlarmManager() {
     }
 
     override fun onAlarmToogle(alarmModel: AlarmModel) {

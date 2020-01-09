@@ -2,5 +2,5 @@ package com.quirkyalarm.listener
 
 interface OnDialogClickListener {
 
-    fun onPositiveButtonClick()
+    fun initAlarmManager()
 }

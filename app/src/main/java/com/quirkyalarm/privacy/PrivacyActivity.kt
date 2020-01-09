@@ -23,7 +23,7 @@ class PrivacyActivity : BaseActivity(), View.OnClickListener {
         screen_name.text = getString(R.string.privacy_policy)
     }
 
-    override fun onPositiveButtonClick() {
+    override fun initAlarmManager() {
 
     }
 

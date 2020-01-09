@@ -146,7 +146,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         onBackPressed()
     }
 
-    override fun onPositiveButtonClick() {
+    override fun initAlarmManager() {
         // No Need
     }
 

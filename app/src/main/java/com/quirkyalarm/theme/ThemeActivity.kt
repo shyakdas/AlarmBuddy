@@ -167,7 +167,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         }
     }
 
-    override fun onPositiveButtonClick() {
+    override fun initAlarmManager() {
     }
 
     override fun onStart() {

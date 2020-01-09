@@ -63,6 +63,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open lateinit var setAlarmTime: String
     private var selectedRepeatList: ArrayList<String> = ArrayList()
     private var activateThemeId = 101
+    private var isDataChange = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -110,6 +111,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
 
     open fun initAlarmNote() {
         alarmSettingViewModel.mutableNote.observe(this, androidx.lifecycle.Observer { note ->
+            isDataChange = true
             alarmNote = note!!
             if (alarmNote.isEmpty()) label_name.text = getText(R.string.no_label)
             else label_name.text = alarmNote
@@ -213,18 +215,21 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     private fun onSaveClick() {
+        onSaveAlarm()
+        initAlarmManager()
+    }
+
+    private fun showBackPopup() {
         val builder = AlertDialog.Builder(this)
         builder.setMessage(getString(R.string.save_this_alarm))
-        builder.setPositiveButton(getString(R.string.save)) { _, _ ->
-            onSaveAlarm()
-            onPositiveButtonClick()
+        builder.setPositiveButton(getString(R.string.save)) { dialog, _ ->
+            dialog.dismiss()
         }
         builder.setNegativeButton(getString(R.string.discard)) { dialog, _ ->
-            dialog.dismiss()
+            finish()
         }
         val alert = builder.create()
         alert.show()
-
         val messageView = alert.findViewById<TextView>(android.R.id.message)
 
         val mNegativeButton: Button = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
@@ -303,6 +308,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (data != null) {
+            isDataChange = true
             if (requestCode == REQUEST_CODE_FOR_THEME) {
                 activateThemeId = data.getIntExtra(ACTIVATE_THEME, CAT_THEME_KEY)
                 activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
@@ -369,6 +375,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         } else {
             PM
         }
+        isDataChange = true
         val selectedTime: String =
             StringBuilder().append(hour).append(':').append(min).append(" ").append(amOrPM)
                 .toString()
@@ -380,7 +387,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         onBackPressed()
     }
 
-    override fun onPositiveButtonClick() {
+    override fun initAlarmManager() {
         QuirkyAlarmManager.setAlarmManager(applicationContext, alarmModel)
         navigateBackToHomeActivity()
     }
@@ -391,14 +398,23 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         finish()
     }
 
+    override fun onBackPressed() {
+        if (isDataChange)
+            showBackPopup()
+        else
+            super.onBackPressed()
+    }
+
     override fun onItemClick(position: Int) {
         if (position >= 0 && position <= mRepeatList.size) {
+            isDataChange = true
             mRepeatList[position].isSelected = !mRepeatList[position].isSelected
         }
         initSetAlarmRepeatDaysText()
     }
 
     override fun onSnoozeClick(position: Int) {
+        isDataChange = true
         if (position > 0 && position <= mSnoozeList.size) {
             snoozeModel = mSnoozeList[position]
         }

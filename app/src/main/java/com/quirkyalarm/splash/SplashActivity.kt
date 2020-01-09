@@ -40,6 +40,6 @@ class SplashActivity : BaseActivity() {
         finish()
     }
 
-    override fun onPositiveButtonClick() {
+    override fun initAlarmManager() {
     }
 }
