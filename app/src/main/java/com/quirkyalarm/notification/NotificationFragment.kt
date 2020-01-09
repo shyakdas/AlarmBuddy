@@ -9,6 +9,7 @@ import androidx.fragment.app.FragmentTransaction
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.exoplayer2.DefaultLoadControl
 import com.google.android.exoplayer2.DefaultRenderersFactory
 import com.google.android.exoplayer2.ExoPlayerFactory
@@ -65,7 +66,6 @@ class NotificationFragment : BaseFragment(), ItemClickListener {
         stopBackgroundService()
         initView()
         initData()
-        initAdapter()
         initViewModel()
         initThemeData()
         initAlarmOffViewModel()
@@ -97,16 +97,18 @@ class NotificationFragment : BaseFragment(), ItemClickListener {
         mMasterList = ArrayList()
     }
 
-    private fun initAdapter() {
+    private fun getLayoutManager(): RecyclerView.LayoutManager {
         when (alarmModel?.difficultyId) {
-            QuirkyAlarmConstant.CAT_THEME_KEY -> notification_recycler_view.layoutManager =
-                GridLayoutManager(activity, 3)
-            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> notification_recycler_view.layoutManager =
-                GridLayoutManager(activity, 4)
-            QuirkyAlarmConstant.PENGU_THEME_KEY -> notification_recycler_view.layoutManager =
-                GridLayoutManager(activity, 5)
+            QuirkyAlarmConstant.LABEL_LOW ->
+                return GridLayoutManager(context, 3)
+            QuirkyAlarmConstant.LABEL_MEDIUM ->
+                return GridLayoutManager(context, 4)
+            QuirkyAlarmConstant.LABEL_HIGH ->
+                return GridLayoutManager(context, 5)
         }
+        return GridLayoutManager(context, 3)
     }
+
 
     private fun initViewModel() {
         themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
@@ -119,8 +121,8 @@ class NotificationFragment : BaseFragment(), ItemClickListener {
                     mMasterList.clear()
                     when (alarmModel?.difficultyId) {
                         QuirkyAlarmConstant.CAT_THEME_KEY -> {
-                            val activateTheme = (0..9).random()
-                            mMasterList.addAll(theme.subList(0, 8))
+                            val activateTheme = (0..8).random()
+                            mMasterList.addAll(theme.subList(0, 9))
                             mMasterList[activateTheme].isActiveTheme = true
                             updateList(3)
                         }
@@ -143,6 +145,7 @@ class NotificationFragment : BaseFragment(), ItemClickListener {
 
     private fun updateList(rows: Int) {
         mMasterList.shuffle()
+        notification_recycler_view.layoutManager = getLayoutManager()
         notification_recycler_view.adapter =
             NotificationAdapter(mMasterList, this, getVerticalHeight(rows))
     }
@@ -169,7 +172,7 @@ class NotificationFragment : BaseFragment(), ItemClickListener {
                 QuirkyAlarmUtilsUtils.snackBar(
                     context,
                     getString(R.string.try_again),
-                    notification_view
+                    notification
                 )
                 notification_recycler_view.adapter?.notifyDataSetChanged()
             }
@@ -260,6 +263,6 @@ class NotificationFragment : BaseFragment(), ItemClickListener {
     }
 
     private fun initTimeData() {
-        alarm_time.text = alarmModel?.mAlarmTime
+        //alarm_time.text = alarmModel?.mAlarmTime
     }
 }

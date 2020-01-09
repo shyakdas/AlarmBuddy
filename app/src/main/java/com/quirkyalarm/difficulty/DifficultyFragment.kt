@@ -21,7 +21,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_HIGH
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
-import kotlinx.android.synthetic.main.fragment_theme.*
+import kotlinx.android.synthetic.main.fragment_difficulty_label.*
 
 class DifficultyFragment : BaseFragment(), ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
@@ -118,8 +118,8 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     private fun updateList(themeList: ArrayList<ThemeItemModel>, rows: Int) {
         themeList.shuffle()
-        notification_recycler_view.layoutManager = getLayoutManager()
-        notification_recycler_view.adapter =
+        recycler_view.layoutManager = getLayoutManager()
+        recycler_view.adapter =
             DifficultyItemAdapter(themeList, this, getVerticalHeight(rows))
     }
 
@@ -128,7 +128,7 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
     }
 
     private fun getVerticalHeight(rows: Int): Int {
-        val height = notification_recycler_view.measuredHeight
+        val height = recycler_view.measuredHeight
         return height / rows
     }
 }
