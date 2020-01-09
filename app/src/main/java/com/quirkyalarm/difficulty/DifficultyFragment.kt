@@ -118,8 +118,8 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     private fun updateList(themeList: ArrayList<ThemeItemModel>, rows: Int) {
         themeList.shuffle()
-        theme_recycler_view.layoutManager = getLayoutManager()
-        theme_recycler_view.adapter =
+        notification_recycler_view.layoutManager = getLayoutManager()
+        notification_recycler_view.adapter =
             DifficultyItemAdapter(themeList, this, getVerticalHeight(rows))
     }
 
@@ -128,7 +128,7 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
     }
 
     private fun getVerticalHeight(rows: Int): Int {
-        val height = theme_recycler_view.measuredHeight
+        val height = notification_recycler_view.measuredHeight
         return height / rows
     }
 }

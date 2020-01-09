@@ -56,7 +56,7 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
 
     private fun initView(view: View) {
         mThemeName = view.findViewById(R.id.theme_name)
-        view.theme_recycler_view.layoutManager =
+        view.notification_recycler_view.layoutManager =
             GridLayoutManager(context, 3)
     }
 
@@ -81,7 +81,7 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
             run {
                 if (theme != null) {
                     theme.shuffle()
-                    theme_recycler_view.adapter =
+                    notification_recycler_view.adapter =
                         ThemeItemAdapter(this, theme, getVerticalHeight(3))
                 }
             }
@@ -93,7 +93,7 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
     }
 
     private fun getVerticalHeight(rows: Int): Int {
-        val height = theme_recycler_view.measuredHeight
+        val height = notification_recycler_view.measuredHeight
         return height / rows
     }
 }

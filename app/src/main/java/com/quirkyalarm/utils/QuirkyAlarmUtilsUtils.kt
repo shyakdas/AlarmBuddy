@@ -1,6 +1,5 @@
 package com.quirkyalarm.utils
 
-import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -54,13 +53,13 @@ class QuirkyAlarmUtilsUtils {
             sharedPreferenceUtils.run { this?.setValue(USER_RATED, isToRate) }
         }
 
-        fun snackBar(context: Context, message: String, rootView: View) {
+        fun snackBar(context: Context?, message: String, rootView: View) {
             val snackBar = Snackbar.make(rootView, message, Snackbar.LENGTH_SHORT)
-            snackBar.view.setBackgroundColor(ContextCompat.getColor(context, R.color.colorAccent))
+            snackBar.view.setBackgroundColor(ContextCompat.getColor(context!!, R.color.colorAccent))
             snackBar.show()
         }
 
-        fun onVibration(activity: Activity) {
+        fun onVibration(activity: Context) {
             val vibrator: Vibrator = activity.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
             if (Build.VERSION.SDK_INT >= 26) {
                 vibrator.vibrate(
