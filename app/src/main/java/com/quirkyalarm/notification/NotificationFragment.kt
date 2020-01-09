@@ -2,6 +2,7 @@ package com.quirkyalarm.notification
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -67,10 +68,10 @@ class NotificationFragment : BaseFragment(), ItemClickListener {
         initView()
         initData()
         initViewModel()
-        initThemeData()
         initAlarmOffViewModel()
         initSnoozeViewModel()
         initTimeData()
+        initThemeData()
     }
 
     private fun stopBackgroundService() {
@@ -145,9 +146,11 @@ class NotificationFragment : BaseFragment(), ItemClickListener {
 
     private fun updateList(rows: Int) {
         mMasterList.shuffle()
-        notification_recycler_view.layoutManager = getLayoutManager()
-        notification_recycler_view.adapter =
-            NotificationAdapter(mMasterList, this, getVerticalHeight(rows))
+        Handler().postDelayed({
+            notification_recycler_view.layoutManager = getLayoutManager()
+            notification_recycler_view.adapter =
+                NotificationAdapter(mMasterList, this, getVerticalHeight(rows))
+        }, 1000)
     }
 
     private fun getVerticalHeight(rows: Int): Int {

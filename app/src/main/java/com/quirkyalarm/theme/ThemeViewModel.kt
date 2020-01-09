@@ -11,6 +11,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
 import java.util.*
+import java.util.logging.Handler
 
 open class ThemeViewModel(application: Application) : BaseViewModel(application) {
     private var mutableThemeItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
