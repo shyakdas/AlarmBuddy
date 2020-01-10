@@ -355,14 +355,14 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         calendar.set(Calendar.MINUTE, minute)
         val setHour = calendar.get(Calendar.HOUR)
         val hour: String
-        hour = if (setHour < 9) {
+        hour = if (setHour <= 9) {
             "0$setHour"
         } else {
             setHour.toString()
         }
         val setMin = calendar.get(Calendar.MINUTE)
         val min: String
-        min = if (setMin < 9) {
+        min = if (setMin <= 9) {
             "0$setMin"
         } else {
             setMin.toString()
