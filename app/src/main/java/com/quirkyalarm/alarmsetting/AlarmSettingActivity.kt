@@ -222,8 +222,8 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     private fun showBackPopup() {
         val builder = AlertDialog.Builder(this)
         builder.setMessage(getString(R.string.save_this_alarm))
-        builder.setPositiveButton(getString(R.string.save)) { dialog, _ ->
-            dialog.dismiss()
+        builder.setPositiveButton(getString(R.string.save)) { _, _ ->
+            onSaveClick()
         }
         builder.setNegativeButton(getString(R.string.discard)) { dialog, _ ->
             finish()

@@ -149,7 +149,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     override fun createORUpdateAlarm() {
         val updateAlarmModel = AlarmModel(
             alarmId = alarmModel.alarmId,
-            alarm_time_millis = currentTimeInMillis,
+            alarm_time_millis = alarmModel.alarm_time_millis,
             mAlarmTime = setAlarmTime,
             mAlarmRepeatDays = converterUtils.repeatItemListToJson(mRepeatList),
             mAlarmLabel = alarmNote,
