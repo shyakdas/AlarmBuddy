@@ -119,9 +119,9 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     open fun initCurrentTime() {
-        val currentTime: String = alarmSettingViewModel.getCurrentTime()
-        val formattedTime = currentTime.substring(0, 5).plus(currentTime.substring(8, 11))
-        initSetAlarmTime(formattedTime)
+        val calendar = Calendar.getInstance()
+        calendar.timeInMillis = currentTimeInMillis
+        calculateTime(calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE))
     }
 
     open fun initSetAlarmTime(alarmTime: String) {
@@ -338,6 +338,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     open fun setClockView(timePickerDialog: TimePickerDialog) {
+        isDataChange = true
         val mNegativeButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_NEGATIVE)
         mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
         val mPositiveButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -353,7 +354,9 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         val calendar: Calendar = Calendar.getInstance()
         calendar.set(Calendar.HOUR_OF_DAY, hourOfDay)
         calendar.set(Calendar.MINUTE, minute)
-        val setHour = calendar.get(Calendar.HOUR)
+        val setHour = calendar.get(Calendar.HOUR_OF_DAY )
+
+
         val hour: String
         hour = if (setHour <= 9) {
             "0$setHour"
@@ -375,7 +378,6 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         } else {
             PM
         }
-        isDataChange = true
         val selectedTime: String =
             StringBuilder().append(hour).append(':').append(min).append(" ").append(amOrPM)
                 .toString()

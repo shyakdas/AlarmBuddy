@@ -53,20 +53,6 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
         return mutableSnoozeList
     }
 
-    fun getCurrentTime(): String {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val current = LocalDateTime.now()
-            val formatter = DateTimeFormatter.ofPattern("hh:mm:ss a")
-            val currentTime: String = current.format(formatter)
-            currentTime
-        } else {
-            val date = Date()
-            val formatter = SimpleDateFormat("hh:mm:ss a", Locale.getDefault())
-            val currentTime: String = formatter.format(date)
-            currentTime
-        }
-    }
-
     fun saveAlarmIntoDB(alarmModel: AlarmModel) {
 
         compositeDisposable.addAll(Single.fromCallable {
