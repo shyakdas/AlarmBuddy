@@ -54,7 +54,8 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
 
     private fun initData() {
         viewVisibilityIsVisible(delete)
-        alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY)!!
+        alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY) as AlarmModel
+        currentTimeInMillis = alarmModel.alarm_time_millis
         alarmSettingViewModel.getThemeForUpdate(alarmModel.themeId)
         alarmSettingViewModel.getDifficultyForUpdate(alarmModel.difficultyId)
         alarmSettingViewModel.addNoteInAlarm(alarmModel.mAlarmLabel)
@@ -149,7 +150,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     override fun createORUpdateAlarm() {
         val updateAlarmModel = AlarmModel(
             alarmId = alarmModel.alarmId,
-            alarm_time_millis = alarmModel.alarm_time_millis,
+            alarm_time_millis = currentTimeInMillis,
             mAlarmTime = setAlarmTime,
             mAlarmRepeatDays = converterUtils.repeatItemListToJson(mRepeatList),
             mAlarmLabel = alarmNote,
