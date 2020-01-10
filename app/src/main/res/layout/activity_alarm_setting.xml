@@ -243,6 +243,7 @@
                 android:id="@+id/label"
                 style="@style/QuirkyAlarmTextStyleDark"
                 android:text="@string/label"
+                android:textSize="@dimen/sp_20"
                 app:layout_constraintBottom_toBottomOf="@id/label_name"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -297,6 +298,7 @@
                 android:id="@+id/snooze"
                 style="@style/QuirkyAlarmTextStyleDark"
                 android:text="@string/snooze"
+                android:textSize="@dimen/sp_20"
                 app:layout_constraintBottom_toBottomOf="@id/snooze_name"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
