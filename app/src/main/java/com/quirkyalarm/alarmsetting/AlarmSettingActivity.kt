@@ -384,7 +384,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         }
         val selectedTime: String =
             StringBuilder().append(hour).append(':').append(min).append(" ").append(amOrPM)
-                .toString()
+                .toString().trim()
         initSetAlarmTime(selectedTime)
         currentTimeInMillis = calendar.timeInMillis
     }

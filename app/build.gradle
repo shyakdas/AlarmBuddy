@@ -9,7 +9,7 @@ apply plugin: 'kotlin-kapt'
 apply plugin: 'io.fabric'
 
 def config = rootProject.extensions.getByName("ext")
-String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.0.2"
+String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.0.1"
 
 android {
     signingConfigs {
@@ -101,7 +101,7 @@ dependencies {
     implementation config.commonDependency.exoCore
     implementation config.commonDependency.exoDash
     implementation config.commonDependency.exoUI
-//    implementation config.commonDependency.firebaseAnalytics
-//    implementation config.commonDependency.firebaseCrashlytics
+    implementation config.commonDependency.firebaseAnalytics
+    implementation config.commonDependency.firebaseCrashlytics
 }
 apply plugin: 'com.google.gms.google-services'
