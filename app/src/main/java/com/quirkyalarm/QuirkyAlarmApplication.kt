@@ -1,0 +1,23 @@
+package com.quirkyalarm
+
+import android.app.Application
+import android.content.Context
+
+class QuirkyAlarmApplication : Application() {
+
+    init {
+        instance = this
+    }
+
+    companion object {
+        private var instance: QuirkyAlarmApplication? = null
+
+        fun applicationContext(): Context {
+            return instance!!.applicationContext
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+    }
+}

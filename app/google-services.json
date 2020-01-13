@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "86789375901",
+    "firebase_url": "https://test-project-481c8.firebaseio.com",
+    "project_id": "test-project-481c8",
+    "storage_bucket": "test-project-481c8.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:86789375901:android:98b0346b0c1d60d79fd174",
+        "android_client_info": {
+          "package_name": "com.quirkyalarm"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "86789375901-bsfaofv0q0behsld106kkhivqgi4frsn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.quirkyalarm",
+            "certificate_hash": "ec8916bcbda85d7a83c0bc6845886b27d4a95ec1"
+          }
+        },
+        {
+          "client_id": "86789375901-ru0qhorfemkeolo5nq95l9h5k2402phh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBm8l7jzjNekGcE9Sw4NnF_HRQEqEBQabU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "86789375901-ru0qhorfemkeolo5nq95l9h5k2402phh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

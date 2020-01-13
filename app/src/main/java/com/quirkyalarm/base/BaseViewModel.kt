@@ -1,7 +1,6 @@
 package com.quirkyalarm.base
 
-import android.arch.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 
-open class BaseViewModel : ViewModel() {
-
-}
+open class BaseViewModel(application: Application) : AndroidViewModel(application)

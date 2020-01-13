@@ -1,42 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          xmlns:tools="http://schemas.android.com/tools"
-          package="com.quirkyalarm">
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.quirkyalarm">
+
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
-            android:name=".QuirkyAlarm"
-            android:allowBackup="false"
-            android:icon="@mipmap/ic_launcher"
-            android:label="@string/app_name"
-            android:largeHeap="true"
-            android:roundIcon="@mipmap/ic_launcher_round"
-            android:supportsRtl="true"
-            tools:replace="android:allowBackup"
-            android:theme="@style/AppTheme"
-            tools:ignore="GoogleAppIndexingWarning">
+        android:name=".QuirkyAlarmApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_app_logo"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:roundIcon="@mipmap/ic_app_logo"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        tools:ignore="GoogleAppIndexingWarning"
+        tools:replace="android:allowBackup">
 
-        <!-- Alarm Setting Activity -->
-        <activity android:name=".alarmsetting.AlarmSettingActivity"
-                  android:screenOrientation="portrait"/>
+        <activity
+            android:name=".alarmsetting.UpdateAlarmSettingActivity"
+            android:screenOrientation="portrait" />
 
-        <!-- Theme Activity -->
-        <activity android:name=".theme.ThemeActivity"
-                  android:screenOrientation="portrait"/>
+        <activity
+            android:name=".privacy.PrivacyActivity"
+            android:screenOrientation="portrait" />
 
-        <!--Splash Activity -->
-        <activity android:name=".splash.SplashActivity"
-                  android:screenOrientation="portrait"
-                  android:theme="@style/SplashTheme">
+        <activity
+            android:name=".notification.NotificationActivity"
+            android:screenOrientation="portrait"
+            android:showWhenLocked="true"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen"
+            android:turnScreenOn="true" />
+
+        <activity
+            android:name=".difficulty.DifficultyActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".alarmsetting.AlarmSettingActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".theme.ThemeActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".splash.SplashActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/SplashTheme">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
+                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!--Main Activity-->
-        <activity android:name=".home.HomeActivity"
-                  android:screenOrientation="portrait"/>
-    </application>
+        <activity
+            android:name=".home.HomeActivity"
+            android:screenOrientation="portrait" />
 
+        <service
+            android:name=".services.AlarmService"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:process=":remote" />
+        <service
+            android:name=".services.NotificationAlarmService"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:process=":remote" />
+
+        <receiver
+            android:name=".services.AlarmReceiver"
+            android:directBootAware="true"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.quirkyalarm.alarm.ACTION_INTENT_ALARM_NOTIFICATION" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
 </manifest>
