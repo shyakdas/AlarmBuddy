@@ -49,7 +49,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
 
     override fun initCurrentTime() {
         val currentTime: String = alarmModel.mAlarmTime
-        initSetAlarmTime(currentTime)
+        initSetAlarmTimeText(currentTime)
     }
 
     private fun initData() {

@@ -124,7 +124,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         calculateTime(calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE))
     }
 
-    open fun initSetAlarmTime(alarmTime: String) {
+    open fun initSetAlarmTimeText(alarmTime: String) {
         setAlarmTime = alarmTime.toUpperCase()
         alarm_time.text = setAlarmTime
     }
@@ -385,7 +385,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         val selectedTime: String =
             StringBuilder().append(hour).append(':').append(min).append(" ").append(amOrPM)
                 .toString().trim()
-        initSetAlarmTime(selectedTime)
+        initSetAlarmTimeText(selectedTime)
         currentTimeInMillis = calendar.timeInMillis
     }
 

@@ -1,22 +1,23 @@
 package com.quirkyalarm.alarmsetting
 
 import android.app.Application
-import android.os.Build
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.*
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRIDAY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MONDAY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SATURDAY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SUNDAY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THURSDAY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUESDAY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WEDNESDAY
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
-import java.text.SimpleDateFormat
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.util.*
-import kotlin.collections.ArrayList
 
 
 class AlarmSettingViewModel(application: Application) : BaseViewModel(application) {
@@ -33,13 +34,13 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
-        demoList.add(RepeatModel(days = "M", isSelected = false))
-        demoList.add(RepeatModel(days = "T", isSelected = false))
-        demoList.add(RepeatModel(days = "W", isSelected = false))
-        demoList.add(RepeatModel(days = "T", isSelected = false))
-        demoList.add(RepeatModel(days = "F", isSelected = false))
-        demoList.add(RepeatModel(days = "S", isSelected = false))
-        demoList.add(RepeatModel(days = "S", isSelected = false))
+        demoList.add(RepeatModel(days = MONDAY, isSelected = false))
+        demoList.add(RepeatModel(days = TUESDAY, isSelected = false))
+        demoList.add(RepeatModel(days = WEDNESDAY, isSelected = false))
+        demoList.add(RepeatModel(days = THURSDAY, isSelected = false))
+        demoList.add(RepeatModel(days = FRIDAY, isSelected = false))
+        demoList.add(RepeatModel(days = SATURDAY, isSelected = false))
+        demoList.add(RepeatModel(days = SUNDAY, isSelected = false))
         mutableRepeatItem.value = demoList
         return mutableRepeatItem
     }

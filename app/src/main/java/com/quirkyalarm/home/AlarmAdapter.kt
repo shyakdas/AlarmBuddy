@@ -65,7 +65,7 @@ class AlarmAdapter(
                 converterUtils.jsonToRepeatItemList(mAlarmList[position].mAlarmRepeatDays) as ArrayList<RepeatModel>
             repeatList.forEach {
                 if (it.isSelected) {
-                    selectedList.add(it.days)
+                    selectedList.add(it.days[0].toString())
                 }
             }
             if (selectedList.size == 7) {
