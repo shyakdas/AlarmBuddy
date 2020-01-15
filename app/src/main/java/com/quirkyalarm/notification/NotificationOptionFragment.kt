@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentTransaction
 import androidx.lifecycle.ViewModelProviders
 import com.quirkyalarm.R
@@ -20,7 +21,7 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
     private lateinit var fragmentManager: FragmentTransaction
     private lateinit var notificationStatusFragment: NotificationStatusFragment
     private lateinit var themeViewModel: ThemeViewModel
-    private lateinit var alarmModel: AlarmModel
+    private var alarmModel: AlarmModel? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -39,16 +40,16 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun initData() {
-        alarmModel = arguments?.getParcelable(ALARM_KEY)!!
+        alarmModel = arguments?.getParcelable(ALARM_KEY)
     }
 
     private fun initSetTime() {
-        alarm_time.text = alarmModel.mAlarmTime
+        alarm_time.text = alarmModel?.mAlarmTime
     }
 
     private fun initHomeViewModel() {
         themeViewModel =
-            activity?.let { ViewModelProviders.of(it).get(ThemeViewModel::class.java) }!!
+            ViewModelProviders.of(activity as FragmentActivity).get(ThemeViewModel::class.java)
     }
 
     private fun initView() {

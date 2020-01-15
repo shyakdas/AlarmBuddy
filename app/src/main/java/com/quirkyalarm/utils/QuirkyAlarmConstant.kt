@@ -51,5 +51,11 @@ class QuirkyAlarmConstant {
         const val THURSDAY = "Th"
         const val FRIDAY = "Fr"
         const val SATURDAY = "Sa"
+        const val FIVE_MIN = 5
+        const val TEN_MIN = 10
+        const val FIFTEEN = 15
+        const val EASY = "Easy"
+        const val MEDIUM = "Medium"
+        const val HARD = "Hard"
     }
 }

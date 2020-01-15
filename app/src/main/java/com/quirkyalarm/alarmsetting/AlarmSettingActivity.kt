@@ -112,7 +112,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open fun initAlarmNote() {
         alarmSettingViewModel.mutableNote.observe(this, androidx.lifecycle.Observer { note ->
             isDataChange = true
-            alarmNote = note!!
+            alarmNote = note
             if (alarmNote.isEmpty()) label_name.text = getText(R.string.no_label)
             else label_name.text = alarmNote
         })
@@ -180,7 +180,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open fun initRepeatList() {
         alarmSettingViewModel.repeatList()
             .observe(this, androidx.lifecycle.Observer { mRepeatData ->
-                mRepeatList = mRepeatData!!
+                mRepeatList = mRepeatData
                 repeat_recycler_view.adapter = RepeatAdapter(mRepeatData, this)
             })
     }
@@ -188,7 +188,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open fun initSnoozeList() {
         alarmSettingViewModel.snoozeList()
             .observe(this, androidx.lifecycle.Observer { mSnoozeData ->
-                mSnoozeList = mSnoozeData!!
+                mSnoozeList = mSnoozeData
                 snoozeModel = mSnoozeList[0]
                 snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeList, this)
             })
@@ -432,7 +432,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             this,
             androidx.lifecycle.Observer { isSuccess ->
                 run {
-                    if (isSuccess!!) {
+                    if (isSuccess) {
                         val intent = Intent(this, HomeActivity::class.java)
                         startActivity(intent)
                         finish()

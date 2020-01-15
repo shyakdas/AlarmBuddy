@@ -34,7 +34,7 @@ import kotlinx.android.synthetic.main.item_theme_tab.view.*
 class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTabSelectedListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var homeViewModel: HomeViewModel
-    private lateinit var themeModel: ThemeModel
+    private var themeModel: ThemeModel? = null
     private var position = 0
     private lateinit var difficultyLabelList: ArrayList<DifficultyModel>
     private var difficultyModel: DifficultyModel? = null
@@ -51,7 +51,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     }
 
     private fun initData() {
-        themeModel = intent?.getParcelableExtra(THEME_KEY)!!
+        themeModel = intent?.getParcelableExtra(THEME_KEY)
         difficultyModel = intent?.getParcelableExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY)
     }
 
@@ -104,12 +104,14 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     }
 
     private fun setUpAdapter() {
-        val adapter = DifficultyLabelPagerAdapter(
-            supportFragmentManager,
-            tabs_container.tabCount,
-            difficultyLabelList,
-            themeModel
-        )
+        val adapter = themeModel?.let {
+            DifficultyLabelPagerAdapter(
+                supportFragmentManager,
+                tabs_container.tabCount,
+                difficultyLabelList,
+                it
+            )
+        }
         pager.adapter = adapter
         pager.offscreenPageLimit = difficultyLabelList.size
     }

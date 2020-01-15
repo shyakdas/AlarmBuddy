@@ -77,7 +77,7 @@ class AlarmAdapter(
         }
 
         override fun onCheckedChanged(p0: CompoundButton?, p1: Boolean) {
-            if (p0?.isPressed!!) {
+            if (p0?.isPressed as Boolean) {
                 mAlarmList[adapterPosition].mAlarmStatus = p1
                 alarmListener.onAlarmToogle(mAlarmList[adapterPosition])
             }

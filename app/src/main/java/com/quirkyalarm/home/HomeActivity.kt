@@ -86,7 +86,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
 
     private fun initData() {
         homeViewModel.initAlarmData().observe(this, Observer<List<AlarmModel>> { mAlarmList ->
-            if (mAlarmList?.isEmpty()!!) {
+            if (mAlarmList.isEmpty()) {
                 viewVisibilityIsVisible(alarm_empty_state)
                 Glide.with(this).asGif().load(R.drawable.empty_state)
                     .into(empty_image)

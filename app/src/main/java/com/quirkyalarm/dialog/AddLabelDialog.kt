@@ -44,11 +44,11 @@ open class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
     open fun initLabel() {
         label_edit_text.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
-                if (s!!.length > 30) {
+                if (s.toString().length > 30) {
                     Toast.makeText(context, getString(R.string.label_message), Toast.LENGTH_SHORT)
                         .show()
                 } else {
-                    word_count.text = s.length.toString().plus(getString(R.string.text_length))
+                    word_count.text = s?.length.toString().plus(getString(R.string.text_length))
                 }
             }
 
@@ -70,10 +70,10 @@ open class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
 
     override fun onResume() {
         super.onResume()
-        val params = dialog?.window!!.attributes
-        params.width = ViewGroup.LayoutParams.MATCH_PARENT
-        params.height = ViewGroup.LayoutParams.WRAP_CONTENT
-        dialog?.window!!.attributes = params as android.view.WindowManager.LayoutParams
+        val params = dialog?.window?.attributes
+        params?.width = ViewGroup.LayoutParams.MATCH_PARENT
+        params?.height = ViewGroup.LayoutParams.WRAP_CONTENT
+        dialog?.window?.attributes = params as android.view.WindowManager.LayoutParams
     }
 
     override fun onClick(v: View?) {

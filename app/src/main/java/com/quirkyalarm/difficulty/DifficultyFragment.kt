@@ -28,7 +28,7 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
     private lateinit var mDifficultyList: ArrayList<DifficultyModel>
     private var position: Int = 0
     private var difficultiesId: Int = 0
-    private lateinit var themeModel: ThemeModel
+    private var themeModel: ThemeModel? = null
     private lateinit var mMasterList: ArrayList<ThemeItemModel>
 
     companion object {
@@ -81,9 +81,10 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     private fun initData() {
         mMasterList = ArrayList()
-        mDifficultyList = arguments?.getParcelableArrayList(GIF_KEY)!!
-        position = arguments?.getInt(FRAGMENT_POSITION)!!
-        themeModel = arguments?.getParcelable(THEME_KEY)!!
+        mDifficultyList =
+            arguments?.getParcelableArrayList<DifficultyModel>(GIF_KEY) as ArrayList<DifficultyModel>
+        position = arguments?.getInt(FRAGMENT_POSITION) as Int
+        themeModel = arguments?.getParcelable(THEME_KEY)
     }
 
     private fun initList() {
@@ -94,26 +95,27 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
     }
 
     private fun initTheme() {
-        themeViewModel.getDifficultyData(themeModel.themeId).observe(this, Observer { theme ->
-            run {
-                if (theme != null) {
-                    when (position) {
-                        0 -> {
-                            mMasterList.addAll(theme.subList(0, 9))
-                            updateList(mMasterList, 3)
-                        }
-                        1 -> {
-                            mMasterList.addAll(theme.subList(0, 16))
-                            updateList(mMasterList, 4)
-                        }
-                        else -> {
-                            mMasterList.addAll(theme)
-                            updateList(mMasterList, 5)
+        themeViewModel.getDifficultyData(themeModel?.themeId as Int)
+            .observe(this, Observer { theme ->
+                run {
+                    if (theme != null) {
+                        when (position) {
+                            0 -> {
+                                mMasterList.addAll(theme.subList(0, 9))
+                                updateList(mMasterList, 3)
+                            }
+                            1 -> {
+                                mMasterList.addAll(theme.subList(0, 16))
+                                updateList(mMasterList, 4)
+                            }
+                            else -> {
+                                mMasterList.addAll(theme)
+                                updateList(mMasterList, 5)
+                            }
                         }
                     }
                 }
-            }
-        })
+            })
     }
 
     private fun updateList(themeList: ArrayList<ThemeItemModel>, rows: Int) {

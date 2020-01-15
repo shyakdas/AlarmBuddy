@@ -72,7 +72,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
 
     override fun initSnoozeList() {
         alarmSettingViewModel.snoozeList().observe(this, Observer { snoozeData ->
-            mSnoozeList = snoozeData!!
+            mSnoozeList = snoozeData
             run {
                 mSnoozeList.forEach {
                     if (it.snoozeTime == alarmModel.snoozeTime) {
