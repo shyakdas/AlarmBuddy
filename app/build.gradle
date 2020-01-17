@@ -35,8 +35,8 @@ android {
     buildTypes {
         release {
             multiDexEnabled true
-            minifyEnabled false
-            shrinkResources false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.QuirkyAlarm
             applicationVariants.all { variants ->
@@ -89,7 +89,7 @@ dependencies {
     kapt 'androidx.room:room-compiler:2.2.3'
     androidTestImplementation 'androidx.room:room-testing:2.2.3'
     androidTestImplementation 'androidx.arch.core:core-testing:2.1.0'
-    implementation 'io.reactivex.rxjava2:rxjava:2.2.9'
+            implementation 'io.reactivex.rxjava2:rxjava:2.2.9'
     implementation 'io.reactivex.rxjava2:rxandroid:2.0.2'
     implementation 'io.reactivex.rxjava2:rxkotlin:2.2.0'
     implementation 'androidx.room:room-rxjava2:2.2.3'
