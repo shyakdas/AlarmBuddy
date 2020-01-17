@@ -10,13 +10,17 @@ apply plugin: 'io.fabric'
 
 String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.0.1"
 
+def keystorePropertiesFile = rootProject.file("quirkyalarm.keystore")
+def keystoreProperties = new Properties()
+keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+
 android {
     signingConfigs {
         QuirkyAlarm {
-            keyAlias 'QuirkyAlarm'
-            keyPassword 'quirkyalarm@123'
-            storeFile file('keystore.jks')
-            storePassword 'quirkyalarm@123'
+            keyAlias keystoreProperties['releaseKeyAlias']
+            keyPassword keystoreProperties['releaseKeyPassword']
+            storeFile file(rootDir.getCanonicalPath() + '/' + keystoreProperties['releaseKeyStore'])
+            storePassword keystoreProperties['releaseStorePassword']
         }
     }
 
