@@ -1,5 +1,6 @@
 package com.quirkyalarm.home
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
@@ -8,8 +9,10 @@ import android.view.View
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.amplitude.api.Amplitude
 import com.bumptech.glide.Glide
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
+import com.quirkyalarm.BuildConfig
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
@@ -20,14 +23,16 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.privacy.PrivacyActivity
 import com.quirkyalarm.rateus.RateUsPopUp
-import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SHOW_POP_UP_COUNT
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.VERSION_CODE_KEY
 import com.quirkyalarm.utils.QuirkyAlarmManager
+import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
 import kotlinx.android.synthetic.main.activity_home.*
 import kotlinx.android.synthetic.main.alarm_empty_state.*
+
 
 class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, AlarmListener {
     private lateinit var homeViewModel: HomeViewModel
@@ -35,6 +40,8 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     private lateinit var alarmList: ArrayList<AlarmModel>
     private val fragmentManager = supportFragmentManager
     private var isPopUpVisible = false
+    private var mFireBaseRemoteConfig: FirebaseRemoteConfig = FirebaseRemoteConfig.getInstance()
+    private var fireBaseDefaultMap: HashMap<String, Any>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,6 +51,37 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         initThemeData()
         initDifficultyData()
         initData()
+        initFireBaseRemoteConfig()
+    }
+
+    private fun initFireBaseRemoteConfig() {
+        fireBaseDefaultMap = HashMap()
+        fireBaseDefaultMap!![VERSION_CODE_KEY] =
+            mFireBaseRemoteConfig.setDefaults(fireBaseDefaultMap!!)
+        mFireBaseRemoteConfig.setConfigSettings(
+            FirebaseRemoteConfigSettings.Builder().setDeveloperModeEnabled(BuildConfig.DEBUG)
+                .build()
+        )
+        mFireBaseRemoteConfig.fetch()
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    mFireBaseRemoteConfig.activateFetched()
+                    checkForUpdate()
+                }
+            }
+    }
+
+    private fun checkForUpdate() {
+        val latestAppVersion = mFireBaseRemoteConfig.getDouble(VERSION_CODE_KEY).toInt()
+        if (latestAppVersion > QuirkyAlarmUtilsUtils.getVersionCode(this)) {
+            AlertDialog.Builder(this).setTitle(getString(R.string.update_app_title))
+                .setMessage(getString(R.string.update_app_message))
+                .setPositiveButton(
+                    getString(R.string.ok)
+                ) { _, _ ->
+                    QuirkyAlarmUtilsUtils.navigateToPlayStore(this)
+                }.setCancelable(false).show()
+        }
     }
 
     private fun initView() {
@@ -158,7 +196,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
             QuirkyAlarmManager.setAlarmManager(applicationContext, alarmModel)
         } else {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, false)
-            QuirkyAlarmManager.cancelAlarmManager(this,alarmModel)
+            QuirkyAlarmManager.cancelAlarmManager(this, alarmModel)
         }
     }
 

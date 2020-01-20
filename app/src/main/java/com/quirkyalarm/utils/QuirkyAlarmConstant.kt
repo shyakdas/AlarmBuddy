@@ -57,5 +57,6 @@ class QuirkyAlarmConstant {
         const val EASY = "Easy"
         const val MEDIUM = "Medium"
         const val HARD = "Hard"
+        const val VERSION_CODE_KEY = "latest_app_version"
     }
 }

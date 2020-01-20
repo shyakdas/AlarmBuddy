@@ -1,8 +1,10 @@
 package com.quirkyalarm.utils
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.VibrationEffect
@@ -71,6 +73,15 @@ class QuirkyAlarmUtilsUtils {
             } else {
                 vibrator.vibrate(QuirkyAlarmConstant.VIBRATION_TIME)
             }
+        }
+
+        fun getVersionCode(activity: Activity): Int {
+            try {
+                return activity.packageManager.getPackageInfo(activity.packageName, 0).versionCode
+            } catch (e: PackageManager.NameNotFoundException) {
+                e.printStackTrace()
+            }
+            return -1
         }
     }
 }

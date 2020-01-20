@@ -63,4 +63,6 @@
     <string name="update_alarm">Update</string>
     <string name="try_again">Please try again</string>
     <string name="notification_message">Play the game to OFF the alarm or snooze it</string>
+    <string name="update_app_title">Please Update the App</string>
+    <string name="update_app_message">A new version of this app is available. Please update it</string>
 </resources>
