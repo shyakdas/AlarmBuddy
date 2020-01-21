@@ -38,6 +38,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TWO_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ZERO_POSITION
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
+import kotlinx.android.synthetic.main.item_theme_tab.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTabSelectedListener {
@@ -123,6 +124,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
             tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
             tabView.theme_image.background =
                 ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
+            active_selection.visibility = View.VISIBLE
         }
     }
 
@@ -155,6 +157,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         view!!.theme_image.background =
             ContextCompat.getDrawable(this, R.drawable.background_circle_white)
         view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.grey))
+        view.active_selection.visibility = View.GONE
     }
 
     override fun onTabSelected(tab: TabLayout.Tab?) {
@@ -164,6 +167,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
             ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
         view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
         pager.currentItem = tab.position
+        view.active_selection.visibility = View.VISIBLE
         position = tab.position
         initButton(themeList[position])
         setUpMusic(position)
