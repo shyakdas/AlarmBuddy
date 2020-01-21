@@ -10,9 +10,6 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
-import com.google.firebase.remoteconfig.FirebaseRemoteConfig
-import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
-import com.quirkyalarm.BuildConfig
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
@@ -27,7 +24,6 @@ import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SHOW_POP_UP_COUNT
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.VERSION_CODE_KEY
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
 import kotlinx.android.synthetic.main.activity_home.*
@@ -40,8 +36,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     private lateinit var alarmList: ArrayList<AlarmModel>
     private val fragmentManager = supportFragmentManager
     private var isPopUpVisible = false
-    private var mFireBaseRemoteConfig: FirebaseRemoteConfig = FirebaseRemoteConfig.getInstance()
-    private var fireBaseDefaultMap: HashMap<String, Any>? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,28 +46,17 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         initThemeData()
         initDifficultyData()
         initData()
-        initFireBaseRemoteConfig()
+        homeViewModel.initFireBaseRemoteConfig()
+        initRemoteConfig()
     }
 
-    private fun initFireBaseRemoteConfig() {
-        fireBaseDefaultMap = HashMap()
-        fireBaseDefaultMap!![VERSION_CODE_KEY] =
-            mFireBaseRemoteConfig.setDefaults(fireBaseDefaultMap!!)
-        mFireBaseRemoteConfig.setConfigSettings(
-            FirebaseRemoteConfigSettings.Builder().setDeveloperModeEnabled(BuildConfig.DEBUG)
-                .build()
-        )
-        mFireBaseRemoteConfig.fetch()
-            .addOnCompleteListener { task ->
-                if (task.isSuccessful) {
-                    mFireBaseRemoteConfig.activateFetched()
-                    checkForUpdate()
-                }
-            }
+    private fun initRemoteConfig() {
+        homeViewModel.fireBaseRemoteData.observe(this, Observer { remoteAppVersion ->
+            checkForUpdate(remoteAppVersion)
+        })
     }
 
-    private fun checkForUpdate() {
-        val latestAppVersion = mFireBaseRemoteConfig.getDouble(VERSION_CODE_KEY).toInt()
+    private fun checkForUpdate(latestAppVersion: Int) {
         if (latestAppVersion > QuirkyAlarmUtilsUtils.getVersionCode(this)) {
             AlertDialog.Builder(this).setTitle(getString(R.string.update_app_title))
                 .setMessage(getString(R.string.update_app_message))

@@ -3,6 +3,9 @@ package com.quirkyalarm.home
 import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
+import com.quirkyalarm.BuildConfig
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
@@ -12,6 +15,7 @@ import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.ConverterUtils
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_HIGH
@@ -38,7 +42,9 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
     private var compositeDisposable = CompositeDisposable()
     private val mutableDifficultyLevelList = MutableLiveData<List<DifficultyModel>>()
     private val converterL: ConverterUtils = ConverterUtils()
-
+    private var mFireBaseRemoteConfig: FirebaseRemoteConfig = FirebaseRemoteConfig.getInstance()
+    private var fireBaseDefaultMap: HashMap<String, Any>? = null
+    var fireBaseRemoteData = MutableLiveData<Int>()
 
     fun initThemeData(): LiveData<List<ThemeModel>> {
         quirkyAlarmDatabase?.quirkyDao()?.getThemeList()?.subscribeOn(
@@ -306,5 +312,24 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
         demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
         return demoList
+    }
+
+    fun initFireBaseRemoteConfig() {
+        fireBaseDefaultMap = HashMap()
+        fireBaseDefaultMap!![QuirkyAlarmConstant.VERSION_CODE_KEY] =
+            mFireBaseRemoteConfig.setDefaults(fireBaseDefaultMap!!)
+        mFireBaseRemoteConfig.setConfigSettings(
+            FirebaseRemoteConfigSettings.Builder().setDeveloperModeEnabled(BuildConfig.DEBUG)
+                .build()
+        )
+        mFireBaseRemoteConfig.fetch()
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    mFireBaseRemoteConfig.activateFetched()
+                    fireBaseRemoteData.value =
+                        mFireBaseRemoteConfig.getDouble(QuirkyAlarmConstant.VERSION_CODE_KEY)
+                            .toInt()
+                }
+            }
     }
 }
