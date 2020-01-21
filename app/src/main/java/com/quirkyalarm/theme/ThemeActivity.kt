@@ -25,7 +25,7 @@ import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.home.HomeViewModel
+import com.quirkyalarm.home.AlarmHomeViewModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -42,7 +42,7 @@ import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTabSelectedListener {
     private lateinit var themeViewModel: ThemeViewModel
-    private lateinit var homeViewModel: HomeViewModel
+    private lateinit var homeViewModel: AlarmHomeViewModel
     private lateinit var simpleExoPlayer: SimpleExoPlayer
     private lateinit var mThemeTone: ImageView
     private var playbackPosition = 0L
@@ -86,7 +86,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     // Initialize the ViewModel
     private fun initViewModel() {
         themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
-        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
+        homeViewModel = ViewModelProviders.of(this).get(AlarmHomeViewModel::class.java)
     }
 
     // Initialize the view model data

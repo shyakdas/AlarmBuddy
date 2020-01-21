@@ -19,8 +19,8 @@ import com.quirkyalarm.dialog.AddLabelDialog
 import com.quirkyalarm.dialog.adapter.RepeatAdapter
 import com.quirkyalarm.dialog.adapter.SnoozeAdapter
 import com.quirkyalarm.difficulty.DifficultyActivity
-import com.quirkyalarm.home.HomeActivity
-import com.quirkyalarm.home.HomeViewModel
+import com.quirkyalarm.home.AlarmHomeActivity
+import com.quirkyalarm.home.AlarmHomeViewModel
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
@@ -53,7 +53,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     private lateinit var expandableSnoozeLayout: ExpandableLayout
     open lateinit var mRepeatList: ArrayList<RepeatModel>
     open lateinit var mSnoozeList: ArrayList<SnoozeModel>
-    private lateinit var homeViewModel: HomeViewModel
+    private lateinit var homeViewModel: AlarmHomeViewModel
     open lateinit var themeModel: ThemeModel
     private lateinit var alarmModel: AlarmModel
     open lateinit var difficultyModel: DifficultyModel
@@ -196,7 +196,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
 
     private fun initViewModel() {
         alarmSettingViewModel = ViewModelProviders.of(this).get(AlarmSettingViewModel::class.java)
-        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
+        homeViewModel = ViewModelProviders.of(this).get(AlarmHomeViewModel::class.java)
     }
 
     override fun onClick(v: View?) {
@@ -399,7 +399,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     open fun navigateBackToHomeActivity() {
-        val intent = Intent(this, HomeActivity::class.java)
+        val intent = Intent(this, AlarmHomeActivity::class.java)
         startActivity(intent)
         finish()
     }
@@ -433,7 +433,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             androidx.lifecycle.Observer { isSuccess ->
                 run {
                     if (isSuccess) {
-                        val intent = Intent(this, HomeActivity::class.java)
+                        val intent = Intent(this, AlarmHomeActivity::class.java)
                         startActivity(intent)
                         finish()
                     } else {

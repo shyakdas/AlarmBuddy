@@ -1,20 +1,16 @@
 package com.quirkyalarm.home
 
-import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
-import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.alarmsetting.UpdateAlarmSettingActivity
-import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
@@ -30,42 +26,19 @@ import kotlinx.android.synthetic.main.activity_home.*
 import kotlinx.android.synthetic.main.alarm_empty_state.*
 
 
-class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, AlarmListener {
-    private lateinit var homeViewModel: HomeViewModel
-    private lateinit var alarmSettingViewModel: AlarmSettingViewModel
+class AlarmHomeActivity : BaseAlarmHomeActivity(), View.OnClickListener, ItemClickListener,
+    AlarmListener {
     private lateinit var alarmList: ArrayList<AlarmModel>
     private val fragmentManager = supportFragmentManager
     private var isPopUpVisible = false
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         initView()
-        initViewModel()
         initThemeData()
         initDifficultyData()
         initData()
-        homeViewModel.initFireBaseRemoteConfig()
-        initRemoteConfig()
-    }
-
-    private fun initRemoteConfig() {
-        homeViewModel.fireBaseRemoteData.observe(this, Observer { remoteAppVersion ->
-            checkForUpdate(remoteAppVersion)
-        })
-    }
-
-    private fun checkForUpdate(latestAppVersion: Int) {
-        if (latestAppVersion > QuirkyAlarmUtilsUtils.getVersionCode(this)) {
-            AlertDialog.Builder(this).setTitle(getString(R.string.update_app_title))
-                .setMessage(getString(R.string.update_app_message))
-                .setPositiveButton(
-                    getString(R.string.ok)
-                ) { _, _ ->
-                    QuirkyAlarmUtilsUtils.navigateToPlayStore(this)
-                }.setCancelable(false).show()
-        }
     }
 
     private fun initView() {
@@ -102,10 +75,6 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         startActivity(intent)
     }
 
-    private fun initViewModel() {
-        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
-        alarmSettingViewModel = ViewModelProviders.of(this).get(AlarmSettingViewModel::class.java)
-    }
 
     private fun initData() {
         homeViewModel.initAlarmData().observe(this, Observer<List<AlarmModel>> { mAlarmList ->
@@ -122,11 +91,6 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         })
     }
 
-    override fun onResume() {
-        super.onResume()
-        showRateUsPopUp()
-    }
-
     private fun showRateUsPopUp() {
         if (alarmList.size == SHOW_POP_UP_COUNT) {
             if (!QuirkyAlarmUtilsUtils.isUserRated(this) && !isPopUpVisible) {
@@ -134,6 +98,11 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
                 initToRateUs()
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        showRateUsPopUp()
     }
 
     override fun onClick(v: View?) {
@@ -172,6 +141,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     }
 
     override fun initAlarmManager() {
+
     }
 
     override fun onAlarmToogle(alarmModel: AlarmModel) {
