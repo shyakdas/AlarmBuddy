@@ -121,10 +121,8 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         if (themeModel.isActiveTheme) {
             initButton(themeModel)
             tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
-        }
-        if (themeModel.isActiveTheme) {
             tabView.theme_image.background =
-                ContextCompat.getDrawable(this, R.drawable.background_circle_black)
+                ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
         }
     }
 
@@ -163,7 +161,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         tab?.position?.let { setUpMusic(it) }
         val view = tab?.customView
         view!!.theme_image.background =
-            ContextCompat.getDrawable(this, R.drawable.background_circle_black)
+            ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
         view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
         pager.currentItem = tab.position
         position = tab.position
