@@ -144,7 +144,7 @@ class AlarmHomeViewModel(application: Application) : BaseViewModel(application) 
         demoList.add(
             ThemeModel(
                 themeId = CAT_THEME_KEY,
-                themeResourceID = R.drawable.cat01,
+                themeResourceID = R.drawable.ic_thumb_kitty_party,
                 themeName = CAT_THEME_NAME,
                 isActiveTheme = true,
                 mList = converterL.themeItemListToJson(getCatItem())
@@ -154,7 +154,7 @@ class AlarmHomeViewModel(application: Application) : BaseViewModel(application) 
         demoList.add(
             ThemeModel(
                 themeId = HAMSTER_THEME_KEY,
-                themeResourceID = R.drawable.hamster01,
+                themeResourceID = R.drawable.ic_thumb_hamster,
                 themeName = HAMSTER_THEME_NAME,
                 isActiveTheme = false,
                 mList = converterL.themeItemListToJson(getHamsterItem())
@@ -164,7 +164,7 @@ class AlarmHomeViewModel(application: Application) : BaseViewModel(application) 
         demoList.add(
             ThemeModel(
                 themeId = PENGU_THEME_KEY,
-                themeResourceID = R.drawable.pengu01,
+                themeResourceID = R.drawable.ic_thumb_pengu,
                 themeName = PENGUE_THEME_NAME,
                 isActiveTheme = false,
                 mList = converterL.themeItemListToJson(getPengueItem())

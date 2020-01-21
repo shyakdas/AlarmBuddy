@@ -116,7 +116,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         tabs_container.addTab(
             tabs_container.newTab().setCustomView(tabView)
         )
-        Glide.with(this).asGif().load(themeModel.themeResourceID).into(tabView.theme_image)
+        Glide.with(this).load(themeModel.themeResourceID).into(tabView.theme_image)
         tabView.theme_name.text = themeModel.themeName
         if (themeModel.isActiveTheme) {
             initButton(themeModel)
@@ -145,6 +145,30 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
                 }
             }
         }
+    }
+
+    override fun onTabReselected(p0: TabLayout.Tab?) {
+
+    }
+
+    override fun onTabUnselected(tab: TabLayout.Tab?) {
+        tab?.position?.let { setUpMusic(it) }
+        val view = tab?.customView
+        view!!.theme_image.background =
+            ContextCompat.getDrawable(this, R.drawable.background_circle_white)
+        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.grey))
+    }
+
+    override fun onTabSelected(tab: TabLayout.Tab?) {
+        tab?.position?.let { setUpMusic(it) }
+        val view = tab?.customView
+        view!!.theme_image.background =
+            ContextCompat.getDrawable(this, R.drawable.background_circle_black)
+        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
+        pager.currentItem = tab.position
+        position = tab.position
+        initButton(themeList[position])
+        setUpMusic(position)
     }
 
     private fun setUpMusic(position: Int) {
@@ -230,30 +254,6 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
             })
             simpleExoPlayer.volume = 0f
         }
-    }
-
-    override fun onTabReselected(p0: TabLayout.Tab?) {
-
-    }
-
-    override fun onTabUnselected(tab: TabLayout.Tab?) {
-        tab?.position?.let { setUpMusic(it) }
-        val view = tab?.customView
-        view!!.theme_image.background =
-            ContextCompat.getDrawable(this, R.drawable.background_circle_white)
-        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.grey))
-    }
-
-    override fun onTabSelected(tab: TabLayout.Tab?) {
-        tab?.position?.let { setUpMusic(it) }
-        val view = tab?.customView
-        view!!.theme_image.background =
-            ContextCompat.getDrawable(this, R.drawable.background_circle_black)
-        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
-        pager.currentItem = tab.position
-        position = tab.position
-        initButton(themeList[position])
-        setUpMusic(position)
     }
 
     private fun initButton(themeModel: ThemeModel) {
