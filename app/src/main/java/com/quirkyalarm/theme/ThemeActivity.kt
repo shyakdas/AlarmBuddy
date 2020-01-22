@@ -50,6 +50,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     private var activateThemeId = 101
     private var position = 0
     private var themeList = ArrayList<ThemeModel>()
+    private var isAlreadySelected = false
     private val bandwidthMeter by lazy {
         DefaultBandwidthMeter()
     }
@@ -138,6 +139,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     private fun preSelectTab() {
         themeList.forEach {
             if (it.isActiveTheme) {
+                isAlreadySelected = true
                 when (it.themeId) {
                     CAT_THEME_KEY -> tabs_container.getTabAt(ZERO_POSITION)?.select()
                     HAMSTER_THEME_KEY -> tabs_container.getTabAt(ONE_POSITION)?.select()
@@ -157,7 +159,8 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         view!!.theme_image.background =
             ContextCompat.getDrawable(this, R.drawable.background_circle_white)
         view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.grey))
-        view.active_selection.visibility = View.GONE
+        if (isAlreadySelected)
+            view.active_selection.visibility = View.GONE
     }
 
     override fun onTabSelected(tab: TabLayout.Tab?) {
@@ -167,7 +170,9 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
             ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
         view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
         pager.currentItem = tab.position
-        view.active_selection.visibility = View.VISIBLE
+        if (isAlreadySelected)
+            view.active_selection.visibility = View.VISIBLE
+        isAlreadySelected = false
         position = tab.position
         initButton(themeList[position])
         setUpMusic(position)
