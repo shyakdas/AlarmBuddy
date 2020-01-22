@@ -63,6 +63,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open lateinit var setAlarmTime: String
     private var selectedRepeatList: ArrayList<String> = ArrayList()
     private var activateThemeId = 101
+    private var activateDifficultyId = 101
     private var isDataChange = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -111,7 +112,9 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
 
     open fun initAlarmNote() {
         alarmSettingViewModel.mutableNote.observe(this, androidx.lifecycle.Observer { note ->
-            isDataChange = true
+            if (alarmNote != note) {
+                isDataChange = true
+            }
             alarmNote = note
             if (alarmNote.isEmpty()) label_name.text = getText(R.string.no_label)
             else label_name.text = alarmNote
@@ -308,13 +311,16 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (data != null) {
-            isDataChange = true
             if (requestCode == REQUEST_CODE_FOR_THEME) {
+                if (activateThemeId != data.getIntExtra(ACTIVATE_THEME, CAT_THEME_KEY))
+                    isDataChange = true
                 activateThemeId = data.getIntExtra(ACTIVATE_THEME, CAT_THEME_KEY)
                 activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
 
             } else if (requestCode == REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
-                val activateDifficultyId = data.getIntExtra(ACTIVATE_DIFFICULTY, LABEL_LOW)
+                if (activateDifficultyId != data.getIntExtra(ACTIVATE_DIFFICULTY, LABEL_LOW))
+                    isDataChange = true
+                activateDifficultyId = data.getIntExtra(ACTIVATE_DIFFICULTY, LABEL_LOW)
                 activateDifficultyId.let { alarmSettingViewModel.getDifficultyForUpdate(it) }
             }
         }
@@ -338,7 +344,6 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     open fun setClockView(timePickerDialog: TimePickerDialog) {
-        isDataChange = true
         val mNegativeButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_NEGATIVE)
         mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
         val mPositiveButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -351,6 +356,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     open fun calculateTime(hourOfDay: Int, minute: Int) {
+        isDataChange = true
         val calendar: Calendar = Calendar.getInstance()
         calendar.set(Calendar.HOUR_OF_DAY, hourOfDay)
         calendar.set(Calendar.MINUTE, minute)
@@ -420,8 +426,9 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     override fun onSnoozeClick(position: Int) {
-        isDataChange = true
         if (position > 0 && position <= mSnoozeList.size) {
+            if (snoozeModel != mSnoozeList[position])
+                isDataChange = true
             snoozeModel = mSnoozeList[position]
         }
         initSnoozeTimeText()
