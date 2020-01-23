@@ -1,7 +1,9 @@
 package com.quirkyalarm.base
 
+import android.animation.ObjectAnimator
 import android.content.Context
 import android.view.View
+import android.view.View.TRANSLATION_X
 import android.widget.ImageView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
@@ -22,6 +24,14 @@ open class BaseThemeViewHolder(view: View, itemClickListener: ItemClickListener,
     init {
         item.layoutParams.height = itemHeight
         itemView.setOnClickListener {
+            val animatorX = ObjectAnimator.ofFloat(itemView, TRANSLATION_X, 60f)
+            animatorX.duration = 10 * 2
+            animatorX.start()
+
+            val animatorY = ObjectAnimator.ofFloat(itemView, TRANSLATION_X, -60f)
+            animatorY.duration = 10 * 2
+            animatorY.start()
+
             itemClickListener.onItemClick(adapterPosition)
         }
     }

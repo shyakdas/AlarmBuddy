@@ -111,6 +111,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
         tabs_container.addOnTabSelectedListener(this)
         preSelectTab()
+        if (activateThemeId == 101) isAlreadySelected = false
     }
 
     private fun setUpTabs(themeModel: ThemeModel) {

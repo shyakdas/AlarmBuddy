@@ -62,9 +62,9 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open var alarmNote: String = ""
     open lateinit var setAlarmTime: String
     private var selectedRepeatList: ArrayList<String> = ArrayList()
-    private var activateThemeId = 101
-    private var activateDifficultyId = 101
-    private var isDataChange = false
+    open var activateThemeId = 101
+    open var activateDifficultyId = 101
+    open var isDataChange = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -333,6 +333,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         val timePickerDialog = TimePickerDialog(
             this, R.style.TimePickerStyle,
             TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
+                isDataChange = true
                 calculateTime(hourOfDay, minute)
             },
             mHour,
@@ -356,7 +357,6 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     open fun calculateTime(hourOfDay: Int, minute: Int) {
-        isDataChange = true
         val calendar: Calendar = Calendar.getInstance()
         calendar.set(Calendar.HOUR_OF_DAY, hourOfDay)
         calendar.set(Calendar.MINUTE, minute)

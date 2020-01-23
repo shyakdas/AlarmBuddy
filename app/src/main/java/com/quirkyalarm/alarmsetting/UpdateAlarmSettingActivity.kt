@@ -137,6 +137,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         val timePickerDialog = TimePickerDialog(
             this, R.style.TimePickerStyle,
             TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
+                isDataChange = true
                 calculateTime(hourOfDay, minute)
             },
             mHour,
@@ -166,5 +167,40 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         val intent = Intent(this, ThemeActivity::class.java)
         intent.putExtra(ACTIVATE_THEME, alarmModel.themeId)
         startActivityForResult(intent, QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (data != null) {
+            if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME) {
+                if (activateThemeId != data.getIntExtra(
+                        ACTIVATE_THEME,
+                        QuirkyAlarmConstant.CAT_THEME_KEY
+                    )
+                )
+                    isDataChange = true
+                activateThemeId = data.getIntExtra(
+                    ACTIVATE_THEME,
+                    QuirkyAlarmConstant.CAT_THEME_KEY
+
+                )
+                alarmModel.themeId = activateThemeId
+                activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
+
+            } else if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
+                if (activateDifficultyId != data.getIntExtra(
+                        QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
+                        QuirkyAlarmConstant.LABEL_LOW
+                    )
+                )
+                    isDataChange = true
+                activateDifficultyId = data.getIntExtra(
+                    QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
+                    QuirkyAlarmConstant.LABEL_LOW
+                )
+                alarmModel.difficultyId = activateDifficultyId
+                activateDifficultyId.let { alarmSettingViewModel.getDifficultyForUpdate(it) }
+            }
+        }
     }
 }
