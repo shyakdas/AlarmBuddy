@@ -10,8 +10,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header_top"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:paddingBottom="@dimen/dp_60">
+        android:layout_height="match_parent">
 
         <include
             android:id="@+id/header_layout"
@@ -356,6 +355,7 @@
                 android:id="@+id/save_alarm"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_60"
                 android:background="@drawable/background_text_rectangle_black"
                 android:fontFamily="sans-serif-medium"
                 android:paddingStart="@dimen/dp_40"
@@ -365,9 +365,10 @@
                 android:textColor="@android:color/white"
                 android:textSize="@dimen/sp_20"
                 android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/snooze" />
+                app:layout_constraintTop_toBottomOf="@+id/expandable_snooze_layout" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
