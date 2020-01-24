@@ -1,8 +1,10 @@
 package com.quirkyalarm.notification
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import com.quirkyalarm.R
+import com.quirkyalarm.base.BaseThemeViewHolder
 import com.quirkyalarm.difficulty.DifficultyItemAdapter
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
@@ -16,6 +18,7 @@ class NotificationAdapter(
     private var itemHeight: Int
 ) :
     DifficultyItemAdapter(mRepeatList, listener, itemHeight) {
+    private lateinit var mContext: Context
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NotificationItemViewHolder {
         mContext = parent.context
@@ -64,5 +67,9 @@ class NotificationAdapter(
                 itemHeight
             )
         }
+    }
+
+    override fun onBindViewHolder(holder: BaseThemeViewHolder, position: Int) {
+        holder.bind(mRepeatList[position], mContext)
     }
 }
