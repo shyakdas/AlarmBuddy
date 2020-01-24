@@ -130,6 +130,7 @@ class NotificationStatusFragment : BaseFragment() {
         val intent = Intent(activity, NotificationAlarmService::class.java)
         intent.putExtra(SNOOZE_SERVICE, true)
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        intent
         activity?.startService(intent)
     }
 }

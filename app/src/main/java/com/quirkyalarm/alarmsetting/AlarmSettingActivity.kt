@@ -410,8 +410,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     open fun navigateBackToHomeActivity() {
-        val intent = Intent(this, AlarmHomeActivity::class.java)
-        setResult(ALARM_SAVED, intent)
+        setResult(ALARM_SAVED)
         finish()
     }
 
