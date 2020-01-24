@@ -4,7 +4,7 @@
 
     <gradient
         android:angle="90"
-        android:endColor="@color/border_color"
-        android:startColor="@android:color/transparent" />
+        android:endColor="@color/day_view_time_text_color"
+        android:startColor="@color/white" />
 
 </shape>

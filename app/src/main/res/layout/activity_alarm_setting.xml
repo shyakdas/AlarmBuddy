@@ -10,7 +10,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header_top"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content">
 
         <include
             android:id="@+id/header_layout"
@@ -25,6 +25,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:foreground="?attr/selectableItemBackground"
+            android:padding="@dimen/dp_5"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/header_layout">
@@ -34,7 +35,7 @@
                 style="@style/QuirkyAlarmTextStyleDark"
                 android:text="@string/_6_30"
                 android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="@id/view_one"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -47,26 +48,28 @@
                 android:paddingBottom="@dimen/dp_20"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_alarm"
-                app:layout_constraintBottom_toBottomOf="@id/view_one"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <View
-                android:id="@+id/view_one"
-                android:layout_width="match_parent"
-                android:layout_height="0.1dp"
-                android:background="@color/alarm_border_color"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/alarm_time_image" />
-
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:id="@+id/view_one"
+            android:layout_width="match_parent"
+            android:layout_height="0.1dp"
+            android:background="@color/alarm_border_color"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/alarm_time_layout" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/animation_layout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:foreground="?attr/selectableItemBackground"
+            android:paddingTop="@dimen/dp_5"
+            android:paddingBottom="@dimen/dp_10"
             app:layout_constraintTop_toBottomOf="@id/alarm_time_layout">
 
             <TextView
@@ -98,26 +101,28 @@
                 android:paddingBottom="@dimen/dp_20"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_animation"
-                app:layout_constraintBottom_toBottomOf="@id/view_two"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <View
-                android:id="@+id/view_two"
-                android:layout_width="match_parent"
-                android:layout_height="0.1dp"
-                android:background="@color/alarm_border_color"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/animation_image" />
-
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:id="@+id/view_two"
+            android:layout_width="match_parent"
+            android:layout_height="0.1dp"
+            android:background="@color/alarm_border_color"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/animation_layout" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/difficulty_layout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:foreground="?attr/selectableItemBackground"
+            android:paddingTop="@dimen/dp_5"
+            android:paddingBottom="@dimen/dp_10"
             app:layout_constraintTop_toBottomOf="@id/animation_layout">
 
             <TextView
@@ -149,26 +154,28 @@
                 android:paddingBottom="@dimen/dp_20"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_difficulty"
-                app:layout_constraintBottom_toBottomOf="@id/view_three"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <View
-                android:id="@+id/view_three"
-                android:layout_width="match_parent"
-                android:layout_height="0.1dp"
-                android:background="@color/alarm_border_color"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/difficulty_image" />
-
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:id="@+id/view_three"
+            android:layout_width="match_parent"
+            android:layout_height="0.1dp"
+            android:background="@color/alarm_border_color"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/difficulty_layout" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/repeat_layout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:foreground="?attr/selectableItemBackground"
+            android:paddingTop="@dimen/dp_5"
+            android:paddingBottom="@dimen/dp_10"
             app:layout_constraintTop_toBottomOf="@id/difficulty_layout">
 
             <TextView
@@ -201,18 +208,9 @@
                 android:paddingBottom="@dimen/dp_20"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_repeat"
-                app:layout_constraintBottom_toBottomOf="@id/view_four"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
-
-            <View
-                android:id="@+id/view_four"
-                android:layout_width="match_parent"
-                android:layout_height="0.1dp"
-                android:background="@color/alarm_border_color"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/repeat_image" />
 
             <net.cachapa.expandablelayout.ExpandableLayout
                 android:id="@+id/expandable_repeat_layout"
@@ -231,11 +229,22 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <View
+            android:id="@+id/view_four"
+            android:layout_width="match_parent"
+            android:layout_height="0.1dp"
+            android:background="@color/alarm_border_color"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/repeat_layout" />
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/label_layout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:foreground="?attr/selectableItemBackground"
+            android:paddingTop="@dimen/dp_5"
+            android:paddingBottom="@dimen/dp_10"
             app:layout_constraintTop_toBottomOf="@id/repeat_layout">
 
             <TextView
@@ -271,26 +280,28 @@
                 android:paddingBottom="@dimen/dp_20"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_label"
-                app:layout_constraintBottom_toBottomOf="@id/view_five"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <View
-                android:id="@+id/view_five"
-                android:layout_width="match_parent"
-                android:layout_height="0.1dp"
-                android:background="@color/alarm_border_color"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/label_image" />
-
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:id="@+id/view_five"
+            android:layout_width="match_parent"
+            android:layout_height="0.1dp"
+            android:background="@color/alarm_border_color"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/label_layout" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/snooze_layout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:foreground="?attr/selectableItemBackground"
+            android:paddingTop="@dimen/dp_5"
+            android:paddingBottom="@dimen/dp_10"
             app:layout_constraintTop_toBottomOf="@id/label_layout">
 
             <TextView
@@ -323,18 +334,9 @@
                 android:paddingBottom="@dimen/dp_20"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_snooze"
-                app:layout_constraintBottom_toBottomOf="@id/view_six"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
-
-            <View
-                android:id="@+id/view_six"
-                android:layout_width="match_parent"
-                android:layout_height="0.1dp"
-                android:background="@color/alarm_border_color"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/snooze_image" />
 
             <net.cachapa.expandablelayout.ExpandableLayout
                 android:id="@+id/expandable_snooze_layout"
@@ -351,26 +353,35 @@
 
             </net.cachapa.expandablelayout.ExpandableLayout>
 
-            <Button
-                android:id="@+id/save_alarm"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/dp_60"
-                android:background="@drawable/background_text_rectangle_black"
-                android:fontFamily="sans-serif-medium"
-                android:paddingStart="@dimen/dp_40"
-                android:paddingEnd="@dimen/dp_40"
-                android:text="@string/save_alarm"
-                android:textAllCaps="false"
-                android:textColor="@android:color/white"
-                android:textSize="@dimen/sp_20"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/expandable_snooze_layout" />
-
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:id="@+id/view_six"
+            android:layout_width="match_parent"
+            android:layout_height="0.1dp"
+            android:background="@color/alarm_border_color"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/snooze_layout" />
+
+        <Button
+            android:id="@+id/save_alarm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/background_text_rectangle_blue"
+            android:fontFamily="@font/proza_libre_semi_bold"
+            android:paddingStart="@dimen/dp_50"
+            android:paddingTop="@dimen/dp_15"
+            android:paddingEnd="@dimen/dp_50"
+            android:paddingBottom="@dimen/dp_15"
+            android:text="@string/save_alarm"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/sp_20"
+            app:layout_constraintBottom_toBottomOf="@id/view_six"
+            app:layout_constraintEnd_toEndOf="@id/view_six"
+            app:layout_constraintStart_toStartOf="@+id/view_six"
+            app:layout_constraintTop_toTopOf="@id/view_six" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

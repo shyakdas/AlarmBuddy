@@ -96,7 +96,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         if (difficultyModel.isActive) {
             initButton(difficultyModel)
             tabView?.theme_name?.background =
-                ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_black)
+                ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_blue)
             tabView?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
         } else {
             tabView?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.black))
@@ -193,7 +193,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     override fun onTabSelected(tab: TabLayout.Tab?) {
         val view = tab?.customView
         view?.theme_name?.background =
-            ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_black)
+            ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_blue)
         view?.theme_name?.setTextColor(
             ContextCompat.getColor(
                 this,

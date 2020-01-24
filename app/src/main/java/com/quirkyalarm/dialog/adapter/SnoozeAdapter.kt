@@ -52,7 +52,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSno
             updateList()
             mSnoozeList[adapterPosition].isSelected = true
             listener.onSnoozeClick(adapterPosition)
-            mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_black)
+            mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_blue)
             mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
             notifyDataSetChanged()
         }
@@ -74,7 +74,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSno
 
         fun bind(position: Int) {
             if (mSnoozeList[position].isSelected) {
-                mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_black)
+                mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_blue)
                 mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
             } else {
                 mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectange_white)

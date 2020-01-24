@@ -270,10 +270,12 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
 
     private fun navigateToSnooze() {
         if (expandableSnoozeLayout.isExpanded) {
+            view_six.visibility = View.VISIBLE
             expandableSnoozeLayout.collapse()
             viewVisibilityGone(expandableSnoozeLayout)
         } else {
             viewVisibilityIsVisible(expandableSnoozeLayout)
+            view_six.visibility = View.GONE
             expandableSnoozeLayout.expand()
         }
     }
@@ -287,9 +289,11 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
 
     private fun navigateToAlarmRepeat() {
         if (expandableRepeatLayout.isExpanded) {
+            view_four.visibility = View.VISIBLE
             expandableRepeatLayout.collapse()
             viewVisibilityGone(expandableRepeatLayout)
         } else {
+            view_four.visibility = View.GONE
             viewVisibilityIsVisible(expandableRepeatLayout)
             expandableRepeatLayout.expand()
         }
