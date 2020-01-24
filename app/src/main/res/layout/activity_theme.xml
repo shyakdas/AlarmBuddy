@@ -18,6 +18,7 @@
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabs_container"
+        android:paddingTop="@dimen/dp_10"
         android:layout_width="0dp"
         android:layout_height="120dp"
         android:background="@color/lighter_blue"
