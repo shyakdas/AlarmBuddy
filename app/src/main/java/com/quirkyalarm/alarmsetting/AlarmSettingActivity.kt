@@ -28,6 +28,7 @@ import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_DIFFICULTY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_SAVED
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.AM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
@@ -410,7 +411,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
 
     open fun navigateBackToHomeActivity() {
         val intent = Intent(this, AlarmHomeActivity::class.java)
-        startActivity(intent)
+        setResult(ALARM_SAVED, intent)
         finish()
     }
 

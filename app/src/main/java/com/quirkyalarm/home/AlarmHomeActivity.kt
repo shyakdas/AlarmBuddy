@@ -18,6 +18,7 @@ import com.quirkyalarm.privacy.PrivacyActivity
 import com.quirkyalarm.rateus.RateUsPopUp
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_SAVED
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SHOW_POP_UP_COUNT
 import com.quirkyalarm.utils.QuirkyAlarmManager
@@ -123,7 +124,18 @@ class AlarmHomeActivity : BaseAlarmHomeActivity(), View.OnClickListener, ItemCli
 
     private fun navigateToAlarmSetting() {
         val intent = Intent(this, AlarmSettingActivity::class.java)
-        startActivity(intent)
+        startActivityForResult(intent, ALARM_SAVED)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == ALARM_SAVED) {
+            QuirkyAlarmUtilsUtils.snackBar(
+                this,
+                getString(R.string.alarm_saved),
+                activity_home
+            )
+        }
     }
 
     override fun onItemClick(position: Int) {
@@ -131,7 +143,7 @@ class AlarmHomeActivity : BaseAlarmHomeActivity(), View.OnClickListener, ItemCli
             val intent = Intent(this, UpdateAlarmSettingActivity::class.java)
             intent.putExtra(IS_ALARM_ITEM, true)
             intent.putExtra(ALARM_KEY, alarmList[position])
-            startActivity(intent)
+            startActivityForResult(intent, ALARM_SAVED)
         }
     }
 
