@@ -6,31 +6,29 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
-import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.alarmsetting.UpdateAlarmSettingActivity
-import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.privacy.PrivacyActivity
 import com.quirkyalarm.rateus.RateUsPopUp
-import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_SAVED
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SHOW_POP_UP_COUNT
 import com.quirkyalarm.utils.QuirkyAlarmManager
+import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
 import kotlinx.android.synthetic.main.activity_home.*
 import kotlinx.android.synthetic.main.alarm_empty_state.*
 
-class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, AlarmListener {
-    private lateinit var homeViewModel: HomeViewModel
-    private lateinit var alarmSettingViewModel: AlarmSettingViewModel
+
+class AlarmHomeActivity : BaseAlarmHomeActivity(), View.OnClickListener, ItemClickListener,
+    AlarmListener {
     private lateinit var alarmList: ArrayList<AlarmModel>
     private val fragmentManager = supportFragmentManager
     private var isPopUpVisible = false
@@ -39,7 +37,6 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         initView()
-        initViewModel()
         initThemeData()
         initDifficultyData()
         initData()
@@ -79,14 +76,10 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         startActivity(intent)
     }
 
-    private fun initViewModel() {
-        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
-        alarmSettingViewModel = ViewModelProviders.of(this).get(AlarmSettingViewModel::class.java)
-    }
 
     private fun initData() {
         homeViewModel.initAlarmData().observe(this, Observer<List<AlarmModel>> { mAlarmList ->
-            if (mAlarmList?.isEmpty()!!) {
+            if (mAlarmList.isEmpty()) {
                 viewVisibilityIsVisible(alarm_empty_state)
                 Glide.with(this).asGif().load(R.drawable.empty_state)
                     .into(empty_image)
@@ -99,11 +92,6 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
         })
     }
 
-    override fun onResume() {
-        super.onResume()
-        showRateUsPopUp()
-    }
-
     private fun showRateUsPopUp() {
         if (alarmList.size == SHOW_POP_UP_COUNT) {
             if (!QuirkyAlarmUtilsUtils.isUserRated(this) && !isPopUpVisible) {
@@ -111,6 +99,11 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
                 initToRateUs()
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        showRateUsPopUp()
     }
 
     override fun onClick(v: View?) {
@@ -131,7 +124,18 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
 
     private fun navigateToAlarmSetting() {
         val intent = Intent(this, AlarmSettingActivity::class.java)
-        startActivity(intent)
+        startActivityForResult(intent, ALARM_SAVED)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == ALARM_SAVED) {
+            QuirkyAlarmUtilsUtils.snackBar(
+                this,
+                getString(R.string.alarm_saved),
+                activity_home
+            )
+        }
     }
 
     override fun onItemClick(position: Int) {
@@ -139,7 +143,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
             val intent = Intent(this, UpdateAlarmSettingActivity::class.java)
             intent.putExtra(IS_ALARM_ITEM, true)
             intent.putExtra(ALARM_KEY, alarmList[position])
-            startActivity(intent)
+            startActivityForResult(intent, ALARM_SAVED)
         }
     }
 
@@ -149,6 +153,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
     }
 
     override fun initAlarmManager() {
+
     }
 
     override fun onAlarmToogle(alarmModel: AlarmModel) {
@@ -157,7 +162,7 @@ class HomeActivity : BaseActivity(), View.OnClickListener, ItemClickListener, Al
             QuirkyAlarmManager.setAlarmManager(applicationContext, alarmModel)
         } else {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, false)
-            QuirkyAlarmManager.cancelAlarmManager(this,alarmModel)
+            QuirkyAlarmManager.cancelAlarmManager(this, alarmModel)
         }
     }
 

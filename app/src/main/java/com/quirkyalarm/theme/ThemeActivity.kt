@@ -25,7 +25,7 @@ import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.home.HomeViewModel
+import com.quirkyalarm.home.AlarmHomeViewModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -38,17 +38,19 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TWO_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ZERO_POSITION
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
+import kotlinx.android.synthetic.main.item_theme_tab.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTabSelectedListener {
     private lateinit var themeViewModel: ThemeViewModel
-    private lateinit var homeViewModel: HomeViewModel
+    private lateinit var homeViewModel: AlarmHomeViewModel
     private lateinit var simpleExoPlayer: SimpleExoPlayer
     private lateinit var mThemeTone: ImageView
     private var playbackPosition = 0L
     private var activateThemeId = 101
     private var position = 0
     private var themeList = ArrayList<ThemeModel>()
+    private var isAlreadySelected = false
     private val bandwidthMeter by lazy {
         DefaultBandwidthMeter()
     }
@@ -86,7 +88,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     // Initialize the ViewModel
     private fun initViewModel() {
         themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
-        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
+        homeViewModel = ViewModelProviders.of(this).get(AlarmHomeViewModel::class.java)
     }
 
     // Initialize the view model data
@@ -109,6 +111,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
         tabs_container.addOnTabSelectedListener(this)
         preSelectTab()
+        if (activateThemeId == 101) isAlreadySelected = false
     }
 
     private fun setUpTabs(themeModel: ThemeModel) {
@@ -116,15 +119,14 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         tabs_container.addTab(
             tabs_container.newTab().setCustomView(tabView)
         )
-        Glide.with(this).asGif().load(themeModel.themeResourceID).into(tabView.theme_image)
+        Glide.with(this).load(themeModel.themeResourceID).into(tabView.theme_image)
         tabView.theme_name.text = themeModel.themeName
         if (themeModel.isActiveTheme) {
             initButton(themeModel)
             tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
-        }
-        if (themeModel.isActiveTheme) {
             tabView.theme_image.background =
-                ContextCompat.getDrawable(this, R.drawable.background_circle_black)
+                ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
+            active_selection.visibility = View.VISIBLE
         }
     }
 
@@ -138,6 +140,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     private fun preSelectTab() {
         themeList.forEach {
             if (it.isActiveTheme) {
+                isAlreadySelected = true
                 when (it.themeId) {
                     CAT_THEME_KEY -> tabs_container.getTabAt(ZERO_POSITION)?.select()
                     HAMSTER_THEME_KEY -> tabs_container.getTabAt(ONE_POSITION)?.select()
@@ -145,6 +148,35 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
                 }
             }
         }
+    }
+
+    override fun onTabReselected(p0: TabLayout.Tab?) {
+
+    }
+
+    override fun onTabUnselected(tab: TabLayout.Tab?) {
+        tab?.position?.let { setUpMusic(it) }
+        val view = tab?.customView
+        view!!.theme_image.background =
+            ContextCompat.getDrawable(this, R.drawable.background_circle_white)
+        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.grey))
+        if (isAlreadySelected)
+            view.active_selection.visibility = View.GONE
+    }
+
+    override fun onTabSelected(tab: TabLayout.Tab?) {
+        tab?.position?.let { setUpMusic(it) }
+        val view = tab?.customView
+        view!!.theme_image.background =
+            ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
+        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
+        pager.currentItem = tab.position
+        if (isAlreadySelected)
+            view.active_selection.visibility = View.VISIBLE
+        isAlreadySelected = false
+        position = tab.position
+        initButton(themeList[position])
+        setUpMusic(position)
     }
 
     private fun setUpMusic(position: Int) {
@@ -230,30 +262,6 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
             })
             simpleExoPlayer.volume = 0f
         }
-    }
-
-    override fun onTabReselected(p0: TabLayout.Tab?) {
-
-    }
-
-    override fun onTabUnselected(tab: TabLayout.Tab?) {
-        tab?.position?.let { setUpMusic(it) }
-        val view = tab?.customView
-        view!!.theme_image.background =
-            ContextCompat.getDrawable(this, R.drawable.background_circle_white)
-        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.grey))
-    }
-
-    override fun onTabSelected(tab: TabLayout.Tab?) {
-        tab?.position?.let { setUpMusic(it) }
-        val view = tab?.customView
-        view!!.theme_image.background =
-            ContextCompat.getDrawable(this, R.drawable.background_circle_black)
-        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
-        pager.currentItem = tab.position
-        position = tab.position
-        initButton(themeList[position])
-        setUpMusic(position)
     }
 
     private fun initButton(themeModel: ThemeModel) {

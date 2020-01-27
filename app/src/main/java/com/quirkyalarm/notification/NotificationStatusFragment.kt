@@ -28,7 +28,7 @@ import kotlinx.android.synthetic.main.fragment_alarm_status.*
 class NotificationStatusFragment : BaseFragment() {
     private var isAlarmOff = false
     private var isSnoozeOn = false
-    private lateinit var alarmModel: AlarmModel
+    private var alarmModel: AlarmModel? = null
     private lateinit var pendingIntent: PendingIntent
     private lateinit var alarmManager: AlarmManager
 
@@ -48,7 +48,7 @@ class NotificationStatusFragment : BaseFragment() {
     private fun initData() {
         isAlarmOff = arguments?.getBoolean(IS_ALARM_OFF) ?: false
         isSnoozeOn = arguments?.getBoolean(IS_SNOOZE_ON) ?: false
-        alarmModel = arguments?.getParcelable(ALARM_KEY)!!
+        alarmModel = arguments?.getParcelable(ALARM_KEY)
         if (isAlarmOff) {
             setAlarmOff()
         } else {
@@ -61,7 +61,7 @@ class NotificationStatusFragment : BaseFragment() {
     }
 
     private fun setAlarmOff() {
-        activity?.let { QuirkyAlarmManager.cancelAlarmManager(it, alarmModel) }
+        activity?.let { QuirkyAlarmManager.cancelAlarmManager(it, alarmModel as AlarmModel) }
         alarm_status.text = getString(R.string.alarm_off)
         reset_timer.visibility = View.GONE
         alarm_status_icon.setImageDrawable(
@@ -101,7 +101,7 @@ class NotificationStatusFragment : BaseFragment() {
     }
 
     private fun initTimer() {
-        object : CountDownTimer(alarmModel.snoozeTime.toLong() * 60 * 1000, 1000) {
+        object : CountDownTimer(alarmModel?.snoozeTime!!.toLong() * 60 * 1000, 1000) {
 
             override fun onTick(millisUntilFinished: Long) {
                 val min = (millisUntilFinished / 1000) / 60
@@ -122,7 +122,7 @@ class NotificationStatusFragment : BaseFragment() {
             PendingIntent.getBroadcast(activity, 0, intent, 0)
 
         val currentTime = System.currentTimeMillis()
-        val snoozeDuration = alarmModel.snoozeTime * 60 * 1000
+        val snoozeDuration = alarmModel!!.snoozeTime * 60 * 1000
         alarmManager.set(AlarmManager.RTC, currentTime + snoozeDuration, pendingIntent)
     }
 
@@ -130,6 +130,7 @@ class NotificationStatusFragment : BaseFragment() {
         val intent = Intent(activity, NotificationAlarmService::class.java)
         intent.putExtra(SNOOZE_SERVICE, true)
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        intent
         activity?.startService(intent)
     }
 }

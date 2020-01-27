@@ -1,0 +1,173 @@
+package com.quirkyalarm.home
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.Intent
+import android.content.IntentSender
+import android.os.Bundle
+import android.widget.Toast
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModelProviders
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.play.core.appupdate.AppUpdateManager
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.install.InstallState
+import com.google.android.play.core.install.InstallStateUpdatedListener
+import com.google.android.play.core.install.model.ActivityResult
+import com.google.android.play.core.install.model.AppUpdateType
+import com.google.android.play.core.install.model.InstallStatus
+import com.google.android.play.core.install.model.UpdateAvailability
+import com.quirkyalarm.R
+import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
+import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
+
+open class BaseAlarmHomeActivity : BaseActivity() {
+    lateinit var homeViewModel: AlarmHomeViewModel
+    lateinit var alarmSettingViewModel: AlarmSettingViewModel
+    private val appUpdateManager: AppUpdateManager by lazy { AppUpdateManagerFactory.create(this) }
+    private val appUpdatedListener: InstallStateUpdatedListener by lazy {
+        object : InstallStateUpdatedListener {
+            override fun onStateUpdate(installState: InstallState) {
+                when {
+                    installState.installStatus() == InstallStatus.DOWNLOADED -> popupSnackBarForCompleteUpdate()
+                    installState.installStatus() == InstallStatus.INSTALLED -> appUpdateManager.unregisterListener(
+                        this
+                    )
+                }
+            }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        initViewModel()
+        homeViewModel.initFireBaseRemoteConfig()
+        initRemoteConfig()
+        checkForAppUpdate()
+    }
+
+    private fun initViewModel() {
+        homeViewModel = ViewModelProviders.of(this).get(AlarmHomeViewModel::class.java)
+        alarmSettingViewModel = ViewModelProviders.of(this).get(AlarmSettingViewModel::class.java)
+    }
+
+    private fun initRemoteConfig() {
+        homeViewModel.fireBaseRemoteData.observe(this, Observer { remoteAppVersion ->
+            checkForUpdate(remoteAppVersion)
+        })
+    }
+
+    private fun popupSnackBarForCompleteUpdate() {
+        val snackBar = Snackbar.make(
+            findViewById(R.id.activity_home),
+            "An update has just been downloaded.",
+            Snackbar.LENGTH_INDEFINITE
+        )
+        snackBar.setAction("RESTART") { appUpdateManager.completeUpdate() }
+        snackBar.setActionTextColor(ContextCompat.getColor(this, R.color.colorAccent))
+        snackBar.show()
+    }
+
+    private fun checkForAppUpdate() {
+        // Returns an intent object that you use to check for an update.
+        val appUpdateInfoTask = appUpdateManager.appUpdateInfo
+
+        // Checks that the platform will allow the specified type of update.
+        appUpdateInfoTask.addOnSuccessListener { appUpdateInfo ->
+            if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE && appUpdateInfo.isUpdateTypeAllowed(
+                    AppUpdateType.FLEXIBLE
+                )
+            ) {
+                // Request the update.
+                try {
+                    val installType = when {
+                        appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE) -> AppUpdateType.FLEXIBLE
+                        appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) -> AppUpdateType.IMMEDIATE
+                        else -> null
+                    }
+                    if (installType == AppUpdateType.FLEXIBLE) appUpdateManager.registerListener(
+                        appUpdatedListener
+                    )
+
+                    appUpdateManager.startUpdateFlowForResult(
+                        appUpdateInfo,
+                        installType!!,
+                        this,
+                        QuirkyAlarmConstant.APP_UPDATE_REQUEST_CODE
+                    )
+                } catch (e: IntentSender.SendIntentException) {
+                    e.printStackTrace()
+                }
+            }
+        }
+    }
+
+
+    private fun checkForUpdate(latestAppVersion: Int) {
+        if (latestAppVersion > QuirkyAlarmUtilsUtils.getVersionCode(this)) {
+            AlertDialog.Builder(this).setTitle(getString(R.string.update_app_title))
+                .setMessage(getString(R.string.update_app_message))
+                .setPositiveButton(
+                    getString(R.string.ok)
+                ) { _, _ ->
+                    QuirkyAlarmUtilsUtils.navigateToPlayStore(this)
+                }.setCancelable(false).show()
+        }
+    }
+
+    override fun initAlarmManager() {
+
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == QuirkyAlarmConstant.APP_UPDATE_REQUEST_CODE) {
+            if (resultCode != Activity.RESULT_OK) {
+                Toast.makeText(
+                    this,
+                    "App Update failed, please try again on the next app launch.",
+                    Toast.LENGTH_SHORT
+                )
+                    .show()
+            } else if (resultCode == ActivityResult.RESULT_IN_APP_UPDATE_FAILED) {
+                Toast.makeText(
+                    this,
+                    "App Update failed, please try again.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        appUpdateManager
+            .appUpdateInfo
+            .addOnSuccessListener { appUpdateInfo ->
+
+                // If the update is downloaded but not installed,
+                // notify the user to complete the update.
+                if (appUpdateInfo.installStatus() == InstallStatus.DOWNLOADED) {
+                    popupSnackBarForCompleteUpdate()
+                }
+
+                //Check if Immediate update is required
+                try {
+                    if (appUpdateInfo.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS) {
+                        // If an in-app update is already running, resume the update.
+                        appUpdateManager.startUpdateFlowForResult(
+                            appUpdateInfo,
+                            AppUpdateType.IMMEDIATE,
+                            this,
+                            QuirkyAlarmConstant.APP_UPDATE_REQUEST_CODE
+                        )
+                    }
+                } catch (e: IntentSender.SendIntentException) {
+                    e.printStackTrace()
+                }
+            }
+    }
+}

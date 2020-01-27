@@ -11,29 +11,16 @@ class NotificationItemViewHolder(
     view: View,
     itemClickListener: ItemClickListener,
     context: Context,
-    itemHeight:Int
+    itemHeight: Int
 ) :
-    BaseThemeViewHolder(view, itemClickListener,itemHeight) {
-
-    private val itemAnimation = AnimationUtils.loadAnimation(context, R.anim.shake)
+    BaseThemeViewHolder(view, itemClickListener, itemHeight) {
 
     init {
         item.layoutParams.height = itemHeight
         itemView.setOnClickListener {
-            if (themeModel.isActiveTheme) {
-                stopAnimation()
-            } else {
-                showAnimation()
-            }
+            val anim = AnimationUtils.loadAnimation(context, R.anim.shake)
+            itemView.startAnimation(anim)
             itemClickListener.onItemClick(adapterPosition)
         }
-    }
-
-    private fun showAnimation() {
-        itemView.startAnimation(itemAnimation)
-    }
-
-    private fun stopAnimation() {
-        itemView.clearAnimation()
     }
 }

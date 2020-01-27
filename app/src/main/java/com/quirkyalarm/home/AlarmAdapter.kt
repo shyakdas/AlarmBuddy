@@ -65,7 +65,7 @@ class AlarmAdapter(
                 converterUtils.jsonToRepeatItemList(mAlarmList[position].mAlarmRepeatDays) as ArrayList<RepeatModel>
             repeatList.forEach {
                 if (it.isSelected) {
-                    selectedList.add(it.days)
+                    selectedList.add(it.days[0].toString())
                 }
             }
             if (selectedList.size == 7) {
@@ -77,7 +77,7 @@ class AlarmAdapter(
         }
 
         override fun onCheckedChanged(p0: CompoundButton?, p1: Boolean) {
-            if (p0?.isPressed!!) {
+            if (p0?.isPressed as Boolean) {
                 mAlarmList[adapterPosition].mAlarmStatus = p1
                 alarmListener.onAlarmToogle(mAlarmList[adapterPosition])
             }

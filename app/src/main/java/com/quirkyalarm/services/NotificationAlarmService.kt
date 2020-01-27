@@ -39,12 +39,12 @@ class NotificationAlarmService : Service() {
                 alarmModel = intent.getStringExtra(ALARM_KEY)!!
                 alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
                 playBackgroundMusic()
-                sendNotification()
+                sendNotification(true)
             }
             intent.getBooleanExtra(SNOOZE_SERVICE, false) -> {
                 alarmModel = intent.getStringExtra(ALARM_KEY)!!
                 alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
-                sendNotification()
+                sendNotification(false)
             }
             else -> {
                 manager.cancelAll()
@@ -56,7 +56,7 @@ class NotificationAlarmService : Service() {
         return START_STICKY
     }
 
-    private fun sendNotification() {
+    private fun sendNotification(isNotificationClickable: Boolean) {
         val channelId = CHANNEL_ID
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -81,16 +81,18 @@ class NotificationAlarmService : Service() {
             builder.setContentText(getString(R.string.notification_message))
         }
         builder.setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_app_logo))
-        val intent = Intent(this, NotificationActivity::class.java)
-        intent.putExtra(ALARM_KEY, alarmModel)
-        val pendingIntent =
-            PendingIntent.getActivity(
-                this,
-                NOTIFICATION_REQUEST_CODE,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT
-            )
-        builder.setContentIntent(pendingIntent)
+        if (isNotificationClickable) {
+            val intent = Intent(this, NotificationActivity::class.java)
+            intent.putExtra(ALARM_KEY, alarmModel)
+            val pendingIntent =
+                PendingIntent.getActivity(
+                    this,
+                    NOTIFICATION_REQUEST_CODE,
+                    intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT
+                )
+            builder.setContentIntent(pendingIntent)
+        }
         builder.setAutoCancel(true)
         builder.setCategory(NotificationCompat.CATEGORY_SERVICE)
         startForeground(1001, builder.build())

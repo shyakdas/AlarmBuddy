@@ -202,7 +202,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     private fun initAlarmOffViewModel() {
         themeViewModel.mutableIsAlarmOff.observe(this, Observer { alarmOff ->
             run {
-                if (!alarmOff!!) {
+                if (!alarmOff) {
                     isAlarmOff = false
                 } else if (alarmOff) {
                     isAlarmOff = true
@@ -214,7 +214,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     private fun initSnoozeViewModel() {
         themeViewModel.mutableSnoozeAlarm.observe(this, Observer { snoozeOff ->
             run {
-                if (!snoozeOff!!) {
+                if (!snoozeOff) {
                     isSnoozeOff = false
                 } else if (snoozeOff) {
                     isSnoozeOff = true

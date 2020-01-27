@@ -19,7 +19,7 @@ open class DifficultyItemAdapter(
 ) :
     RecyclerView.Adapter<BaseThemeViewHolder>() {
 
-    open lateinit var mContext: Context
+    private lateinit var mContext: Context
     open var itemClickListener: ItemClickListener = listener
     open var item: Int = itemHieght
 

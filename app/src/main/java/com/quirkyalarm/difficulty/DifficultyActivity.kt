@@ -11,7 +11,7 @@ import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.home.HomeViewModel
+import com.quirkyalarm.home.AlarmHomeViewModel
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.theme.ThemeViewModel
@@ -33,8 +33,8 @@ import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTabSelectedListener {
     private lateinit var themeViewModel: ThemeViewModel
-    private lateinit var homeViewModel: HomeViewModel
-    private lateinit var themeModel: ThemeModel
+    private lateinit var homeViewModel: AlarmHomeViewModel
+    private var themeModel: ThemeModel? = null
     private var position = 0
     private lateinit var difficultyLabelList: ArrayList<DifficultyModel>
     private var difficultyModel: DifficultyModel? = null
@@ -51,7 +51,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     }
 
     private fun initData() {
-        themeModel = intent?.getParcelableExtra(THEME_KEY)!!
+        themeModel = intent?.getParcelableExtra(THEME_KEY)
         difficultyModel = intent?.getParcelableExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY)
     }
 
@@ -62,7 +62,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
 
     private fun initViewModel() {
         themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
-        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
+        homeViewModel = ViewModelProviders.of(this).get(AlarmHomeViewModel::class.java)
     }
 
     private fun initThemeData() {
@@ -96,7 +96,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         if (difficultyModel.isActive) {
             initButton(difficultyModel)
             tabView?.theme_name?.background =
-                ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_black)
+                ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_blue)
             tabView?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
         } else {
             tabView?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.black))
@@ -104,12 +104,14 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     }
 
     private fun setUpAdapter() {
-        val adapter = DifficultyLabelPagerAdapter(
-            supportFragmentManager,
-            tabs_container.tabCount,
-            difficultyLabelList,
-            themeModel
-        )
+        val adapter = themeModel?.let {
+            DifficultyLabelPagerAdapter(
+                supportFragmentManager,
+                tabs_container.tabCount,
+                difficultyLabelList,
+                it
+            )
+        }
         pager.adapter = adapter
         pager.offscreenPageLimit = difficultyLabelList.size
     }
@@ -191,7 +193,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     override fun onTabSelected(tab: TabLayout.Tab?) {
         val view = tab?.customView
         view?.theme_name?.background =
-            ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_black)
+            ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_blue)
         view?.theme_name?.setTextColor(
             ContextCompat.getColor(
                 this,
