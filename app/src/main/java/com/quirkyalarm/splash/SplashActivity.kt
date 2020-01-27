@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.home.AlarmHomeActivity
+import com.quirkyalarm.home.HomeActivity
 
 class SplashActivity : BaseActivity() {
     private lateinit var splashViewModel: SplashViewModel
@@ -35,7 +35,7 @@ class SplashActivity : BaseActivity() {
 
     // Navigating to Home Screen
     private fun navigateToHome() {
-        val homeIntent = Intent(this, AlarmHomeActivity::class.java)
+        val homeIntent = Intent(this, HomeActivity::class.java)
         startActivity(homeIntent)
         finish()
     }

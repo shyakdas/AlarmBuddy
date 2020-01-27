@@ -60,11 +60,11 @@
         </activity>
 
         <activity
-            android:name=".home.AlarmHomeActivity"
+            android:name=".home.HomeActivity"
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".home.BaseAlarmHomeActivity"
+            android:name=".home.BaseHomeActivity"
             android:screenOrientation="portrait" />
 
         <service

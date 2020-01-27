@@ -33,7 +33,7 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
 
-class AlarmHomeViewModel(application: Application) : BaseViewModel(application) {
+class HomeViewModel(application: Application) : BaseViewModel(application) {
     private var mutableAlarmItem = MutableLiveData<List<AlarmModel>>()
     private var quirkyAlarmDatabase: QuirkyAlarmDatabase? =
         QuirkyAlarmDatabase.getAppDatabase(getApplication())

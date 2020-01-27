@@ -11,7 +11,7 @@ import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.home.AlarmHomeViewModel
+import com.quirkyalarm.home.HomeViewModel
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.theme.ThemeViewModel
@@ -33,7 +33,7 @@ import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTabSelectedListener {
     private lateinit var themeViewModel: ThemeViewModel
-    private lateinit var homeViewModel: AlarmHomeViewModel
+    private lateinit var homeViewModel: HomeViewModel
     private var themeModel: ThemeModel? = null
     private var position = 0
     private lateinit var difficultyLabelList: ArrayList<DifficultyModel>
@@ -62,7 +62,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
 
     private fun initViewModel() {
         themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
-        homeViewModel = ViewModelProviders.of(this).get(AlarmHomeViewModel::class.java)
+        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
     }
 
     private fun initThemeData() {

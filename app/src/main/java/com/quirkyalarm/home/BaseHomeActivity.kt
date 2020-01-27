@@ -5,10 +5,12 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.content.IntentSender
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
@@ -19,13 +21,20 @@ import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.quirkyalarm.R
+import com.quirkyalarm.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
+import kotlinx.android.synthetic.main.activity_home.*
 
-open class BaseAlarmHomeActivity : BaseActivity() {
-    lateinit var homeViewModel: AlarmHomeViewModel
+open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
+    open val fragmentManager = supportFragmentManager
+    open var isPopUpVisible = false
+    open lateinit var alarmList: ArrayList<AlarmModel>
+    lateinit var homeViewModel: HomeViewModel
     lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private val appUpdateManager: AppUpdateManager by lazy { AppUpdateManagerFactory.create(this) }
     private val appUpdatedListener: InstallStateUpdatedListener by lazy {
@@ -43,14 +52,26 @@ open class BaseAlarmHomeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_home)
         initViewModel()
+        initView()
         homeViewModel.initFireBaseRemoteConfig()
         initRemoteConfig()
         checkForAppUpdate()
     }
 
+    private fun initView() {
+        add_alarm.setOnClickListener(this)
+        recycler_view.layoutManager = LinearLayoutManager(this)
+        val offsetPx = resources.getDimension(R.dimen.dp_60)
+        val bottomOffsetDecoration = BottomOffsetDecoration(offsetPx.toInt())
+        recycler_view.addItemDecoration(bottomOffsetDecoration)
+        setSupportActionBar(findViewById(R.id.toolbar))
+        alarmList = ArrayList()
+    }
+
     private fun initViewModel() {
-        homeViewModel = ViewModelProviders.of(this).get(AlarmHomeViewModel::class.java)
+        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
         alarmSettingViewModel = ViewModelProviders.of(this).get(AlarmSettingViewModel::class.java)
     }
 
@@ -105,7 +126,6 @@ open class BaseAlarmHomeActivity : BaseActivity() {
         }
     }
 
-
     private fun checkForUpdate(latestAppVersion: Int) {
         if (latestAppVersion > QuirkyAlarmUtilsUtils.getVersionCode(this)) {
             AlertDialog.Builder(this).setTitle(getString(R.string.update_app_title))
@@ -125,20 +145,31 @@ open class BaseAlarmHomeActivity : BaseActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == QuirkyAlarmConstant.APP_UPDATE_REQUEST_CODE) {
-            if (resultCode != Activity.RESULT_OK) {
-                Toast.makeText(
-                    this,
-                    "App Update failed, please try again on the next app launch.",
-                    Toast.LENGTH_SHORT
-                )
-                    .show()
-            } else if (resultCode == ActivityResult.RESULT_IN_APP_UPDATE_FAILED) {
-                Toast.makeText(
-                    this,
-                    "App Update failed, please try again.",
-                    Toast.LENGTH_SHORT
-                ).show()
+            when {
+                resultCode != Activity.RESULT_OK -> {
+                    Toast.makeText(
+                        this,
+                        "App Update failed, please try again on the next app launch.",
+                        Toast.LENGTH_SHORT
+                    )
+                        .show()
+                }
+                resultCode == ActivityResult.RESULT_IN_APP_UPDATE_FAILED -> {
+                    Toast.makeText(
+                        this,
+                        "App Update failed, please try again.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
+        }
+
+        if (resultCode == QuirkyAlarmConstant.ALARM_SAVED) {
+            QuirkyAlarmUtilsUtils.snackBar(
+                this,
+                getString(R.string.alarm_saved),
+                activity_home
+            )
         }
     }
 
@@ -169,5 +200,18 @@ open class BaseAlarmHomeActivity : BaseActivity() {
                     e.printStackTrace()
                 }
             }
+    }
+
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.add_alarm -> {
+                navigateToAlarmSetting()
+            }
+        }
+    }
+
+    private fun navigateToAlarmSetting() {
+        val intent = Intent(this, AlarmSettingActivity::class.java)
+        startActivityForResult(intent, QuirkyAlarmConstant.ALARM_SAVED)
     }
 }
