@@ -16,7 +16,7 @@
         android:fontFamily="@font/proza_libre_semi_bold"
         android:text="6:30 AM"
         android:textColor="@color/colorAccent"
-        android:textSize="@dimen/sp_30"
+        android:textSize="@dimen/sp_40"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -29,7 +29,7 @@
         android:fontFamily="@font/open_sans_semi_bold"
         android:text="@string/find_the_noisy_one_to_stop"
         android:textColor="@color/black"
-        android:textSize="@dimen/sp_18"
+        android:textSize="@dimen/sp_22"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/alarm_time" />
