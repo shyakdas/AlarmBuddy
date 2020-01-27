@@ -149,7 +149,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         Handler().postDelayed({
             notification_recycler_view.layoutManager = getLayoutManager()
             notification_recycler_view.adapter =
-                NotificationAdapter(mMasterList, this, getVerticalHeight(rows))
+                NotificationAdapter(mMasterList, this, getVerticalHeight(rows),this)
         }, 1000)
     }
 

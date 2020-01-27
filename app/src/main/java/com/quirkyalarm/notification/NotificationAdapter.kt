@@ -3,9 +3,8 @@ package com.quirkyalarm.notification
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
-import com.quirkyalarm.base.BaseThemeViewHolder
-import com.quirkyalarm.difficulty.DifficultyItemAdapter
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_HIGH
@@ -13,15 +12,14 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
 
 class NotificationAdapter(
-    mRepeatList: ArrayList<ThemeItemModel>,
-    listener: ItemClickListener,
-    private var itemHeight: Int
+    var mRepeatList: ArrayList<ThemeItemModel>,
+    var listener: ItemClickListener,
+    private var itemHeight: Int,
+    private var mContext: Context
 ) :
-    DifficultyItemAdapter(mRepeatList, listener, itemHeight) {
-    private lateinit var mContext: Context
+    RecyclerView.Adapter<NotificationItemViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NotificationItemViewHolder {
-        mContext = parent.context
         when (viewType) {
             LABEL_LOW -> return NotificationItemViewHolder(
                 LayoutInflater.from(mContext).inflate(
@@ -29,7 +27,7 @@ class NotificationAdapter(
                     parent,
                     false
                 )
-                , itemClickListener
+                , listener
                 , mContext,
                 itemHeight
             )
@@ -40,7 +38,7 @@ class NotificationAdapter(
                     parent,
                     false
                 )
-                , itemClickListener
+                , listener
                 , mContext,
                 itemHeight
             )
@@ -51,7 +49,7 @@ class NotificationAdapter(
                     parent,
                     false
                 )
-                , itemClickListener
+                , listener
                 , mContext,
                 itemHeight
             )
@@ -62,14 +60,18 @@ class NotificationAdapter(
                     parent,
                     false
                 )
-                , itemClickListener
+                , listener
                 , mContext,
                 itemHeight
             )
         }
     }
 
-    override fun onBindViewHolder(holder: BaseThemeViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: NotificationItemViewHolder, position: Int) {
         holder.bind(mRepeatList[position], mContext)
+    }
+
+    override fun getItemCount(): Int {
+        return mRepeatList.size
     }
 }
