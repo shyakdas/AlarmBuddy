@@ -390,6 +390,14 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_60"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:background="@color/background_color"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <Button
         android:id="@+id/save_alarm"
         android:layout_width="wrap_content"
