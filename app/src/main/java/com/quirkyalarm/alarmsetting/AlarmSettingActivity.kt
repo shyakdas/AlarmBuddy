@@ -24,12 +24,10 @@ import com.quirkyalarm.home.HomeViewModel
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
-import com.quirkyalarm.notification.NotificationActivity
 import com.quirkyalarm.theme.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_DIFFICULTY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_SAVED
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.AM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
@@ -276,7 +274,9 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             view_six.visibility = View.VISIBLE
             expandableSnoozeLayout.collapse()
             viewVisibilityGone(expandableSnoozeLayout)
+            setForSnoozeAlphaValue(false)
         } else {
+            setForSnoozeAlphaValue(true)
             viewVisibilityIsVisible(expandableSnoozeLayout)
             view_six.visibility = View.GONE
             expandableSnoozeLayout.expand()
@@ -295,10 +295,44 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             view_four.visibility = View.VISIBLE
             expandableRepeatLayout.collapse()
             viewVisibilityGone(expandableRepeatLayout)
+            setForRepeatAlphaValue(false)
         } else {
+            setForRepeatAlphaValue(true)
             view_four.visibility = View.GONE
             viewVisibilityIsVisible(expandableRepeatLayout)
             expandableRepeatLayout.expand()
+        }
+    }
+
+    private fun setForRepeatAlphaValue(isExpandable: Boolean) {
+        if (isExpandable) {
+            alarm_time_layout.alpha = 0.3f
+            animation_layout.alpha = 0.3f
+            difficulty_layout.alpha = 0.3f
+            label_layout.alpha = 0.3f
+            snooze_layout.alpha = 0.3f
+        } else {
+            alarm_time_layout.alpha = 0.99f
+            animation_layout.alpha = 0.99f
+            difficulty_layout.alpha = 0.99f
+            label_layout.alpha = 0.99f
+            snooze_layout.alpha = 0.99f
+        }
+    }
+
+    private fun setForSnoozeAlphaValue(isExpandable: Boolean) {
+        if (isExpandable) {
+            alarm_time_layout.alpha = 0.3f
+            animation_layout.alpha = 0.3f
+            difficulty_layout.alpha = 0.3f
+            label_layout.alpha = 0.3f
+            repeat_layout.alpha = 0.3f
+        } else {
+            alarm_time_layout.alpha = 0.99f
+            animation_layout.alpha = 0.99f
+            difficulty_layout.alpha = 0.99f
+            label_layout.alpha = 0.99f
+            repeat_layout.alpha = 0.99f
         }
     }
 
