@@ -275,8 +275,10 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             expandableSnoozeLayout.collapse()
             setForSnoozeAlphaValue(false)
             viewVisibilityIsVisible(save_alarm)
+            viewVisibilityIsVisible(bottom_view)
         } else {
             viewVisibilityGone(save_alarm)
+            viewVisibilityGone(bottom_view)
             setForSnoozeAlphaValue(true)
             viewVisibilityIsVisible(expandableSnoozeLayout)
             view_six.visibility = View.GONE
@@ -298,7 +300,9 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             viewVisibilityGone(expandableRepeatLayout)
             setForRepeatAlphaValue(false)
             viewVisibilityIsVisible(save_alarm)
+            viewVisibilityIsVisible(bottom_view)
         } else {
+            viewVisibilityGone(bottom_view)
             viewVisibilityGone(save_alarm)
             setForRepeatAlphaValue(true)
             view_four.visibility = View.GONE

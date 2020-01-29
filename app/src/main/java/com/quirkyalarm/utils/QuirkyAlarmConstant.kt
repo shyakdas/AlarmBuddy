@@ -22,7 +22,7 @@ class QuirkyAlarmConstant {
         const val ZERO_POSITION = 0
         const val ONE_POSITION = 1
         const val TWO_POSITION = 2
-        const val VIBRATION_TIME: Long = 300
+        const val VIBRATION_TIME: Long = 200
         const val SHOW_POP_UP_COUNT = 5
         const val FIVE_MIN = 5
         const val TEN_MIN = 10

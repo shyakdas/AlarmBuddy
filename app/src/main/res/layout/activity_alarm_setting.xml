@@ -391,6 +391,7 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <View
+        android:id="@+id/bottom_view"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_60"
         app:layout_constraintBottom_toBottomOf="parent"

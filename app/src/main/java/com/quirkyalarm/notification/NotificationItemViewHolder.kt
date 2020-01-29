@@ -10,6 +10,7 @@ import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
 import kotlinx.android.synthetic.main.item_difficulty_low.view.*
 
 class NotificationItemViewHolder(
@@ -21,16 +22,18 @@ class NotificationItemViewHolder(
     RecyclerView.ViewHolder(view) {
     private val mThemeImage: ImageView = view.theme_image
     private lateinit var themeModel: ThemeItemModel
-    val anim = AnimationUtils.loadAnimation(context, R.anim.shake)
+    private val anim = AnimationUtils.loadAnimation(context, R.anim.shake)
 
     init {
         view.item.layoutParams.height = itemHeight
-
         itemView.setOnClickListener {
-            itemView.startAnimation(anim)
+            if (!themeModel.isActiveTheme) {
+                itemView.startAnimation(anim)
+                QuirkyAlarmUtilsUtils.onVibration(context)
+            }
             Handler().postDelayed({
                 itemClickListener.onItemClick(adapterPosition)
-            }, 1000)
+            }, 500)
         }
     }
 
