@@ -12,11 +12,11 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import com.quirkyalarm.R
+import com.quirkyalarm.activity.theme.ThemeActivity
 import com.quirkyalarm.adapter.repeat.RepeatAdapter
 import com.quirkyalarm.adapter.snooze.SnoozeAdapter
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
-import com.quirkyalarm.activity.theme.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
@@ -30,6 +30,7 @@ import java.util.*
 class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     private val converterUtils = ConverterUtils()
     private lateinit var alarmModel: AlarmModel
+    private lateinit var updateAlarmModel: AlarmModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -130,7 +131,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     override fun initAlarmManager() {
-        QuirkyAlarmManager.getInstance().setAlarmManager(applicationContext, alarmModel)
+        QuirkyAlarmManager.getInstance().setAlarmManager(applicationContext, updateAlarmModel)
         setResult(QuirkyAlarmConstant.ALARM_SAVED, intent)
         navigateBackToHomeActivity()
     }
@@ -155,7 +156,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     override fun createORUpdateAlarm() {
-        val updateAlarmModel = AlarmModel(
+        updateAlarmModel = AlarmModel(
             alarmId = alarmModel.alarmId,
             alarm_time_millis = currentTimeInMillis,
             mAlarmTime = setAlarmTime,
