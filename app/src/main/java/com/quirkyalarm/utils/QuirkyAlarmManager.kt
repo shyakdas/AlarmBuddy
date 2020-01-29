@@ -69,6 +69,44 @@ class QuirkyAlarmManager {
         }
     }
 
+    fun setAlarmManagerForSnooze(context: Context?, alarmModel: AlarmModel?) {
+        val alarmCalendar = Calendar.getInstance()
+        val time: Long
+        alarmCalendar.timeInMillis =
+            (alarmModel!!.snoozeTime * 60 * 1000) + System.currentTimeMillis()
+
+        alarmManager = context?.getSystemService(ALARM_SERVICE) as AlarmManager
+        val intent = Intent(context, AlarmReceiver::class.java)
+        intent.action = ALARM_RECEIVER_ACTION
+        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        pendingIntent =
+            PendingIntent.getBroadcast(
+                context,
+                103,
+                intent,
+                PendingIntent.FLAG_CANCEL_CURRENT
+            )
+
+        val calendar: Calendar = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, alarmCalendar.get(Calendar.HOUR_OF_DAY))
+            set(Calendar.MINUTE, alarmCalendar.get(Calendar.MINUTE))
+            set(Calendar.SECOND, alarmCalendar.get(Calendar.SECOND))
+        }
+        time = calendar.timeInMillis
+
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.M -> {
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time, pendingIntent)
+            }
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT -> {
+                alarmManager.setExact(AlarmManager.RTC_WAKEUP, time, pendingIntent)
+            }
+            else -> {
+                alarmManager.set(AlarmManager.RTC_WAKEUP, time, pendingIntent)
+            }
+        }
+    }
+
     fun cancelAlarmManager(activity: Activity, alarmModel: AlarmModel) {
         alarmManager = activity.getSystemService(ALARM_SERVICE) as AlarmManager
         val intent = Intent(activity, AlarmReceiver::class.java)

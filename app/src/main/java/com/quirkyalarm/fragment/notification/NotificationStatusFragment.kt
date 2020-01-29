@@ -1,6 +1,5 @@
 package com.quirkyalarm.fragment.notification
 
-import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Bundle
@@ -9,7 +8,6 @@ import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.quirkyalarm.R
@@ -30,7 +28,6 @@ class NotificationStatusFragment : BaseFragment() {
     private var isSnoozeOn = false
     private var alarmModel: AlarmModel? = null
     private lateinit var pendingIntent: PendingIntent
-    private lateinit var alarmManager: AlarmManager
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -52,8 +49,6 @@ class NotificationStatusFragment : BaseFragment() {
         if (isAlarmOff) {
             setAlarmOff()
         } else {
-            alarmManager =
-                activity?.getSystemService(AppCompatActivity.ALARM_SERVICE) as AlarmManager
             initTimer()
             sendNotificationAfterSnooze()
             setSnoozeText()
@@ -61,7 +56,9 @@ class NotificationStatusFragment : BaseFragment() {
     }
 
     private fun setAlarmOff() {
-        activity?.let { QuirkyAlarmManager.getInstance().cancelAlarmManager(it, alarmModel as AlarmModel) }
+        activity?.let {
+            QuirkyAlarmManager.getInstance().cancelAlarmManager(it, alarmModel as AlarmModel)
+        }
         alarm_status.text = getString(R.string.alarm_off)
         reset_timer.visibility = View.GONE
         alarm_status_icon.setImageDrawable(
@@ -120,17 +117,13 @@ class NotificationStatusFragment : BaseFragment() {
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
         pendingIntent =
             PendingIntent.getBroadcast(activity, 0, intent, 0)
-
-        val currentTime = System.currentTimeMillis()
-        val snoozeDuration = alarmModel!!.snoozeTime * 60 * 1000
-        alarmManager.set(AlarmManager.RTC, currentTime + snoozeDuration, pendingIntent)
+        QuirkyAlarmManager.getInstance().setAlarmManagerForSnooze(context, alarmModel)
     }
 
     private fun startBackgroundService() {
         val intent = Intent(activity, NotificationAlarmService::class.java)
         intent.putExtra(SNOOZE_SERVICE, true)
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
-        intent
         activity?.startService(intent)
     }
 }
