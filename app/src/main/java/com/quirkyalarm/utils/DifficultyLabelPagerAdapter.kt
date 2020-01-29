@@ -3,7 +3,7 @@ package com.quirkyalarm.utils
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentStatePagerAdapter
-import com.quirkyalarm.difficulty.DifficultyFragment
+import com.quirkyalarm.fragment.difficulty.DifficultyFragment
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 

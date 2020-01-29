@@ -22,34 +22,34 @@
         tools:replace="android:allowBackup">
 
         <activity
-            android:name=".alarmsetting.UpdateAlarmSettingActivity"
+            android:name=".activity.alarmsetting.UpdateAlarmSettingActivity"
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".privacy.PrivacyActivity"
+            android:name="com.quirkyalarm.activity.privacy.PrivacyActivity"
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".notification.NotificationActivity"
+            android:name=".activity.notification.NotificationActivity"
             android:screenOrientation="portrait"
             android:showWhenLocked="true"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen"
             android:turnScreenOn="true" />
 
         <activity
-            android:name=".difficulty.DifficultyActivity"
+            android:name=".activity.difficulty.DifficultyActivity"
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".alarmsetting.AlarmSettingActivity"
+            android:name=".activity.alarmsetting.AlarmSettingActivity"
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".theme.ThemeActivity"
+            android:name=".activity.theme.ThemeActivity"
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".splash.SplashActivity"
+            android:name="com.quirkyalarm.activity.splash.SplashActivity"
             android:screenOrientation="portrait"
             android:theme="@style/SplashTheme">
             <intent-filter>
@@ -60,11 +60,11 @@
         </activity>
 
         <activity
-            android:name=".home.HomeActivity"
+            android:name=".activity.home.HomeActivity"
             android:screenOrientation="portrait" />
 
         <activity
-            android:name=".home.BaseHomeActivity"
+            android:name=".activity.home.BaseHomeActivity"
             android:screenOrientation="portrait" />
 
         <service

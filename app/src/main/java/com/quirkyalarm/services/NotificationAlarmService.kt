@@ -11,7 +11,7 @@ import androidx.core.app.NotificationCompat
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.notification.NotificationActivity
+import com.quirkyalarm.activity.notification.NotificationActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_ID

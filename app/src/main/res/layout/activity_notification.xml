@@ -6,7 +6,7 @@
     android:id="@+id/notification_view"
     android:layout_height="match_parent"
     android:background="@color/colorPrimary"
-    tools:context=".notification.NotificationActivity">
+    tools:context=".activity.notification.NotificationActivity">
 
     <TextView
         android:id="@+id/alarm_time"

@@ -3,7 +3,7 @@ package com.quirkyalarm.services
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.JobIntentService
-import com.quirkyalarm.notification.NotificationActivity
+import com.quirkyalarm.activity.notification.NotificationActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_SERVICE_JOB_ID
 
