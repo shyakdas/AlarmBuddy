@@ -15,67 +15,71 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_RECEIVER_ACTION
 import java.util.*
 
 class QuirkyAlarmManager {
+    private lateinit var alarmManager: AlarmManager
+    private lateinit var pendingIntent: PendingIntent
 
     companion object {
-        private lateinit var alarmManager: AlarmManager
-        private lateinit var pendingIntent: PendingIntent
 
-        fun setAlarmManager(context: Context, alarmModel: AlarmModel) {
-            val alarmCalendar = Calendar.getInstance()
-            val time: Long
-            alarmCalendar.timeInMillis = alarmModel.alarm_time_millis
+        fun getInstance(): QuirkyAlarmManager {
+            return QuirkyAlarmManager()
+        }
+    }
 
-            alarmManager = context.getSystemService(ALARM_SERVICE) as AlarmManager
-            val intent = Intent(context, AlarmReceiver::class.java)
-            intent.action = ALARM_RECEIVER_ACTION
-            intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
-            pendingIntent =
-                PendingIntent.getBroadcast(
-                    context,
-                    103,
-                    intent,
-                    PendingIntent.FLAG_CANCEL_CURRENT
-                )
+    fun setAlarmManager(context: Context, alarmModel: AlarmModel) {
+        val alarmCalendar = Calendar.getInstance()
+        val time: Long
+        alarmCalendar.timeInMillis = alarmModel.alarm_time_millis
 
-            val calendar: Calendar = Calendar.getInstance().apply {
-                set(Calendar.HOUR_OF_DAY, alarmCalendar.get(Calendar.HOUR_OF_DAY))
-                set(Calendar.MINUTE, alarmCalendar.get(Calendar.MINUTE))
-                set(Calendar.SECOND, alarmCalendar.get(Calendar.SECOND))
-            }
+        alarmManager = context.getSystemService(ALARM_SERVICE) as AlarmManager
+        val intent = Intent(context, AlarmReceiver::class.java)
+        intent.action = ALARM_RECEIVER_ACTION
+        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        pendingIntent =
+            PendingIntent.getBroadcast(
+                context,
+                103,
+                intent,
+                PendingIntent.FLAG_CANCEL_CURRENT
+            )
 
-            val now = Calendar.getInstance()
-            time = if (now.before(calendar)) {
-                calendar.timeInMillis
-            } else {
-                calendar.add(Calendar.DATE, 1)
-                calendar.timeInMillis
-            }
-
-            when {
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.M -> {
-                    alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time, pendingIntent)
-                }
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT -> {
-                    alarmManager.setExact(AlarmManager.RTC_WAKEUP, time, pendingIntent)
-                }
-                else -> {
-                    alarmManager.set(AlarmManager.RTC_WAKEUP, time, pendingIntent)
-                }
-            }
+        val calendar: Calendar = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, alarmCalendar.get(Calendar.HOUR_OF_DAY))
+            set(Calendar.MINUTE, alarmCalendar.get(Calendar.MINUTE))
+            set(Calendar.SECOND, alarmCalendar.get(Calendar.SECOND))
         }
 
-        fun cancelAlarmManager(activity: Activity, alarmModel: AlarmModel) {
-            alarmManager = activity.getSystemService(ALARM_SERVICE) as AlarmManager
-            val intent = Intent(activity, AlarmReceiver::class.java)
-            pendingIntent =
-                PendingIntent.getBroadcast(
-                    activity,
-                    alarmModel.alarm_time_millis.hashCode(),
-                    intent,
-                    0
-                )
-            pendingIntent.cancel()
-            alarmManager.cancel(pendingIntent)
+        val now = Calendar.getInstance()
+        time = if (now.before(calendar)) {
+            calendar.timeInMillis
+        } else {
+            calendar.add(Calendar.DATE, 1)
+            calendar.timeInMillis
         }
+
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.M -> {
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time, pendingIntent)
+            }
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT -> {
+                alarmManager.setExact(AlarmManager.RTC_WAKEUP, time, pendingIntent)
+            }
+            else -> {
+                alarmManager.set(AlarmManager.RTC_WAKEUP, time, pendingIntent)
+            }
+        }
+    }
+
+    fun cancelAlarmManager(activity: Activity, alarmModel: AlarmModel) {
+        alarmManager = activity.getSystemService(ALARM_SERVICE) as AlarmManager
+        val intent = Intent(activity, AlarmReceiver::class.java)
+        pendingIntent =
+            PendingIntent.getBroadcast(
+                activity,
+                alarmModel.alarm_time_millis.hashCode(),
+                intent,
+                0
+            )
+        pendingIntent.cancel()
+        alarmManager.cancel(pendingIntent)
     }
 }

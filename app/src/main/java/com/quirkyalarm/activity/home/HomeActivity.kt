@@ -42,7 +42,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.rate_us -> {
-                QuirkyAlarmUtilsUtils.navigateToPlayStore(this)
+                QuirkyAlarmUtilsUtils.getInstance().navigateToPlayStore(this)
                 return true
             }
             R.id.privacy_policy -> {
@@ -82,7 +82,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
 
     private fun showRateUsPopUp() {
         if (alarmList.size == SHOW_POP_UP_COUNT) {
-            if (!QuirkyAlarmUtilsUtils.isUserRated(this) && !isPopUpVisible) {
+            if (!QuirkyAlarmUtilsUtils.getInstance().isUserRated(this) && !isPopUpVisible) {
                 isPopUpVisible = true
                 initToRateUs()
             }
@@ -123,10 +123,10 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
     override fun onAlarmToogle(alarmModel: AlarmModel) {
         if (alarmModel.mAlarmStatus) {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, true)
-            QuirkyAlarmManager.setAlarmManager(applicationContext, alarmModel)
+            QuirkyAlarmManager.getInstance().setAlarmManager(applicationContext, alarmModel)
         } else {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, false)
-            QuirkyAlarmManager.cancelAlarmManager(this, alarmModel)
+            QuirkyAlarmManager.getInstance().cancelAlarmManager(this, alarmModel)
         }
     }
 

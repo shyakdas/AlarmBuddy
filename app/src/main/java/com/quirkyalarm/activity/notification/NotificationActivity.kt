@@ -177,7 +177,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                 notificationOptionFragment.arguments = bundle
                 addFragment(R.id.notification, notificationOptionFragment)
             } else {
-                QuirkyAlarmUtilsUtils.snackBar(
+                QuirkyAlarmUtilsUtils.getInstance().snackBar(
                     this,
                     getString(R.string.try_again),
                     notification

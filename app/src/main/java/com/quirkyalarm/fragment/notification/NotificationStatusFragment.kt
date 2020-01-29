@@ -61,7 +61,7 @@ class NotificationStatusFragment : BaseFragment() {
     }
 
     private fun setAlarmOff() {
-        activity?.let { QuirkyAlarmManager.cancelAlarmManager(it, alarmModel as AlarmModel) }
+        activity?.let { QuirkyAlarmManager.getInstance().cancelAlarmManager(it, alarmModel as AlarmModel) }
         alarm_status.text = getString(R.string.alarm_off)
         reset_timer.visibility = View.GONE
         alarm_status_icon.setImageDrawable(

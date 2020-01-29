@@ -128,13 +128,13 @@ open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun checkForUpdate(latestAppVersion: Int) {
-        if (latestAppVersion > QuirkyAlarmUtilsUtils.getVersionCode(this)) {
+        if (latestAppVersion > QuirkyAlarmUtilsUtils.getInstance().getVersionCode(this)) {
             AlertDialog.Builder(this).setTitle(getString(R.string.update_app_title))
                 .setMessage(getString(R.string.update_app_message))
                 .setPositiveButton(
                     getString(R.string.ok)
                 ) { _, _ ->
-                    QuirkyAlarmUtilsUtils.navigateToPlayStore(this)
+                    QuirkyAlarmUtilsUtils.getInstance().navigateToPlayStore(this)
                 }.setCancelable(false).show()
         }
     }
@@ -166,7 +166,7 @@ open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
         }
 
         if (resultCode == QuirkyAlarmConstant.ALARM_SAVED) {
-            QuirkyAlarmUtilsUtils.snackBar(
+            QuirkyAlarmUtilsUtils.getInstance().snackBar(
                 this,
                 getString(R.string.alarm_saved),
                 activity_home

@@ -29,7 +29,7 @@ class NotificationItemViewHolder(
         itemView.setOnClickListener {
             if (!themeModel.isActiveTheme) {
                 itemView.startAnimation(anim)
-                QuirkyAlarmUtilsUtils.onVibration(context)
+                QuirkyAlarmUtilsUtils.getInstance().onVibration(context)
             }
             Handler().postDelayed({
                 itemClickListener.onItemClick(adapterPosition)

@@ -458,7 +458,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     override fun initAlarmManager() {
-        QuirkyAlarmManager.setAlarmManager(applicationContext, alarmModel)
+        QuirkyAlarmManager.getInstance().setAlarmManager(applicationContext, alarmModel)
         navigateBackToHomeActivity()
     }
 

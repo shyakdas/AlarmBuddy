@@ -130,7 +130,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     override fun initAlarmManager() {
-        QuirkyAlarmManager.setAlarmManager(applicationContext, alarmModel)
+        QuirkyAlarmManager.getInstance().setAlarmManager(applicationContext, alarmModel)
         setResult(QuirkyAlarmConstant.ALARM_SAVED, intent)
         navigateBackToHomeActivity()
     }
