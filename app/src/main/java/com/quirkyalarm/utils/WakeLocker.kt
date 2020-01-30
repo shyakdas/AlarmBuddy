@@ -10,8 +10,8 @@ abstract class WakeLocker {
     companion object {
         private var wakeLocker: PowerManager.WakeLock? = null
 
-        fun acquire(context: Context) {
-            val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
+        fun acquire(context: Context?) {
+            val pm = context?.getSystemService(Context.POWER_SERVICE) as PowerManager
             wakeLocker = pm.newWakeLock(
                 PowerManager.PARTIAL_WAKE_LOCK or
                         PowerManager.ACQUIRE_CAUSES_WAKEUP or

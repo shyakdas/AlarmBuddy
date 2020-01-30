@@ -29,7 +29,6 @@ class QuirkyAlarmManager {
         val alarmCalendar = Calendar.getInstance()
         val time: Long
         alarmCalendar.timeInMillis = alarmModel.alarm_time_millis
-
         alarmManager = context.getSystemService(ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, AlarmReceiver::class.java)
         intent.action = ALARM_RECEIVER_ACTION
@@ -58,7 +57,12 @@ class QuirkyAlarmManager {
 
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.M -> {
-                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time, pendingIntent)
+                alarmManager.setRepeating(
+                    AlarmManager.RTC_WAKEUP,
+                    time,
+                    AlarmManager.INTERVAL_DAY,
+                    pendingIntent
+                )
             }
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT -> {
                 alarmManager.setExact(AlarmManager.RTC_WAKEUP, time, pendingIntent)
