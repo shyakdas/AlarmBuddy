@@ -67,6 +67,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open var activateThemeId = 101
     open var activateDifficultyId = 101
     open var isDataChange = false
+    var isExpandable: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -213,18 +214,48 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     override fun onClick(v: View?) {
-        when (v?.id) {
-            R.id.back_button -> navigateToHome()
-            R.id.alarm_time_layout -> navigateToClock()
-            R.id.animation_layout -> navigateToAnimation()
-            R.id.difficulty_layout -> navigateToAnimationDifficulty()
-            R.id.repeat_layout -> navigateToAlarmRepeat()
-            R.id.label_layout -> navigateToAlarmLabel()
-            R.id.snooze_layout -> navigateToSnooze()
-            R.id.save_alarm -> onSaveClick()
-            R.id.expandable_repeat_layout -> navigateToAlarmRepeat()
-            R.id.expandable_snooze_layout -> navigateToSnooze()
+        if (!isExpandable) {
+            when (v?.id) {
+                R.id.back_button -> navigateToHome()
+                R.id.alarm_time_layout -> {
+                    navigateToClock()
+                }
+                R.id.animation_layout -> {
+                    navigateToAnimation()
+                }
+                R.id.difficulty_layout -> {
+                    navigateToAnimationDifficulty()
+                }
+                R.id.repeat_layout -> {
+                    navigateToAlarmRepeat()
+                }
+                R.id.label_layout -> {
+                    navigateToAlarmLabel()
+                }
+                R.id.snooze_layout -> {
+                    navigateToSnooze()
+                }
+                R.id.save_alarm -> {
+                    onSaveClick()
+                }
+                R.id.expandable_repeat_layout -> {
+                    navigateToAlarmRepeat()
+                }
+                R.id.expandable_snooze_layout -> {
+                    navigateToSnooze()
+                }
+            }
+        } else {
+            collapseExpandableView()
         }
+    }
+
+    private fun collapseExpandableView() {
+        if (expandableRepeatLayout.isExpanded) expandableRepeatLayout.collapse()
+        else if (expandableSnoozeLayout.isExpanded) expandableSnoozeLayout.collapse()
+        isExpandable = false
+        setAlphaValueForRepeat()
+        setAlphaValueForSnooze()
     }
 
     private fun onSaveClick() {
@@ -282,13 +313,15 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         if (expandableSnoozeLayout.isExpanded) {
             view_six.visibility = View.VISIBLE
             expandableSnoozeLayout.collapse()
-            setForSnoozeAlphaValue(false)
+            isExpandable = false
+            setAlphaValueForSnooze()
             viewVisibilityIsVisible(save_alarm)
             viewVisibilityIsVisible(bottom_view)
         } else {
             viewVisibilityGone(save_alarm)
             viewVisibilityGone(bottom_view)
-            setForSnoozeAlphaValue(true)
+            isExpandable = true
+            setAlphaValueForSnooze()
             viewVisibilityIsVisible(expandableSnoozeLayout)
             view_six.visibility = View.GONE
             expandableSnoozeLayout.expand()
@@ -308,20 +341,22 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             view_four.visibility = View.VISIBLE
             expandableRepeatLayout.collapse()
             viewVisibilityGone(expandableRepeatLayout)
-            setForRepeatAlphaValue(false)
+            isExpandable = false
+            setAlphaValueForRepeat()
             viewVisibilityIsVisible(save_alarm)
             viewVisibilityIsVisible(bottom_view)
         } else {
+            isExpandable = true
+            setAlphaValueForRepeat()
             viewVisibilityGone(bottom_view)
             viewVisibilityGone(save_alarm)
-            setForRepeatAlphaValue(true)
             view_four.visibility = View.GONE
             viewVisibilityIsVisible(expandableRepeatLayout)
             expandableRepeatLayout.expand()
         }
     }
 
-    private fun setForRepeatAlphaValue(isExpandable: Boolean) {
+    private fun setAlphaValueForRepeat() {
         if (isExpandable) {
             alarm_time_layout.alpha = 0.3f
             animation_layout.alpha = 0.3f
@@ -337,7 +372,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         }
     }
 
-    private fun setForSnoozeAlphaValue(isExpandable: Boolean) {
+    private fun setAlphaValueForSnooze() {
         if (isExpandable) {
             alarm_time_layout.alpha = 0.3f
             animation_layout.alpha = 0.3f
