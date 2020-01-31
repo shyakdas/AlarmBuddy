@@ -1,4 +1,4 @@
-package com.quirkyalarm.viewholder.base
+package com.quirkyalarm.viewmodel.base
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel

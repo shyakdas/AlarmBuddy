@@ -7,7 +7,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.quirkyalarm.BuildConfig
 import com.quirkyalarm.R
-import com.quirkyalarm.viewholder.base.BaseViewModel
+import com.quirkyalarm.viewmodel.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.AlarmModel

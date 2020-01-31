@@ -11,6 +11,7 @@ import com.google.gson.Gson
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.services.AlarmReceiver
+import com.quirkyalarm.services.SnoozeReceiver
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_RECEIVER_ACTION
 import java.util.*
@@ -47,7 +48,6 @@ class QuirkyAlarmManager {
         val calendar: Calendar = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, alarmCalendar.get(Calendar.HOUR_OF_DAY))
             set(Calendar.MINUTE, alarmCalendar.get(Calendar.MINUTE))
-            set(Calendar.SECOND, alarmCalendar.get(Calendar.SECOND))
         }
 
         val now = Calendar.getInstance()
@@ -105,13 +105,13 @@ class QuirkyAlarmManager {
             (alarmModel!!.snoozeTime * 60 * 1000) + System.currentTimeMillis()
 
         alarmManager = context?.getSystemService(ALARM_SERVICE) as AlarmManager
-        val intent = Intent(context, AlarmReceiver::class.java)
+        val intent = Intent(context, SnoozeReceiver::class.java)
         intent.action = ALARM_RECEIVER_ACTION
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
         pendingIntent =
             PendingIntent.getBroadcast(
                 context,
-                103,
+                104,
                 intent,
                 PendingIntent.FLAG_CANCEL_CURRENT
             )
@@ -119,7 +119,6 @@ class QuirkyAlarmManager {
         val calendar: Calendar = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, alarmCalendar.get(Calendar.HOUR_OF_DAY))
             set(Calendar.MINUTE, alarmCalendar.get(Calendar.MINUTE))
-            set(Calendar.SECOND, alarmCalendar.get(Calendar.SECOND))
         }
         time = calendar.timeInMillis
 

@@ -4,7 +4,7 @@ import android.app.Application
 import android.os.Handler
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.quirkyalarm.viewholder.base.BaseViewModel
+import com.quirkyalarm.viewmodel.base.BaseViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SPLASH_CONSTANT
 
 class SplashViewModel(application: Application) : BaseViewModel(application) {

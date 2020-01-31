@@ -5,13 +5,13 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
-import com.quirkyalarm.viewholder.theme.BaseThemeViewHolder
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.viewholder.theme.BaseThemeViewHolder
 
 class ThemeItemAdapter(
     private val itemClickListener: ItemClickListener,
-    private val themeListData: ArrayList<ThemeItemModel>,
+    private val mListData: ArrayList<ThemeItemModel>,
     private val itemHeight: Int
 ) : RecyclerView.Adapter<BaseThemeViewHolder>() {
     private lateinit var mContext: Context
@@ -29,10 +29,10 @@ class ThemeItemAdapter(
     }
 
     override fun getItemCount(): Int {
-        return themeListData.size
+        return mListData.size
     }
 
     override fun onBindViewHolder(holder: BaseThemeViewHolder, position: Int) {
-        holder.bind(themeListData[position], mContext)
+        holder.bind(mListData[position], mContext)
     }
 }

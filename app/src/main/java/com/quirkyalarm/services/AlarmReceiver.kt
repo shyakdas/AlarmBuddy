@@ -22,7 +22,6 @@ import java.util.*
 
 class AlarmReceiver : BroadcastReceiver() {
     private val converterUtils = ConverterUtils()
-    private var emptySelected = false
 
     override fun onReceive(context: Context?, p1: Intent?) {
         if (p1?.action.equals(QuirkyAlarmConstant.ALARM_RECEIVER_ACTION)) {
@@ -47,12 +46,9 @@ class AlarmReceiver : BroadcastReceiver() {
             alarmRepeatDaysArrayList?.forEach {
                 if (it.isSelected) {
                     selectedRepeatDays.add(1)
-                    emptySelected = true
                     if (weekOfDays(it) == systemDay && hours == systemHours && min == systemMin) {
                         startNotificationService(context, alarmModel)
                     }
-                } else {
-                    emptySelected = false
                 }
             }
 
