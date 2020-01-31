@@ -260,7 +260,6 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
 
     private fun onSaveAlarm() {
         val converterUtils = ConverterUtils()
-        setRepeat()
         alarmModel = AlarmModel(
             alarmId = currentTimeInMillis,
             alarm_time_millis = currentTimeInMillis,
@@ -273,22 +272,6 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             difficultyId = difficultyModel.difficultyId
         )
         createORUpdateAlarm()
-    }
-
-    private fun setRepeat() {
-        if (!isRepeatDaySelected()) {
-            val calendar = Calendar.getInstance()
-            val currentDay = calendar.get(Calendar.DAY_OF_WEEK)
-            mRepeatList[currentDay].isSelected = true
-        }
-    }
-
-    private fun isRepeatDaySelected(): Boolean {
-        mRepeatList.forEach {
-            if (it.isSelected)
-                return true
-        }
-        return false
     }
 
     open fun createORUpdateAlarm() {

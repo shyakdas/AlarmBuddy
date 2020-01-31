@@ -9,14 +9,17 @@ import android.content.Intent
 import android.os.Build
 import com.google.gson.Gson
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.services.AlarmReceiver
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_RECEIVER_ACTION
 import java.util.*
+import kotlin.collections.ArrayList
 
 class QuirkyAlarmManager {
     private lateinit var alarmManager: AlarmManager
     private lateinit var pendingIntent: PendingIntent
+    private var converterUtils = ConverterUtils()
 
     companion object {
 
@@ -55,14 +58,36 @@ class QuirkyAlarmManager {
             calendar.timeInMillis
         }
 
+        val selectedRepeatDays = ArrayList<Int>()
+        val repeatDays: ArrayList<RepeatModel> =
+            converterUtils.jsonToRepeatItemList(alarmModel.mAlarmRepeatDays) as ArrayList<RepeatModel>
+
+        repeatDays.forEach {
+            if (it.isSelected) {
+                selectedRepeatDays.add(1)
+            }
+        }
+
+        if (selectedRepeatDays.isNotEmpty()) {
+            setRepeatAlarm(time)
+        } else {
+            setNonRepeatAlarm(time)
+        }
+    }
+
+    private fun setRepeatAlarm(time: Long) {
+        alarmManager.setRepeating(
+            AlarmManager.RTC_WAKEUP,
+            time,
+            AlarmManager.INTERVAL_DAY,
+            pendingIntent
+        )
+    }
+
+    private fun setNonRepeatAlarm(time: Long) {
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.M -> {
-                alarmManager.setRepeating(
-                    AlarmManager.RTC_WAKEUP,
-                    time,
-                    AlarmManager.INTERVAL_DAY,
-                    pendingIntent
-                )
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time, pendingIntent)
             }
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT -> {
                 alarmManager.setExact(AlarmManager.RTC_WAKEUP, time, pendingIntent)

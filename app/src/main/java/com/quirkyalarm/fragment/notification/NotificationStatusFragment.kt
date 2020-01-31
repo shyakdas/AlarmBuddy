@@ -13,8 +13,10 @@ import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.fragment.base.BaseFragment
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.services.AlarmReceiver
 import com.quirkyalarm.services.NotificationAlarmService
+import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_OFF
@@ -28,6 +30,7 @@ class NotificationStatusFragment : BaseFragment() {
     private var isSnoozeOn = false
     private var alarmModel: AlarmModel? = null
     private lateinit var pendingIntent: PendingIntent
+    val converterUtils = ConverterUtils()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -56,9 +59,21 @@ class NotificationStatusFragment : BaseFragment() {
     }
 
     private fun setAlarmOff() {
-        //        activity?.let {
-//            QuirkyAlarmManager.getInstance().cancelAlarmManager(it, alarmModel as AlarmModel)
-//        }
+        val selectedRepeatDays = ArrayList<Int>()
+        val repeatDays: ArrayList<RepeatModel> =
+            converterUtils.jsonToRepeatItemList(alarmModel?.mAlarmRepeatDays as String) as ArrayList<RepeatModel>
+
+        repeatDays.forEach {
+            if (it.isSelected) {
+                selectedRepeatDays.add(1)
+            }
+        }
+
+        if (selectedRepeatDays.isEmpty()) {
+            activity?.let {
+                QuirkyAlarmManager.getInstance().cancelAlarmManager(it, alarmModel as AlarmModel)
+            }
+        }
         alarm_status.text = getString(R.string.alarm_off)
         reset_timer.visibility = View.GONE
         alarm_status_icon.setImageDrawable(

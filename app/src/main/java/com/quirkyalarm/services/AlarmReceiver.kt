@@ -41,14 +41,24 @@ class AlarmReceiver : BroadcastReceiver() {
             val systemHours = systemCalendar.get(Calendar.HOUR_OF_DAY)
             val systemMin = systemCalendar.get(Calendar.MINUTE)
             val systemDay = systemCalendar.get(Calendar.DAY_OF_WEEK)
+
+            val selectedRepeatDays = ArrayList<Int>()
+
             alarmRepeatDaysArrayList?.forEach {
                 if (it.isSelected) {
+                    selectedRepeatDays.add(1)
                     emptySelected = true
                     if (weekOfDays(it) == systemDay && hours == systemHours && min == systemMin) {
                         startNotificationService(context, alarmModel)
                     }
                 } else {
                     emptySelected = false
+                }
+            }
+
+            if (selectedRepeatDays.isEmpty()) {
+                if (hours == systemHours && min == systemMin) {
+                    startNotificationService(context, alarmModel)
                 }
             }
         }
