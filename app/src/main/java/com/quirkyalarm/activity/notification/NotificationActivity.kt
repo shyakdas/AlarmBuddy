@@ -3,6 +3,8 @@ package com.quirkyalarm.activity.notification
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentTransaction
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
@@ -22,16 +24,17 @@ import com.google.android.exoplayer2.upstream.RawResourceDataSource
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
+import com.quirkyalarm.adapter.notification.NotificationAdapter
+import com.quirkyalarm.fragment.notification.NotificationOptionFragment
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
-import com.quirkyalarm.adapter.notification.NotificationAdapter
-import com.quirkyalarm.fragment.notification.NotificationOptionFragment
 import com.quirkyalarm.services.NotificationAlarmService
-import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_OPTION
 import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
+import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.activity_notification.*
 
 class NotificationActivity : BaseActivity(), ItemClickListener {
@@ -170,12 +173,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             if (mMasterList[position].isActiveTheme) {
                 isCorrectSelection = true
                 releaseExoPlayer()
-                val notificationOptionFragment =
-                    NotificationOptionFragment()
-                val bundle = Bundle()
-                bundle.putParcelable(ALARM_KEY, alarmModel)
-                notificationOptionFragment.arguments = bundle
-                addFragment(R.id.notification, notificationOptionFragment)
+                navigateToNotificationOptionFragment()
             } else {
                 QuirkyAlarmUtilsUtils.getInstance().snackBar(
                     this,
@@ -187,6 +185,18 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         }
     }
 
+    private fun navigateToNotificationOptionFragment() {
+        val manager: FragmentManager = supportFragmentManager
+        val transaction: FragmentTransaction = manager.beginTransaction()
+
+        val notificationOptionFragment = NotificationOptionFragment()
+        val bundle = Bundle()
+        bundle.putParcelable(ALARM_KEY, alarmModel)
+        notificationOptionFragment.arguments = bundle
+        transaction.add(R.id.notification, notificationOptionFragment, NOTIFICATION_OPTION)
+        transaction.addToBackStack(null)
+        transaction.commit()
+    }
 
     override fun onPause() {
         super.onPause()

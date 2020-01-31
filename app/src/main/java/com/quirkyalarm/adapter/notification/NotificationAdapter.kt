@@ -13,7 +13,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
 
 class NotificationAdapter(
-    var mRepeatList: ArrayList<ThemeItemModel>,
+    var mList: ArrayList<ThemeItemModel>,
     var listener: ItemClickListener,
     private var itemHeight: Int,
     private var mContext: Context
@@ -69,10 +69,10 @@ class NotificationAdapter(
     }
 
     override fun onBindViewHolder(holder: NotificationItemViewHolder, position: Int) {
-        holder.bind(mRepeatList[position], mContext)
+        holder.bind(mList[position], mContext)
     }
 
     override fun getItemCount(): Int {
-        return mRepeatList.size
+        return mList.size
     }
 }

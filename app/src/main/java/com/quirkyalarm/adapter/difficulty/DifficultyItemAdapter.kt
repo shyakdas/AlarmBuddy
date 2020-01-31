@@ -13,15 +13,15 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
 
 open class DifficultyItemAdapter(
-    open val mRepeatList: ArrayList<ThemeItemModel>,
+    open val mList: ArrayList<ThemeItemModel>,
     listener: ItemClickListener,
-    itemHieght: Int
+    itemHeight: Int
 ) :
     RecyclerView.Adapter<BaseThemeViewHolder>() {
 
     private lateinit var mContext: Context
     open var itemClickListener: ItemClickListener = listener
-    open var item: Int = itemHieght
+    open var item: Int = itemHeight
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BaseThemeViewHolder {
         mContext = parent.context
@@ -65,15 +65,15 @@ open class DifficultyItemAdapter(
     }
 
     override fun getItemCount(): Int {
-        return mRepeatList.size
+        return mList.size
     }
 
     override fun onBindViewHolder(holder: BaseThemeViewHolder, position: Int) {
-        holder.bind(mRepeatList[position], mContext)
+        holder.bind(mList[position], mContext)
     }
 
     override fun getItemViewType(position: Int): Int {
-        return when (mRepeatList.size) {
+        return when (mList.size) {
             9 -> {
                 LABEL_LOW
             }

@@ -3,12 +3,10 @@ package com.quirkyalarm.viewmodel.alarmsetting
 import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.quirkyalarm.viewholder.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.*
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIFTEEN
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIVE_MIN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRIDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MONDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SATURDAY
@@ -17,6 +15,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TEN_MIN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THURSDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUESDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WEDNESDAY
+import com.quirkyalarm.viewmodel.base.BaseViewModel
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -27,7 +26,8 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     private var mutableRepeatItem = MutableLiveData<ArrayList<RepeatModel>>()
     private var mutableSnoozeList = MutableLiveData<ArrayList<SnoozeModel>>()
     var mutableNote = MutableLiveData<String>()
-    private var quirkyDatabase: QuirkyAlarmDatabase? = QuirkyAlarmDatabase.getAppDatabase(application)
+    private var quirkyDatabase: QuirkyAlarmDatabase? =
+        QuirkyAlarmDatabase.getAppDatabase(application)
     private var quirkyDao: QuirkyDao? = quirkyDatabase?.quirkyDao()
     private var compositeDisposable = CompositeDisposable()
     var mutableOnAlarmDeleteSuccess = MutableLiveData<Boolean>()
@@ -49,7 +49,7 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
 
     fun snoozeList(): LiveData<ArrayList<SnoozeModel>> {
         val demoList: ArrayList<SnoozeModel> = ArrayList()
-        demoList.add(SnoozeModel(snoozeTime = FIVE_MIN, isSelected = true))
+        demoList.add(SnoozeModel(snoozeTime = 2, isSelected = true))
         demoList.add(SnoozeModel(snoozeTime = TEN_MIN, isSelected = false))
         demoList.add(SnoozeModel(snoozeTime = FIFTEEN, isSelected = false))
         mutableSnoozeList.value = demoList

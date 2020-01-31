@@ -3,7 +3,7 @@ package com.quirkyalarm.viewmodel.theme
 import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.quirkyalarm.viewholder.base.BaseViewModel
+import com.quirkyalarm.viewmodel.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.utils.ConverterUtils
