@@ -9,10 +9,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import com.bumptech.glide.Glide
-import com.google.android.exoplayer2.DefaultLoadControl
-import com.google.android.exoplayer2.DefaultRenderersFactory
-import com.google.android.exoplayer2.ExoPlayerFactory
-import com.google.android.exoplayer2.SimpleExoPlayer
+import com.google.android.exoplayer2.*
 import com.google.android.exoplayer2.extractor.DefaultExtractorsFactory
 import com.google.android.exoplayer2.source.ExtractorMediaSource
 import com.google.android.exoplayer2.trackselection.AdaptiveTrackSelection
@@ -25,9 +22,7 @@ import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.activity.base.BaseActivity
-import com.quirkyalarm.viewmodel.home.HomeViewModel
 import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
@@ -37,10 +32,13 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ONE_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TWO_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ZERO_POSITION
+import com.quirkyalarm.viewmodel.home.HomeViewModel
+import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
+
 
 open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTabSelectedListener {
     private lateinit var themeViewModel: ThemeViewModel
@@ -221,6 +219,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         )
 
         prepareExoPlayer(themeAudio)
+        simpleExoPlayer.repeatMode = Player.REPEAT_MODE_ONE
         simpleExoPlayer.playWhenReady = !isMute
     }
 
@@ -251,8 +250,9 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
                 )
             })
             simpleExoPlayer.volume = simpleExoPlayer.volume
-            simpleExoPlayer.playWhenReady = true
             simpleExoPlayer.volume = 100f
+            simpleExoPlayer.playWhenReady = true
+
         } else {
             isMute = true
             mThemeTone.setImageDrawable(this.let {

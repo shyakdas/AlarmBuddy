@@ -3,16 +3,14 @@ package com.quirkyalarm.activity.notification
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
+import android.view.WindowManager
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.exoplayer2.DefaultLoadControl
-import com.google.android.exoplayer2.DefaultRenderersFactory
-import com.google.android.exoplayer2.ExoPlayerFactory
-import com.google.android.exoplayer2.SimpleExoPlayer
+import com.google.android.exoplayer2.*
 import com.google.android.exoplayer2.extractor.DefaultExtractorsFactory
 import com.google.android.exoplayer2.source.ExtractorMediaSource
 import com.google.android.exoplayer2.trackselection.AdaptiveTrackSelection
@@ -68,6 +66,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         initSnoozeViewModel()
         initTimeData()
         initThemeData()
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
     private fun stopBackgroundService() {
@@ -260,6 +259,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             DefaultLoadControl()
         )
         prepareExoPlayer(themeAudio)
+        simpleExoPlayer.volume = 1f
+        simpleExoPlayer.repeatMode = Player.REPEAT_MODE_ONE
         simpleExoPlayer.playWhenReady = true
     }
 

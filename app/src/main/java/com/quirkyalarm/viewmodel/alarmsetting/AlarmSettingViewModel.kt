@@ -7,6 +7,7 @@ import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.*
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIFTEEN
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIVE_MIN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRIDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MONDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SATURDAY
@@ -49,7 +50,7 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
 
     fun snoozeList(): LiveData<ArrayList<SnoozeModel>> {
         val demoList: ArrayList<SnoozeModel> = ArrayList()
-        demoList.add(SnoozeModel(snoozeTime = 2, isSelected = true))
+        demoList.add(SnoozeModel(snoozeTime = FIVE_MIN, isSelected = true))
         demoList.add(SnoozeModel(snoozeTime = TEN_MIN, isSelected = false))
         demoList.add(SnoozeModel(snoozeTime = FIFTEEN, isSelected = false))
         mutableSnoozeList.value = demoList
