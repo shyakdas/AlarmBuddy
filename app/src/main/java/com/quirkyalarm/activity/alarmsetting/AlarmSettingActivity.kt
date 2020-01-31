@@ -256,6 +256,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         isExpandable = false
         setAlphaValueForRepeat()
         setAlphaValueForSnooze()
+        setButtonVisibility()
     }
 
     private fun onSaveClick() {
@@ -326,6 +327,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             view_six.visibility = View.GONE
             expandableSnoozeLayout.expand()
         }
+        setButtonVisibility()
     }
 
     open fun navigateToAlarmLabel() {
@@ -344,16 +346,24 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             isExpandable = false
             setAlphaValueForRepeat()
             viewVisibilityIsVisible(save_alarm)
-            viewVisibilityIsVisible(bottom_view)
+            viewVisibilityGone(bottom_view)
         } else {
+            viewVisibilityIsVisible(bottom_view)
             isExpandable = true
             setAlphaValueForRepeat()
-            viewVisibilityGone(bottom_view)
             viewVisibilityGone(save_alarm)
             view_four.visibility = View.GONE
             viewVisibilityIsVisible(expandableRepeatLayout)
             expandableRepeatLayout.expand()
         }
+        setButtonVisibility()
+    }
+
+    private fun setButtonVisibility() {
+        if (isExpandable)
+            viewVisibilityGone(save_alarm)
+        else
+            viewVisibilityIsVisible(save_alarm)
     }
 
     private fun setAlphaValueForRepeat() {
