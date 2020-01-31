@@ -1,6 +1,8 @@
 package com.quirkyalarm.activity.notification
 
+import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
 import android.view.WindowManager
@@ -67,6 +69,16 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         initTimeData()
         initThemeData()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        setSystemVolumeMax()
+    }
+
+    private fun setSystemVolumeMax() {
+        val audioManager: AudioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        audioManager.setStreamVolume(
+            AudioManager.STREAM_MUSIC,
+            audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC),
+            0
+        )
     }
 
     private fun stopBackgroundService() {
