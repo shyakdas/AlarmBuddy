@@ -6,12 +6,13 @@ import android.content.Intent
 import android.graphics.BitmapFactory
 import android.media.MediaPlayer
 import android.os.Build
+import android.os.CountDownTimer
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import com.google.gson.Gson
 import com.quirkyalarm.R
-import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.activity.notification.NotificationActivity
+import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_ID
@@ -22,11 +23,14 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
 
+
 class NotificationAlarmService : Service() {
     private lateinit var alarmModelData: AlarmModel
     private var player: MediaPlayer = MediaPlayer()
     private lateinit var alarmModel: String
     private lateinit var manager: NotificationManager
+    private val channelId = CHANNEL_ID
+    val builder = NotificationCompat.Builder(this, channelId)
 
     override fun onBind(p0: Intent?): IBinder? {
         return null
@@ -39,12 +43,12 @@ class NotificationAlarmService : Service() {
                 alarmModel = intent.getStringExtra(ALARM_KEY)!!
                 alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
                 playBackgroundMusic()
-                sendNotification(true)
+                showAlarmRingingNotification()
             }
             intent.getBooleanExtra(SNOOZE_SERVICE, false) -> {
                 alarmModel = intent.getStringExtra(ALARM_KEY)!!
                 alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
-                sendNotification(false)
+                showSnoozeNotification()
             }
             else -> {
                 manager.cancelAll()
@@ -56,9 +60,7 @@ class NotificationAlarmService : Service() {
         return START_STICKY
     }
 
-    private fun sendNotification(isNotificationClickable: Boolean) {
-        val channelId = CHANNEL_ID
-
+    private fun showAlarmRingingNotification() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channelName = CHANNEL_NAME
             val importance = NotificationManager.IMPORTANCE_HIGH
@@ -66,7 +68,6 @@ class NotificationAlarmService : Service() {
             manager.createNotificationChannel(notificationChannel)
         }
 
-        val builder = NotificationCompat.Builder(this, channelId)
         builder.setDefaults(Notification.DEFAULT_ALL)
         builder.setOngoing(true)
         builder.setWhen(System.currentTimeMillis())
@@ -81,21 +82,80 @@ class NotificationAlarmService : Service() {
             builder.setContentText(getString(R.string.notification_message))
         }
         builder.setLargeIcon(BitmapFactory.decodeResource(resources, R.mipmap.ic_app_logo))
-        if (isNotificationClickable) {
-            val intent = Intent(this, NotificationActivity::class.java)
-            intent.putExtra(ALARM_KEY, alarmModel)
-            val pendingIntent =
-                PendingIntent.getActivity(
-                    this,
-                    NOTIFICATION_REQUEST_CODE,
-                    intent,
-                    PendingIntent.FLAG_UPDATE_CURRENT
-                )
-            builder.setContentIntent(pendingIntent)
-        }
+        val intent = Intent(this, NotificationActivity::class.java)
+        intent.putExtra(ALARM_KEY, alarmModel)
+        val pendingIntent =
+            PendingIntent.getActivity(
+                this,
+                NOTIFICATION_REQUEST_CODE,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT
+            )
+        builder.setContentIntent(pendingIntent)
         builder.setAutoCancel(true)
         builder.setCategory(NotificationCompat.CATEGORY_SERVICE)
         startForeground(1001, builder.build())
+    }
+
+
+    private fun showSnoozeNotification() {
+        startTimerToUpdateNotification()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channelName = CHANNEL_NAME
+            val importance = NotificationManager.IMPORTANCE_HIGH
+            val notificationChannel = NotificationChannel(channelId, channelName, importance)
+            manager.createNotificationChannel(notificationChannel)
+        }
+
+        builder.setDefaults(Notification.DEFAULT_ALL)
+        builder.setOngoing(true)
+        builder.setWhen(System.currentTimeMillis())
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            builder.priority = NotificationManager.IMPORTANCE_HIGH
+        }
+        builder.setSmallIcon(R.drawable.ic_home_app)
+        builder.setContentTitle(getString(R.string.app_name))
+        builder.setLargeIcon(BitmapFactory.decodeResource(resources, getActiveThemeDrawable()))
+        builder.setAutoCancel(true)
+        builder.setCategory(NotificationCompat.CATEGORY_SERVICE)
+        startForeground(1002, builder.build())
+    }
+
+    private fun startTimerToUpdateNotification() {
+        object : CountDownTimer(alarmModelData.snoozeTime.toLong() * 60 * 1000, 1000) {
+
+            override fun onTick(millisUntilFinished: Long) {
+                val min = (millisUntilFinished / 1000) / 60
+                val seconds = ((millisUntilFinished / 1000) % 60)
+                manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                var numMessages = 0
+                builder.setContentText("Snoozed for $min:$seconds")
+                    .setNumber(++numMessages)
+                builder.setUsesChronometer(true)
+                builder.setOngoing(false)
+                builder.setOnlyAlertOnce(true)
+                builder.setLocalOnly(true)
+                manager.notify(
+                    1002, builder.build()
+                )
+            }
+
+            override fun onFinish() {
+                manager.cancel(1002)
+            }
+        }.start()
+    }
+
+    private fun getActiveThemeDrawable(): Int {
+        return when (alarmModelData.themeId) {
+            CAT_THEME_KEY -> R.drawable.ic_thumb_kitty_party
+
+            HAMSTER_THEME_KEY -> R.drawable.ic_thumb_hamster
+
+            PENGU_THEME_KEY -> R.drawable.ic_thumb_pengu
+
+            else -> R.drawable.ic_thumb_kitty_party
+        }
     }
 
     private fun playBackgroundMusic() {

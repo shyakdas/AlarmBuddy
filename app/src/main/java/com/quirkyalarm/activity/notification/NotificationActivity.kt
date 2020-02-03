@@ -5,7 +5,6 @@ import android.content.Intent
 import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
-import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
@@ -70,7 +69,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         initTimeData()
         initThemeData()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        setSystemVolumeMax()
+        //  setSystemVolumeMax()
     }
 
     private fun setSystemVolumeMax() {
@@ -80,17 +79,6 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
             audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC),
             0
         )
-    }
-
-    override fun dispatchKeyEvent(event: KeyEvent?): Boolean {
-        return when (event?.keyCode) {
-
-            KeyEvent.KEYCODE_VOLUME_UP -> true
-
-            KeyEvent.KEYCODE_VOLUME_DOWN -> true
-
-            else -> true
-        }
     }
 
     private fun stopBackgroundService() {

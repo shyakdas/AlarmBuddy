@@ -62,7 +62,6 @@ class NotificationStatusFragment : BaseFragment() {
         val selectedRepeatDays = ArrayList<Int>()
         val repeatDays: ArrayList<RepeatModel> =
             converterUtils.jsonToRepeatItemList(alarmModel?.mAlarmRepeatDays as String) as ArrayList<RepeatModel>
-
         repeatDays.forEach {
             if (it.isSelected) {
                 selectedRepeatDays.add(1)
@@ -98,13 +97,13 @@ class NotificationStatusFragment : BaseFragment() {
                 )
             }
         )
+        sendSnoozeNotification()
         finishTheActivity()
     }
 
     private fun finishTheActivity() {
         Handler().postDelayed({
             run {
-                startBackgroundService()
                 activity?.finish()
                 activity?.finishAffinity()
             }
@@ -134,7 +133,7 @@ class NotificationStatusFragment : BaseFragment() {
         QuirkyAlarmManager.getInstance().setAlarmManagerForSnooze(context, alarmModel)
     }
 
-    private fun startBackgroundService() {
+    private fun sendSnoozeNotification() {
         val intent = Intent(activity, NotificationAlarmService::class.java)
         intent.putExtra(SNOOZE_SERVICE, true)
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
