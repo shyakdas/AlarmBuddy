@@ -30,7 +30,7 @@ class NotificationStatusFragment : BaseFragment() {
     private var isSnoozeOn = false
     private var alarmModel: AlarmModel? = null
     private lateinit var pendingIntent: PendingIntent
-    val converterUtils = ConverterUtils()
+    private val converterUtils = ConverterUtils()
 
     override fun onCreateView(
         inflater: LayoutInflater,
