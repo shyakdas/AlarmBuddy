@@ -22,6 +22,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_REQUEST_
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
+import kotlin.math.absoluteValue
 
 
 class NotificationAlarmService : Service() {
@@ -125,16 +126,25 @@ class NotificationAlarmService : Service() {
         object : CountDownTimer(alarmModelData.snoozeTime.toLong() * 60 * 1000, 1000) {
 
             override fun onTick(millisUntilFinished: Long) {
+                val minTime: String
+                val secondsTime: String
                 val min = (millisUntilFinished / 1000) / 60
                 val seconds = ((millisUntilFinished / 1000) % 60)
                 manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 var numMessages = 0
-                builder.setContentText("Snoozed for $min:$seconds")
+                minTime = if (min.absoluteValue in 0..9) {
+                    "0".plus(min)
+                } else {
+                    min.toString()
+                }
+                secondsTime = if (seconds.absoluteValue in 0..9) {
+                    "0".plus(seconds)
+                } else {
+                    seconds.toString()
+                }
+                builder.setContentText("Snoozed for $minTime:$secondsTime")
                     .setNumber(++numMessages)
-                builder.setUsesChronometer(true)
-                builder.setOngoing(false)
                 builder.setOnlyAlertOnce(true)
-                builder.setLocalOnly(true)
                 manager.notify(
                     1002, builder.build()
                 )
