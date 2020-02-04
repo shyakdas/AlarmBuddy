@@ -19,6 +19,7 @@ class QuirkyAlarmConstant {
         const val REQUEST_CODE_FOR_THEME = 1001
         const val REQUEST_CODE_FOR_DIFFICULTY_LEVEL = 1002
         const val NOTIFICATION_REQUEST_CODE = 113
+        const val SNOOZE_REQUEST_CODE = 114
         const val ZERO_POSITION = 0
         const val ONE_POSITION = 1
         const val TWO_POSITION = 2
@@ -35,6 +36,7 @@ class QuirkyAlarmConstant {
         const val GIF_KEY: String = "gif_key"
         const val THEME_KEY: String = "theme_key"
         const val ALARM_KEY: String = "alarm_key"
+        const val NOTIFICATION_SNOOZE: String = "notification_snooze"
         const val CAT_THEME_NAME: String = "Cat Preview"
         const val HAMSTER_THEME_NAME: String = "Hamster Preview"
         const val PENGUE_THEME_NAME: String = "Pengu Preview"

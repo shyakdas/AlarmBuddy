@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.CountDownTimer
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.notification.NotificationActivity
@@ -19,7 +20,9 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_ID
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_REQUEST_CODE
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_SNOOZE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_REQUEST_CODE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
 import kotlin.math.absoluteValue
@@ -100,6 +103,16 @@ class NotificationAlarmService : Service() {
 
 
     private fun showSnoozeNotification() {
+        val intent = Intent(this, SnoozeReceiver::class.java)
+        intent.putExtra(NOTIFICATION_SNOOZE, true)
+        val pendingIntent =
+            PendingIntent.getActivity(
+                this,
+                SNOOZE_REQUEST_CODE,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT
+            )
+
         startTimerToUpdateNotification()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channelName = CHANNEL_NAME
@@ -119,6 +132,12 @@ class NotificationAlarmService : Service() {
         builder.setLargeIcon(BitmapFactory.decodeResource(resources, getActiveThemeDrawable()))
         builder.setAutoCancel(true)
         builder.setCategory(NotificationCompat.CATEGORY_SERVICE)
+        builder.addAction(
+            0,
+            "Dismiss",
+            pendingIntent
+        )
+        builder.color = ContextCompat.getColor(this, R.color.colorAccent)
         startForeground(1002, builder.build())
     }
 
@@ -126,8 +145,8 @@ class NotificationAlarmService : Service() {
         object : CountDownTimer(alarmModelData.snoozeTime.toLong() * 60 * 1000, 1000) {
 
             override fun onTick(millisUntilFinished: Long) {
-                val minTime: String
-                val secondsTime: String
+                var minTime: String
+                var secondsTime: String
                 val min = (millisUntilFinished / 1000) / 60
                 val seconds = ((millisUntilFinished / 1000) % 60)
                 manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -142,6 +161,8 @@ class NotificationAlarmService : Service() {
                 } else {
                     seconds.toString()
                 }
+                minTime = minTime.plus("m")
+                secondsTime = secondsTime.plus("s")
                 builder.setContentText("Snoozed for $minTime:$secondsTime")
                     .setNumber(++numMessages)
                 builder.setOnlyAlertOnce(true)

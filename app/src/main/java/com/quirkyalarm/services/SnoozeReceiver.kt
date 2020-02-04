@@ -3,7 +3,9 @@ package com.quirkyalarm.services
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.widget.Toast
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_SNOOZE
 import com.quirkyalarm.utils.WakeLocker
 
 class SnoozeReceiver : BroadcastReceiver() {
@@ -13,6 +15,10 @@ class SnoozeReceiver : BroadcastReceiver() {
             WakeLocker.acquire(context)
             val alarmModel = p1?.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
             startNotificationService(context, alarmModel)
+        }
+
+        if (p1?.getBooleanExtra(NOTIFICATION_SNOOZE, false) as Boolean) {
+            Toast.makeText(context, "", Toast.LENGTH_SHORT).show()
         }
     }
 
