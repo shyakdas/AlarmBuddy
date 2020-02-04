@@ -1,7 +1,6 @@
 package com.quirkyalarm.viewholder.notification
 
 import android.content.Context
-import android.os.Handler
 import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.ImageView
@@ -17,7 +16,8 @@ class NotificationItemViewHolder(
     view: View,
     itemClickListener: ItemClickListener,
     var context: Context,
-    itemHeight: Int
+    itemHeight: Int,
+    itemWidth: Int
 ) :
     RecyclerView.ViewHolder(view) {
     private val mThemeImage: ImageView = view.theme_image
@@ -26,14 +26,13 @@ class NotificationItemViewHolder(
 
     init {
         view.item.layoutParams.height = itemHeight
+        view.item.layoutParams.width = itemWidth
         itemView.setOnClickListener {
             if (!themeModel.isActiveTheme) {
                 itemView.startAnimation(anim)
                 QuirkyAlarmUtilsUtils.getInstance().onVibration(context)
             }
-            Handler().postDelayed({
-                itemClickListener.onItemClick(adapterPosition)
-            }, 500)
+            itemClickListener.onItemClick(adapterPosition)
         }
     }
 

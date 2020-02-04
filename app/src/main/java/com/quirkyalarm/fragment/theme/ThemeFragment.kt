@@ -9,13 +9,13 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
 import com.quirkyalarm.R
+import com.quirkyalarm.adapter.theme.ThemeItemAdapter
 import com.quirkyalarm.fragment.base.BaseFragment
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.adapter.theme.ThemeItemAdapter
-import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
+import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.fragment_theme.*
 import kotlinx.android.synthetic.main.fragment_theme.view.*
 
@@ -87,7 +87,7 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
                         ThemeItemAdapter(
                             this,
                             theme,
-                            getVerticalHeight(3)
+                            getVerticalHeight(3), getHorizonalHeight(3)
                         )
                 }
             }
@@ -100,6 +100,11 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
 
     private fun getVerticalHeight(rows: Int): Int {
         val height = notification_recycler_view.measuredHeight
+        return height / rows
+    }
+
+    private fun getHorizonalHeight(rows: Int): Int {
+        val height = notification_recycler_view.measuredWidth
         return height / rows
     }
 }

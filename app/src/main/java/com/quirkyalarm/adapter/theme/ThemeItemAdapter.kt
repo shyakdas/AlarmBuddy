@@ -12,7 +12,8 @@ import com.quirkyalarm.viewholder.theme.BaseThemeViewHolder
 class ThemeItemAdapter(
     private val itemClickListener: ItemClickListener,
     private val mListData: ArrayList<ThemeItemModel>,
-    private val itemHeight: Int
+    private val itemHeight: Int,
+    private val itemWidth: Int
 ) : RecyclerView.Adapter<BaseThemeViewHolder>() {
     private lateinit var mContext: Context
 
@@ -24,7 +25,7 @@ class ThemeItemAdapter(
                 parent,
                 false
             )
-            , itemClickListener, itemHeight
+            , itemClickListener, itemHeight, itemWidth
         )
     }
 

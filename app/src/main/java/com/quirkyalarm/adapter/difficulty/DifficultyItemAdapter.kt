@@ -5,23 +5,25 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
-import com.quirkyalarm.viewholder.theme.BaseThemeViewHolder
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_HIGH
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
+import com.quirkyalarm.viewholder.theme.BaseThemeViewHolder
 
 open class DifficultyItemAdapter(
     open val mList: ArrayList<ThemeItemModel>,
     listener: ItemClickListener,
-    itemHeight: Int
+    itemHeight: Int,
+    itemWidth: Int
 ) :
     RecyclerView.Adapter<BaseThemeViewHolder>() {
 
     private lateinit var mContext: Context
     open var itemClickListener: ItemClickListener = listener
-    open var item: Int = itemHeight
+    open var itemHeight: Int = itemHeight
+    open var itemWidth: Int = itemWidth
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BaseThemeViewHolder {
         mContext = parent.context
@@ -32,7 +34,7 @@ open class DifficultyItemAdapter(
                     parent,
                     false
                 )
-                , itemClickListener, item
+                , itemClickListener, itemHeight,itemWidth
             )
 
             LABEL_MEDIUM -> return BaseThemeViewHolder(
@@ -41,7 +43,7 @@ open class DifficultyItemAdapter(
                     parent,
                     false
                 )
-                , itemClickListener, item
+                , itemClickListener, itemHeight,itemWidth
             )
 
             LABEL_HIGH -> return BaseThemeViewHolder(
@@ -50,7 +52,7 @@ open class DifficultyItemAdapter(
                     parent,
                     false
                 )
-                , itemClickListener, item
+                , itemClickListener, itemHeight,itemWidth
             )
 
             else -> return BaseThemeViewHolder(
@@ -59,7 +61,7 @@ open class DifficultyItemAdapter(
                     parent,
                     false
                 )
-                , itemClickListener, item
+                , itemClickListener, itemHeight,itemWidth
             )
         }
     }

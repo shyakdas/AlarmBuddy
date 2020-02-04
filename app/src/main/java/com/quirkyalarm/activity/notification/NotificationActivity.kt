@@ -69,7 +69,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         initTimeData()
         initThemeData()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        //  setSystemVolumeMax()
+        setSystemVolumeMax()
     }
 
     private fun setSystemVolumeMax() {
@@ -141,26 +141,26 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                             val activateTheme = (0..8).random()
                             mMasterList.addAll(theme.subList(0, 9))
                             mMasterList[activateTheme].isActiveTheme = true
-                            updateList(3)
+                            updateList(3, 3)
                         }
                         QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
                             val activateTheme = (0..15).random()
                             mMasterList.addAll(theme.subList(0, 16))
                             mMasterList[activateTheme].isActiveTheme = true
-                            updateList(4)
+                            updateList(4, 4)
                         }
                         else -> {
                             val activateTheme = (0..18).random()
                             mMasterList.addAll(theme)
                             mMasterList[activateTheme].isActiveTheme = true
-                            updateList(5)
+                            updateList(5, 4)
                         }
                     }
                 }
             })
     }
 
-    private fun updateList(rows: Int) {
+    private fun updateList(horizontal: Int, vertical: Int) {
         mMasterList.shuffle()
         Handler().postDelayed({
             notification_recycler_view.layoutManager = getLayoutManager()
@@ -168,7 +168,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                 NotificationAdapter(
                     mMasterList,
                     this,
-                    getVerticalHeight(rows),
+                    getVerticalHeight(horizontal),
+                    getHorizontalWidth(vertical),
                     this
                 )
         }, 1000)
@@ -176,6 +177,11 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     private fun getVerticalHeight(rows: Int): Int {
         val height = notification_recycler_view.measuredHeight
+        return height / rows
+    }
+
+    private fun getHorizontalWidth(rows: Int): Int {
+        val height = notification_recycler_view.measuredWidth
         return height / rows
     }
 
@@ -191,7 +197,6 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                     getString(R.string.try_again),
                     notification
                 )
-                notification_recycler_view.adapter?.notifyDataSetChanged()
             }
         }
     }

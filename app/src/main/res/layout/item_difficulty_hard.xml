@@ -7,9 +7,10 @@
 
     <ImageView
         android:id="@+id/theme_image"
-        android:layout_width="@dimen/dp_80"
-        android:layout_height="@dimen/dp_80"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:background="?selectableItemBackgroundBorderless"
+        android:padding="@dimen/dp_10"
         android:src="@drawable/hamster01"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

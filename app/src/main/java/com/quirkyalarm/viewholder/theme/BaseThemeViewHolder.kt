@@ -11,8 +11,12 @@ import com.quirkyalarm.model.ThemeItemModel
 import kotlinx.android.synthetic.main.item_difficulty_low.view.*
 import kotlinx.android.synthetic.main.item_theme.view.theme_image
 
-
-open class BaseThemeViewHolder(view: View, itemClickListener: ItemClickListener, itemHeight: Int) :
+open class BaseThemeViewHolder(
+    view: View,
+    itemClickListener: ItemClickListener,
+    itemHeight: Int,
+    itemWidth: Int
+) :
     RecyclerView.ViewHolder(view) {
     open val mThemeImage: ImageView = view.theme_image
     open lateinit var themeModel: ThemeItemModel
@@ -21,6 +25,7 @@ open class BaseThemeViewHolder(view: View, itemClickListener: ItemClickListener,
 
     init {
         item.layoutParams.height = itemHeight
+        item.layoutParams.width = itemWidth
         itemView.setOnClickListener {
             itemClickListener.onItemClick(adapterPosition)
         }

@@ -7,15 +7,16 @@ import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
-import com.quirkyalarm.viewholder.notification.NotificationItemViewHolder
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_HIGH
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
+import com.quirkyalarm.viewholder.notification.NotificationItemViewHolder
 
 class NotificationAdapter(
     var mList: ArrayList<ThemeItemModel>,
     var listener: ItemClickListener,
     private var itemHeight: Int,
+    private var itemWidth: Int,
     private var mContext: Context
 ) :
     RecyclerView.Adapter<NotificationItemViewHolder>() {
@@ -30,7 +31,7 @@ class NotificationAdapter(
                 )
                 , listener
                 , mContext,
-                itemHeight
+                itemHeight, itemWidth
             )
 
             LABEL_MEDIUM -> return NotificationItemViewHolder(
@@ -41,7 +42,7 @@ class NotificationAdapter(
                 )
                 , listener
                 , mContext,
-                itemHeight
+                itemHeight, itemWidth
             )
 
             LABEL_HIGH -> return NotificationItemViewHolder(
@@ -52,7 +53,7 @@ class NotificationAdapter(
                 )
                 , listener
                 , mContext,
-                itemHeight
+                itemHeight, itemWidth
             )
 
             else -> return NotificationItemViewHolder(
@@ -63,7 +64,7 @@ class NotificationAdapter(
                 )
                 , listener
                 , mContext,
-                itemHeight
+                itemHeight, itemWidth
             )
         }
     }

@@ -9,19 +9,19 @@ import androidx.lifecycle.ViewModelProviders
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
-import com.quirkyalarm.fragment.base.BaseFragment
 import com.quirkyalarm.adapter.difficulty.DifficultyItemAdapter
+import com.quirkyalarm.fragment.base.BaseFragment
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_HIGH
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
+import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.fragment_difficulty_label.*
 
 class DifficultyFragment : BaseFragment(), ItemClickListener {
@@ -104,15 +104,15 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
                         when (position) {
                             0 -> {
                                 mMasterList.addAll(theme.subList(0, 9))
-                                updateList(mMasterList, 3)
+                                updateList(mMasterList, 3, 3)
                             }
                             1 -> {
                                 mMasterList.addAll(theme.subList(0, 16))
-                                updateList(mMasterList, 4)
+                                updateList(mMasterList, 4, 4)
                             }
                             else -> {
                                 mMasterList.addAll(theme)
-                                updateList(mMasterList, 5)
+                                updateList(mMasterList, 5, 4)
                             }
                         }
                     }
@@ -120,14 +120,15 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
             })
     }
 
-    private fun updateList(themeList: ArrayList<ThemeItemModel>, rows: Int) {
+    private fun updateList(themeList: ArrayList<ThemeItemModel>, heightItem: Int, widthItem: Int) {
         themeList.shuffle()
         recycler_view.layoutManager = getLayoutManager()
         recycler_view.adapter =
             DifficultyItemAdapter(
                 themeList,
                 this,
-                getVerticalHeight(rows)
+                getVerticalHeight(heightItem),
+                getHorizontalHeight(widthItem)
             )
     }
 
@@ -137,6 +138,11 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     private fun getVerticalHeight(rows: Int): Int {
         val height = recycler_view.measuredHeight
+        return height / rows
+    }
+
+    private fun getHorizontalHeight(rows: Int): Int {
+        val height = recycler_view.measuredWidth
         return height / rows
     }
 }

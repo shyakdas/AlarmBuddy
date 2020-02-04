@@ -25,6 +25,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.fragment_alarm_status.*
 
+
 class NotificationStatusFragment : BaseFragment() {
     private var isAlarmOff = false
     private var isSnoozeOn = false
@@ -104,6 +105,8 @@ class NotificationStatusFragment : BaseFragment() {
     private fun finishTheActivity() {
         Handler().postDelayed({
             run {
+                val intent = Intent()
+                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK
                 activity?.finish()
                 activity?.finishAffinity()
             }
