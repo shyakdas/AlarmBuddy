@@ -15,15 +15,13 @@ import com.quirkyalarm.viewholder.theme.BaseThemeViewHolder
 open class DifficultyItemAdapter(
     open val mList: ArrayList<ThemeItemModel>,
     listener: ItemClickListener,
-    itemHeight: Int,
-    itemWidth: Int
+    open var itemHeight: Int,
+    open var itemWidth: Int
 ) :
     RecyclerView.Adapter<BaseThemeViewHolder>() {
 
     private lateinit var mContext: Context
     open var itemClickListener: ItemClickListener = listener
-    open var itemHeight: Int = itemHeight
-    open var itemWidth: Int = itemWidth
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BaseThemeViewHolder {
         mContext = parent.context
