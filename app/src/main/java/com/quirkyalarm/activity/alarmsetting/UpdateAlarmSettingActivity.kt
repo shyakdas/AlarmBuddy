@@ -49,6 +49,10 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     override fun initCurrentTime() {
+        // No Need
+    }
+
+    private fun setTime() {
         val currentTime: String = alarmModel.mAlarmTime
         initSetAlarmTimeText(currentTime)
     }
@@ -60,7 +64,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         alarmSettingViewModel.getThemeForUpdate(alarmModel.themeId)
         alarmSettingViewModel.getDifficultyForUpdate(alarmModel.difficultyId)
         alarmSettingViewModel.addNoteInAlarm(alarmModel.mAlarmLabel)
-        initCurrentTime()
+        setTime()
         initRepeatList()
         initSnoozeList()
     }
@@ -139,7 +143,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
 
     override fun navigateToClock() {
         val calendar: Calendar = Calendar.getInstance()
-        calendar.timeInMillis = alarmModel.alarm_time_millis
+        calendar.timeInMillis = currentTimeInMillis
         val mHour = calendar.get(Calendar.HOUR_OF_DAY)
         val mMinute = calendar.get(Calendar.MINUTE)
         val timePickerDialog = TimePickerDialog(

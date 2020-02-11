@@ -77,6 +77,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         alarmSettingViewModel.getThemeForUpdate(CAT_THEME_KEY)
         alarmSettingViewModel.getDifficultyForUpdate(LABEL_LOW)
         initDataList()
+        initCurrentTime()
     }
 
     open fun initView() {
@@ -119,7 +120,6 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         initSetAlarmRepeatDaysText()
         initSnoozeTimeText()
         initOnSuccessDeleteAlarm()
-        initCurrentTime()
     }
 
     private fun initSetAlarmRepeatDaysText() {
