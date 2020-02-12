@@ -21,36 +21,33 @@
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup">
-
+        <activity
+            android:name=".activity.dismissalarm.DismissAlarmActivity"
+            android:screenOrientation="userPortrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen" />
         <activity
             android:name=".activity.alarmsetting.UpdateAlarmSettingActivity"
             android:screenOrientation="portrait" />
-
         <activity
-            android:name="com.quirkyalarm.activity.privacy.PrivacyActivity"
+            android:name=".activity.privacy.PrivacyActivity"
             android:screenOrientation="portrait" />
-
         <activity
             android:name=".activity.notification.NotificationActivity"
             android:screenOrientation="portrait"
             android:showWhenLocked="true"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen"
             android:turnScreenOn="true" />
-
         <activity
             android:name=".activity.difficulty.DifficultyActivity"
             android:screenOrientation="portrait" />
-
         <activity
             android:name=".activity.alarmsetting.AlarmSettingActivity"
             android:screenOrientation="portrait" />
-
         <activity
             android:name=".activity.theme.ThemeActivity"
             android:screenOrientation="portrait" />
-
         <activity
-            android:name="com.quirkyalarm.activity.splash.SplashActivity"
+            android:name=".activity.splash.SplashActivity"
             android:screenOrientation="portrait"
             android:theme="@style/SplashTheme">
             <intent-filter>
@@ -59,11 +56,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".activity.home.HomeActivity"
             android:screenOrientation="portrait" />
-
         <activity
             android:name=".activity.home.BaseHomeActivity"
             android:screenOrientation="portrait" />
@@ -92,7 +87,6 @@
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
-
         <receiver
             android:name=".services.SnoozeReceiver"
             android:directBootAware="true"
@@ -104,6 +98,6 @@
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
-
     </application>
+
 </manifest>

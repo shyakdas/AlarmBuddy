@@ -40,9 +40,9 @@ class QuirkyAlarmManager {
         pendingIntent =
             PendingIntent.getBroadcast(
                 context,
-                103,
+                alarmModel.alarm_time_millis.hashCode(),
                 intent,
-                PendingIntent.FLAG_CANCEL_CURRENT
+                PendingIntent.FLAG_UPDATE_CURRENT
             )
 
         val calendar: Calendar = Calendar.getInstance().apply {
@@ -101,9 +101,10 @@ class QuirkyAlarmManager {
     fun setAlarmManagerForSnooze(context: Context?, alarmModel: AlarmModel?) {
         val alarmCalendar = Calendar.getInstance()
         val time: Long
-        alarmCalendar.timeInMillis =
-            (alarmModel!!.snoozeTime * 60 * 1000) + System.currentTimeMillis()
+        val alarmTime = (alarmModel!!.snoozeTime * 60 * 1000) + System.currentTimeMillis()
+        alarmCalendar.timeInMillis = alarmTime
 
+        alarmModel.alarm_time_millis = alarmTime
         alarmManager = context?.getSystemService(ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, SnoozeReceiver::class.java)
         intent.action = ALARM_RECEIVER_ACTION
@@ -111,9 +112,9 @@ class QuirkyAlarmManager {
         pendingIntent =
             PendingIntent.getBroadcast(
                 context,
-                104,
+                alarmModel.alarm_time_millis.hashCode(),
                 intent,
-                PendingIntent.FLAG_CANCEL_CURRENT
+                PendingIntent.FLAG_UPDATE_CURRENT
             )
 
         val calendar: Calendar = Calendar.getInstance().apply {
@@ -143,7 +144,7 @@ class QuirkyAlarmManager {
                 activity,
                 alarmModel.alarm_time_millis.hashCode(),
                 intent,
-                0
+                PendingIntent.FLAG_UPDATE_CURRENT
             )
         pendingIntent.cancel()
         alarmManager.cancel(pendingIntent)

@@ -12,6 +12,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.quirkyalarm.R
+import com.quirkyalarm.activity.dismissalarm.DismissAlarmActivity
 import com.quirkyalarm.activity.notification.NotificationActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
@@ -22,7 +23,6 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_REQUEST_CODE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_SNOOZE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_REQUEST_CODE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
 import kotlin.math.absoluteValue
@@ -35,6 +35,7 @@ class NotificationAlarmService : Service() {
     private lateinit var manager: NotificationManager
     private val channelId = CHANNEL_ID
     val builder = NotificationCompat.Builder(this, channelId)
+    private var timer: CountDownTimer? = null
 
     override fun onBind(p0: Intent?): IBinder? {
         return null
@@ -73,7 +74,6 @@ class NotificationAlarmService : Service() {
         }
 
         builder.setDefaults(Notification.DEFAULT_ALL)
-        builder.setOngoing(true)
         builder.setWhen(System.currentTimeMillis())
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             builder.priority = NotificationManager.IMPORTANCE_HIGH
@@ -101,19 +101,18 @@ class NotificationAlarmService : Service() {
         startForeground(1001, builder.build())
     }
 
-
     private fun showSnoozeNotification() {
-        val intent = Intent(this, SnoozeReceiver::class.java)
+        val intent = Intent(this, DismissAlarmActivity::class.java)
+        intent.putExtra(ALARM_KEY, alarmModel)
         intent.putExtra(NOTIFICATION_SNOOZE, true)
-        val pendingIntent =
-            PendingIntent.getActivity(
-                this,
-                SNOOZE_REQUEST_CODE,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT
-            )
+        val pendingIntent = PendingIntent.getActivity(
+            this,
+            NOTIFICATION_REQUEST_CODE,
+            intent,
+            PendingIntent.FLAG_CANCEL_CURRENT
+        )
 
-        startTimerToUpdateNotification()
+      //  startTimerToUpdateNotification()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channelName = CHANNEL_NAME
             val importance = NotificationManager.IMPORTANCE_HIGH
@@ -122,7 +121,6 @@ class NotificationAlarmService : Service() {
         }
 
         builder.setDefaults(Notification.DEFAULT_ALL)
-        builder.setOngoing(true)
         builder.setWhen(System.currentTimeMillis())
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             builder.priority = NotificationManager.IMPORTANCE_HIGH
@@ -131,6 +129,7 @@ class NotificationAlarmService : Service() {
         builder.setContentTitle(getString(R.string.app_name))
         builder.setLargeIcon(BitmapFactory.decodeResource(resources, getActiveThemeDrawable()))
         builder.setAutoCancel(true)
+        builder.setContentIntent(pendingIntent)
         builder.setCategory(NotificationCompat.CATEGORY_SERVICE)
         builder.addAction(
             0,
@@ -142,7 +141,7 @@ class NotificationAlarmService : Service() {
     }
 
     private fun startTimerToUpdateNotification() {
-        object : CountDownTimer(alarmModelData.snoozeTime.toLong() * 60 * 1000, 1000) {
+        timer = object : CountDownTimer(alarmModelData.snoozeTime.toLong() * 60 * 1000, 1000) {
 
             override fun onTick(millisUntilFinished: Long) {
                 var minTime: String
