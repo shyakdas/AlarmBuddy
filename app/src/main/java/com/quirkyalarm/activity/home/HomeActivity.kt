@@ -8,12 +8,12 @@ import androidx.lifecycle.Observer
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.alarmsetting.UpdateAlarmSettingActivity
+import com.quirkyalarm.activity.privacy.PrivacyActivity
 import com.quirkyalarm.adapter.home.AlarmAdapter
+import com.quirkyalarm.dialog.rateus.RateUsPopUp
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.activity.privacy.PrivacyActivity
-import com.quirkyalarm.dialog.rateus.RateUsPopUp
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_SAVED
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
@@ -123,7 +123,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
     override fun onAlarmToogle(alarmModel: AlarmModel) {
         if (alarmModel.mAlarmStatus) {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, true)
-            QuirkyAlarmManager.getInstance().setAlarmManager(applicationContext, alarmModel)
+            QuirkyAlarmManager.getInstance().setAlarmManager(alarmModel)
         } else {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, false)
             QuirkyAlarmManager.getInstance().cancelAlarmManager(this, alarmModel)

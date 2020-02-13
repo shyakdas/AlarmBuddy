@@ -8,6 +8,7 @@ import android.content.Context.ALARM_SERVICE
 import android.content.Intent
 import android.os.Build
 import com.google.gson.Gson
+import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.services.AlarmReceiver
@@ -29,17 +30,17 @@ class QuirkyAlarmManager {
         }
     }
 
-    fun setAlarmManager(context: Context, alarmModel: AlarmModel) {
+    fun setAlarmManager(alarmModel: AlarmModel) {
         val alarmCalendar = Calendar.getInstance()
         val time: Long
         alarmCalendar.timeInMillis = alarmModel.alarm_time_millis
-        alarmManager = context.getSystemService(ALARM_SERVICE) as AlarmManager
-        val intent = Intent(context, AlarmReceiver::class.java)
+        alarmManager = QuirkyAlarmApplication.applicationContext().getSystemService(ALARM_SERVICE) as AlarmManager
+        val intent = Intent(QuirkyAlarmApplication.applicationContext(), AlarmReceiver::class.java)
         intent.action = ALARM_RECEIVER_ACTION
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
         pendingIntent =
             PendingIntent.getBroadcast(
-                context,
+                QuirkyAlarmApplication.applicationContext(),
                 alarmModel.alarm_time_millis.hashCode(),
                 intent,
                 PendingIntent.FLAG_UPDATE_CURRENT
@@ -103,8 +104,6 @@ class QuirkyAlarmManager {
         val time: Long
         val alarmTime = (alarmModel!!.snoozeTime * 60 * 1000) + System.currentTimeMillis()
         alarmCalendar.timeInMillis = alarmTime
-
-        alarmModel.alarm_time_millis = alarmTime
         alarmManager = context?.getSystemService(ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, SnoozeReceiver::class.java)
         intent.action = ALARM_RECEIVER_ACTION
@@ -136,9 +135,27 @@ class QuirkyAlarmManager {
         }
     }
 
+    fun cancelSnoozeAlarmManager(activity: Activity,alarmModel: AlarmModel){
+        alarmManager = activity.getSystemService(ALARM_SERVICE) as AlarmManager
+        val intent = Intent(activity, SnoozeReceiver::class.java)
+        intent.action = ALARM_RECEIVER_ACTION
+        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        pendingIntent =
+            PendingIntent.getBroadcast(
+                activity,
+                alarmModel.alarm_time_millis.hashCode(),
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT
+            )
+        pendingIntent.cancel()
+        alarmManager.cancel(pendingIntent)
+    }
+
     fun cancelAlarmManager(activity: Activity, alarmModel: AlarmModel) {
         alarmManager = activity.getSystemService(ALARM_SERVICE) as AlarmManager
         val intent = Intent(activity, AlarmReceiver::class.java)
+        intent.action = ALARM_RECEIVER_ACTION
+        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
         pendingIntent =
             PendingIntent.getBroadcast(
                 activity,

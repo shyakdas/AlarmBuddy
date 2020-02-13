@@ -32,11 +32,15 @@ class DismissAlarmActivity : BaseActivity() {
     private fun initData() {
         val alarmModel = intent.getStringExtra(ALARM_KEY)
         val alarmData = Gson().fromJson<AlarmModel>(alarmModel, AlarmModel::class.java)
-        QuirkyAlarmManager.getInstance().cancelAlarmManager(this, alarmData)
+        QuirkyAlarmManager.getInstance().cancelSnoozeAlarmManager(this, alarmData)
+        finishActivity()
+    }
+
+    override fun onPause() {
+        super.onPause()
         manager.cancelAll()
         manager.cancel(1002)
         manager.cancel(NOTIFICATION_REQUEST_CODE)
-        finishActivity()
     }
 
     private fun finishActivity() {
