@@ -9,9 +9,9 @@ import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.services.NotificationAlarmService
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_REQUEST_CODE
 import com.quirkyalarm.utils.QuirkyAlarmManager
 
 
@@ -23,6 +23,7 @@ class DismissAlarmActivity : BaseActivity() {
         setContentView(R.layout.activity_dismiss_alarm)
         manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         initData()
+        stopBackgroundService()
     }
 
     override fun initAlarmManager() {
@@ -36,11 +37,10 @@ class DismissAlarmActivity : BaseActivity() {
         finishActivity()
     }
 
-    override fun onPause() {
-        super.onPause()
-        manager.cancelAll()
-        manager.cancel(1002)
-        manager.cancel(NOTIFICATION_REQUEST_CODE)
+    private fun stopBackgroundService() {
+        val intent = Intent(this, NotificationAlarmService::class.java)
+        intent.putExtra(QuirkyAlarmConstant.STOP_SNOOZE_SERVICE, true)
+        startService(intent)
     }
 
     private fun finishActivity() {

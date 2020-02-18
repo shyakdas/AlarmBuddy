@@ -25,6 +25,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_SNOOZE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.STOP_SNOOZE_SERVICE
 import kotlin.math.absoluteValue
 
 
@@ -54,6 +55,13 @@ class NotificationAlarmService : Service() {
                 alarmModel = intent.getStringExtra(ALARM_KEY)!!
                 alarmModelData = Gson().fromJson(alarmModel, AlarmModel::class.java)
                 showSnoozeNotification()
+            }
+
+            intent.getBooleanExtra(STOP_SNOOZE_SERVICE, false) -> {
+                manager.cancelAll()
+                stopForeground(true)
+                stopSelf()
+                timer?.cancel()
             }
             else -> {
                 manager.cancelAll()
@@ -112,7 +120,7 @@ class NotificationAlarmService : Service() {
             PendingIntent.FLAG_CANCEL_CURRENT
         )
 
-      //  startTimerToUpdateNotification()
+        startTimerToUpdateNotification()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channelName = CHANNEL_NAME
             val importance = NotificationManager.IMPORTANCE_HIGH
