@@ -2,6 +2,7 @@ package com.quirkyalarm.fragment.notification
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
@@ -105,10 +106,12 @@ class NotificationStatusFragment : BaseFragment() {
     private fun finishTheActivity() {
         Handler().postDelayed({
             run {
-                val intent = Intent()
-                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK
-                activity?.finish()
-                activity?.finishAffinity()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    activity?.finishAffinity()
+                    activity?.finishAndRemoveTask()
+                } else {
+                    activity?.finishAffinity()
+                }
             }
         }, QuirkyAlarmConstant.SNOOZE_CONSTANT)
     }

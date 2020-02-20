@@ -3,11 +3,13 @@ package com.quirkyalarm.activity.dismissalarm
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
+import com.quirkyalarm.activity.home.HomeActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.services.NotificationAlarmService
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -46,10 +48,10 @@ class DismissAlarmActivity : BaseActivity() {
     private fun finishActivity() {
         Handler().postDelayed({
             run {
-                val intent = Intent()
-                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK
-                finish()
-                finishAffinity()
+                finishActivity()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    finishAndRemoveTask()
+                }
             }
         }, QuirkyAlarmConstant.SNOOZE_CONSTANT)
     }
