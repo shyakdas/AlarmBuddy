@@ -79,7 +79,7 @@ class QuirkyAlarmManager {
         alarmManager.setRepeating(
             AlarmManager.RTC_WAKEUP,
             time,
-            AlarmManager.INTERVAL_DAY,
+            AlarmManager.INTERVAL_HALF_DAY,
             pendingIntent
         )
     }
