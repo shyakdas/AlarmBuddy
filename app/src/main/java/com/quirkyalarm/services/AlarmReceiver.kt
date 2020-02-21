@@ -46,7 +46,7 @@ class AlarmReceiver : BroadcastReceiver() {
             alarmRepeatDaysArrayList?.forEach {
                 if (it.isSelected) {
                     selectedRepeatDays.add(1)
-                    if (weekOfDays(it) == systemDay && hours == systemHours && min == systemMin) {
+                    if (weekOfDays(it) == systemDay && hours == systemHours) {
                         startNotificationService(context, alarmModel)
                     }
                 }

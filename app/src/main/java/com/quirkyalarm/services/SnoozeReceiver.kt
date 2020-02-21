@@ -16,10 +16,6 @@ class SnoozeReceiver : BroadcastReceiver() {
             val alarmModel = p1?.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
             startNotificationService(context, alarmModel)
         }
-
-        if (p1?.getBooleanExtra(NOTIFICATION_SNOOZE, false) as Boolean) {
-            Toast.makeText(context, "", Toast.LENGTH_SHORT).show()
-        }
     }
 
     private fun startNotificationService(context: Context?, alarmModel: String?) {

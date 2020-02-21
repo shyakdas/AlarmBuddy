@@ -125,7 +125,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     private fun initSetAlarmRepeatDaysText() {
         mRepeatList.forEach {
             if (it.isSelected) {
-                selectedRepeatList.add(it.days.substring(0,1))
+                selectedRepeatList.add(it.days.substring(0, 1))
             }
         }
         if (selectedRepeatList.size == 7) {
@@ -503,7 +503,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     override fun initAlarmManager() {
-        QuirkyAlarmManager.getInstance().setAlarmManager(alarmModel)
+        QuirkyAlarmManager.getInstance().setAlarmManager(this, alarmModel)
         navigateBackToHomeActivity()
     }
 
