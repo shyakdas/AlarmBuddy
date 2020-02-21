@@ -85,7 +85,11 @@ class NotificationStatusFragment : BaseFragment() {
                 )
             }
         )
-        finishTheActivity()
+        Handler().postDelayed({
+            run {
+                activity?.finishAffinity()
+            }
+        }, QuirkyAlarmConstant.SPLASH_CONSTANT)
     }
 
     private fun setSnoozeText() {
