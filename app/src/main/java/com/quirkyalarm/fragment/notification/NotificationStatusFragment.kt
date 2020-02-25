@@ -111,9 +111,9 @@ class NotificationStatusFragment : BaseFragment() {
         Handler().postDelayed({
             run {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                    activity?.finishAffinity()
                     activity?.finishAndRemoveTask()
                 } else {
+                    activity?.finish()
                     activity?.finishAffinity()
                 }
             }

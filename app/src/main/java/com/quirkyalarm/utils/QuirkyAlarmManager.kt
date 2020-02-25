@@ -158,7 +158,7 @@ class QuirkyAlarmManager {
                 activity,
                 alarmModel.alarm_time_millis.hashCode(),
                 intent,
-                0
+                PendingIntent.FLAG_CANCEL_CURRENT
             )
         pendingIntent.cancel()
         alarmManager.cancel(pendingIntent)

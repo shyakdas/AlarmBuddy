@@ -63,7 +63,6 @@ class AlarmReceiver : BroadcastReceiver() {
     private fun isExactMin(min: Int, systemMin: Int): Boolean {
         return when {
             min == systemMin -> true
-            min - 1 == systemMin -> true
             min + 1 == systemMin -> true
             min + 2 == systemMin -> true
             min + 3 == systemMin -> true
