@@ -63,7 +63,6 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open lateinit var snoozeModel: SnoozeModel
     open var alarmNote: String = ""
     open lateinit var setAlarmTime: String
-    private var selectedRepeatList: ArrayList<String> = ArrayList()
     open var activateThemeId = 101
     open var activateDifficultyId = 101
     open var isDataChange = false
@@ -123,6 +122,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     private fun initSetAlarmRepeatDaysText() {
+        val selectedRepeatList = ArrayList<String>()
         mRepeatList.forEach {
             if (it.isSelected) {
                 selectedRepeatList.add(it.days.substring(0, 1))

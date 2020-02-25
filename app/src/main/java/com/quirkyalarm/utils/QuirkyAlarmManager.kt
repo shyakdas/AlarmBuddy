@@ -29,11 +29,11 @@ class QuirkyAlarmManager {
         }
     }
 
-    fun setAlarmManager(context: Context?, alarmModel: AlarmModel) {
+    fun setAlarmManager(context: Context, alarmModel: AlarmModel) {
         val alarmCalendar = Calendar.getInstance()
         val time: Long
         alarmCalendar.timeInMillis = alarmModel.alarm_time_millis
-        alarmManager = context?.getSystemService(ALARM_SERVICE) as AlarmManager
+        alarmManager = context.getSystemService(ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, AlarmReceiver::class.java)
         intent.action = ALARM_RECEIVER_ACTION
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
@@ -79,7 +79,7 @@ class QuirkyAlarmManager {
         alarmManager.setRepeating(
             AlarmManager.RTC_WAKEUP,
             time,
-            AlarmManager.INTERVAL_HALF_DAY,
+            AlarmManager.INTERVAL_DAY,
             pendingIntent
         )
     }

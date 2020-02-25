@@ -40,23 +40,36 @@ class AlarmReceiver : BroadcastReceiver() {
             val systemHours = systemCalendar.get(Calendar.HOUR_OF_DAY)
             val systemMin = systemCalendar.get(Calendar.MINUTE)
             val systemDay = systemCalendar.get(Calendar.DAY_OF_WEEK)
-
             val selectedRepeatDays = ArrayList<Int>()
+            val isMinute = isExactMin(min, systemMin)
 
             alarmRepeatDaysArrayList?.forEach {
                 if (it.isSelected) {
                     selectedRepeatDays.add(1)
-                    if (weekOfDays(it) == systemDay && hours == systemHours && ((min == systemMin) or (min + 1 == systemMin))) {
+                    if (weekOfDays(it) == systemDay && hours == systemHours && isMinute) {
                         startNotificationService(context, alarmModel)
                     }
                 }
             }
 
             if (selectedRepeatDays.isEmpty()) {
-                if (hours == systemHours && ((min == systemMin) or (min + 1 == systemMin))) {
+                if (hours == systemHours && isMinute) {
                     startNotificationService(context, alarmModel)
                 }
             }
+        }
+    }
+
+    private fun isExactMin(min: Int, systemMin: Int): Boolean {
+        return when {
+            min == systemMin -> true
+            min - 1 == systemMin -> true
+            min + 1 == systemMin -> true
+            min + 2 == systemMin -> true
+            min + 3 == systemMin -> true
+            min + 4 == systemMin -> true
+            min + 5 == systemMin -> true
+            else -> false
         }
     }
 
@@ -65,7 +78,6 @@ class AlarmReceiver : BroadcastReceiver() {
         intent.putExtra(ALARM_KEY, alarmModel)
         AlarmService.enqueueWork(context, intent)
     }
-
 
     private fun weekOfDays(repeatModel: RepeatModel): Int {
         when (repeatModel.days) {
