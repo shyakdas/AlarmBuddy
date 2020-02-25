@@ -24,33 +24,41 @@
         tools:replace="android:allowBackup">
         <activity
             android:name=".activity.dismissalarm.DismissAlarmActivity"
-            android:screenOrientation="fullSensor"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen" />
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".activity.alarmsetting.UpdateAlarmSettingActivity"
-            android:screenOrientation="fullSensor" />
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".activity.privacy.PrivacyActivity"
-            android:screenOrientation="fullSensor" />
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".activity.notification.NotificationActivity"
-            android:screenOrientation="fullSensor"
+            android:screenOrientation="portrait"
             android:showWhenLocked="true"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen"
-            android:turnScreenOn="true" />
+            android:turnScreenOn="true"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".activity.difficulty.DifficultyActivity"
-            android:screenOrientation="fullSensor" />
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".activity.alarmsetting.AlarmSettingActivity"
-            android:screenOrientation="fullSensor" />
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".activity.theme.ThemeActivity"
-            android:screenOrientation="fullSensor" />
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".activity.splash.SplashActivity"
-            android:screenOrientation="fullSensor"
-            android:theme="@style/SplashTheme">
+            android:screenOrientation="portrait"
+            android:theme="@style/SplashTheme"
+            tools:ignore="LockedOrientationActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -59,10 +67,12 @@
         </activity>
         <activity
             android:name=".activity.home.HomeActivity"
-            android:screenOrientation="fullSensor" />
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".activity.home.BaseHomeActivity"
-            android:screenOrientation="fullSensor" />
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
 
         <service
             android:name=".services.AlarmService"
@@ -101,5 +111,4 @@
             </intent-filter>
         </receiver>
     </application>
-
 </manifest>
