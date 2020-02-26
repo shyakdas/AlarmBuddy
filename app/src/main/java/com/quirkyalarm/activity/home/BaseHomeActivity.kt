@@ -22,13 +22,13 @@ import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.alarmsetting.AlarmSettingActivity
-import com.quirkyalarm.viewmodel.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.activity.base.BaseActivity
-import com.quirkyalarm.viewmodel.home.HomeViewModel
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
+import com.quirkyalarm.viewmodel.alarmsetting.AlarmSettingViewModel
+import com.quirkyalarm.viewmodel.home.HomeViewModel
 import kotlinx.android.synthetic.main.activity_home.*
 
 open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
@@ -212,6 +212,7 @@ open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun navigateToAlarmSetting() {
+        homeViewModel.addAlarmClickLogEvent()
         val intent = Intent(this, AlarmSettingActivity::class.java)
         startActivityForResult(intent, QuirkyAlarmConstant.ALARM_SAVED)
     }

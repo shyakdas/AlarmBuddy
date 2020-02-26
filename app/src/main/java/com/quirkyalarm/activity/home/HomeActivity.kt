@@ -42,10 +42,12 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.rate_us -> {
+                homeViewModel.rateUsClickLogEvent()
                 QuirkyAlarmUtilsUtils.getInstance().navigateToPlayStore(this)
                 return true
             }
             R.id.privacy_policy -> {
+                homeViewModel.privacyClickLogEvent()
                 navigateToPrivacy()
                 return true
             }
@@ -104,6 +106,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
 
     override fun onItemClick(position: Int) {
         if (position >= 0 && position < alarmList.size) {
+            homeViewModel.alarmClickLogEvent(alarmList[position])
             val intent = Intent(this, UpdateAlarmSettingActivity::class.java)
             intent.putExtra(IS_ALARM_ITEM, true)
             intent.putExtra(ALARM_KEY, alarmList[position])

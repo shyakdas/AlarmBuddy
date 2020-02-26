@@ -7,13 +7,13 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.quirkyalarm.BuildConfig
 import com.quirkyalarm.R
-import com.quirkyalarm.viewmodel.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
@@ -28,6 +28,16 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HARD
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGUE_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ADD_ALARM
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_DIFFICULTY_LEVEL
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TAP
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_THEME
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TIME
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.PRIVACY_POLICY
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.RATE_US
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
+import com.quirkyalarm.viewmodel.base.BaseViewModel
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -331,5 +341,40 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                             .toInt()
                 }
             }
+    }
+
+    fun addAlarmClickLogEvent() {
+        Analytics.event(ADD_ALARM).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun privacyClickLogEvent() {
+        Analytics.event(PRIVACY_POLICY).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun rateUsClickLogEvent() {
+        Analytics.event(RATE_US).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun alarmClickLogEvent(alarmModel: AlarmModel) {
+
+        val alarmDifficultyLevel: String = when (alarmModel.difficultyId) {
+            DIFFICULTY_LABEL_LOW -> EASY
+            DIFFICULTY_LABEL_MEDIUM -> MEDIUM
+            DIFFICULTY_LABEL_HIGH -> HARD
+            else -> EASY
+        }
+
+        val alarmTheme: String = when (alarmModel.themeId) {
+            CAT_THEME_KEY -> CAT_THEME_NAME
+            DIFFICULTY_LABEL_MEDIUM -> HAMSTER_THEME_NAME
+            DIFFICULTY_LABEL_HIGH -> PENGUE_THEME_NAME
+            else -> CAT_THEME_NAME
+        }
+
+        Analytics.event(ALARM_TAP).prop(ALARM_TIME, alarmModel.mAlarmTime)
+            .prop(ALARM_DIFFICULTY_LEVEL, alarmDifficultyLevel)
+            .prop(ALARM_THEME, alarmTheme)
+            .logEvent()
+
     }
 }
