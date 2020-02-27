@@ -6,16 +6,38 @@ import androidx.lifecycle.MutableLiveData
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.*
+import com.quirkyalarm.utils.Analytics
+import com.quirkyalarm.utils.ConverterUtils
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_NAME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_HIGH
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_LOW
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_MEDIUM
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.EASY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIFTEEN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIVE_MIN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRIDAY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_NAME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HARD
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MONDAY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGUE_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SATURDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SUNDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TEN_MIN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THURSDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUESDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WEDNESDAY
+import com.quirkyalarm.utils.QuirkyAlarmEvent
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_DIFFICULTY_LEVEL
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_LABEL
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_REPEAT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_SNOOZE
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_THEME
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TIME
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.SAVE_ALARM
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
 import com.quirkyalarm.viewmodel.base.BaseViewModel
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -34,6 +56,7 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     var mutableOnAlarmDeleteSuccess = MutableLiveData<Boolean>()
     var updateThemeModel = MutableLiveData<ThemeModel>()
     var updateDifficultyModel = MutableLiveData<DifficultyModel>()
+    var converterUtils = ConverterUtils()
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
@@ -112,5 +135,61 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
                 updateDifficultyModel.value = difficultyModel
             }
         })
+    }
+
+    fun alarmClockClickEvent() {
+        Analytics.event(QuirkyAlarmEvent.ALARM_CLOCK).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun alarmAnimationClickEvent() {
+        Analytics.event(QuirkyAlarmEvent.ALARM_ANIMATION).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun alarmDifficultyClickEvent() {
+        Analytics.event(QuirkyAlarmEvent.ALARM_DIFFICULTY).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun alarmRepeatClickEvent() {
+        Analytics.event(QuirkyAlarmEvent.ALARM_REPEAT).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun alarmLabelClickEvent() {
+        Analytics.event(ALARM_LABEL).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun alarmSnoozeClickEvent() {
+        Analytics.event(ALARM_SNOOZE).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun alarmSaveClickEvent(alarmModel: AlarmModel) {
+        val alarmDifficultyLevel: String = when (alarmModel.difficultyId) {
+            DIFFICULTY_LABEL_LOW -> EASY
+            DIFFICULTY_LABEL_MEDIUM -> MEDIUM
+            DIFFICULTY_LABEL_HIGH -> HARD
+            else -> EASY
+        }
+
+        val alarmTheme: String = when (alarmModel.themeId) {
+            CAT_THEME_KEY -> CAT_THEME_NAME
+            DIFFICULTY_LABEL_MEDIUM -> HAMSTER_THEME_NAME
+            DIFFICULTY_LABEL_HIGH -> PENGUE_THEME_NAME
+            else -> CAT_THEME_NAME
+        }
+        val selectedRepeatDays = ArrayList<String>()
+        val repeatDays: ArrayList<RepeatModel> =
+            converterUtils.jsonToRepeatItemList(alarmModel.mAlarmRepeatDays) as ArrayList<RepeatModel>
+
+        repeatDays.forEach {
+            if (it.isSelected) selectedRepeatDays.add(it.days)
+        }
+        val days = android.text.TextUtils.join(" , ", selectedRepeatDays)
+        Analytics.event(SAVE_ALARM)
+            .prop(TYPE, CLICK)
+            .prop(ALARM_TIME, alarmModel.mAlarmTime)
+            .prop(ALARM_DIFFICULTY_LEVEL, alarmDifficultyLevel)
+            .prop(ALARM_THEME, alarmTheme)
+            .prop(ALARM_LABEL, alarmModel.mAlarmLabel)
+            .prop(ALARM_REPEAT, days)
+            .prop(ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
     }
 }

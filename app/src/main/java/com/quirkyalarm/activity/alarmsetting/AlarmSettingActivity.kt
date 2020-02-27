@@ -218,21 +218,27 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             when (v?.id) {
                 R.id.back_button -> navigateToHome()
                 R.id.alarm_time_layout -> {
+                    alarmSettingViewModel.alarmClockClickEvent()
                     navigateToClock()
                 }
                 R.id.animation_layout -> {
+                    alarmSettingViewModel.alarmAnimationClickEvent()
                     navigateToAnimation()
                 }
                 R.id.difficulty_layout -> {
+                    alarmSettingViewModel.alarmDifficultyClickEvent()
                     navigateToAnimationDifficulty()
                 }
                 R.id.repeat_layout -> {
+                    alarmSettingViewModel.alarmRepeatClickEvent()
                     navigateToAlarmRepeat()
                 }
                 R.id.label_layout -> {
+                    alarmSettingViewModel.alarmLabelClickEvent()
                     navigateToAlarmLabel()
                 }
                 R.id.snooze_layout -> {
+                    alarmSettingViewModel.alarmSnoozeClickEvent()
                     navigateToSnooze()
                 }
                 R.id.save_alarm -> {
@@ -303,6 +309,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             themeId = themeModel.themeId,
             difficultyId = difficultyModel.difficultyId
         )
+        alarmSettingViewModel.alarmSaveClickEvent(alarmModel)
         createORUpdateAlarm()
     }
 
