@@ -32,7 +32,7 @@ import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_DIFFICULTY_LEVEL
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TAP
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_THEME
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TIME
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TOOGLE_STATUS
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TOGGLE_STATUS
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.PRIVACY_POLICY
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.RATE_US
@@ -406,8 +406,8 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             if (it.isSelected) selectedRepeatDays.add(it.days)
         }
         val days = android.text.TextUtils.join(" , ", selectedRepeatDays)
-        Analytics.event(ALARM_TOOGLE_STATUS)
-            .prop(ALARM_TOOGLE_STATUS, alarmStatus)
+        Analytics.event(ALARM_TOGGLE_STATUS)
+            .prop(ALARM_TOGGLE_STATUS, alarmStatus)
             .prop(ALARM_TIME, alarmModel.mAlarmTime)
             .prop(ALARM_DIFFICULTY_LEVEL, alarmDifficultyLevel)
             .prop(ALARM_THEME, alarmTheme)
