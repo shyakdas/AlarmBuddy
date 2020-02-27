@@ -57,7 +57,7 @@ class AlarmViewHolder(
     override fun onCheckedChanged(p0: CompoundButton?, p1: Boolean) {
         if (p0?.isPressed as Boolean) {
             alarmData.mAlarmStatus = p1
-            alarmListener.onAlarmToogle(alarmData)
+            alarmListener.onAlarmToogle(alarmData, p1)
         }
     }
 }

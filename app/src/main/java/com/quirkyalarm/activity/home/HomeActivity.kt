@@ -123,7 +123,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
 
     }
 
-    override fun onAlarmToogle(alarmModel: AlarmModel) {
+    override fun onAlarmToogle(alarmModel: AlarmModel, alarmStatus: Boolean) {
         if (alarmModel.mAlarmStatus) {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, true)
             QuirkyAlarmManager.getInstance().setAlarmManager(this, alarmModel)
@@ -131,6 +131,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, false)
             QuirkyAlarmManager.getInstance().cancelAlarmManager(this, alarmModel)
         }
+        homeViewModel.alarmToogleOffORONEventLog(alarmStatus, alarmModel)
     }
 
     private fun initToRateUs() {

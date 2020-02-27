@@ -71,5 +71,7 @@ class QuirkyAlarmConstant {
         const val TUNE_NOT_MUTE = "Tune Not Mute"
         const val SELECTED = "Selected"
         const val NOT_SELECTED = "Not Selected"
+        const val ALARM_OFF = "Alarm OFF"
+        const val ALARM_ON = "Alarm ON"
     }
 }

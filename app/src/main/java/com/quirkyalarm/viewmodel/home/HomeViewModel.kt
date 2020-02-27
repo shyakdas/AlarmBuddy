@@ -9,13 +9,11 @@ import com.quirkyalarm.BuildConfig
 import com.quirkyalarm.R
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
-import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.model.DifficultyModel
-import com.quirkyalarm.model.ThemeItemModel
-import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.model.*
 import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_ON
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_HIGH
@@ -28,11 +26,13 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HARD
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGUE_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmEvent
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ADD_ALARM
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_DIFFICULTY_LEVEL
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TAP
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_THEME
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TIME
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TOOGLE_STATUS
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.PRIVACY_POLICY
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.RATE_US
@@ -55,6 +55,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
     private var mFireBaseRemoteConfig: FirebaseRemoteConfig = FirebaseRemoteConfig.getInstance()
     private var fireBaseDefaultMap: HashMap<String, Any>? = null
     var fireBaseRemoteData = MutableLiveData<Int>()
+    private var converterUtils = ConverterUtils()
 
     fun initThemeData(): LiveData<List<ThemeModel>> {
         quirkyAlarmDatabase?.quirkyDao()?.getThemeList()?.subscribeOn(
@@ -376,5 +377,42 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             .prop(ALARM_THEME, alarmTheme)
             .logEvent()
 
+    }
+
+    fun alarmToogleOffORONEventLog(alarmToogleStatus: Boolean, alarmModel: AlarmModel) {
+        var alarmStatus = if (alarmToogleStatus) {
+            ALARM_ON
+        } else {
+            QuirkyAlarmConstant.ALARM_OFF
+        }
+        val alarmDifficultyLevel: String = when (alarmModel.difficultyId) {
+            DIFFICULTY_LABEL_LOW -> EASY
+            DIFFICULTY_LABEL_MEDIUM -> MEDIUM
+            DIFFICULTY_LABEL_HIGH -> HARD
+            else -> EASY
+        }
+
+        val alarmTheme: String = when (alarmModel.themeId) {
+            CAT_THEME_KEY -> CAT_THEME_NAME
+            DIFFICULTY_LABEL_MEDIUM -> HAMSTER_THEME_NAME
+            DIFFICULTY_LABEL_HIGH -> PENGUE_THEME_NAME
+            else -> CAT_THEME_NAME
+        }
+        val selectedRepeatDays = ArrayList<String>()
+        val repeatDays: ArrayList<RepeatModel> =
+            converterUtils.jsonToRepeatItemList(alarmModel.mAlarmRepeatDays) as ArrayList<RepeatModel>
+
+        repeatDays.forEach {
+            if (it.isSelected) selectedRepeatDays.add(it.days)
+        }
+        val days = android.text.TextUtils.join(" , ", selectedRepeatDays)
+        Analytics.event(ALARM_TOOGLE_STATUS)
+            .prop(ALARM_TOOGLE_STATUS, alarmStatus)
+            .prop(ALARM_TIME, alarmModel.mAlarmTime)
+            .prop(ALARM_DIFFICULTY_LEVEL, alarmDifficultyLevel)
+            .prop(ALARM_THEME, alarmTheme)
+            .prop(QuirkyAlarmEvent.ALARM_LABEL, alarmModel.mAlarmLabel)
+            .prop(QuirkyAlarmEvent.ALARM_REPEAT, days)
+            .prop(QuirkyAlarmEvent.ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
     }
 }

@@ -4,5 +4,5 @@ import com.quirkyalarm.model.AlarmModel
 
 interface AlarmListener {
 
-    fun onAlarmToogle(alarmModel: AlarmModel)
+    fun onAlarmToogle(alarmModel: AlarmModel, alarmStatus: Boolean)
 }

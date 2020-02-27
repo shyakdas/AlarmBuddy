@@ -4,9 +4,12 @@ import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.quirkyalarm.database.QuirkyAlarmDatabase
+import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_DIFFICULTY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.EASY
@@ -20,10 +23,12 @@ import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ACTIVATE_ANIMATION
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ANIMATION_TAB_CHANGE
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ANIMATION_TAB_CHANGE_NAME
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CORRECT_TAP_IN_NOTIFICATION
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DIFFICULTY_TAB_CHANGE
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DIFFICULTY_TAB_CHANGE_NAME
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TUNE_MUTE
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.WRONG_TAP_IN_NOTIFICATION
 import com.quirkyalarm.viewmodel.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -127,5 +132,46 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
         Analytics.event(QuirkyAlarmEvent.ACTIVATE_DIFFICULTY)
             .prop(ACTIVATE_DIFFICULTY, difficultySelectedName)
             .prop(TYPE, CLICK).logEvent()
+    }
+
+    fun onWrongTapLogEvent() {
+        Analytics.event(WRONG_TAP_IN_NOTIFICATION).prop(TYPE, CLICK).logEvent()
+    }
+
+
+    fun onCorrectTapLogEvent() {
+        Analytics.event(CORRECT_TAP_IN_NOTIFICATION).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun snoozeAndOffAlarmEventLog(type: String, alarmModel: AlarmModel?) {
+        val alarmDifficultyLevel: String = when (alarmModel?.difficultyId) {
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_LOW -> EASY
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_MEDIUM -> MEDIUM
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_HIGH -> HARD
+            else -> EASY
+        }
+
+        val alarmTheme: String = when (alarmModel?.themeId) {
+            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyAlarmConstant.CAT_THEME_NAME
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_MEDIUM -> QuirkyAlarmConstant.HAMSTER_THEME_NAME
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_HIGH -> QuirkyAlarmConstant.PENGUE_THEME_NAME
+            else -> QuirkyAlarmConstant.CAT_THEME_NAME
+        }
+        val selectedRepeatDays = ArrayList<String>()
+        val repeatDays: ArrayList<RepeatModel> =
+            alarmModel?.mAlarmRepeatDays?.let { themeConverter.jsonToRepeatItemList(it) } as ArrayList<RepeatModel>
+
+        repeatDays.forEach {
+            if (it.isSelected) selectedRepeatDays.add(it.days)
+        }
+        val days = android.text.TextUtils.join(" , ", selectedRepeatDays)
+        Analytics.event(type)
+            .prop(TYPE, CLICK)
+            .prop(QuirkyAlarmEvent.ALARM_TIME, alarmModel.mAlarmTime)
+            .prop(QuirkyAlarmEvent.ALARM_DIFFICULTY_LEVEL, alarmDifficultyLevel)
+            .prop(QuirkyAlarmEvent.ALARM_THEME, alarmTheme)
+            .prop(QuirkyAlarmEvent.ALARM_LABEL, alarmModel.mAlarmLabel)
+            .prop(QuirkyAlarmEvent.ALARM_REPEAT, days)
+            .prop(QuirkyAlarmEvent.ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
     }
 }

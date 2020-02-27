@@ -191,7 +191,9 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                 isCorrectSelection = true
                 releaseExoPlayer()
                 navigateToNotificationOptionFragment()
+                themeViewModel.onCorrectTapLogEvent()
             } else {
+                themeViewModel.onWrongTapLogEvent()
                 QuirkyAlarmUtilsUtils.getInstance().snackBar(
                     this,
                     getString(R.string.try_again),

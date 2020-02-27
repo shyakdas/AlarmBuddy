@@ -35,5 +35,11 @@ class QuirkyAlarmEvent {
         const val CANCEL_ALARM_NOTE = "CancelAlarmNote"
         const val UPDATE_ALARM = "UpdateAlarm"
         const val DELETE_ALARM = "DeleteAlarm"
+        const val WRONG_TAP_IN_NOTIFICATION = "WrongTapInNotification"
+        const val CORRECT_TAP_IN_NOTIFICATION = "CorrectTapInNotification"
+        const val SNOOZE_ALARM = "SnoozeAlarm"
+        const val ALARM_OFF = "AlarmOff"
+        const val ALARM_TOOGLE_STATUS = "AlarmToogleStatus"
+        const val DISMISS_ALARM = "DismissAlarmFromNotification"
     }
 }
