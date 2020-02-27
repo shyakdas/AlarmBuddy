@@ -99,6 +99,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     }
 
     private fun deleteAlarm() {
+        alarmSettingViewModel.deleteAlarmEventLog(alarmModel)
         alarmSettingViewModel.confirmDelete(true, alarmModel)
     }
 
@@ -156,6 +157,9 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
             mMinute,
             false
         )
+        timePickerDialog.setOnDismissListener {
+            alarmSettingViewModel.onClockCancelEventLog()
+        }
         timePickerDialog.show()
         setClockView(timePickerDialog)
     }
@@ -172,6 +176,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
             themeId = themeModel.themeId,
             difficultyId = difficultyModel.difficultyId
         )
+        alarmSettingViewModel.alarmUpdateClickEvent(updateAlarmModel)
         alarmSettingViewModel.saveAlarmIntoDB(updateAlarmModel)
     }
 

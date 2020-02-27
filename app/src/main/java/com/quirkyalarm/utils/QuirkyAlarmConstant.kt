@@ -68,7 +68,8 @@ class QuirkyAlarmConstant {
         const val CAT_THEME = "CAT THEME"
         const val HAMSTER_THEME = "HAMSTER THEME"
         const val PENGUE_THEME = "PENGUE THEME"
-        const val TUNE_MUTE = "Tune Mute"
         const val TUNE_NOT_MUTE = "Tune Not Mute"
+        const val SELECTED = "Selected"
+        const val NOT_SELECTED = "Not Selected"
     }
 }

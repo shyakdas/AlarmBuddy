@@ -26,5 +26,14 @@ class QuirkyAlarmEvent {
         const val ANIMATION_TAB_CHANGE_NAME = "AnimationTabChange"
         const val TUNE_MUTE = "TuneMute"
         const val ACTIVATE_ANIMATION = "ActivateAnimation"
+        const val DIFFICULTY_TAB_CHANGE = "DifficultyTabChange"
+        const val DIFFICULTY_TAB_CHANGE_NAME = "DifficultyTabChangeName"
+        const val ACTIVATE_DIFFICULTY = "ActivateDifficulty"
+        const val REPEAT_DAYS_SELECT = "RepeatDaysSelect"
+        const val REPEAT_DAYS_STATUS = "RepeatDaysStatus"
+        const val SAVE_ALARM_NOTE = "SaveAlarmNote"
+        const val CANCEL_ALARM_NOTE = "CancelAlarmNote"
+        const val UPDATE_ALARM = "UpdateAlarm"
+        const val DELETE_ALARM = "DeleteAlarm"
     }
 }

@@ -11,10 +11,8 @@ import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.activity.base.BaseActivity
-import com.quirkyalarm.viewmodel.home.HomeViewModel
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_HIGH
@@ -24,6 +22,8 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ONE_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TWO_POSITION
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ZERO_POSITION
+import com.quirkyalarm.viewmodel.home.HomeViewModel
+import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.activity_difficulty.*
 import kotlinx.android.synthetic.main.activity_theme.pager
 import kotlinx.android.synthetic.main.activity_theme.tabs_container
@@ -165,6 +165,7 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
                 intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, LABEL_HIGH)
             }
         }
+        themeViewModel.onActivateDifficultyLogEvent(position)
         setResult(QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL, intent)
         finish()
     }
@@ -203,5 +204,6 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         pager.currentItem = tab?.position as Int
         position = tab.position
         initButton(difficultyLabelList[position])
+        themeViewModel.onTapDifficultyChangeLogEvent(tab.position)
     }
 }

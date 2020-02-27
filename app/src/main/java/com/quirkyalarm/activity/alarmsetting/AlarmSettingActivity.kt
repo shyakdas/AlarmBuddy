@@ -533,6 +533,10 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         if (position >= 0 && position <= mRepeatList.size) {
             isDataChange = true
             mRepeatList[position].isSelected = !mRepeatList[position].isSelected
+            alarmSettingViewModel.onRepeatDaysSelectEventLog(
+                mRepeatList[position].days,
+                mRepeatList[position].isSelected
+            )
         }
         initSetAlarmRepeatDaysText()
     }

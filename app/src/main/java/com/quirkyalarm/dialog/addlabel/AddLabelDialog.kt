@@ -84,11 +84,13 @@ open class AddLabelDialog : BaseDialogHelper(), View.OnClickListener {
     }
 
     private fun saveLabelForAlarm() {
+        alarmSettingViewModel.onAlarmLabelEventLog(label_edit_text.text.toString().trim())
         alarmSettingViewModel.addNoteInAlarm(label_edit_text.text.toString().trim())
         dismiss()
     }
 
     private fun cancelDialog() {
+        alarmSettingViewModel.onAlarmLabelDismissEventLog()
         dismiss()
     }
 }

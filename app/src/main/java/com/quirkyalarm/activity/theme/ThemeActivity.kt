@@ -176,7 +176,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         position = tab.position
         initButton(themeList[position])
         setUpMusic(position)
-        themeViewModel.onTapChangeLogEvent(tab.position)
+        themeViewModel.onTapAnimationChangeLogEvent(tab.position)
     }
 
     private fun setUpMusic(position: Int) {

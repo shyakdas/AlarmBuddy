@@ -7,14 +7,21 @@ import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_DIFFICULTY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.EASY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HARD
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGUE_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUNE_NOT_MUTE
+import com.quirkyalarm.utils.QuirkyAlarmEvent
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ACTIVATE_ANIMATION
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ANIMATION_TAB_CHANGE
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ANIMATION_TAB_CHANGE_NAME
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DIFFICULTY_TAB_CHANGE
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DIFFICULTY_TAB_CHANGE_NAME
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TUNE_MUTE
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
 import com.quirkyalarm.viewmodel.base.BaseViewModel
@@ -68,7 +75,7 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
         mutableSnoozeAlarm.value = isSnoozeOff
     }
 
-    fun onTapChangeLogEvent(position: Int) {
+    fun onTapAnimationChangeLogEvent(position: Int) {
         val animationSelectedName = when (position) {
             0 -> CAT_THEME
             1 -> HAMSTER_THEME
@@ -80,7 +87,7 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
     }
 
     fun onMuteTuneLogEvent(isMute: Boolean) {
-        var muteStatus = if (isMute) {
+        val muteStatus = if (isMute) {
             TUNE_MUTE
         } else {
             TUNE_NOT_MUTE
@@ -96,6 +103,29 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
             else -> CAT_THEME
         }
         Analytics.event(ACTIVATE_ANIMATION).prop(ACTIVATE_ANIMATION, animationSelectedName)
+            .prop(TYPE, CLICK).logEvent()
+    }
+
+    fun onTapDifficultyChangeLogEvent(position: Int) {
+        val difficultySelectedName = when (position) {
+            0 -> EASY
+            1 -> MEDIUM
+            2 -> HARD
+            else -> EASY
+        }
+        Analytics.event(DIFFICULTY_TAB_CHANGE).prop(TYPE, CLICK)
+            .prop(DIFFICULTY_TAB_CHANGE_NAME, difficultySelectedName).logEvent()
+    }
+
+    fun onActivateDifficultyLogEvent(position: Int) {
+        val difficultySelectedName = when (position) {
+            0 -> EASY
+            1 -> MEDIUM
+            2 -> HARD
+            else -> EASY
+        }
+        Analytics.event(QuirkyAlarmEvent.ACTIVATE_DIFFICULTY)
+            .prop(ACTIVATE_DIFFICULTY, difficultySelectedName)
             .prop(TYPE, CLICK).logEvent()
     }
 }
