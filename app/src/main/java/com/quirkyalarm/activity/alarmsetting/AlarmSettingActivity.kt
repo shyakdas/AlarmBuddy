@@ -450,6 +450,9 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             mMinute,
             false
         )
+        timePickerDialog.setOnDismissListener {
+            alarmSettingViewModel.onClockCancelEventLog()
+        }
         timePickerDialog.show()
         setClockView(timePickerDialog)
     }
@@ -459,7 +462,6 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
         val mPositiveButton: Button = timePickerDialog.getButton(DialogInterface.BUTTON_POSITIVE)
         mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             mPositiveButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
             mNegativeButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
@@ -501,6 +503,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         val selectedTime: String =
             StringBuilder().append(hour).append(':').append(min).append(" ").append(amOrPM)
                 .toString().trim()
+        alarmSettingViewModel.onClockSetForAlarmEventLog(selectedTime)
         initSetAlarmTimeText(selectedTime)
         currentTimeInMillis = calendar.timeInMillis
     }

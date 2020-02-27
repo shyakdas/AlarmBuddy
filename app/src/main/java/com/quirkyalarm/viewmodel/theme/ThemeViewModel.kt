@@ -3,10 +3,21 @@ package com.quirkyalarm.viewmodel.theme
 import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.quirkyalarm.viewmodel.base.BaseViewModel
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGUE_THEME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUNE_NOT_MUTE
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ACTIVATE_ANIMATION
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ANIMATION_TAB_CHANGE
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ANIMATION_TAB_CHANGE_NAME
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TUNE_MUTE
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
+import com.quirkyalarm.viewmodel.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
@@ -55,5 +66,36 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
 
     fun setSnoozeAlarm(isSnoozeOff: Boolean) {
         mutableSnoozeAlarm.value = isSnoozeOff
+    }
+
+    fun onTapChangeLogEvent(position: Int) {
+        val animationSelectedName = when (position) {
+            0 -> CAT_THEME
+            1 -> HAMSTER_THEME
+            2 -> PENGUE_THEME
+            else -> CAT_THEME
+        }
+        Analytics.event(ANIMATION_TAB_CHANGE).prop(TYPE, CLICK)
+            .prop(ANIMATION_TAB_CHANGE_NAME, animationSelectedName).logEvent()
+    }
+
+    fun onMuteTuneLogEvent(isMute: Boolean) {
+        var muteStatus = if (isMute) {
+            TUNE_MUTE
+        } else {
+            TUNE_NOT_MUTE
+        }
+        Analytics.event(TUNE_MUTE).prop(TUNE_MUTE, muteStatus).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun onActivateThemeLogEvent(position: Int) {
+        val animationSelectedName = when (position) {
+            0 -> CAT_THEME
+            1 -> HAMSTER_THEME
+            2 -> PENGUE_THEME
+            else -> CAT_THEME
+        }
+        Analytics.event(ACTIVATE_ANIMATION).prop(ACTIVATE_ANIMATION, animationSelectedName)
+            .prop(TYPE, CLICK).logEvent()
     }
 }

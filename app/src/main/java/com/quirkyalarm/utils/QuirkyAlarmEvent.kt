@@ -20,5 +20,11 @@ class QuirkyAlarmEvent {
         const val ALARM_LABEL = "AlarmLabel"
         const val ALARM_SNOOZE = "AlarmSnooze"
         const val SAVE_ALARM = "SaveAlarm"
+        const val ON_ALARM_TIME_SET = "OnAlarmTimeSet"
+        const val ON_CANCEL_CLOCK = "OnCancelClock"
+        const val ANIMATION_TAB_CHANGE = "AnimationTabChange"
+        const val ANIMATION_TAB_CHANGE_NAME = "AnimationTabChange"
+        const val TUNE_MUTE = "TuneMute"
+        const val ACTIVATE_ANIMATION = "ActivateAnimation"
     }
 }

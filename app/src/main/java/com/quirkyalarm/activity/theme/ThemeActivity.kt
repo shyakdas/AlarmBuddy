@@ -1,10 +1,7 @@
 package com.quirkyalarm.activity.theme
 
-import android.content.Context
 import android.content.Intent
-import android.media.AudioManager
 import android.os.Bundle
-import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
@@ -179,6 +176,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         position = tab.position
         initButton(themeList[position])
         setUpMusic(position)
+        themeViewModel.onTapChangeLogEvent(tab.position)
     }
 
     private fun setUpMusic(position: Int) {
@@ -266,6 +264,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
             })
             simpleExoPlayer.volume = 0f
         }
+        themeViewModel.onMuteTuneLogEvent(isMute)
     }
 
     private fun initButton(themeModel: ThemeModel) {
@@ -279,6 +278,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     }
 
     private fun activateTheme() {
+        themeViewModel.onActivateThemeLogEvent(position)
         val intent = Intent(this, AlarmSettingActivity::class.java)
         when (position) {
             ZERO_POSITION -> {

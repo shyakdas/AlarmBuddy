@@ -36,6 +36,8 @@ import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_SNOOZE
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_THEME
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TIME
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ON_ALARM_TIME_SET
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ON_CANCEL_CLOCK
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.SAVE_ALARM
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
 import com.quirkyalarm.viewmodel.base.BaseViewModel
@@ -191,5 +193,13 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
             .prop(ALARM_LABEL, alarmModel.mAlarmLabel)
             .prop(ALARM_REPEAT, days)
             .prop(ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
+    }
+
+    fun onClockCancelEventLog() {
+        Analytics.event(ON_CANCEL_CLOCK).prop(TYPE, CLICK).logEvent()
+    }
+
+    fun onClockSetForAlarmEventLog(alarmTime: String) {
+        Analytics.event(ON_ALARM_TIME_SET).prop(TYPE, CLICK).prop(ALARM_TIME, alarmTime).logEvent()
     }
 }

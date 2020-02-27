@@ -65,5 +65,10 @@ class QuirkyAlarmConstant {
         const val MEDIUM = "Medium"
         const val HARD = "Hard"
         const val VERSION_CODE_KEY = "latest_app_version"
+        const val CAT_THEME = "CAT THEME"
+        const val HAMSTER_THEME = "HAMSTER THEME"
+        const val PENGUE_THEME = "PENGUE THEME"
+        const val TUNE_MUTE = "Tune Mute"
+        const val TUNE_NOT_MUTE = "Tune Not Mute"
     }
 }
