@@ -73,5 +73,6 @@ class QuirkyAlarmConstant {
         const val NOT_SELECTED = "Not Selected"
         const val ALARM_OFF = "Alarm OFF"
         const val ALARM_ON = "Alarm ON"
+        const val BUILD_TYPE_RELEASE = "release"
     }
 }
