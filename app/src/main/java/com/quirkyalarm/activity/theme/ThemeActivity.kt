@@ -92,7 +92,7 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
 
     // Initialize the view model data
     open fun initThemeData() {
-        homeViewModel.initThemeData().observe(this, Observer<List<ThemeModel>> { mList ->
+        homeViewModel.initThemeData().observe(this, Observer { mList ->
             themeList = mList as ArrayList<ThemeModel>
             mList.forEach {
                 it.isActiveTheme = activateThemeId == it.themeId

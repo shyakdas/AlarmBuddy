@@ -6,8 +6,8 @@
 
     <ImageView
         android:id="@+id/theme_image"
-        android:layout_width="90dp"
-        android:layout_height="90dp"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
         android:background="@drawable/background_theme_item_circle"
         android:padding="@dimen/dp_8"
         android:src="@drawable/ic_thumb_kitty_party"
@@ -17,20 +17,23 @@
 
     <ImageView
         android:id="@+id/active_selection"
-        android:layout_width="@dimen/dp_50"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/dp_20"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginBottom="@dimen/dp_8"
+        android:scaleType="fitCenter"
         android:src="@drawable/ic_selected_anim"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@id/theme_name"
+        app:layout_constraintBottom_toTopOf="@+id/theme_name"
         app:layout_constraintStart_toStartOf="@id/theme_image"
-        app:layout_constraintTop_toBottomOf="@id/theme_image" />
+        app:layout_constraintTop_toBottomOf="@+id/theme_image" />
 
     <TextView
         android:id="@+id/theme_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_8"
         android:fontFamily="@font/open_sans_semi_bold"
+        android:gravity="top"
         android:text="@string/hamster_theme"
         android:textColor="@color/grey"
         android:textSize="@dimen/sp_14"
