@@ -28,7 +28,7 @@ open class DifficultyItemAdapter(
         when (viewType) {
             LABEL_LOW -> return BaseThemeViewHolder(
                 LayoutInflater.from(mContext).inflate(
-                    R.layout.item_difficulty_low,
+                    R.layout.item_theme,
                     parent,
                     false
                 )
@@ -37,7 +37,7 @@ open class DifficultyItemAdapter(
 
             LABEL_MEDIUM -> return BaseThemeViewHolder(
                 LayoutInflater.from(mContext).inflate(
-                    R.layout.item_difficulty_medium,
+                    R.layout.item_theme,
                     parent,
                     false
                 )
@@ -46,7 +46,7 @@ open class DifficultyItemAdapter(
 
             LABEL_HIGH -> return BaseThemeViewHolder(
                 LayoutInflater.from(mContext).inflate(
-                    R.layout.item_difficulty_hard,
+                    R.layout.item_theme,
                     parent,
                     false
                 )
@@ -55,7 +55,7 @@ open class DifficultyItemAdapter(
 
             else -> return BaseThemeViewHolder(
                 LayoutInflater.from(mContext).inflate(
-                    R.layout.item_difficulty_low,
+                    R.layout.item_theme,
                     parent,
                     false
                 )
