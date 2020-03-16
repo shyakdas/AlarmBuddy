@@ -11,7 +11,7 @@ import com.quirkyalarm.R
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
-import kotlinx.android.synthetic.main.item_difficulty_low.view.*
+import kotlinx.android.synthetic.main.item_theme.view.*
 
 class NotificationItemViewHolder(
     view: View,

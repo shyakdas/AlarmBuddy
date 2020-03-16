@@ -25,7 +25,7 @@ class NotificationAdapter(
         when (viewType) {
             LABEL_LOW -> return NotificationItemViewHolder(
                 LayoutInflater.from(mContext).inflate(
-                    R.layout.item_difficulty_low,
+                    R.layout.item_theme,
                     parent,
                     false
                 )
@@ -36,7 +36,7 @@ class NotificationAdapter(
 
             LABEL_MEDIUM -> return NotificationItemViewHolder(
                 LayoutInflater.from(mContext).inflate(
-                    R.layout.item_difficulty_medium,
+                    R.layout.item_theme,
                     parent,
                     false
                 )
@@ -47,7 +47,7 @@ class NotificationAdapter(
 
             LABEL_HIGH -> return NotificationItemViewHolder(
                 LayoutInflater.from(mContext).inflate(
-                    R.layout.item_difficulty_hard,
+                    R.layout.item_theme,
                     parent,
                     false
                 )
@@ -58,7 +58,7 @@ class NotificationAdapter(
 
             else -> return NotificationItemViewHolder(
                 LayoutInflater.from(mContext).inflate(
-                    R.layout.item_difficulty_low,
+                    R.layout.item_theme,
                     parent,
                     false
                 )

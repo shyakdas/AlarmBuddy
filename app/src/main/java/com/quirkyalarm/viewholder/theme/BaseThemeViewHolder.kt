@@ -8,8 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
-import kotlinx.android.synthetic.main.item_difficulty_low.view.*
-import kotlinx.android.synthetic.main.item_theme.view.theme_image
+import kotlinx.android.synthetic.main.item_theme.view.*
 
 open class BaseThemeViewHolder(
     view: View,
