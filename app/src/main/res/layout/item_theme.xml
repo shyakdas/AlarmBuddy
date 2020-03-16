@@ -9,6 +9,7 @@
         android:id="@+id/theme_image"
         android:layout_width="100dp"
         android:layout_height="100dp"
+        android:padding="@dimen/dp_5"
         android:background="?selectableItemBackgroundBorderless"
         android:src="@drawable/hamster01"
         app:layout_constraintBottom_toBottomOf="parent"
