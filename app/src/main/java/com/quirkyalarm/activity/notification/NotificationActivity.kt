@@ -103,6 +103,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         if (intent != null) {
             val intentData: String? = intent?.getStringExtra(ALARM_KEY)
             alarmModel = Gson().fromJson(intentData, AlarmModel::class.java)
+            themeViewModel.onAlarmSuccessLogEvent(alarmModel!!)
         }
     }
 

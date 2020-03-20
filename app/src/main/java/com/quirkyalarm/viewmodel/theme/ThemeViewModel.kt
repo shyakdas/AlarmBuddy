@@ -174,4 +174,36 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
             .prop(QuirkyAlarmEvent.ALARM_REPEAT, days)
             .prop(QuirkyAlarmEvent.ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
     }
+
+    fun onAlarmSuccessLogEvent(alarmModel: AlarmModel) {
+        val alarmDifficultyLevel: String = when (alarmModel.difficultyId) {
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_LOW -> EASY
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_MEDIUM -> MEDIUM
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_HIGH -> HARD
+            else -> EASY
+        }
+
+        val alarmTheme: String = when (alarmModel.themeId) {
+            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyAlarmConstant.CAT_THEME_NAME
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_MEDIUM -> QuirkyAlarmConstant.HAMSTER_THEME_NAME
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_HIGH -> QuirkyAlarmConstant.PENGUE_THEME_NAME
+            else -> QuirkyAlarmConstant.CAT_THEME_NAME
+        }
+        val selectedRepeatDays = ArrayList<String>()
+        val repeatDays: ArrayList<RepeatModel> =
+            themeConverter.jsonToRepeatItemList(alarmModel.mAlarmRepeatDays) as ArrayList<RepeatModel>
+
+        repeatDays.forEach {
+            if (it.isSelected) selectedRepeatDays.add(it.days)
+        }
+        val days = android.text.TextUtils.join(" , ", selectedRepeatDays)
+        Analytics.event(QuirkyAlarmEvent.ON_SUCCESS_ALARM_RECEIVE)
+            .prop(TYPE, CLICK)
+            .prop(QuirkyAlarmEvent.ALARM_TIME, alarmModel.mAlarmTime)
+            .prop(QuirkyAlarmEvent.ALARM_DIFFICULTY_LEVEL, alarmDifficultyLevel)
+            .prop(QuirkyAlarmEvent.ALARM_THEME, alarmTheme)
+            .prop(QuirkyAlarmEvent.ALARM_LABEL, alarmModel.mAlarmLabel)
+            .prop(QuirkyAlarmEvent.ALARM_REPEAT, days)
+            .prop(QuirkyAlarmEvent.ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
+    }
 }

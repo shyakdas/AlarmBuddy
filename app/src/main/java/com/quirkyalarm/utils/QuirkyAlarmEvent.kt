@@ -5,6 +5,7 @@ class QuirkyAlarmEvent {
     companion object {
         const val TYPE: String = "Type"
         const val CLICK: String = "Click"
+
         // Home
         const val ADD_ALARM: String = "AddAlarm"
         const val PRIVACY_POLICY: String = "PrivacyPolicy"
@@ -43,5 +44,6 @@ class QuirkyAlarmEvent {
         const val DISMISS_ALARM = "DismissAlarmFromNotification"
         const val ALARM_BACKGROUND_RINGING_NOTIFICATION = "AlarmBackgroundRingingNotification"
         const val BACKGROUND_MUSIC = "BACKGROUND_MUSIC"
+        const val ON_SUCCESS_ALARM_RECEIVE = "OnSuccessAlarmReceive"
     }
 }
