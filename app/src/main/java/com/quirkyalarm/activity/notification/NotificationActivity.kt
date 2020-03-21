@@ -60,10 +60,10 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_notification)
+        initViewModel()
         stopBackgroundService()
         initView()
         initData()
-        initViewModel()
         initAlarmOffViewModel()
         initSnoozeViewModel()
         initTimeData()
@@ -91,6 +91,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         super.onResume()
         if (isCorrectSelection) releaseExoPlayer()
         else {
+            stopBackgroundService()
             setUpMusic(alarmModel?.themeId as Int)
         }
     }
