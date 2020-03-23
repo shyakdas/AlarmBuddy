@@ -29,7 +29,7 @@
     <string name="alarm_label_dialog">Alarm Label Fragment</string>
     <string name="alarm_repeat_dialog">Alarm Repeat Fragment</string>
     <string name="_6_30">6:30</string>
-    <string name="animation">Animations</string>
+    <string name="animation">Alarm Buddy</string>
     <string name="kitty_party">Kitty Party</string>
     <string name="difficulty">Difficulty </string>
     <string name="difficulty_level">Difficulty Level</string>
@@ -62,9 +62,10 @@
     <string name="turn_off">Turn Off</string>
     <string name="min"> min</string>
     <string name="update_alarm">Update</string>
-    <string name="try_again">Please try again</string>
+    <string name="try_again">Nope, Not Me!</string>
     <string name="notification_message">Play the game to OFF the alarm or snooze it</string>
     <string name="update_app_title">Please Update the App</string>
     <string name="update_app_message">A new version of this app is available. Please update it</string>
     <string name="alarm_saved">Alarm saved</string>
+    <string name="preview">&#160;Preview</string>
 </resources>

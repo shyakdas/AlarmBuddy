@@ -9,7 +9,6 @@ import com.quirkyalarm.model.*
 import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_HIGH
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_MEDIUM
@@ -17,12 +16,12 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.EASY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIFTEEN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIVE_MIN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRIDAY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_NAME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAPPY_PENGU_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HARD
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.KITTY_PARTY_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MONDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOT_SELECTED
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGUE_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SATURDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SELECTED
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SUNDAY
@@ -30,6 +29,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TEN_MIN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THURSDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUESDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WEDNESDAY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WORKOUT_HAM_THEME
 import com.quirkyalarm.utils.QuirkyAlarmEvent
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_DIFFICULTY_LEVEL
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_LABEL
@@ -93,10 +93,10 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     fun saveAlarmIntoDB(alarmModel: AlarmModel) {
 
         compositeDisposable.addAll(Single.fromCallable {
-            quirkyDao?.insertAlarm(
-                alarmModel
-            )
-        }
+                quirkyDao?.insertAlarm(
+                    alarmModel
+                )
+            }
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe())
     }
 
@@ -107,10 +107,10 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
 
     private fun deleteAlarm(alarmModel: AlarmModel) {
         compositeDisposable.addAll(Single.fromCallable {
-            quirkyDao?.deleteAlarm(
-                alarmModel
-            )
-        }
+                quirkyDao?.deleteAlarm(
+                    alarmModel
+                )
+            }
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(
                 {
                     mutableOnAlarmDeleteSuccess.value = true
@@ -128,23 +128,27 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     }
 
     fun getThemeForUpdate(themeId: Int) {
-        compositeDisposable.addAll(Single.fromCallable {
-            quirkyDao?.getThemeById(themeId)
-        }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe { themeModel ->
-            run {
-                updateThemeModel.value = themeModel
-            }
-        })
+        compositeDisposable.addAll(
+            Single.fromCallable {
+                    quirkyDao?.getThemeById(themeId)
+                }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
+                .subscribe { themeModel ->
+                    run {
+                        updateThemeModel.value = themeModel
+                    }
+                })
     }
 
     fun getDifficultyForUpdate(difficultyId: Int) {
-        compositeDisposable.addAll(Single.fromCallable {
-            quirkyDao?.getDifficultyLabelById(difficultyId)
-        }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe { difficultyModel ->
-            run {
-                updateDifficultyModel.value = difficultyModel
-            }
-        })
+        compositeDisposable.addAll(
+            Single.fromCallable {
+                    quirkyDao?.getDifficultyLabelById(difficultyId)
+                }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
+                .subscribe { difficultyModel ->
+                    run {
+                        updateDifficultyModel.value = difficultyModel
+                    }
+                })
     }
 
     fun alarmClockClickEvent() {
@@ -180,10 +184,10 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
         }
 
         val alarmTheme: String = when (alarmModel.themeId) {
-            CAT_THEME_KEY -> CAT_THEME_NAME
-            DIFFICULTY_LABEL_MEDIUM -> HAMSTER_THEME_NAME
-            DIFFICULTY_LABEL_HIGH -> PENGUE_THEME_NAME
-            else -> CAT_THEME_NAME
+            CAT_THEME_KEY -> KITTY_PARTY_THEME
+            DIFFICULTY_LABEL_MEDIUM -> WORKOUT_HAM_THEME
+            DIFFICULTY_LABEL_HIGH -> HAPPY_PENGU_THEME
+            else -> KITTY_PARTY_THEME
         }
         val selectedRepeatDays = ArrayList<String>()
         val repeatDays: ArrayList<RepeatModel> =
@@ -240,10 +244,10 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
         }
 
         val alarmTheme: String = when (alarmModel.themeId) {
-            CAT_THEME_KEY -> CAT_THEME_NAME
-            DIFFICULTY_LABEL_MEDIUM -> HAMSTER_THEME_NAME
-            DIFFICULTY_LABEL_HIGH -> PENGUE_THEME_NAME
-            else -> CAT_THEME_NAME
+            CAT_THEME_KEY -> KITTY_PARTY_THEME
+            DIFFICULTY_LABEL_MEDIUM -> WORKOUT_HAM_THEME
+            DIFFICULTY_LABEL_HIGH -> HAPPY_PENGU_THEME
+            else -> KITTY_PARTY_THEME
         }
         val selectedRepeatDays = ArrayList<String>()
         val repeatDays: ArrayList<RepeatModel> =
@@ -272,10 +276,10 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
         }
 
         val alarmTheme: String = when (alarmModel.themeId) {
-            CAT_THEME_KEY -> CAT_THEME_NAME
-            DIFFICULTY_LABEL_MEDIUM -> HAMSTER_THEME_NAME
-            DIFFICULTY_LABEL_HIGH -> PENGUE_THEME_NAME
-            else -> CAT_THEME_NAME
+            CAT_THEME_KEY -> KITTY_PARTY_THEME
+            DIFFICULTY_LABEL_MEDIUM -> WORKOUT_HAM_THEME
+            DIFFICULTY_LABEL_HIGH -> HAPPY_PENGU_THEME
+            else -> KITTY_PARTY_THEME
         }
         val selectedRepeatDays = ArrayList<String>()
         val repeatDays: ArrayList<RepeatModel> =

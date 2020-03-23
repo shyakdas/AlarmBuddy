@@ -15,17 +15,17 @@ import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_ON
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_HIGH
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_LOW
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.DIFFICULTY_LABEL_MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.EASY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_NAME
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAPPY_PENGU_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HARD
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.KITTY_PARTY_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MEDIUM
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGUE_THEME_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WORKOUT_HAM_THEME
 import com.quirkyalarm.utils.QuirkyAlarmEvent
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ADD_ALARM
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_DIFFICULTY_LEVEL
@@ -95,18 +95,18 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
 
     private fun insertDifficultyLevelIntoDb() {
         Single.fromCallable {
-            quirkyThemeDao?.insertDifficultyLevel(
-                getDifficultyData()
-            )
-        }
+                quirkyThemeDao?.insertDifficultyLevel(
+                    getDifficultyData()
+                )
+            }
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
     }
 
     fun updateAlarmStatus(alarmId: Long, alarmStatus: Boolean) {
         compositeDisposable.addAll(
             Single.fromCallable {
-                quirkyThemeDao?.updateAlarmStatus(alarmStatus, alarmId)
-            }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
+                    quirkyThemeDao?.updateAlarmStatus(alarmStatus, alarmId)
+                }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
                 .subscribe()
         )
     }
@@ -143,10 +143,10 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
 
     private fun insertThemeIntoDb() {
         Single.fromCallable {
-            quirkyThemeDao?.insertTheme(
-                getThemeListData()
-            )
-        }
+                quirkyThemeDao?.insertTheme(
+                    getThemeListData()
+                )
+            }
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
     }
 
@@ -156,7 +156,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             ThemeModel(
                 themeId = CAT_THEME_KEY,
                 themeResourceID = R.drawable.ic_thumb_kitty_party,
-                themeName = CAT_THEME_NAME,
+                themeName = KITTY_PARTY_THEME,
                 isActiveTheme = true,
                 mList = converterL.themeItemListToJson(getCatItem())
             )
@@ -166,7 +166,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             ThemeModel(
                 themeId = HAMSTER_THEME_KEY,
                 themeResourceID = R.drawable.ic_thumb_hamster,
-                themeName = HAMSTER_THEME_NAME,
+                themeName = WORKOUT_HAM_THEME,
                 isActiveTheme = false,
                 mList = converterL.themeItemListToJson(getHamsterItem())
             )
@@ -176,7 +176,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             ThemeModel(
                 themeId = PENGU_THEME_KEY,
                 themeResourceID = R.drawable.ic_thumb_pengu,
-                themeName = PENGUE_THEME_NAME,
+                themeName = HAPPY_PENGU_THEME,
                 isActiveTheme = false,
                 mList = converterL.themeItemListToJson(getPengueItem())
             )
@@ -366,10 +366,10 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         }
 
         val alarmTheme: String = when (alarmModel.themeId) {
-            CAT_THEME_KEY -> CAT_THEME_NAME
-            DIFFICULTY_LABEL_MEDIUM -> HAMSTER_THEME_NAME
-            DIFFICULTY_LABEL_HIGH -> PENGUE_THEME_NAME
-            else -> CAT_THEME_NAME
+            CAT_THEME_KEY -> KITTY_PARTY_THEME
+            DIFFICULTY_LABEL_MEDIUM -> WORKOUT_HAM_THEME
+            DIFFICULTY_LABEL_HIGH -> HAPPY_PENGU_THEME
+            else -> KITTY_PARTY_THEME
         }
 
         Analytics.event(ALARM_TAP).prop(ALARM_TIME, alarmModel.mAlarmTime)
@@ -393,10 +393,10 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         }
 
         val alarmTheme: String = when (alarmModel.themeId) {
-            CAT_THEME_KEY -> CAT_THEME_NAME
-            DIFFICULTY_LABEL_MEDIUM -> HAMSTER_THEME_NAME
-            DIFFICULTY_LABEL_HIGH -> PENGUE_THEME_NAME
-            else -> CAT_THEME_NAME
+            CAT_THEME_KEY -> KITTY_PARTY_THEME
+            DIFFICULTY_LABEL_MEDIUM -> WORKOUT_HAM_THEME
+            DIFFICULTY_LABEL_HIGH -> HAPPY_PENGU_THEME
+            else -> KITTY_PARTY_THEME
         }
         val selectedRepeatDays = ArrayList<String>()
         val repeatDays: ArrayList<RepeatModel> =

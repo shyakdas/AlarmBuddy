@@ -72,7 +72,7 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
         position = arguments?.getInt(FRAGMENT_POSITION)!!
         if (position >= 0 && position < mGifList.size) {
             themeId = mGifList[position].themeId
-            mThemeName.text = mGifList[position].themeName
+            mThemeName.text = mGifList[position].themeName.plus(getString(R.string.preview))
             initTheme()
         }
     }

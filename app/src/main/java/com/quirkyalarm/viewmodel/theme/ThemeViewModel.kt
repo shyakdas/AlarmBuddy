@@ -47,8 +47,8 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
 
     fun getThemeItemData(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
         compositeDisposable.add(quirkyAlarmDatabase.quirkyDao().getThemeItem(themeId).subscribeOn(
-            Schedulers.io()
-        )
+                Schedulers.io()
+            )
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe { item ->
                 val itemList: ArrayList<ThemeItemModel> =
@@ -61,8 +61,8 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
     fun getDifficultyData(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
         compositeDisposable.add(
             quirkyAlarmDatabase.quirkyDao().getDifficultyItem(themeId).subscribeOn(
-                Schedulers.io()
-            ).observeOn(AndroidSchedulers.mainThread())
+                    Schedulers.io()
+                ).observeOn(AndroidSchedulers.mainThread())
                 .subscribe { item ->
                     val itemList: List<ThemeItemModel> =
                         themeConverter.jsonToThemeItemList(item.mList) as ArrayList<ThemeItemModel>
@@ -152,10 +152,10 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
         }
 
         val alarmTheme: String = when (alarmModel?.themeId) {
-            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyAlarmConstant.CAT_THEME_NAME
-            QuirkyAlarmConstant.DIFFICULTY_LABEL_MEDIUM -> QuirkyAlarmConstant.HAMSTER_THEME_NAME
-            QuirkyAlarmConstant.DIFFICULTY_LABEL_HIGH -> QuirkyAlarmConstant.PENGUE_THEME_NAME
-            else -> QuirkyAlarmConstant.CAT_THEME_NAME
+            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyAlarmConstant.KITTY_PARTY_THEME
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_MEDIUM -> QuirkyAlarmConstant.WORKOUT_HAM_THEME
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_HIGH -> QuirkyAlarmConstant.HAPPY_PENGU_THEME
+            else -> QuirkyAlarmConstant.KITTY_PARTY_THEME
         }
         val selectedRepeatDays = ArrayList<String>()
         val repeatDays: ArrayList<RepeatModel> =
@@ -184,10 +184,10 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
         }
 
         val alarmTheme: String = when (alarmModel.themeId) {
-            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyAlarmConstant.CAT_THEME_NAME
-            QuirkyAlarmConstant.DIFFICULTY_LABEL_MEDIUM -> QuirkyAlarmConstant.HAMSTER_THEME_NAME
-            QuirkyAlarmConstant.DIFFICULTY_LABEL_HIGH -> QuirkyAlarmConstant.PENGUE_THEME_NAME
-            else -> QuirkyAlarmConstant.CAT_THEME_NAME
+            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyAlarmConstant.WORKOUT_HAM_THEME
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_MEDIUM -> QuirkyAlarmConstant.WORKOUT_HAM_THEME
+            QuirkyAlarmConstant.DIFFICULTY_LABEL_HIGH -> QuirkyAlarmConstant.HAPPY_PENGU_THEME
+            else -> QuirkyAlarmConstant.WORKOUT_HAM_THEME
         }
         val selectedRepeatDays = ArrayList<String>()
         val repeatDays: ArrayList<RepeatModel> =
