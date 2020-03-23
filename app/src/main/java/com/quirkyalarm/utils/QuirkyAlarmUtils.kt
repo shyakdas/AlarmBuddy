@@ -16,11 +16,11 @@ import com.quirkyalarm.R
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.USER_RATED
 
 
-class QuirkyAlarmUtilsUtils {
+class QuirkyAlarmUtils {
 
     companion object {
-        fun getInstance(): QuirkyAlarmUtilsUtils {
-            return QuirkyAlarmUtilsUtils()
+        fun getInstance(): QuirkyAlarmUtils {
+            return QuirkyAlarmUtils()
         }
     }
 

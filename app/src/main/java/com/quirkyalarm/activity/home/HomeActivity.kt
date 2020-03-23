@@ -19,7 +19,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_SAVED
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SHOW_POP_UP_COUNT
 import com.quirkyalarm.utils.QuirkyAlarmManager
-import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
+import com.quirkyalarm.utils.QuirkyAlarmUtils
 import kotlinx.android.synthetic.main.activity_home.*
 import kotlinx.android.synthetic.main.alarm_empty_state.*
 
@@ -43,7 +43,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
         when (item.itemId) {
             R.id.rate_us -> {
                 homeViewModel.rateUsClickLogEvent()
-                QuirkyAlarmUtilsUtils.getInstance().navigateToPlayStore(this)
+                QuirkyAlarmUtils.getInstance().navigateToPlayStore(this)
                 return true
             }
             R.id.privacy_policy -> {
@@ -84,7 +84,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
 
     private fun showRateUsPopUp() {
         if (alarmList.size == SHOW_POP_UP_COUNT) {
-            if (!QuirkyAlarmUtilsUtils.getInstance().isUserRated(this) && !isPopUpVisible) {
+            if (!QuirkyAlarmUtils.getInstance().isUserRated(this) && !isPopUpVisible) {
                 isPopUpVisible = true
                 initToRateUs()
             }

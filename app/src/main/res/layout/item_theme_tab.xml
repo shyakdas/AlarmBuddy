@@ -17,13 +17,14 @@
 
     <ImageView
         android:id="@+id/active_selection"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_marginBottom="@dimen/dp_8"
+        android:layout_width="@dimen/dp_40"
+        android:layout_height="@dimen/dp_40"
+        android:layout_marginBottom="@dimen/dp_32"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_selected_anim"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@+id/theme_name"
+        app:layout_constraintEnd_toStartOf="@id/theme_image"
         app:layout_constraintStart_toStartOf="@id/theme_image"
         app:layout_constraintTop_toBottomOf="@+id/theme_image" />
 

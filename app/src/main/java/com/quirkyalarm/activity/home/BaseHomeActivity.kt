@@ -26,7 +26,7 @@ import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
+import com.quirkyalarm.utils.QuirkyAlarmUtils
 import com.quirkyalarm.viewmodel.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.viewmodel.home.HomeViewModel
 import kotlinx.android.synthetic.main.activity_home.*
@@ -128,13 +128,13 @@ open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun checkForUpdate(latestAppVersion: Int) {
-        if (latestAppVersion > QuirkyAlarmUtilsUtils.getInstance().getVersionCode(this)) {
+        if (latestAppVersion > QuirkyAlarmUtils.getInstance().getVersionCode(this)) {
             AlertDialog.Builder(this).setTitle(getString(R.string.update_app_title))
                 .setMessage(getString(R.string.update_app_message))
                 .setPositiveButton(
                     getString(R.string.ok)
                 ) { _, _ ->
-                    QuirkyAlarmUtilsUtils.getInstance().navigateToPlayStore(this)
+                    QuirkyAlarmUtils.getInstance().navigateToPlayStore(this)
                 }.setCancelable(false).show()
         }
     }
@@ -166,7 +166,7 @@ open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
         }
 
         if (resultCode == QuirkyAlarmConstant.ALARM_SAVED) {
-            QuirkyAlarmUtilsUtils.getInstance().snackBar(
+            QuirkyAlarmUtils.getInstance().snackBar(
                 this,
                 getString(R.string.alarm_saved),
                 activity_home

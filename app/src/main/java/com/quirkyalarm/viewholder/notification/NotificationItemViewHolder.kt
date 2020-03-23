@@ -10,7 +10,7 @@ import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
-import com.quirkyalarm.utils.QuirkyAlarmUtilsUtils
+import com.quirkyalarm.utils.QuirkyAlarmUtils
 import kotlinx.android.synthetic.main.item_theme.view.*
 
 class NotificationItemViewHolder(
@@ -31,7 +31,7 @@ class NotificationItemViewHolder(
         itemView.setOnClickListener {
             if (!themeModel.isActiveTheme) {
                 itemView.startAnimation(anim)
-                QuirkyAlarmUtilsUtils.getInstance().onVibration(context)
+                QuirkyAlarmUtils.getInstance().onVibration(context)
             }
             itemClickListener.onItemClick(adapterPosition)
         }
