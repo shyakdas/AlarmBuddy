@@ -190,12 +190,13 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     override fun onItemClick(position: Int) {
         if (position >= 0) {
             if (mMasterList[position].isActiveTheme) {
-                QuirkyCustomToast.cancelAllToast()
                 isCorrectSelection = true
                 releaseExoPlayer()
+                QuirkyCustomToast.cancelAllToast()
                 navigateToNotificationOptionFragment()
                 themeViewModel.onCorrectTapLogEvent()
             } else {
+                QuirkyCustomToast.initToast(this)
                 QuirkyCustomToast.infoToast(this, getString(R.string.try_again))
                 themeViewModel.onWrongTapLogEvent()
             }

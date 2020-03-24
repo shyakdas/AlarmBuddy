@@ -167,6 +167,7 @@ open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
         }
 
         if (resultCode == QuirkyAlarmConstant.ALARM_SAVED) {
+            QuirkyCustomToast.initToast(this)
             QuirkyCustomToast.infoToast(this, getString(R.string.alarm_saved))
         }
     }
