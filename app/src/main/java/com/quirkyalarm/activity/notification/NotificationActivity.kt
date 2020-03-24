@@ -196,8 +196,8 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
                 navigateToNotificationOptionFragment()
                 themeViewModel.onCorrectTapLogEvent()
             } else {
-                themeViewModel.onWrongTapLogEvent()
                 QuirkyCustomToast.infoToast(this, getString(R.string.try_again))
+                themeViewModel.onWrongTapLogEvent()
             }
         }
     }
