@@ -23,8 +23,8 @@ open class BaseThemeViewHolder(
     var item: ConstraintLayout = view.item
 
     init {
-        item.layoutParams.height = itemHeight
-        item.layoutParams.width = itemWidth
+        item.theme_image.layoutParams.height = itemHeight
+        item.theme_image.layoutParams.width = itemWidth
         itemView.setOnClickListener {
             itemClickListener.onItemClick(adapterPosition)
         }
