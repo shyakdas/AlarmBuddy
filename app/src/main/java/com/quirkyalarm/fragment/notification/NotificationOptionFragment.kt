@@ -62,7 +62,7 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun navigateToOffAlarm() {
-        themeViewModel.snoozeAndOffAlarmEventLog(SNOOZE_ALARM, alarmModel)
+        themeViewModel.dismissSnoozeAlarmLogEvent(SNOOZE_ALARM, alarmModel)
         WakeLocker.release()
         val bundle = Bundle()
         bundle.putBoolean(IS_ALARM_OFF, true)
@@ -75,7 +75,7 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun navigateToSnoozeAlarm() {
-        themeViewModel.snoozeAndOffAlarmEventLog(ALARM_OFF, alarmModel)
+        themeViewModel.dismissSnoozeAlarmLogEvent(ALARM_OFF, alarmModel)
         WakeLocker.release()
         val bundle = Bundle()
         bundle.putBoolean(IS_SNOOZE_ON, true)

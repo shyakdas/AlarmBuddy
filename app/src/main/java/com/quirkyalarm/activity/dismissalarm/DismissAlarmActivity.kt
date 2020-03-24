@@ -43,7 +43,7 @@ class DismissAlarmActivity : BaseActivity() {
     private fun initData() {
         val alarmModel = intent.getStringExtra(ALARM_KEY)
         val alarmData = Gson().fromJson<AlarmModel>(alarmModel, AlarmModel::class.java)
-        themeViewModel.snoozeAndOffAlarmEventLog(DISMISS_ALARM, alarmData)
+        themeViewModel.dismissSnoozeAlarmLogEvent(DISMISS_ALARM, alarmData)
         QuirkyAlarmManager.getInstance().cancelSnoozeAlarmManager(this, alarmData)
         finishActivity()
     }
