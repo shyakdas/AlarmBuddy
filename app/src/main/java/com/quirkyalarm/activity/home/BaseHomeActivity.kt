@@ -25,6 +25,7 @@ import com.quirkyalarm.activity.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.BottomOffsetDecoration
+import com.quirkyalarm.utils.QuirkyCustomToast
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import com.quirkyalarm.viewmodel.alarmsetting.AlarmSettingViewModel
@@ -149,10 +150,10 @@ open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
             when {
                 resultCode != Activity.RESULT_OK -> {
                     Toast.makeText(
-                        this,
-                        "App Update failed, please try again on the next app launch.",
-                        Toast.LENGTH_SHORT
-                    )
+                            this,
+                            "App Update failed, please try again on the next app launch.",
+                            Toast.LENGTH_SHORT
+                        )
                         .show()
                 }
                 resultCode == ActivityResult.RESULT_IN_APP_UPDATE_FAILED -> {
@@ -166,11 +167,7 @@ open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
         }
 
         if (resultCode == QuirkyAlarmConstant.ALARM_SAVED) {
-            QuirkyAlarmUtils.getInstance().snackBar(
-                this,
-                getString(R.string.alarm_saved),
-                activity_home
-            )
+            QuirkyCustomToast.infoToast(this, getString(R.string.alarm_saved))
         }
     }
 

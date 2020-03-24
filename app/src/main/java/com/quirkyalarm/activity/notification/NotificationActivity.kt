@@ -33,7 +33,7 @@ import com.quirkyalarm.services.NotificationAlarmService
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_OPTION
-import com.quirkyalarm.utils.QuirkyAlarmUtils
+import com.quirkyalarm.utils.QuirkyCustomToast
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.activity_notification.*
 
@@ -190,17 +190,14 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     override fun onItemClick(position: Int) {
         if (position >= 0) {
             if (mMasterList[position].isActiveTheme) {
+                QuirkyCustomToast.cancelAllToast()
                 isCorrectSelection = true
                 releaseExoPlayer()
                 navigateToNotificationOptionFragment()
                 themeViewModel.onCorrectTapLogEvent()
             } else {
                 themeViewModel.onWrongTapLogEvent()
-                QuirkyAlarmUtils.getInstance().snackBar(
-                    this,
-                    getString(R.string.try_again),
-                    notification
-                )
+                QuirkyCustomToast.infoToast(this, getString(R.string.try_again))
             }
         }
     }
