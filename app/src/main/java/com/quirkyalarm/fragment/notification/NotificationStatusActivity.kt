@@ -6,13 +6,11 @@ import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.quirkyalarm.R
-import com.quirkyalarm.fragment.base.BaseFragment
+import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.services.AlarmReceiver
@@ -27,30 +25,27 @@ import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.fragment_alarm_status.*
 
 
-class NotificationStatusFragment : BaseFragment() {
+class NotificationStatusActivity : BaseActivity() {
     private var isAlarmOff = false
     private var isSnoozeOn = false
     private var alarmModel: AlarmModel? = null
     private lateinit var pendingIntent: PendingIntent
     private val converterUtils = ConverterUtils()
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_alarm_status, container, false)
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.fragment_alarm_status)
         initData()
     }
 
+    override fun initAlarmManager() {
+        // No Need
+    }
+
     private fun initData() {
-        isAlarmOff = arguments?.getBoolean(IS_ALARM_OFF) ?: false
-        isSnoozeOn = arguments?.getBoolean(IS_SNOOZE_ON) ?: false
-        alarmModel = arguments?.getParcelable(ALARM_KEY)
+        isAlarmOff = intent.getBooleanExtra(IS_ALARM_OFF, false)
+        isSnoozeOn = intent.getBooleanExtra(IS_SNOOZE_ON, false)
+        alarmModel = intent.getParcelableExtra(ALARM_KEY)
         if (isAlarmOff) {
             setAlarmOff()
         } else {
@@ -71,52 +66,29 @@ class NotificationStatusFragment : BaseFragment() {
         }
 
         if (selectedRepeatDays.isEmpty()) {
-            activity?.let {
-                QuirkyAlarmManager.getInstance().cancelAlarmManager(it, alarmModel as AlarmModel)
-            }
+            QuirkyAlarmManager.getInstance().cancelAlarmManager(this, alarmModel as AlarmModel)
         }
         alarm_status.text = getString(R.string.alarm_off)
         reset_timer.visibility = View.GONE
-        alarm_status_icon.setImageDrawable(
-            context?.let {
-                ContextCompat.getDrawable(
-                    it,
-                    R.drawable.ic_alarm
-                )
-            }
-        )
-        Handler().postDelayed({
-            run {
-                activity?.finishAffinity()
-            }
-        }, QuirkyAlarmConstant.SPLASH_CONSTANT)
+        alarm_status_icon.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_alarm))
+        finishActivity()
     }
 
     private fun setSnoozeText() {
         reset_timer.visibility = View.VISIBLE
         alarm_status.text = getString(R.string.snooze_alarm)
         alarm_status_icon.setImageDrawable(
-            context?.let {
-                ContextCompat.getDrawable(
-                    it,
-                    R.drawable.ic_snooze
-                )
-            }
+            ContextCompat.getDrawable(this, R.drawable.ic_snooze)
         )
         sendSnoozeNotification()
-        finishTheActivity()
+        finishActivity()
     }
 
-    private fun finishTheActivity() {
+    private fun finishActivity() {
         Handler().postDelayed({
             run {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                    activity?.finishAffinity()
-                    activity?.finish()
-                    activity?.finishAndRemoveTask()
-                } else {
-                    activity?.finish()
-                    activity?.finishAffinity()
+                    finishAndRemoveTask()
                 }
             }
         }, QuirkyAlarmConstant.SNOOZE_CONSTANT)
@@ -138,17 +110,17 @@ class NotificationStatusFragment : BaseFragment() {
     }
 
     private fun sendNotificationAfterSnooze() {
-        val intent = Intent(activity, AlarmReceiver::class.java)
+        val intent = Intent(this, AlarmReceiver::class.java)
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
         pendingIntent =
-            PendingIntent.getBroadcast(activity, 0, intent, 0)
-        QuirkyAlarmManager.getInstance().setAlarmManagerForSnooze(context, alarmModel)
+            PendingIntent.getBroadcast(this, 0, intent, 0)
+        QuirkyAlarmManager.getInstance().setAlarmManagerForSnooze(this, alarmModel)
     }
 
     private fun sendSnoozeNotification() {
-        val intent = Intent(activity, NotificationAlarmService::class.java)
+        val intent = Intent(this, NotificationAlarmService::class.java)
         intent.putExtra(SNOOZE_SERVICE, true)
         intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
-        activity?.startService(intent)
+        startService(intent)
     }
 }

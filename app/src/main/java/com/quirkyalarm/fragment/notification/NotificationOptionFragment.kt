@@ -1,11 +1,11 @@
 package com.quirkyalarm.fragment.notification
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.FragmentActivity
-import androidx.fragment.app.FragmentTransaction
 import androidx.lifecycle.ViewModelProviders
 import com.quirkyalarm.R
 import com.quirkyalarm.fragment.base.BaseFragment
@@ -20,8 +20,6 @@ import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.fragment_notification_option.*
 
 class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
-    private lateinit var fragmentManager: FragmentTransaction
-    private lateinit var notificationStatusFragment: NotificationStatusFragment
     private lateinit var themeViewModel: ThemeViewModel
     private var alarmModel: AlarmModel? = null
 
@@ -57,34 +55,34 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
     private fun initView() {
         turn_off_layout.setOnClickListener(this)
         snooze_layout.setOnClickListener(this)
-        notificationStatusFragment =
-            NotificationStatusFragment()
     }
 
     private fun navigateToOffAlarm() {
         themeViewModel.dismissSnoozeAlarmLogEvent(SNOOZE_ALARM, alarmModel)
         WakeLocker.release()
-        val bundle = Bundle()
-        bundle.putBoolean(IS_ALARM_OFF, true)
-        bundle.putParcelable(ALARM_KEY, alarmModel)
-        notificationStatusFragment.arguments = bundle
         themeViewModel.setTurnOffAlarm(true)
-        fragmentManager = childFragmentManager.beginTransaction()
-        fragmentManager.replace(R.id.notification_status, notificationStatusFragment)
-        fragmentManager.commitAllowingStateLoss()
+        val intent = getNotificationStatusActivity()
+        intent.putExtra(IS_ALARM_OFF, true)
+        intent.putExtra(ALARM_KEY, alarmModel)
+        activity?.startActivity(intent)
+        activity?.finish()
+        activity?.finishAffinity()
+    }
+
+    private fun getNotificationStatusActivity(): Intent {
+        return Intent(activity, NotificationStatusActivity::class.java)
     }
 
     private fun navigateToSnoozeAlarm() {
         themeViewModel.dismissSnoozeAlarmLogEvent(ALARM_OFF, alarmModel)
         WakeLocker.release()
-        val bundle = Bundle()
-        bundle.putBoolean(IS_SNOOZE_ON, true)
-        bundle.putParcelable(ALARM_KEY, alarmModel)
-        notificationStatusFragment.arguments = bundle
         themeViewModel.setSnoozeAlarm(true)
-        fragmentManager = childFragmentManager.beginTransaction()
-        fragmentManager.replace(R.id.notification_status, notificationStatusFragment)
-        fragmentManager.commitAllowingStateLoss()
+        val intent = getNotificationStatusActivity()
+        intent.putExtra(IS_SNOOZE_ON, true)
+        intent.putExtra(ALARM_KEY, alarmModel)
+        startActivity(intent)
+        activity?.finish()
+        activity?.finishAffinity()
     }
 
     override fun onClick(p0: View?) {

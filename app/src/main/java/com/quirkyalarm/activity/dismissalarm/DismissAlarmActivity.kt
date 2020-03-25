@@ -57,7 +57,6 @@ class DismissAlarmActivity : BaseActivity() {
     private fun finishActivity() {
         Handler().postDelayed({
             run {
-                finishActivity()
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                     finishAndRemoveTask()
                 }
