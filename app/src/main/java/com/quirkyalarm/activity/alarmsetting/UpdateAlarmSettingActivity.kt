@@ -108,7 +108,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         builder.setMessage(getString(R.string.are_you_sure))
         builder.setPositiveButton(getString(R.string.delete)) { _, _ ->
             deleteAlarm()
-            navigateBackToHomeActivity()
+            finish()
         }
         builder.setNegativeButton(getString(R.string.cancel)) { dialog, _ ->
             dialog.dismiss()
