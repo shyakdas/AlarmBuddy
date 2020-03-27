@@ -29,8 +29,6 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.STOP_SNOOZE_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_BACKGROUND_RINGING_NOTIFICATION
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.BACKGROUND_MUSIC
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CORRECT_TAP_IN_NOTIFICATION
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
 import kotlin.math.absoluteValue
 
@@ -80,7 +78,8 @@ class NotificationAlarmService : Service() {
     }
 
     private fun showAlarmRingingNotification() {
-        Analytics.event(ALARM_BACKGROUND_RINGING_NOTIFICATION).prop(TYPE, BACKGROUND_MUSIC).logEvent()
+        Analytics.event(ALARM_BACKGROUND_RINGING_NOTIFICATION).prop(TYPE, BACKGROUND_MUSIC)
+            .logEvent()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channelName = CHANNEL_NAME
             val importance = NotificationManager.IMPORTANCE_HIGH
@@ -120,13 +119,6 @@ class NotificationAlarmService : Service() {
         val intent = Intent(this, DismissAlarmActivity::class.java)
         intent.putExtra(ALARM_KEY, alarmModel)
         intent.putExtra(NOTIFICATION_SNOOZE, true)
-        val pendingIntent = PendingIntent.getActivity(
-            this,
-            NOTIFICATION_REQUEST_CODE,
-            intent,
-            PendingIntent.FLAG_CANCEL_CURRENT
-        )
-
         startTimerToUpdateNotification()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channelName = CHANNEL_NAME
@@ -143,13 +135,17 @@ class NotificationAlarmService : Service() {
         builder.setSmallIcon(R.drawable.ic_home_app)
         builder.setContentTitle(getString(R.string.app_name))
         builder.setLargeIcon(BitmapFactory.decodeResource(resources, getActiveThemeDrawable()))
-        builder.setAutoCancel(true)
-        builder.setContentIntent(pendingIntent)
+        builder.setAutoCancel(false)
         builder.setCategory(NotificationCompat.CATEGORY_SERVICE)
         builder.addAction(
             0,
-            "Dismiss",
-            pendingIntent
+            getString(R.string.dismiss_notification),
+            PendingIntent.getActivity(
+                this,
+                NOTIFICATION_REQUEST_CODE,
+                intent,
+                PendingIntent.FLAG_CANCEL_CURRENT
+            )
         )
         builder.color = ContextCompat.getColor(this, R.color.colorAccent)
         startForeground(1002, builder.build())

@@ -68,4 +68,5 @@
     <string name="update_app_message">A new version of this app is available. Please update it</string>
     <string name="alarm_saved">Alarm saved</string>
     <string name="preview">&#160;Preview</string>
+    <string name="dismiss_notification">Dismiss</string>
 </resources>
