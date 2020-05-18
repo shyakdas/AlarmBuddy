@@ -77,6 +77,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         alarmSettingViewModel.getDifficultyForUpdate(LABEL_LOW)
         initDataList()
         initCurrentTime()
+
     }
 
     open fun initView() {
