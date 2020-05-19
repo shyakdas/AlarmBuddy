@@ -14,10 +14,7 @@ import com.quirkyalarm.dialog.rateus.RateUsPopUp
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_SAVED
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_ITEM
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SHOW_POP_UP_COUNT
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import kotlinx.android.synthetic.main.activity_home.*
@@ -62,7 +59,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
 
 
     private fun initData() {
-        homeViewModel.initAlarmData().observe(this, Observer<List<AlarmModel>> { mAlarmList ->
+        homeViewModel.initAlarmData().observe(this, Observer { mAlarmList ->
             if (mAlarmList.isEmpty()) {
                 viewVisibilityIsVisible(alarm_empty_state)
                 Glide.with(this).asGif().load(R.drawable.empty_state)
@@ -83,7 +80,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
     }
 
     private fun showRateUsPopUp() {
-        if (alarmList.size == SHOW_POP_UP_COUNT) {
+        if (alarmList.size == QuirkyAlarmConstant.SHOW_POP_UP_COUNT) {
             if (!QuirkyAlarmUtils.getInstance().isUserRated(this) && !isPopUpVisible) {
                 isPopUpVisible = true
                 initToRateUs()
@@ -108,9 +105,9 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
         if (position >= 0 && position < alarmList.size) {
             homeViewModel.alarmClickLogEvent(alarmList[position])
             val intent = Intent(this, UpdateAlarmSettingActivity::class.java)
-            intent.putExtra(IS_ALARM_ITEM, true)
-            intent.putExtra(ALARM_KEY, alarmList[position])
-            startActivityForResult(intent, ALARM_SAVED)
+            intent.putExtra(QuirkyAlarmConstant.IS_ALARM_ITEM, true)
+            intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmList[position])
+            startActivityForResult(intent, QuirkyAlarmConstant.ALARM_SAVED)
         }
     }
 

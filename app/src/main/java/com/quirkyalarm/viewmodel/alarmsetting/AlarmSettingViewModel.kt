@@ -20,23 +20,23 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THURSDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUESDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WEDNESDAY
 import com.quirkyalarm.utils.QuirkyAlarmEvent
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_DIFFICULTY_LEVEL
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_LABEL
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_REPEAT
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_SNOOZE
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_THEME
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TIME
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CANCEL_ALARM_NOTE
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_DIFFICULTY_LEVEL_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_LABEL_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_REPEAT_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_SNOOZE_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_THEME_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TIME_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CANCEL_ALARM_NOTE_EVENT
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DELETE_ALARM
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ON_ALARM_TIME_SET
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ON_CANCEL_CLOCK
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.REPEAT_DAYS_SELECT
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.REPEAT_DAYS_STATUS
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.SAVE_ALARM
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.SAVE_ALARM_NOTE
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DELETE_ALARM_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ON_ALARM_TIME_SET_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ON_CANCEL_CLOCK_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.REPEAT_DAYS_SELECT_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.REPEAT_DAYS_STATUS_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.SAVE_ALARM_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.SAVE_ALARM_NOTE_EVENT
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.UPDATE_ALARM
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.UPDATE_ALARM_EVENT
 import com.quirkyalarm.viewmodel.base.BaseViewModel
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -140,46 +140,46 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
     }
 
     fun alarmClockClickEvent() {
-        Analytics.event(QuirkyAlarmEvent.ALARM_CLOCK).prop(TYPE, CLICK).logEvent()
+        Analytics.event(QuirkyAlarmEvent.ALARM_CLOCK_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun alarmAnimationClickEvent() {
-        Analytics.event(QuirkyAlarmEvent.ALARM_ANIMATION).prop(TYPE, CLICK).logEvent()
+        Analytics.event(QuirkyAlarmEvent.ALARM_ANIMATION_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun alarmDifficultyClickEvent() {
-        Analytics.event(QuirkyAlarmEvent.ALARM_DIFFICULTY).prop(TYPE, CLICK).logEvent()
+        Analytics.event(QuirkyAlarmEvent.ALARM_DIFFICULTY_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun alarmRepeatClickEvent() {
-        Analytics.event(ALARM_REPEAT).prop(TYPE, CLICK).logEvent()
+        Analytics.event(ALARM_REPEAT_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun alarmLabelClickEvent() {
-        Analytics.event(ALARM_LABEL).prop(TYPE, CLICK).logEvent()
+        Analytics.event(ALARM_LABEL_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun alarmSnoozeClickEvent() {
-        Analytics.event(ALARM_SNOOZE).prop(TYPE, CLICK).logEvent()
+        Analytics.event(ALARM_SNOOZE_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun alarmSaveClickEvent(alarmModel: AlarmModel) {
-        Analytics.event(SAVE_ALARM)
+        Analytics.event(SAVE_ALARM_EVENT)
             .prop(TYPE, CLICK)
-            .prop(ALARM_TIME, alarmModel.mAlarmTime)
-            .prop(ALARM_DIFFICULTY_LEVEL, getDifficultyLevel(alarmModel))
-            .prop(ALARM_THEME, getThemeName(alarmModel))
-            .prop(ALARM_LABEL, alarmModel.mAlarmLabel)
-            .prop(ALARM_REPEAT, getRepeatDays(alarmModel))
-            .prop(ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
+            .prop(ALARM_TIME_EVENT, alarmModel.mAlarmTime)
+            .prop(ALARM_DIFFICULTY_LEVEL_EVENT, getDifficultyLevel(alarmModel))
+            .prop(ALARM_THEME_EVENT, getThemeName(alarmModel))
+            .prop(ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
+            .prop(ALARM_REPEAT_EVENT, getRepeatDays(alarmModel))
+            .prop(ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
     }
 
     fun onClockCancelEventLog() {
-        Analytics.event(ON_CANCEL_CLOCK).prop(TYPE, CLICK).logEvent()
+        Analytics.event(ON_CANCEL_CLOCK_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun onClockSetForAlarmEventLog(alarmTime: String) {
-        Analytics.event(ON_ALARM_TIME_SET).prop(TYPE, CLICK).prop(ALARM_TIME, alarmTime).logEvent()
+        Analytics.event(ON_ALARM_TIME_SET_EVENT).prop(TYPE, CLICK).prop(ALARM_TIME_EVENT, alarmTime).logEvent()
     }
 
     fun onRepeatDaysSelectEventLog(days: String, isSelected: Boolean) {
@@ -188,39 +188,39 @@ class AlarmSettingViewModel(application: Application) : BaseViewModel(applicatio
         } else {
             NOT_SELECTED
         }
-        Analytics.event(REPEAT_DAYS_SELECT).prop(TYPE, CLICK).prop(REPEAT_DAYS_SELECT, days)
-            .prop(REPEAT_DAYS_STATUS, selectionStatus)
+        Analytics.event(REPEAT_DAYS_SELECT_EVENT).prop(TYPE, CLICK).prop(REPEAT_DAYS_SELECT_EVENT, days)
+            .prop(REPEAT_DAYS_STATUS_EVENT, selectionStatus)
             .logEvent()
     }
 
     fun onAlarmLabelEventLog(alarmLabel: String) {
-        Analytics.event(SAVE_ALARM_NOTE).prop(TYPE, CLICK).prop(SAVE_ALARM_NOTE, alarmLabel)
+        Analytics.event(SAVE_ALARM_NOTE_EVENT).prop(TYPE, CLICK).prop(SAVE_ALARM_NOTE_EVENT, alarmLabel)
             .logEvent()
     }
 
     fun onAlarmLabelDismissEventLog() {
-        Analytics.event(CANCEL_ALARM_NOTE).prop(TYPE, CLICK).logEvent()
+        Analytics.event(CANCEL_ALARM_NOTE_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun alarmUpdateClickEvent(alarmModel: AlarmModel) {
-        Analytics.event(UPDATE_ALARM)
+        Analytics.event(UPDATE_ALARM_EVENT)
             .prop(TYPE, CLICK)
-            .prop(ALARM_TIME, alarmModel.mAlarmTime)
-            .prop(ALARM_DIFFICULTY_LEVEL, getDifficultyLevel(alarmModel))
-            .prop(ALARM_THEME, getThemeName(alarmModel))
-            .prop(ALARM_LABEL, alarmModel.mAlarmLabel)
-            .prop(ALARM_REPEAT, getRepeatDays(alarmModel))
-            .prop(ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
+            .prop(ALARM_TIME_EVENT, alarmModel.mAlarmTime)
+            .prop(ALARM_DIFFICULTY_LEVEL_EVENT, getDifficultyLevel(alarmModel))
+            .prop(ALARM_THEME_EVENT, getThemeName(alarmModel))
+            .prop(ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
+            .prop(ALARM_REPEAT_EVENT, getRepeatDays(alarmModel))
+            .prop(ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
     }
 
     fun deleteAlarmEventLog(alarmModel: AlarmModel) {
-        Analytics.event(DELETE_ALARM)
+        Analytics.event(DELETE_ALARM_EVENT)
             .prop(TYPE, CLICK)
-            .prop(ALARM_TIME, alarmModel.mAlarmTime)
-            .prop(ALARM_DIFFICULTY_LEVEL, getDifficultyLevel(alarmModel))
-            .prop(ALARM_THEME, getThemeName(alarmModel))
-            .prop(ALARM_LABEL, alarmModel.mAlarmLabel)
-            .prop(ALARM_REPEAT, getRepeatDays(alarmModel))
-            .prop(ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
+            .prop(ALARM_TIME_EVENT, alarmModel.mAlarmTime)
+            .prop(ALARM_DIFFICULTY_LEVEL_EVENT, getDifficultyLevel(alarmModel))
+            .prop(ALARM_THEME_EVENT, getThemeName(alarmModel))
+            .prop(ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
+            .prop(ALARM_REPEAT_EVENT, getRepeatDays(alarmModel))
+            .prop(ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
     }
 }

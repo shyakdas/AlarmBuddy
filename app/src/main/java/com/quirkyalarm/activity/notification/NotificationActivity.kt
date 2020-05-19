@@ -2,6 +2,7 @@ package com.quirkyalarm.activity.notification
 
 import android.content.Context
 import android.content.Intent
+import android.content.QuickViewConstants
 import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
@@ -9,7 +10,7 @@ import android.view.WindowManager
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.exoplayer2.*
@@ -31,13 +32,11 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.services.NotificationAlarmService
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_OPTION
 import com.quirkyalarm.utils.QuirkyCustomToast
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.activity_notification.*
 
-class NotificationActivity : BaseActivity(), ItemClickListener {
+class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mMasterList: ArrayList<ThemeItemModel>
     private var isAlarmOff: Boolean = false
@@ -59,8 +58,6 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_notification)
-        initViewModel()
         stopBackgroundService()
         initView()
         initData()
@@ -96,13 +93,13 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
         }
     }
 
-    private fun initView() {
+     override fun initView() {
         mMasterList = ArrayList()
     }
 
     private fun initData() {
         if (intent != null) {
-            val intentData: String? = intent?.getStringExtra(ALARM_KEY)
+            val intentData: String? = intent?.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
             alarmModel = Gson().fromJson(intentData, AlarmModel::class.java)
             themeViewModel.onAlarmSuccessLogEvent(alarmModel!!)
         }
@@ -129,8 +126,9 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     }
 
 
-    private fun initViewModel() {
-        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
+    override fun initViewModel() {
+        themeViewModel =
+            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
     }
 
     private fun initThemeData() {
@@ -209,9 +207,9 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
 
         val notificationOptionFragment = NotificationOptionFragment()
         val bundle = Bundle()
-        bundle.putParcelable(ALARM_KEY, alarmModel)
+        bundle.putParcelable(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
         notificationOptionFragment.arguments = bundle
-        transaction.add(R.id.notification, notificationOptionFragment, NOTIFICATION_OPTION)
+        transaction.add(R.id.notification, notificationOptionFragment, QuirkyAlarmConstant.NOTIFICATION_OPTION)
         transaction.addToBackStack(null)
         transaction.commit()
     }
@@ -230,7 +228,7 @@ class NotificationActivity : BaseActivity(), ItemClickListener {
     private fun sendNotification() {
         val intent = Intent(this, NotificationAlarmService::class.java)
         intent.putExtra(QuirkyAlarmConstant.SOUND_SERVICE, true)
-        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(alarmModel))
         startService(intent)
     }
 

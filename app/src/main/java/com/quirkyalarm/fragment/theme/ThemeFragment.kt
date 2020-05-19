@@ -1,12 +1,10 @@
 package com.quirkyalarm.fragment.theme
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.TextView
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import com.quirkyalarm.R
 import com.quirkyalarm.adapter.theme.ThemeItemAdapter
@@ -22,7 +20,7 @@ import kotlinx.android.synthetic.main.fragment_theme.view.*
 /**
  * This class is our dynamic class, Data is getting load from View Model, with the pager alarm_id.
  */
-class ThemeFragment : BaseFragment(), ItemClickListener {
+class ThemeFragment : BaseFragment(R.layout.fragment_theme), ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mGifList: ArrayList<ThemeModel>
     private var position: Int = 0
@@ -44,16 +42,11 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        val view = inflater.inflate(R.layout.fragment_theme, container, false)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         initView(view)
         initViewModel()
         initData()
-        return view
     }
 
     private fun initView(view: View) {
@@ -63,7 +56,8 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
     }
 
     private fun initViewModel() {
-        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
+        themeViewModel =
+            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
     }
 
     // Initialize the Bundle data
@@ -79,7 +73,7 @@ class ThemeFragment : BaseFragment(), ItemClickListener {
 
     // Initialize the Theme
     private fun initTheme() {
-        themeViewModel.getThemeItemData(themeId).observe(this, Observer { theme ->
+        themeViewModel.getThemeItemData(themeId).observe(viewLifecycleOwner, Observer { theme ->
             run {
                 if (theme != null) {
                     theme.shuffle()

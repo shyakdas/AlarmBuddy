@@ -25,7 +25,7 @@ import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.fragment_alarm_status.*
 
 
-class NotificationStatusActivity : BaseActivity() {
+class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) {
     private var isAlarmOff = false
     private var isSnoozeOn = false
     private var alarmModel: AlarmModel? = null
@@ -34,8 +34,11 @@ class NotificationStatusActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.fragment_alarm_status)
         initData()
+    }
+
+    override fun initViewModel() {
+        // No Need
     }
 
     override fun initAlarmManager() {

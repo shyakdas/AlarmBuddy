@@ -1,11 +1,9 @@
 package com.quirkyalarm.fragment.difficulty
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
@@ -24,7 +22,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.fragment_difficulty_label.*
 
-class DifficultyFragment : BaseFragment(), ItemClickListener {
+class DifficultyFragment : BaseFragment(R.layout.fragment_difficulty_label), ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mDifficultyList: ArrayList<DifficultyModel>
     private var position: Int = 0
@@ -53,16 +51,11 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        val view = inflater.inflate(R.layout.fragment_difficulty_label, container, false)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         initViewModel()
         initData()
         initList()
-        return view
     }
 
     private fun getLayoutManager(): RecyclerView.LayoutManager {
@@ -78,7 +71,8 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
     }
 
     private fun initViewModel() {
-        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
+        themeViewModel =
+            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
     }
 
     private fun initData() {
@@ -98,7 +92,7 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     private fun initTheme() {
         themeViewModel.getDifficultyData(themeModel?.themeId as Int)
-            .observe(this, Observer { theme ->
+            .observe(viewLifecycleOwner, Observer { theme ->
                 run {
                     if (theme != null) {
                         when (position) {

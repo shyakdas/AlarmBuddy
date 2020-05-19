@@ -6,7 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.alarmsetting.AlarmSettingActivity
@@ -15,13 +15,6 @@ import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_HIGH
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ONE_POSITION
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TWO_POSITION
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ZERO_POSITION
 import com.quirkyalarm.viewmodel.home.HomeViewModel
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.activity_difficulty.*
@@ -31,7 +24,8 @@ import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 
-class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTabSelectedListener {
+class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnClickListener,
+    TabLayout.OnTabSelectedListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var homeViewModel: HomeViewModel
     private var themeModel: ThemeModel? = null
@@ -41,32 +35,32 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_difficulty)
         viewVisibilityGone(delete)
         screen_name.text = getString(R.string.difficulty_level)
         initData()
         initView()
-        initViewModel()
         initThemeData()
     }
 
     private fun initData() {
-        themeModel = intent?.getParcelableExtra(THEME_KEY)
+        themeModel = intent?.getParcelableExtra(QuirkyAlarmConstant.THEME_KEY)
         difficultyModel = intent?.getParcelableExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY)
     }
 
-    private fun initView() {
+    override fun initView() {
         back_button.setOnClickListener(this)
         activate.setOnClickListener(this)
     }
 
-    private fun initViewModel() {
-        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
-        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
+    override fun initViewModel() {
+        themeViewModel =
+            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
+        homeViewModel =
+            ViewModelProvider(this, defaultViewModelProviderFactory).get(HomeViewModel::class.java)
     }
 
     private fun initThemeData() {
-        homeViewModel.initDifficultyData().observe(this, Observer<List<DifficultyModel>> { mList ->
+        homeViewModel.initDifficultyData().observe(this, Observer { mList ->
             difficultyLabelList = mList as ArrayList<DifficultyModel>
             if (difficultyModel != null) {
                 difficultyLabelList.forEach {
@@ -120,14 +114,14 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         difficultyLabelList.forEach {
             if (it.isActive) {
                 when (it.difficultyId) {
-                    LABEL_LOW -> {
-                        tabs_container.getTabAt(ZERO_POSITION)?.select()
+                    QuirkyAlarmConstant.LABEL_LOW -> {
+                        tabs_container.getTabAt(QuirkyAlarmConstant.ZERO_POSITION)?.select()
                     }
-                    LABEL_MEDIUM -> {
-                        tabs_container.getTabAt(ONE_POSITION)?.select()
+                    QuirkyAlarmConstant.LABEL_MEDIUM -> {
+                        tabs_container.getTabAt(QuirkyAlarmConstant.ONE_POSITION)?.select()
                     }
-                    LABEL_HIGH -> {
-                        tabs_container.getTabAt(TWO_POSITION)?.select()
+                    QuirkyAlarmConstant.LABEL_HIGH -> {
+                        tabs_container.getTabAt(QuirkyAlarmConstant.TWO_POSITION)?.select()
                     }
                 }
             }
@@ -155,14 +149,14 @@ class DifficultyActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     private fun activateDifficulty() {
         val intent = Intent(this, AlarmSettingActivity::class.java)
         when (position) {
-            ZERO_POSITION -> {
-                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, LABEL_LOW)
+            QuirkyAlarmConstant.ZERO_POSITION -> {
+                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, QuirkyAlarmConstant.LABEL_LOW)
             }
-            ONE_POSITION -> {
-                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, LABEL_MEDIUM)
+            QuirkyAlarmConstant.ONE_POSITION -> {
+                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, QuirkyAlarmConstant.LABEL_MEDIUM)
             }
-            TWO_POSITION -> {
-                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, LABEL_HIGH)
+            QuirkyAlarmConstant.TWO_POSITION -> {
+                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, QuirkyAlarmConstant.LABEL_HIGH)
             }
         }
         themeViewModel.onActivateDifficultyLogEvent(position)

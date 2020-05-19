@@ -1,5 +1,6 @@
 package com.quirkyalarm.activity.base
 
+import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
@@ -8,29 +9,28 @@ import com.quirkyalarm.listener.OnDialogClickListener
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_OPTION
 
 
-abstract class BaseActivity : AppCompatActivity(), OnDialogClickListener {
+abstract class BaseActivity(int: Int) : AppCompatActivity(int), OnDialogClickListener {
     private val fragmentTransaction: FragmentTransaction = supportFragmentManager.beginTransaction()
 
-    /**
-     * To visible the View, use this method
-     */
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        initViewModel()
+    }
+
+    abstract fun initViewModel();
+
+    open fun initView() {
+        // Child class will handle this method
+    }
 
     fun viewVisibilityIsVisible(view: View) {
         view.visibility = View.VISIBLE
     }
 
-    /**
-     * To gone the View, use this method
-     */
-
     fun viewVisibilityGone(view: View) {
         view.visibility = View.GONE
     }
 
-    /**
-     * Before create a dialog fragment, we are checking the fragment object is there or not,
-     * If previous dialog is there, remove the fragment and add a new Dialog Fragment
-     */
     fun confirmDialog(fragmentByTag: String) {
         val prefDialog = supportFragmentManager.findFragmentByTag(fragmentByTag)
         if (prefDialog != null) fragmentTransaction.remove(prefDialog)

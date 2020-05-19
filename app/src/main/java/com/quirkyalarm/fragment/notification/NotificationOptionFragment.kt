@@ -2,34 +2,25 @@ package com.quirkyalarm.fragment.notification
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.fragment.app.FragmentActivity
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import com.quirkyalarm.R
 import com.quirkyalarm.fragment.base.BaseFragment
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_OFF
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_SNOOZE_ON
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_OFF
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.SNOOZE_ALARM
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_OFF_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.SNOOZE_ALARM_EVENT
 import com.quirkyalarm.utils.WakeLocker
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.fragment_notification_option.*
 
-class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
+class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_option),
+    View.OnClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private var alarmModel: AlarmModel? = null
-
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        return inflater.inflate(R.layout.fragment_notification_option, container, false)
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -49,7 +40,9 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
 
     private fun initHomeViewModel() {
         themeViewModel =
-            ViewModelProviders.of(activity as FragmentActivity).get(ThemeViewModel::class.java)
+            ViewModelProvider(activity as FragmentActivity, defaultViewModelProviderFactory).get(
+                ThemeViewModel::class.java
+            )
     }
 
     private fun initView() {
@@ -58,7 +51,7 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun navigateToOffAlarm() {
-        themeViewModel.dismissSnoozeAlarmLogEvent(SNOOZE_ALARM, alarmModel)
+        themeViewModel.dismissSnoozeAlarmLogEvent(SNOOZE_ALARM_EVENT, alarmModel)
         WakeLocker.release()
         themeViewModel.setTurnOffAlarm(true)
         val intent = getNotificationStatusActivity()
@@ -74,7 +67,7 @@ class NotificationOptionFragment : BaseFragment(), View.OnClickListener {
     }
 
     private fun navigateToSnoozeAlarm() {
-        themeViewModel.dismissSnoozeAlarmLogEvent(ALARM_OFF, alarmModel)
+        themeViewModel.dismissSnoozeAlarmLogEvent(ALARM_OFF_EVENT, alarmModel)
         WakeLocker.release()
         themeViewModel.setSnoozeAlarm(true)
         val intent = getNotificationStatusActivity()

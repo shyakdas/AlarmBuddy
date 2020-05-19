@@ -11,7 +11,7 @@ import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
@@ -25,16 +25,7 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
 import com.quirkyalarm.utils.ConverterUtils
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_DIFFICULTY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_SAVED
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.AM
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PM
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.REQUEST_CODE_FOR_DIFFICULTY_LEVEL
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.REQUEST_CODE_FOR_THEME
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import com.quirkyalarm.viewmodel.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.viewmodel.home.HomeViewModel
@@ -47,7 +38,8 @@ import java.util.*
 import kotlin.collections.ArrayList
 
 
-open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClickListener,
+open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
+    View.OnClickListener, ItemClickListener,
     OnSnoozeListener {
     open lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private val fragmentManager = supportFragmentManager
@@ -63,27 +55,33 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     open lateinit var snoozeModel: SnoozeModel
     open var alarmNote: String = ""
     open lateinit var setAlarmTime: String
-    open var activateThemeId = 101
-    open var activateDifficultyId = 101
+    open var activateThemeId = QuirkyAlarmConstant.CAT_THEME_KEY
+    open var activateDifficultyId = QuirkyAlarmConstant.LABEL_LOW
     open var isDataChange = false
     var isExpandable: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_alarm_setting)
         initView()
-        initViewModel()
-        alarmSettingViewModel.getThemeForUpdate(CAT_THEME_KEY)
-        alarmSettingViewModel.getDifficultyForUpdate(LABEL_LOW)
+        initLayoutManager()
+        initListener()
+        initThemeAndDifficulty()
         initDataList()
         initCurrentTime()
-
     }
 
-    open fun initView() {
+    private fun initThemeAndDifficulty() {
+        alarmSettingViewModel.getThemeForUpdate(QuirkyAlarmConstant.CAT_THEME_KEY)
+        alarmSettingViewModel.getDifficultyForUpdate(QuirkyAlarmConstant.LABEL_LOW)
+    }
+
+    override fun initView() {
         delete.visibility = View.GONE
         expandableRepeatLayout = findViewById(R.id.expandable_repeat_layout)
         expandableSnoozeLayout = findViewById(R.id.expandable_snooze_layout)
+    }
+
+    private fun initLayoutManager() {
         repeat_recycler_view.layoutManager =
             LinearLayoutManager(
                 this,
@@ -96,6 +94,9 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
                 LinearLayoutManager.HORIZONTAL,
                 false
             )
+    }
+
+    private fun initListener() {
         expandableRepeatLayout.setOnClickListener(this)
         back_button.setOnClickListener(this)
         alarm_time_layout.setOnClickListener(this)
@@ -209,9 +210,12 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
             })
     }
 
-    private fun initViewModel() {
-        alarmSettingViewModel = ViewModelProviders.of(this).get(AlarmSettingViewModel::class.java)
-        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
+    override fun initViewModel() {
+        alarmSettingViewModel = ViewModelProvider(this, defaultViewModelProviderFactory)
+            .get(AlarmSettingViewModel::class.java)
+
+        homeViewModel =
+            ViewModelProvider(this, defaultViewModelProviderFactory).get(HomeViewModel::class.java)
     }
 
     override fun onClick(v: View?) {
@@ -408,30 +412,30 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
 
     private fun navigateToAnimationDifficulty() {
         val intent = Intent(this, DifficultyActivity::class.java)
-        intent.putExtra(THEME_KEY, themeModel)
-        intent.putExtra(ACTIVATE_DIFFICULTY, difficultyModel)
-        startActivityForResult(intent, REQUEST_CODE_FOR_DIFFICULTY_LEVEL)
+        intent.putExtra(QuirkyAlarmConstant.THEME_KEY, themeModel)
+        intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, difficultyModel)
+        startActivityForResult(intent, QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL)
     }
 
     open fun navigateToAnimation() {
         val intent = Intent(this, ThemeActivity::class.java)
-        intent.putExtra(ACTIVATE_THEME, activateThemeId)
-        startActivityForResult(intent, REQUEST_CODE_FOR_THEME)
+        intent.putExtra(QuirkyAlarmConstant.ACTIVATE_THEME, activateThemeId)
+        startActivityForResult(intent, QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (data != null) {
-            if (requestCode == REQUEST_CODE_FOR_THEME) {
-                if (activateThemeId != data.getIntExtra(ACTIVATE_THEME, CAT_THEME_KEY))
+            if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME) {
+                if (activateThemeId != data.getIntExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.CAT_THEME_KEY))
                     isDataChange = true
-                activateThemeId = data.getIntExtra(ACTIVATE_THEME, CAT_THEME_KEY)
+                activateThemeId = data.getIntExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.CAT_THEME_KEY)
                 activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
 
-            } else if (requestCode == REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
-                if (activateDifficultyId != data.getIntExtra(ACTIVATE_DIFFICULTY, LABEL_LOW))
+            } else if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
+                if (activateDifficultyId != data.getIntExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, QuirkyAlarmConstant.LABEL_LOW))
                     isDataChange = true
-                activateDifficultyId = data.getIntExtra(ACTIVATE_DIFFICULTY, LABEL_LOW)
+                activateDifficultyId = data.getIntExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, QuirkyAlarmConstant.LABEL_LOW)
                 activateDifficultyId.let { alarmSettingViewModel.getDifficultyForUpdate(it) }
             }
         }
@@ -497,9 +501,9 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
         val timeSet = calendar.get(Calendar.AM_PM)
         val amOrPM: String
         amOrPM = if (timeSet == 0) {
-            AM
+            QuirkyAlarmConstant.AM
         } else {
-            PM
+            QuirkyAlarmConstant.PM
         }
         val selectedTime: String =
             StringBuilder().append(hour).append(':').append(min).append(" ").append(amOrPM)
@@ -519,7 +523,7 @@ open class AlarmSettingActivity : BaseActivity(), View.OnClickListener, ItemClic
     }
 
     open fun navigateBackToHomeActivity() {
-        setResult(ALARM_SAVED)
+        setResult(QuirkyAlarmConstant.ALARM_SAVED)
         finish()
     }
 

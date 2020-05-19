@@ -9,7 +9,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.play.core.appupdate.AppUpdateManager
@@ -25,14 +25,14 @@ import com.quirkyalarm.activity.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.BottomOffsetDecoration
-import com.quirkyalarm.utils.QuirkyCustomToast
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmUtils
+import com.quirkyalarm.utils.QuirkyCustomToast
 import com.quirkyalarm.viewmodel.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.viewmodel.home.HomeViewModel
 import kotlinx.android.synthetic.main.activity_home.*
 
-open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
+open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClickListener {
     open val fragmentManager = supportFragmentManager
     open var isPopUpVisible = false
     open lateinit var alarmList: ArrayList<AlarmModel>
@@ -54,15 +54,13 @@ open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_home)
-        initViewModel()
         initView()
         homeViewModel.initFireBaseRemoteConfig()
         initRemoteConfig()
         checkForAppUpdate()
     }
 
-    private fun initView() {
+    override fun initView() {
         add_alarm.setOnClickListener(this)
         recycler_view.layoutManager = LinearLayoutManager(this)
         val offsetPx = resources.getDimension(R.dimen.dp_60)
@@ -72,9 +70,13 @@ open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
         alarmList = ArrayList()
     }
 
-    private fun initViewModel() {
-        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
-        alarmSettingViewModel = ViewModelProviders.of(this).get(AlarmSettingViewModel::class.java)
+    override fun initViewModel() {
+        homeViewModel =
+            ViewModelProvider(this, defaultViewModelProviderFactory).get(HomeViewModel::class.java)
+        alarmSettingViewModel = ViewModelProvider(
+            this,
+            defaultViewModelProviderFactory
+        ).get(AlarmSettingViewModel::class.java)
     }
 
     private fun initRemoteConfig() {
@@ -150,10 +152,10 @@ open class BaseHomeActivity : BaseActivity(), View.OnClickListener {
             when {
                 resultCode != Activity.RESULT_OK -> {
                     Toast.makeText(
-                            this,
-                            "App Update failed, please try again on the next app launch.",
-                            Toast.LENGTH_SHORT
-                        )
+                        this,
+                        "App Update failed, please try again on the next app launch.",
+                        Toast.LENGTH_SHORT
+                    )
                         .show()
                 }
                 resultCode == ActivityResult.RESULT_IN_APP_UPDATE_FAILED -> {

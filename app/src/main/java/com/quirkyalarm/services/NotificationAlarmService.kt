@@ -27,8 +27,8 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SOUND_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.STOP_SNOOZE_SERVICE
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_BACKGROUND_RINGING_NOTIFICATION
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.BACKGROUND_MUSIC
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_BACKGROUND_RINGING_NOTIFICATION_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.BACKGROUND_MUSIC_EVENT
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
 import kotlin.math.absoluteValue
 
@@ -78,7 +78,7 @@ class NotificationAlarmService : Service() {
     }
 
     private fun showAlarmRingingNotification() {
-        Analytics.event(ALARM_BACKGROUND_RINGING_NOTIFICATION).prop(TYPE, BACKGROUND_MUSIC)
+        Analytics.event(ALARM_BACKGROUND_RINGING_NOTIFICATION_EVENT).prop(TYPE, BACKGROUND_MUSIC_EVENT)
             .logEvent()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channelName = CHANNEL_NAME

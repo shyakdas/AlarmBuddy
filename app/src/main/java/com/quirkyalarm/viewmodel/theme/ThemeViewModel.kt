@@ -16,16 +16,16 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGUE_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUNE_NOT_MUTE
 import com.quirkyalarm.utils.QuirkyAlarmEvent
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ACTIVATE_ANIMATION
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ANIMATION_TAB_CHANGE
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ANIMATION_TAB_CHANGE_NAME
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ACTIVATE_ANIMATION_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ANIMATION_TAB_CHANGE_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ANIMATION_TAB_CHANGE_NAME_EVENT
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CORRECT_TAP_IN_NOTIFICATION
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DIFFICULTY_TAB_CHANGE
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DIFFICULTY_TAB_CHANGE_NAME
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TUNE_MUTE
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CORRECT_TAP_IN_NOTIFICATION_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DIFFICULTY_TAB_CHANGE_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DIFFICULTY_TAB_CHANGE_NAME_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TUNE_MUTE_EVENT
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.WRONG_TAP_IN_NOTIFICATION
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.WRONG_TAP_IN_NOTIFICATION_EVENT
 import com.quirkyalarm.viewmodel.base.BaseViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -77,22 +77,22 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
     }
 
     fun onTapAnimationChangeLogEvent(position: Int) {
-        Analytics.event(ANIMATION_TAB_CHANGE).prop(TYPE, CLICK)
-            .prop(ANIMATION_TAB_CHANGE_NAME, getThemeNameByPosition(position)).logEvent()
+        Analytics.event(ANIMATION_TAB_CHANGE_EVENT).prop(TYPE, CLICK)
+            .prop(ANIMATION_TAB_CHANGE_NAME_EVENT, getThemeNameByPosition(position)).logEvent()
     }
 
     fun onMuteTuneLogEvent(isMute: Boolean) {
         val muteStatus = if (isMute) {
-            TUNE_MUTE
+            TUNE_MUTE_EVENT
         } else {
             TUNE_NOT_MUTE
         }
-        Analytics.event(TUNE_MUTE).prop(TUNE_MUTE, muteStatus).prop(TYPE, CLICK).logEvent()
+        Analytics.event(TUNE_MUTE_EVENT).prop(TUNE_MUTE_EVENT, muteStatus).prop(TYPE, CLICK).logEvent()
     }
 
     fun onActivateThemeLogEvent(position: Int) {
-        Analytics.event(ACTIVATE_ANIMATION)
-            .prop(ACTIVATE_ANIMATION, getThemeNameByPosition(position))
+        Analytics.event(ACTIVATE_ANIMATION_EVENT)
+            .prop(ACTIVATE_ANIMATION_EVENT, getThemeNameByPosition(position))
             .prop(TYPE, CLICK).logEvent()
     }
 
@@ -106,12 +106,12 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
     }
 
     fun onTapDifficultyChangeLogEvent(position: Int) {
-        Analytics.event(DIFFICULTY_TAB_CHANGE).prop(TYPE, CLICK)
-            .prop(DIFFICULTY_TAB_CHANGE_NAME, getDifficultyNameByPosition(position)).logEvent()
+        Analytics.event(DIFFICULTY_TAB_CHANGE_EVENT).prop(TYPE, CLICK)
+            .prop(DIFFICULTY_TAB_CHANGE_NAME_EVENT, getDifficultyNameByPosition(position)).logEvent()
     }
 
     fun onActivateDifficultyLogEvent(position: Int) {
-        Analytics.event(QuirkyAlarmEvent.ACTIVATE_DIFFICULTY)
+        Analytics.event(QuirkyAlarmEvent.ACTIVATE_DIFFICULTY_EVENT)
             .prop(ACTIVATE_DIFFICULTY, getDifficultyNameByPosition(position))
             .prop(TYPE, CLICK).logEvent()
     }
@@ -126,33 +126,33 @@ open class ThemeViewModel(application: Application) : BaseViewModel(application)
     }
 
     fun onWrongTapLogEvent() {
-        Analytics.event(WRONG_TAP_IN_NOTIFICATION).prop(TYPE, CLICK).logEvent()
+        Analytics.event(WRONG_TAP_IN_NOTIFICATION_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
 
     fun onCorrectTapLogEvent() {
-        Analytics.event(CORRECT_TAP_IN_NOTIFICATION).prop(TYPE, CLICK).logEvent()
+        Analytics.event(CORRECT_TAP_IN_NOTIFICATION_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun dismissSnoozeAlarmLogEvent(type: String, alarmModel: AlarmModel?) {
         Analytics.event(type)
             .prop(TYPE, CLICK)
-            .prop(QuirkyAlarmEvent.ALARM_TIME, alarmModel?.mAlarmTime)
-            .prop(QuirkyAlarmEvent.ALARM_DIFFICULTY_LEVEL, getDifficultyLevel(alarmModel!!))
-            .prop(QuirkyAlarmEvent.ALARM_THEME, getThemeName(alarmModel))
-            .prop(QuirkyAlarmEvent.ALARM_LABEL, alarmModel.mAlarmLabel)
-            .prop(QuirkyAlarmEvent.ALARM_REPEAT, getRepeatDays(alarmModel))
-            .prop(QuirkyAlarmEvent.ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
+            .prop(QuirkyAlarmEvent.ALARM_TIME_EVENT, alarmModel?.mAlarmTime)
+            .prop(QuirkyAlarmEvent.ALARM_DIFFICULTY_LEVEL_EVENT, getDifficultyLevel(alarmModel!!))
+            .prop(QuirkyAlarmEvent.ALARM_THEME_EVENT, getThemeName(alarmModel))
+            .prop(QuirkyAlarmEvent.ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
+            .prop(QuirkyAlarmEvent.ALARM_REPEAT_EVENT, getRepeatDays(alarmModel))
+            .prop(QuirkyAlarmEvent.ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
     }
 
     fun onAlarmSuccessLogEvent(alarmModel: AlarmModel) {
-        Analytics.event(QuirkyAlarmEvent.ON_SUCCESS_ALARM_RECEIVE)
+        Analytics.event(QuirkyAlarmEvent.ON_SUCCESS_ALARM_RECEIVE_EVENT)
             .prop(TYPE, CLICK)
-            .prop(QuirkyAlarmEvent.ALARM_TIME, alarmModel.mAlarmTime)
-            .prop(QuirkyAlarmEvent.ALARM_DIFFICULTY_LEVEL, getDifficultyLevel(alarmModel))
-            .prop(QuirkyAlarmEvent.ALARM_THEME, getThemeName(alarmModel))
-            .prop(QuirkyAlarmEvent.ALARM_LABEL, alarmModel.mAlarmLabel)
-            .prop(QuirkyAlarmEvent.ALARM_REPEAT, getRepeatDays(alarmModel))
-            .prop(QuirkyAlarmEvent.ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
+            .prop(QuirkyAlarmEvent.ALARM_TIME_EVENT, alarmModel.mAlarmTime)
+            .prop(QuirkyAlarmEvent.ALARM_DIFFICULTY_LEVEL_EVENT, getDifficultyLevel(alarmModel))
+            .prop(QuirkyAlarmEvent.ALARM_THEME_EVENT, getThemeName(alarmModel))
+            .prop(QuirkyAlarmEvent.ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
+            .prop(QuirkyAlarmEvent.ALARM_REPEAT_EVENT, getRepeatDays(alarmModel))
+            .prop(QuirkyAlarmEvent.ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
     }
 }
