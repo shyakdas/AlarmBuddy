@@ -1,4 +1,4 @@
-package com.quirkyalarm.fragment.notification
+package com.quirkyalarm.activity.notification
 
 import android.app.PendingIntent
 import android.content.Intent
@@ -17,10 +17,6 @@ import com.quirkyalarm.services.AlarmReceiver
 import com.quirkyalarm.services.NotificationAlarmService
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_ALARM_OFF
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.IS_SNOOZE_ON
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SNOOZE_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.fragment_alarm_status.*
 
@@ -46,9 +42,9 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
     }
 
     private fun initData() {
-        isAlarmOff = intent.getBooleanExtra(IS_ALARM_OFF, false)
-        isSnoozeOn = intent.getBooleanExtra(IS_SNOOZE_ON, false)
-        alarmModel = intent.getParcelableExtra(ALARM_KEY)
+        isAlarmOff = intent.getBooleanExtra(QuirkyAlarmConstant.IS_ALARM_OFF, false)
+        isSnoozeOn = intent.getBooleanExtra(QuirkyAlarmConstant.IS_SNOOZE_ON, false)
+        alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY)
         if (isAlarmOff) {
             setAlarmOff()
         } else {
@@ -114,7 +110,7 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
 
     private fun sendNotificationAfterSnooze() {
         val intent = Intent(this, AlarmReceiver::class.java)
-        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(alarmModel))
         pendingIntent =
             PendingIntent.getBroadcast(this, 0, intent, 0)
         QuirkyAlarmManager.getInstance().setAlarmManagerForSnooze(this, alarmModel)
@@ -122,8 +118,8 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
 
     private fun sendSnoozeNotification() {
         val intent = Intent(this, NotificationAlarmService::class.java)
-        intent.putExtra(SNOOZE_SERVICE, true)
-        intent.putExtra(ALARM_KEY, Gson().toJson(alarmModel))
+        intent.putExtra(QuirkyAlarmConstant.SNOOZE_SERVICE, true)
+        intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(alarmModel))
         startService(intent)
     }
 }
