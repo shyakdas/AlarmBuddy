@@ -7,7 +7,7 @@ import android.view.View
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.google.android.exoplayer2.*
 import com.google.android.exoplayer2.extractor.DefaultExtractorsFactory
@@ -25,13 +25,6 @@ import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ONE_POSITION
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TWO_POSITION
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ZERO_POSITION
 import com.quirkyalarm.viewmodel.home.HomeViewModel
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.activity_theme.*
@@ -40,7 +33,8 @@ import kotlinx.android.synthetic.main.item_theme_tab.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 
-open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTabSelectedListener {
+open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickListener,
+    TabLayout.OnTabSelectedListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var simpleExoPlayer: SimpleExoPlayer
@@ -60,24 +54,22 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_theme)
         screen_name.text = getString(R.string.animation)
         initView()
         viewVisibilityGone(delete)
-        initViewModel()
         initThemeData()
     }
 
     private fun initData() {
-        activateThemeId = intent.getIntExtra(ACTIVATE_THEME, CAT_THEME_KEY)
+        activateThemeId = intent.getIntExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.CAT_THEME_KEY)
         when (activateThemeId) {
-            CAT_THEME_KEY -> initializeExoPlayer(R.raw.kittyparty)
-            HAMSTER_THEME_KEY -> initializeExoPlayer(R.raw.hamster)
-            PENGU_THEME_KEY -> initializeExoPlayer(R.raw.penguine)
+            QuirkyAlarmConstant.CAT_THEME_KEY -> initializeExoPlayer(R.raw.kittyparty)
+            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> initializeExoPlayer(R.raw.hamster)
+            QuirkyAlarmConstant.PENGU_THEME_KEY -> initializeExoPlayer(R.raw.penguine)
         }
     }
 
-    open fun initView() {
+    override fun initView() {
         back_button.setOnClickListener(this)
         mThemeTone = findViewById(R.id.mute_tone)
         mThemeTone.setOnClickListener(this)
@@ -85,9 +77,11 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     }
 
     // Initialize the ViewModel
-    private fun initViewModel() {
-        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
-        homeViewModel = ViewModelProviders.of(this).get(HomeViewModel::class.java)
+    override fun initViewModel() {
+        themeViewModel =
+            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
+        homeViewModel =
+            ViewModelProvider(this, defaultViewModelProviderFactory).get(HomeViewModel::class.java)
     }
 
     // Initialize the view model data
@@ -141,9 +135,12 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
             if (it.isActiveTheme) {
                 isAlreadySelected = true
                 when (it.themeId) {
-                    CAT_THEME_KEY -> tabs_container.getTabAt(ZERO_POSITION)?.select()
-                    HAMSTER_THEME_KEY -> tabs_container.getTabAt(ONE_POSITION)?.select()
-                    PENGU_THEME_KEY -> tabs_container.getTabAt(TWO_POSITION)?.select()
+                    QuirkyAlarmConstant.CAT_THEME_KEY ->
+                        tabs_container.getTabAt(QuirkyAlarmConstant.ZERO_POSITION)?.select()
+                    QuirkyAlarmConstant.HAMSTER_THEME_KEY ->
+                        tabs_container.getTabAt(QuirkyAlarmConstant.ONE_POSITION)?.select()
+                    QuirkyAlarmConstant.PENGU_THEME_KEY ->
+                        tabs_container.getTabAt(QuirkyAlarmConstant.TWO_POSITION)?.select()
                 }
             }
         }
@@ -182,9 +179,9 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
     private fun setUpMusic(position: Int) {
         releaseExoPlayer()
         when (position) {
-            ZERO_POSITION -> initializeExoPlayer(R.raw.kittyparty)
-            ONE_POSITION -> initializeExoPlayer(R.raw.hamster)
-            TWO_POSITION -> initializeExoPlayer(R.raw.penguine)
+            QuirkyAlarmConstant.ZERO_POSITION -> initializeExoPlayer(R.raw.kittyparty)
+            QuirkyAlarmConstant.ONE_POSITION -> initializeExoPlayer(R.raw.hamster)
+            QuirkyAlarmConstant.TWO_POSITION -> initializeExoPlayer(R.raw.penguine)
         }
     }
 
@@ -281,14 +278,14 @@ open class ThemeActivity : BaseActivity(), View.OnClickListener, TabLayout.OnTab
         themeViewModel.onActivateThemeLogEvent(position)
         val intent = Intent(this, AlarmSettingActivity::class.java)
         when (position) {
-            ZERO_POSITION -> {
-                intent.putExtra(ACTIVATE_THEME, CAT_THEME_KEY)
+            QuirkyAlarmConstant.ZERO_POSITION -> {
+                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.CAT_THEME_KEY)
             }
-            ONE_POSITION -> {
-                intent.putExtra(ACTIVATE_THEME, HAMSTER_THEME_KEY)
+            QuirkyAlarmConstant.ONE_POSITION -> {
+                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.HAMSTER_THEME_KEY)
             }
-            TWO_POSITION -> {
-                intent.putExtra(ACTIVATE_THEME, PENGU_THEME_KEY)
+            QuirkyAlarmConstant.TWO_POSITION -> {
+                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.PENGU_THEME_KEY)
             }
         }
         setResult(QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME, intent)

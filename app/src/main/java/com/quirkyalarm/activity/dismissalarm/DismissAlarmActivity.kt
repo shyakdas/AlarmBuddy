@@ -6,27 +6,24 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.services.NotificationAlarmService
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DISMISS_ALARM
+import com.quirkyalarm.utils.QuirkyAlarmEvent
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 
 
-class DismissAlarmActivity : BaseActivity() {
+class DismissAlarmActivity : BaseActivity(R.layout.activity_dismiss_alarm) {
     private lateinit var manager: NotificationManager
     private lateinit var themeViewModel: ThemeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        initViewModel()
-        setContentView(R.layout.activity_dismiss_alarm)
         manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         initData()
         stopBackgroundService()
@@ -36,14 +33,15 @@ class DismissAlarmActivity : BaseActivity() {
 
     }
 
-    private fun initViewModel() {
-        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
+     override fun initViewModel() {
+        themeViewModel =
+            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
     }
 
     private fun initData() {
-        val alarmModel = intent.getStringExtra(ALARM_KEY)
-        val alarmData = Gson().fromJson<AlarmModel>(alarmModel, AlarmModel::class.java)
-        themeViewModel.dismissSnoozeAlarmLogEvent(DISMISS_ALARM, alarmData)
+        val alarmModel = intent.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
+        val alarmData = Gson().fromJson(alarmModel, AlarmModel::class.java)
+        themeViewModel.dismissSnoozeAlarmLogEvent(QuirkyAlarmEvent.DISMISS_ALARM_EVENT, alarmData)
         QuirkyAlarmManager.getInstance().cancelSnoozeAlarmManager(this, alarmData)
         finishActivity()
     }

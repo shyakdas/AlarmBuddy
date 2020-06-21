@@ -3,9 +3,9 @@ package com.quirkyalarm.viewmodel.home
 import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.multidex.BuildConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
-import com.quirkyalarm.BuildConfig
 import com.quirkyalarm.R
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
@@ -27,15 +27,15 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MEDIUM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WORKOUT_HAM_THEME
 import com.quirkyalarm.utils.QuirkyAlarmEvent
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ADD_ALARM
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_DIFFICULTY_LEVEL
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TAP
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_THEME
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TIME
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TOGGLE_STATUS
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ADD_ALARM_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_DIFFICULTY_LEVEL_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TAP_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_THEME_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TIME_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_TOGGLE_STATUS_EVENT
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.PRIVACY_POLICY
-import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.RATE_US
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.PRIVACY_POLICY_EVENT
+import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.RATE_US_EVENT
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
 import com.quirkyalarm.viewmodel.base.BaseViewModel
 import io.reactivex.Single
@@ -345,15 +345,15 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
     }
 
     fun addAlarmClickLogEvent() {
-        Analytics.event(ADD_ALARM).prop(TYPE, CLICK).logEvent()
+        Analytics.event(ADD_ALARM_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun privacyClickLogEvent() {
-        Analytics.event(PRIVACY_POLICY).prop(TYPE, CLICK).logEvent()
+        Analytics.event(PRIVACY_POLICY_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun rateUsClickLogEvent() {
-        Analytics.event(RATE_US).prop(TYPE, CLICK).logEvent()
+        Analytics.event(RATE_US_EVENT).prop(TYPE, CLICK).logEvent()
     }
 
     fun alarmClickLogEvent(alarmModel: AlarmModel) {
@@ -372,9 +372,9 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             else -> KITTY_PARTY_THEME
         }
 
-        Analytics.event(ALARM_TAP).prop(ALARM_TIME, alarmModel.mAlarmTime)
-            .prop(ALARM_DIFFICULTY_LEVEL, alarmDifficultyLevel)
-            .prop(ALARM_THEME, alarmTheme)
+        Analytics.event(ALARM_TAP_EVENT).prop(ALARM_TIME_EVENT, alarmModel.mAlarmTime)
+            .prop(ALARM_DIFFICULTY_LEVEL_EVENT, alarmDifficultyLevel)
+            .prop(ALARM_THEME_EVENT, alarmTheme)
             .logEvent()
 
     }
@@ -406,13 +406,13 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             if (it.isSelected) selectedRepeatDays.add(it.days)
         }
         val days = android.text.TextUtils.join(" , ", selectedRepeatDays)
-        Analytics.event(ALARM_TOGGLE_STATUS)
-            .prop(ALARM_TOGGLE_STATUS, alarmStatus)
-            .prop(ALARM_TIME, alarmModel.mAlarmTime)
-            .prop(ALARM_DIFFICULTY_LEVEL, alarmDifficultyLevel)
-            .prop(ALARM_THEME, alarmTheme)
-            .prop(QuirkyAlarmEvent.ALARM_LABEL, alarmModel.mAlarmLabel)
-            .prop(QuirkyAlarmEvent.ALARM_REPEAT, days)
-            .prop(QuirkyAlarmEvent.ALARM_SNOOZE, alarmModel.snoozeTime.toString()).logEvent()
+        Analytics.event(ALARM_TOGGLE_STATUS_EVENT)
+            .prop(ALARM_TOGGLE_STATUS_EVENT, alarmStatus)
+            .prop(ALARM_TIME_EVENT, alarmModel.mAlarmTime)
+            .prop(ALARM_DIFFICULTY_LEVEL_EVENT, alarmDifficultyLevel)
+            .prop(ALARM_THEME_EVENT, alarmTheme)
+            .prop(QuirkyAlarmEvent.ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
+            .prop(QuirkyAlarmEvent.ALARM_REPEAT_EVENT, days)
+            .prop(QuirkyAlarmEvent.ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
     }
 }

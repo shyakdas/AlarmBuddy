@@ -2,8 +2,10 @@ package com.quirkyalarm
 
 import android.app.Application
 import android.content.Context
+import com.crashlytics.android.Crashlytics
+import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.BuildUtils
-import com.quirkyalarm.utils.WakeLocker
+import io.fabric.sdk.android.Fabric
 
 class QuirkyAlarmApplication : Application() {
 
@@ -21,10 +23,9 @@ class QuirkyAlarmApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        WakeLocker.acquire(applicationContext)
         if (BuildUtils.isReleaseBuild()) {
-            // Analytics.init(this)
-            // Fabric.with(this, Crashlytics())
+            Analytics.init(this)
+            Fabric.with(this, Crashlytics())
         }
     }
 }

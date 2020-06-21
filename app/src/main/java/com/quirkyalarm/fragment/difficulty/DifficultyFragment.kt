@@ -1,11 +1,9 @@
 package com.quirkyalarm.fragment.difficulty
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProviders
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
@@ -15,16 +13,11 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRAGMENT_POSITION
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.GIF_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_HIGH
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_LOW
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.LABEL_MEDIUM
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THEME_KEY
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.fragment_difficulty_label.*
 
-class DifficultyFragment : BaseFragment(), ItemClickListener {
+class DifficultyFragment : BaseFragment(R.layout.fragment_difficulty_label), ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var mDifficultyList: ArrayList<DifficultyModel>
     private var position: Int = 0
@@ -45,48 +38,42 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
             val fragment =
                 DifficultyFragment()
             val args = Bundle()
-            args.putInt(FRAGMENT_POSITION, value)
-            args.putParcelableArrayList(GIF_KEY, list)
-            args.putParcelable(THEME_KEY, themeModel)
+            args.putInt(QuirkyAlarmConstant.FRAGMENT_POSITION, value)
+            args.putParcelableArrayList(QuirkyAlarmConstant.GIF_KEY, list)
+            args.putParcelable(QuirkyAlarmConstant.THEME_KEY, themeModel)
             fragment.arguments = args
             return fragment
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        val view = inflater.inflate(R.layout.fragment_difficulty_label, container, false)
-        initViewModel()
-        initData()
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         initList()
-        return view
     }
 
     private fun getLayoutManager(): RecyclerView.LayoutManager {
         when (difficultiesId) {
-            LABEL_LOW ->
+            QuirkyAlarmConstant.LABEL_LOW ->
                 return GridLayoutManager(context, 3)
-            LABEL_MEDIUM ->
+            QuirkyAlarmConstant.LABEL_MEDIUM ->
                 return GridLayoutManager(context, 4)
-            LABEL_HIGH ->
+            QuirkyAlarmConstant.LABEL_HIGH ->
                 return GridLayoutManager(context, 4)
         }
         return GridLayoutManager(context, 3)
     }
 
-    private fun initViewModel() {
-        themeViewModel = ViewModelProviders.of(this).get(ThemeViewModel::class.java)
+    override fun initViewModel() {
+        themeViewModel =
+            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
     }
 
-    private fun initData() {
+     override fun initData() {
         mMasterList = ArrayList()
         mDifficultyList =
-            arguments?.getParcelableArrayList<DifficultyModel>(GIF_KEY) as ArrayList<DifficultyModel>
-        position = arguments?.getInt(FRAGMENT_POSITION) as Int
-        themeModel = arguments?.getParcelable(THEME_KEY)
+            arguments?.getParcelableArrayList<DifficultyModel>(QuirkyAlarmConstant.GIF_KEY) as ArrayList<DifficultyModel>
+        position = arguments?.getInt(QuirkyAlarmConstant.FRAGMENT_POSITION) as Int
+        themeModel = arguments?.getParcelable(QuirkyAlarmConstant.THEME_KEY)
     }
 
     private fun initList() {
@@ -98,7 +85,7 @@ class DifficultyFragment : BaseFragment(), ItemClickListener {
 
     private fun initTheme() {
         themeViewModel.getDifficultyData(themeModel?.themeId as Int)
-            .observe(this, Observer { theme ->
+            .observe(viewLifecycleOwner, Observer { theme ->
                 run {
                     if (theme != null) {
                         when (position) {

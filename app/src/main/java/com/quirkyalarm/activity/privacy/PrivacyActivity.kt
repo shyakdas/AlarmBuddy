@@ -8,16 +8,19 @@ import com.quirkyalarm.activity.base.BaseActivity
 import kotlinx.android.synthetic.main.activity_privacy.*
 import kotlinx.android.synthetic.main.header_layout.*
 
-class PrivacyActivity : BaseActivity(), View.OnClickListener {
+class PrivacyActivity : BaseActivity(R.layout.activity_privacy), View.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_privacy)
         loadPrivacyPolicy()
         initView()
     }
 
-    private fun initView() {
+    override fun initViewModel() {
+        // No Need
+    }
+
+     override fun initView() {
         back_button.setOnClickListener(this)
         delete.visibility = View.GONE
         screen_name.text = getString(R.string.privacy_policy)

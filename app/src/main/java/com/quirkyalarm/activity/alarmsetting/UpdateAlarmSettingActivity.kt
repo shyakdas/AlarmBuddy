@@ -19,7 +19,6 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_THEME
 import com.quirkyalarm.utils.QuirkyAlarmManager
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -59,7 +58,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
 
     private fun initData() {
         viewVisibilityIsVisible(delete)
-        alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY) as AlarmModel
+        alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY)!!
         currentTimeInMillis = alarmModel.alarm_time_millis
         alarmSettingViewModel.getThemeForUpdate(alarmModel.themeId)
         alarmSettingViewModel.getDifficultyForUpdate(alarmModel.difficultyId)
@@ -182,7 +181,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
 
     override fun navigateToAnimation() {
         val intent = Intent(this, ThemeActivity::class.java)
-        intent.putExtra(ACTIVATE_THEME, alarmModel.themeId)
+        intent.putExtra(QuirkyAlarmConstant.ACTIVATE_THEME, alarmModel.themeId)
         startActivityForResult(intent, QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME)
     }
 
@@ -191,13 +190,13 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         if (data != null) {
             if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME) {
                 if (activateThemeId != data.getIntExtra(
-                        ACTIVATE_THEME,
+                        QuirkyAlarmConstant.ACTIVATE_THEME,
                         QuirkyAlarmConstant.CAT_THEME_KEY
                     )
                 )
                     isDataChange = true
                 activateThemeId = data.getIntExtra(
-                    ACTIVATE_THEME,
+                    QuirkyAlarmConstant.ACTIVATE_THEME,
                     QuirkyAlarmConstant.CAT_THEME_KEY
 
                 )
