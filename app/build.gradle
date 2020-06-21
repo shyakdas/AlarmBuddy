@@ -8,7 +8,7 @@ apply plugin: 'kotlin-kapt'
 
 apply plugin: 'io.fabric'
 
-String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.0.12"
+String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.1"
 
 def keystorePropertiesFile = rootProject.file("quirkyalarm.keystore")
 def keystoreProperties = new Properties()
@@ -24,14 +24,14 @@ android {
         }
     }
 
-    compileSdkVersion 29
+    compileSdkVersion 30
     defaultConfig {
         multiDexEnabled true
         vectorDrawables.useSupportLibrary = true
         applicationId "com.quirkyalarm"
         minSdkVersion 17
-        targetSdkVersion 29
-        versionCode 8
+        targetSdkVersion 30
+        versionCode 9
         versionName VERSION_NAME
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
