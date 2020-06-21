@@ -71,5 +71,6 @@
     <string name="dismiss_notification">Dismiss</string>
     <string name="permission_alert_dialog_title">Permission Required</string>
     <string name="permission_alert_dialog_message">Quirky Alarm needs the following permission to function properly:- \nDraw over other apps. </string>
+    <string name="permission_alert_dialog_message_for_mi">Quirky Alarm needs the following permission to function properly:- \nAuto Start. </string>
     <string name="setting">Settings</string>
 </resources>

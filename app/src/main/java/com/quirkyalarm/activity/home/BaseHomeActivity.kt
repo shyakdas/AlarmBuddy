@@ -2,6 +2,7 @@ package com.quirkyalarm.activity.home
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.ComponentName
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.IntentSender
@@ -31,7 +32,6 @@ import com.quirkyalarm.activity.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.*
-import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.viewmodel.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.viewmodel.home.HomeViewModel
 import kotlinx.android.synthetic.main.activity_home.*
@@ -157,7 +157,7 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
                 if (!Settings.canDrawOverlays(this)) {
                     SharedPreferenceUtils.getInstance(this)
                         ?.setValue(QuirkyAlarmConstant.DRAW_OVER_APPS, false)
-                    showPermissionAlert(true)
+                    showPermissionAlertForAndroidX(true)
                 } else {
                     SharedPreferenceUtils.getInstance(this)
                         ?.setValue(QuirkyAlarmConstant.DRAW_OVER_APPS, true)
@@ -192,7 +192,70 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
 
     override fun onResume() {
         super.onResume()
+        // Android 10 Permission
         specificAndroid10Permission()
+        // MI Permission
+        specificAndroidMIDevicePermission()
+        // Check for PlayStore Update
+        checkPlayStoreUpdate()
+    }
+
+    private fun specificAndroid10Permission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val isAndroidXPermissionEnabled: Boolean? = SharedPreferenceUtils.getInstance(this)
+                ?.getBoolanValue(QuirkyAlarmConstant.DRAW_OVER_APPS, false)
+
+            if (isAndroidXPermissionEnabled == null || !isAndroidXPermissionEnabled) {
+                showPermissionAlertForAndroidX(true)
+            } else {
+                showPermissionAlertForAndroidX(false)
+            }
+        }
+    }
+
+    private fun specificAndroidMIDevicePermission() {
+        val manufacturer = "xiaomi"
+        if (manufacturer.equals(Build.MANUFACTURER, ignoreCase = true)) {
+            val isAutoStartPermissionEnabled: Boolean? = SharedPreferenceUtils.getInstance(this)
+                ?.getBoolanValue(QuirkyAlarmConstant.AUTO_START, false)
+
+            if (isAutoStartPermissionEnabled == null || !isAutoStartPermissionEnabled) {
+                showPermissionAlertForMI()
+            }
+        }
+    }
+
+    private fun showPermissionAlertForMI() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle(getString(R.string.permission_alert_dialog_title))
+        builder.setMessage(getString(R.string.permission_alert_dialog_message_for_mi))
+        builder.setCancelable(false)
+        builder.setPositiveButton(getString(R.string.setting)) { _, _ ->
+            enableAutoStartActivity()
+        }
+        val alert = builder.create()
+        alert.show()
+        val messageView = alert.findViewById<TextView>(android.R.id.message)
+        val mPositiveButton: Button = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+        mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            mPositiveButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
+            messageView.typeface = resources.getFont(R.font.open_sans_semi_bold)
+        }
+    }
+
+    private fun enableAutoStartActivity() {
+        SharedPreferenceUtils.getInstance(this)?.setValue(QuirkyAlarmConstant.AUTO_START, true)
+        //this will open auto start screen where user can enable permission for your app
+        val intent1 = Intent()
+        intent1.component = ComponentName(
+            "com.miui.securitycenter",
+            "com.miui.permcenter.autostart.AutoStartManagementActivity"
+        )
+        startActivity(intent1)
+    }
+
+    private fun checkPlayStoreUpdate() {
         appUpdateManager
             .appUpdateInfo
             .addOnSuccessListener { appUpdateInfo ->
@@ -220,24 +283,13 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
             }
     }
 
-    private fun specificAndroid10Permission() {
-        val isPermissionEnabled: Boolean? = SharedPreferenceUtils.getInstance(this)
-            ?.getBoolanValue(QuirkyAlarmConstant.DRAW_OVER_APPS, false)
-
-        if (isPermissionEnabled == null || !isPermissionEnabled) {
-            showPermissionAlert(true)
-        } else {
-            showPermissionAlert(false)
-        }
-    }
-
-    private fun showPermissionAlert(isToShow: Boolean) {
+    private fun showPermissionAlertForAndroidX(isToShow: Boolean) {
         val builder = AlertDialog.Builder(this)
         builder.setTitle(getString(R.string.permission_alert_dialog_title))
         builder.setMessage(getString(R.string.permission_alert_dialog_message))
         builder.setCancelable(false)
         builder.setPositiveButton(getString(R.string.setting)) { _, _ ->
-            requestPermission()
+            requestAppOverLayPermission()
         }
         val alert = builder.create()
         if (isToShow) {
@@ -254,7 +306,7 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         }
     }
 
-    private fun requestPermission() {
+    private fun requestAppOverLayPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             // Show alert dialog to the user saying a separate permission is needed
             // Launch the settings activity if the user prefers

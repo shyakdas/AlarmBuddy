@@ -76,5 +76,6 @@ class QuirkyAlarmConstant {
         const val BUILD_TYPE_RELEASE = "release"
         const val ACTION_MANAGE_OVERLAY_PERMISSION_REQUEST_CODE = 1003
         const val DRAW_OVER_APPS = "DRAW_OVER_APPS"
+        const val AUTO_START = "AUTO_START"
     }
 }
