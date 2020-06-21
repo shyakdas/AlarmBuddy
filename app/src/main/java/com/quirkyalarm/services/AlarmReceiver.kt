@@ -6,8 +6,7 @@ import android.content.Intent
 import com.google.gson.Gson
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
-import com.quirkyalarm.utils.ConverterUtils
-import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.*
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRIDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MONDAY
@@ -16,7 +15,6 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SUNDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THURSDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUESDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WEDNESDAY
-import com.quirkyalarm.utils.WakeLocker
 import java.util.*
 
 
@@ -25,6 +23,8 @@ class AlarmReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context?, p1: Intent?) {
         if (p1?.action.equals(QuirkyAlarmConstant.ALARM_RECEIVER_ACTION)) {
+            Analytics.event(QuirkyAlarmEvent.ALARM_RECEIVER_CALLED)
+                       .prop(QuirkyAlarmEvent.INFORMATION, QuirkyAlarmEvent.INFORMATION).logEvent()
             WakeLocker.acquire(context)
             val alarmModel = p1?.getStringExtra(ALARM_KEY)
             val alarmData: AlarmModel = Gson().fromJson(alarmModel, AlarmModel::class.java)
