@@ -69,4 +69,7 @@
     <string name="alarm_saved">Alarm saved</string>
     <string name="preview">&#160;Preview</string>
     <string name="dismiss_notification">Dismiss</string>
+    <string name="permission_alert_dialog_title">Permission Required</string>
+    <string name="permission_alert_dialog_message">Quirky Alarm needs the following permission to function properly:- \nDraw over other apps. </string>
+    <string name="setting">Settings</string>
 </resources>

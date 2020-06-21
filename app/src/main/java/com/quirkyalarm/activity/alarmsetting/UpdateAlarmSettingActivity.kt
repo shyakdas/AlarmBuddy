@@ -58,7 +58,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
 
     private fun initData() {
         viewVisibilityIsVisible(delete)
-        alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY) as AlarmModel
+        alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY)!!
         currentTimeInMillis = alarmModel.alarm_time_millis
         alarmSettingViewModel.getThemeForUpdate(alarmModel.themeId)
         alarmSettingViewModel.getDifficultyForUpdate(alarmModel.difficultyId)

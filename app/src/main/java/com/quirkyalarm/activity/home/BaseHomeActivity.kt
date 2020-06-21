@@ -2,10 +2,16 @@ package com.quirkyalarm.activity.home
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.IntentSender
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
+import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
@@ -24,10 +30,8 @@ import com.quirkyalarm.R
 import com.quirkyalarm.activity.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.utils.*
 import com.quirkyalarm.utils.BottomOffsetDecoration
-import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmUtils
-import com.quirkyalarm.utils.QuirkyCustomToast
 import com.quirkyalarm.viewmodel.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.viewmodel.home.HomeViewModel
 import kotlinx.android.synthetic.main.activity_home.*
@@ -148,6 +152,18 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == QuirkyAlarmConstant.ACTION_MANAGE_OVERLAY_PERMISSION_REQUEST_CODE) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                if (!Settings.canDrawOverlays(this)) {
+                    SharedPreferenceUtils.getInstance(this)
+                        ?.setValue(QuirkyAlarmConstant.DRAW_OVER_APPS, false)
+                    showPermissionAlert(true)
+                } else {
+                    SharedPreferenceUtils.getInstance(this)
+                        ?.setValue(QuirkyAlarmConstant.DRAW_OVER_APPS, true)
+                }
+            }
+        }
         if (requestCode == QuirkyAlarmConstant.APP_UPDATE_REQUEST_CODE) {
             when {
                 resultCode != Activity.RESULT_OK -> {
@@ -176,6 +192,7 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
 
     override fun onResume() {
         super.onResume()
+        specificAndroid10Permission()
         appUpdateManager
             .appUpdateInfo
             .addOnSuccessListener { appUpdateInfo ->
@@ -201,6 +218,55 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
                     e.printStackTrace()
                 }
             }
+    }
+
+    private fun specificAndroid10Permission() {
+        val isPermissionEnabled: Boolean? = SharedPreferenceUtils.getInstance(this)
+            ?.getBoolanValue(QuirkyAlarmConstant.DRAW_OVER_APPS, false)
+
+        if (isPermissionEnabled == null || !isPermissionEnabled) {
+            showPermissionAlert(true)
+        } else {
+            showPermissionAlert(false)
+        }
+    }
+
+    private fun showPermissionAlert(isToShow: Boolean) {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle(getString(R.string.permission_alert_dialog_title))
+        builder.setMessage(getString(R.string.permission_alert_dialog_message))
+        builder.setCancelable(false)
+        builder.setPositiveButton(getString(R.string.setting)) { _, _ ->
+            requestPermission()
+        }
+        val alert = builder.create()
+        if (isToShow) {
+            alert.show()
+            val messageView = alert.findViewById<TextView>(android.R.id.message)
+            val mPositiveButton: Button = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+            mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                mPositiveButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
+                messageView.typeface = resources.getFont(R.font.open_sans_semi_bold)
+            }
+        } else {
+            alert.dismiss()
+        }
+    }
+
+    private fun requestPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            // Show alert dialog to the user saying a separate permission is needed
+            // Launch the settings activity if the user prefers
+            val intent = Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:" + this.packageName)
+            )
+            startActivityForResult(
+                intent,
+                QuirkyAlarmConstant.ACTION_MANAGE_OVERLAY_PERMISSION_REQUEST_CODE
+            )
+        }
     }
 
     override fun onClick(v: View?) {
