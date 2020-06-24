@@ -72,6 +72,6 @@
     <string name="permission_alert_dialog_title">Permission Required</string>
     <string name="permission_alert_dialog_message">Quirky Alarm needs the following permission to function properly:- \nDraw over other apps. </string>
     <string name="auto_start_permission_message">Quirky Alarm needs the following permission to function properly:- \nAuto Start. </string>
-    <string name="display_pop_up_window_message">Quirky Alarm needs the following permission to function properly:- \nDisplay popup window while running in background. </string>
+    <string name="display_pop_up_window_message">Quirky Alarm needs the following permission to function properly:- \nDisplay popup window while running in background and Display popup window</string>
     <string name="setting">Settings</string>
 </resources>
