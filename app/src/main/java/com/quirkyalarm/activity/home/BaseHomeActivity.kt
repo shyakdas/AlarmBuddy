@@ -195,7 +195,7 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         // Android 10 Permission
         specificAndroid10Permission()
         // MI Permission
-        specificAndroidMIDevicePermission()
+        autoStartPermissionForMIDevices()
         // Check for PlayStore Update
         checkPlayStoreUpdate()
     }
@@ -213,22 +213,72 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         }
     }
 
-    private fun specificAndroidMIDevicePermission() {
-        val manufacturer = "xiaomi"
-        if (manufacturer.equals(Build.MANUFACTURER, ignoreCase = true)) {
+    private fun autoStartPermissionForMIDevices() {
+        if (isMiDevice()) {
             val isAutoStartPermissionEnabled: Boolean? = SharedPreferenceUtils.getInstance(this)
                 ?.getBoolanValue(QuirkyAlarmConstant.AUTO_START, false)
 
             if (isAutoStartPermissionEnabled == null || !isAutoStartPermissionEnabled) {
-                showPermissionAlertForMI()
+                showPermissionAlertForAutoStartInMI()
+            }else{
+                displayPopUpWindowPermissionForMIDevices()
             }
         }
     }
 
-    private fun showPermissionAlertForMI() {
+    private fun isMiDevice(): Boolean {
+        val manufacturer = "xiaomi"
+        if (manufacturer.equals(Build.MANUFACTURER, ignoreCase = true)) {
+            return true
+        }
+        return false
+    }
+
+    private fun displayPopUpWindowPermissionForMIDevices() {
+        if (isMiDevice()) {
+            val isDisplayPopUpWindow: Boolean? = SharedPreferenceUtils.getInstance(this)
+                ?.getBoolanValue(QuirkyAlarmConstant.DISPLAY_POP_UP_WINDOW, false)
+
+            if (isDisplayPopUpWindow == null || !isDisplayPopUpWindow) {
+                showPermissionAlertForDisplayPopWindow()
+            }
+        }
+    }
+
+    private fun showPermissionAlertForDisplayPopWindow() {
         val builder = AlertDialog.Builder(this)
         builder.setTitle(getString(R.string.permission_alert_dialog_title))
-        builder.setMessage(getString(R.string.permission_alert_dialog_message_for_mi))
+        builder.setMessage(getString(R.string.display_pop_up_window_message))
+        builder.setCancelable(false)
+        builder.setPositiveButton(getString(R.string.setting)) { _, _ ->
+            enableDisplayPopUpWindow()
+        }
+        val alert = builder.create()
+        alert.show()
+        val messageView = alert.findViewById<TextView>(android.R.id.message)
+        val mPositiveButton: Button = alert.getButton(DialogInterface.BUTTON_POSITIVE)
+        mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            mPositiveButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
+            messageView.typeface = resources.getFont(R.font.open_sans_semi_bold)
+        }
+    }
+
+    private fun enableDisplayPopUpWindow() {
+        SharedPreferenceUtils.getInstance(this)?.setValue(QuirkyAlarmConstant.DISPLAY_POP_UP_WINDOW, true)
+        val intent = Intent("miui.intent.action.APP_PERM_EDITOR")
+        intent.setClassName(
+            "com.miui.securitycenter",
+            "com.miui.permcenter.permissions.PermissionsEditorActivity"
+        )
+        intent.putExtra("extra_pkgname", packageName)
+        startActivity(intent)
+    }
+
+    private fun showPermissionAlertForAutoStartInMI() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle(getString(R.string.permission_alert_dialog_title))
+        builder.setMessage(getString(R.string.auto_start_permission_message))
         builder.setCancelable(false)
         builder.setPositiveButton(getString(R.string.setting)) { _, _ ->
             enableAutoStartActivity()
