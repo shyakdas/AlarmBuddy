@@ -72,7 +72,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         mRepeatList =
             converterUtils.jsonToRepeatItemList(alarmModel.mAlarmRepeatDays) as ArrayList<RepeatModel>
         repeat_recycler_view.adapter =
-            RepeatAdapter(mRepeatList, this)
+            RepeatAdapter(getWidthAndHeight(),mRepeatList, this)
     }
 
     override fun initSnoozeList() {

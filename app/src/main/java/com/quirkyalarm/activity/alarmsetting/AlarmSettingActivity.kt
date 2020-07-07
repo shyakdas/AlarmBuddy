@@ -189,11 +189,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         alarmSettingViewModel.repeatList()
             .observe(this, androidx.lifecycle.Observer { mRepeatData ->
                 mRepeatList = mRepeatData
-                repeat_recycler_view.adapter =
-                    RepeatAdapter(
-                        mRepeatData,
-                        this
-                    )
             })
     }
 
@@ -262,8 +257,9 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     private fun collapseExpandableView() {
-        if (expandableRepeatLayout.isExpanded) expandableRepeatLayout.collapse()
-        else if (expandableSnoozeLayout.isExpanded) expandableSnoozeLayout.collapse()
+        if (expandableRepeatLayout.isExpanded) {
+            expandableRepeatLayout.collapse()
+        } else if (expandableSnoozeLayout.isExpanded) expandableSnoozeLayout.collapse()
         isExpandable = false
         setAlphaValueForRepeat()
         setAlphaValueForSnooze()
@@ -367,8 +363,22 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             view_four.visibility = View.GONE
             viewVisibilityIsVisible(expandableRepeatLayout)
             expandableRepeatLayout.expand()
+            setRepeatAdapter()
         }
         setButtonVisibility()
+    }
+
+    private fun setRepeatAdapter() {
+        repeat_recycler_view.adapter =
+            RepeatAdapter(getWidthAndHeight(),
+                mRepeatList,
+                this
+            )
+    }
+
+    protected fun getWidthAndHeight(): Int {
+        val widthAndHeight = repeat_recycler_view.width
+        return widthAndHeight / 8
     }
 
     private fun setButtonVisibility() {
@@ -427,15 +437,29 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         super.onActivityResult(requestCode, resultCode, data)
         if (data != null) {
             if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME) {
-                if (activateThemeId != data.getIntExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.CAT_THEME_KEY))
+                if (activateThemeId != data.getIntExtra(
+                        QuirkyAlarmConstant.ACTIVATE_THEME,
+                        QuirkyAlarmConstant.CAT_THEME_KEY
+                    )
+                )
                     isDataChange = true
-                activateThemeId = data.getIntExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.CAT_THEME_KEY)
+                activateThemeId = data.getIntExtra(
+                    QuirkyAlarmConstant.ACTIVATE_THEME,
+                    QuirkyAlarmConstant.CAT_THEME_KEY
+                )
                 activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
 
             } else if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
-                if (activateDifficultyId != data.getIntExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, QuirkyAlarmConstant.LABEL_LOW))
+                if (activateDifficultyId != data.getIntExtra(
+                        QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
+                        QuirkyAlarmConstant.LABEL_LOW
+                    )
+                )
                     isDataChange = true
-                activateDifficultyId = data.getIntExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, QuirkyAlarmConstant.LABEL_LOW)
+                activateDifficultyId = data.getIntExtra(
+                    QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
+                    QuirkyAlarmConstant.LABEL_LOW
+                )
                 activateDifficultyId.let { alarmSettingViewModel.getDifficultyForUpdate(it) }
             }
         }

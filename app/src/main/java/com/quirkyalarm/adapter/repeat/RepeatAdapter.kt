@@ -11,7 +11,11 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.RepeatModel
 import kotlinx.android.synthetic.main.item_repeat_days.view.*
 
-class RepeatAdapter(val mRepeatList: ArrayList<RepeatModel>, val listener: ItemClickListener) :
+class RepeatAdapter(
+    var itemWidth: Int,
+    val mRepeatList: ArrayList<RepeatModel>,
+    val listener: ItemClickListener
+) :
     RecyclerView.Adapter<RepeatAdapter.RepeatViewHolder>() {
 
     private lateinit var mContext: Context
@@ -40,6 +44,9 @@ class RepeatAdapter(val mRepeatList: ArrayList<RepeatModel>, val listener: ItemC
         private val mRepeatDay = view.repeat_days
 
         init {
+            view.repeatLayout.repeat_days.layoutParams.width = itemWidth
+            view.repeatLayout.repeat_days.layoutParams.height = itemWidth
+
             itemView.setOnClickListener {
                 listener.onItemClick(adapterPosition)
                 if (mRepeatList[adapterPosition].isSelected) {
