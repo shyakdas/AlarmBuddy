@@ -23,6 +23,7 @@ import java.util.*
 
 class AlarmReceiver : BroadcastReceiver() {
     private val converterUtils = ConverterUtils()
+    private val selectedRepeatDays = ArrayList<Int>()
 
     override fun onReceive(context: Context?, p1: Intent?) {
         if (p1?.action.equals(QuirkyAlarmConstant.ALARM_RECEIVER_ACTION)) {
@@ -41,7 +42,6 @@ class AlarmReceiver : BroadcastReceiver() {
             val systemHours = systemCalendar.get(Calendar.HOUR_OF_DAY)
             val systemMin = systemCalendar.get(Calendar.MINUTE)
             val systemDay = systemCalendar.get(Calendar.DAY_OF_WEEK)
-            val selectedRepeatDays = ArrayList<Int>()
             val isMinute = isExactMin(min, systemMin)
 
             alarmRepeatDaysArrayList?.forEach {
@@ -75,8 +75,13 @@ class AlarmReceiver : BroadcastReceiver() {
 
     private fun startNotificationService(context: Context?, alarmModel: String?) {
         val serviceIntent = Intent(context, AlarmTriggerService::class.java)
-        serviceIntent.putExtra("TRIGGER_ALARM",true)
+        serviceIntent.putExtra("TRIGGER_ALARM", true)
         serviceIntent.putExtra(ALARM_KEY, alarmModel)
+        if (selectedRepeatDays.isEmpty()) {
+            serviceIntent.putExtra("IS_REPEAT", false)
+        } else {
+            serviceIntent.putExtra("IS_REPEAT", false)
+        }
         context?.startService(serviceIntent)
     }
 

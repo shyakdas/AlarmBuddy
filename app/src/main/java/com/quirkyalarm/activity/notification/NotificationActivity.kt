@@ -2,10 +2,10 @@ package com.quirkyalarm.activity.notification
 
 import android.content.Context
 import android.content.Intent
-import android.content.QuickViewConstants
 import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
+import android.view.Window
 import android.view.WindowManager
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
@@ -58,6 +58,9 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val win: Window = window
+        win.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD)
+        win.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
         stopBackgroundService()
         initView()
         initData()
@@ -66,7 +69,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         initTimeData()
         initThemeData()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        //setSystemVolumeMax()
+        setSystemVolumeMax()
     }
 
     private fun setSystemVolumeMax() {

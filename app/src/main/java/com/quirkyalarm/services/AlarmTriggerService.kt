@@ -17,10 +17,12 @@ class AlarmTriggerService : Service() {
         val CHANNEL_ID = "FOREGROUND_NOTIFICATION_SERVICE"
     }
 
+    private var isRepeatOn = false
+
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         if (intent.getBooleanExtra("TRIGGER_ALARM", false)) {
             sendNotification(intent)
-            stopSelf()
+            isRepeatOn = intent.getBooleanExtra("IS_REPEAT", false)
         } else {
             createNotificationChannel()
             val notificationIntent = Intent(this, NotificationActivity::class.java)
@@ -46,14 +48,10 @@ class AlarmTriggerService : Service() {
         intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
         startActivity(intent)
-    }
 
-    override fun onDestroy() {
-        super.onDestroy()
-    }
-
-    override fun onCreate() {
-        super.onCreate()
+        if (!isRepeatOn) {
+            stopSelf()
+        }
     }
 
     @Nullable
