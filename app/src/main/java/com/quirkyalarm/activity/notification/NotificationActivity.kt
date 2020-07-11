@@ -66,7 +66,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         initTimeData()
         initThemeData()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        setSystemVolumeMax()
+        //setSystemVolumeMax()
     }
 
     private fun setSystemVolumeMax() {

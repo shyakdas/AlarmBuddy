@@ -24,6 +24,7 @@ import com.quirkyalarm.dialog.addlabel.AddLabelDialog
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
+import com.quirkyalarm.services.AlarmTriggerService
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmManager
@@ -267,8 +268,14 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     private fun onSaveClick() {
+        startForegroundService()
         onSaveAlarm()
         initAlarmManager()
+    }
+
+    private fun startForegroundService() {
+        val serviceIntent = Intent(this, AlarmTriggerService::class.java)
+        startService(serviceIntent)
     }
 
     private fun showBackPopup() {

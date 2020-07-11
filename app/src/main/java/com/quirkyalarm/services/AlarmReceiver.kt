@@ -3,6 +3,7 @@ package com.quirkyalarm.services
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
@@ -73,9 +74,10 @@ class AlarmReceiver : BroadcastReceiver() {
     }
 
     private fun startNotificationService(context: Context?, alarmModel: String?) {
-        val intent = Intent(context, AlarmService::class.java)
-        intent.putExtra(ALARM_KEY, alarmModel)
-        AlarmService.enqueueWork(context, intent)
+        val serviceIntent = Intent(context, AlarmTriggerService::class.java)
+        serviceIntent.putExtra("TRIGGER_ALARM",true)
+        serviceIntent.putExtra(ALARM_KEY, alarmModel)
+        context?.startService(serviceIntent)
     }
 
     private fun weekOfDays(repeatModel: RepeatModel): Int {

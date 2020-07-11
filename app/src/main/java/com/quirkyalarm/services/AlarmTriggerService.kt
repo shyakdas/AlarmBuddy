@@ -8,6 +8,7 @@ import androidx.annotation.Nullable
 import androidx.core.app.NotificationCompat
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.notification.NotificationActivity
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 
 
 class AlarmTriggerService : Service() {
@@ -17,27 +18,42 @@ class AlarmTriggerService : Service() {
     }
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
-        val input = intent.getStringExtra("inputExtra")
-        createNotificationChannel()
-        val notificationIntent = Intent(this, NotificationActivity::class.java)
-        val pendingIntent = PendingIntent.getActivity(
-            this,
-            0, notificationIntent, 0
-        )
-        val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Foreground Service")
-            .setContentText(input)
-            .setSmallIcon(R.mipmap.ic_app_logo)
-            .setContentIntent(pendingIntent)
-            .build()
-        startForeground(1, notification)
+        if (intent.getBooleanExtra("TRIGGER_ALARM", false)) {
+            sendNotification(intent)
+            stopSelf()
+        } else {
+            createNotificationChannel()
+            val notificationIntent = Intent(this, NotificationActivity::class.java)
+            val pendingIntent = PendingIntent.getActivity(
+                this,
+                0, notificationIntent, 0
+            )
+            val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
+                .setContentTitle("Foreground Service")
+                .setSmallIcon(R.mipmap.ic_app_logo)
+                .setContentIntent(pendingIntent)
+                .build()
+            startForeground(1, notification)
+        }
         //do heavy work on a background thread
         //stopSelf();
-        return START_NOT_STICKY
+        return START_STICKY
+    }
+
+    private fun sendNotification(dataIntent: Intent) {
+        val alarmModel = dataIntent.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
+        val intent = Intent(this, NotificationActivity::class.java)
+        intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        startActivity(intent)
     }
 
     override fun onDestroy() {
         super.onDestroy()
+    }
+
+    override fun onCreate() {
+        super.onCreate()
     }
 
     @Nullable
