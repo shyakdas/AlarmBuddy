@@ -186,13 +186,65 @@
                     app:layout_constraintTop_toBottomOf="@+id/difficulty_layout" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/repeat_layout"
+                    android:id="@+id/volume_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:foreground="?attr/selectableItemBackground"
                     android:paddingTop="@dimen/dp_10"
                     android:paddingBottom="@dimen/dp_15"
                     app:layout_constraintTop_toBottomOf="@id/difficulty_layout">
+
+                    <TextView
+                        android:id="@+id/volume"
+                        style="@style/QuirkyAlarmTextStyleDark"
+                        android:text="@string/volume"
+                        android:textSize="@dimen/sp_20"
+                        app:layout_constraintBottom_toBottomOf="@id/volumeRateView"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/volumeRateView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dp_5"
+                        android:fontFamily="@font/open_sans_semi_bold"
+                        android:textColor="@color/darker_grey"
+                        android:textSize="@dimen/sp_15"
+                        app:layout_constraintStart_toStartOf="@+id/volume"
+                        app:layout_constraintTop_toBottomOf="@id/volume" />
+
+                    <ImageView
+                        android:id="@+id/volume_image"
+                        android:layout_width="@dimen/dp_88"
+                        android:layout_height="@dimen/dp_88"
+                        android:layout_marginEnd="@dimen/dp_5"
+                        android:padding="@dimen/dp_15"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/volume"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <View
+                    android:id="@+id/view_four"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.1dp"
+                    android:background="@color/alarm_border_color"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/volume_layout" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/repeat_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:paddingTop="@dimen/dp_10"
+                    android:paddingBottom="@dimen/dp_15"
+                    app:layout_constraintTop_toBottomOf="@id/volume_layout">
 
                     <TextView
                         android:id="@+id/repeat"
@@ -245,7 +297,7 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <View
-                    android:id="@+id/view_four"
+                    android:id="@+id/view_five"
                     android:layout_width="match_parent"
                     android:layout_height="0.1dp"
                     android:background="@color/alarm_border_color"
@@ -301,7 +353,7 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <View
-                    android:id="@+id/view_five"
+                    android:id="@+id/view_six"
                     android:layout_width="match_parent"
                     android:layout_height="0.1dp"
                     android:background="@color/alarm_border_color"
@@ -369,7 +421,7 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <View
-                    android:id="@+id/view_six"
+                    android:id="@+id/view_seven"
                     android:layout_width="match_parent"
                     android:layout_height="0.1dp"
                     android:background="@color/alarm_border_color"

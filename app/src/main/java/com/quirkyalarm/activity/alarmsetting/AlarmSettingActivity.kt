@@ -355,7 +355,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     private fun navigateToAlarmRepeat() {
         if (expandableRepeatLayout.isExpanded) {
-            view_four.visibility = View.VISIBLE
+            view_five.visibility = View.VISIBLE
             expandableRepeatLayout.collapse()
             viewVisibilityGone(expandableRepeatLayout)
             isExpandable = false
@@ -367,7 +367,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             isExpandable = true
             setAlphaValueForRepeat()
             viewVisibilityGone(save_alarm)
-            view_four.visibility = View.GONE
+            view_five.visibility = View.GONE
             viewVisibilityIsVisible(expandableRepeatLayout)
             expandableRepeatLayout.expand()
             setRepeatAdapter()
