@@ -13,15 +13,6 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.exoplayer2.*
-import com.google.android.exoplayer2.extractor.DefaultExtractorsFactory
-import com.google.android.exoplayer2.source.ExtractorMediaSource
-import com.google.android.exoplayer2.trackselection.AdaptiveTrackSelection
-import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
-import com.google.android.exoplayer2.upstream.DataSource
-import com.google.android.exoplayer2.upstream.DataSpec
-import com.google.android.exoplayer2.upstream.DefaultBandwidthMeter
-import com.google.android.exoplayer2.upstream.RawResourceDataSource
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
@@ -30,6 +21,7 @@ import com.quirkyalarm.fragment.notification.NotificationOptionFragment
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.player.QuirkyPlayer
 import com.quirkyalarm.services.NotificationAlarmService
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast
@@ -43,14 +35,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     private var isSnoozeOff: Boolean = false
     private var isCorrectSelection = false
     private var alarmModel: AlarmModel? = null
-    private lateinit var simpleExoPlayer: SimpleExoPlayer
-    private var playbackPosition = 0L
-    private val bandwidthMeter by lazy {
-        DefaultBandwidthMeter()
-    }
-    private val adaptiveTrackSelectionFactory by lazy {
-        AdaptiveTrackSelection.Factory(bandwidthMeter)
-    }
 
     companion object {
         val TAG = NotificationActivity::class.java.name
@@ -69,7 +53,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         initTimeData()
         initThemeData()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        setSystemVolumeMax()
+        //setSystemVolumeMax()
     }
 
     private fun setSystemVolumeMax() {
@@ -89,14 +73,14 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
     override fun onResume() {
         super.onResume()
-        if (isCorrectSelection) releaseExoPlayer()
+        if (isCorrectSelection) QuirkyPlayer.releaseExoPlayer()
         else {
             stopBackgroundService()
             setUpMusic(alarmModel?.themeId as Int)
         }
     }
 
-     override fun initView() {
+    override fun initView() {
         mMasterList = ArrayList()
     }
 
@@ -192,7 +176,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         if (position >= 0) {
             if (mMasterList[position].isActiveTheme) {
                 isCorrectSelection = true
-                releaseExoPlayer()
+                QuirkyPlayer.releaseExoPlayer()
                 QuirkyCustomToast.cancelAllToast()
                 navigateToNotificationOptionFragment()
                 themeViewModel.onCorrectTapLogEvent()
@@ -212,14 +196,18 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         val bundle = Bundle()
         bundle.putParcelable(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
         notificationOptionFragment.arguments = bundle
-        transaction.add(R.id.notification, notificationOptionFragment, QuirkyAlarmConstant.NOTIFICATION_OPTION)
+        transaction.add(
+            R.id.notification,
+            notificationOptionFragment,
+            QuirkyAlarmConstant.NOTIFICATION_OPTION
+        )
         transaction.addToBackStack(null)
         transaction.commit()
     }
 
     override fun onPause() {
         super.onPause()
-        releaseExoPlayer()
+        QuirkyPlayer.releaseExoPlayer()
         if (isAlarmOff || isSnoozeOff) {
             finish()
             // clear notification
@@ -261,44 +249,27 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
     private fun setUpMusic(position: Int) {
         when (position) {
-            QuirkyAlarmConstant.CAT_THEME_KEY -> initializeExoPlayer(R.raw.kittyparty)
-            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> initializeExoPlayer(R.raw.hamster)
-            QuirkyAlarmConstant.PENGU_THEME_KEY -> initializeExoPlayer(R.raw.penguine)
+            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.kittyparty,
+                this,
+                false
+            )
+            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.hamster,
+                this,
+                false
+            )
+            QuirkyAlarmConstant.PENGU_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.penguine,
+                this,
+                false
+            )
         }
-    }
-
-    private fun releaseExoPlayer() {
-        playbackPosition = simpleExoPlayer.currentPosition
-        simpleExoPlayer.release()
-    }
-
-    private fun initializeExoPlayer(themeAudio: Int) {
-        simpleExoPlayer = ExoPlayerFactory.newSimpleInstance(
-            DefaultRenderersFactory(this),
-            DefaultTrackSelector(adaptiveTrackSelectionFactory),
-            DefaultLoadControl()
-        )
-        prepareExoPlayer(themeAudio)
-        simpleExoPlayer.volume = 1f
-        simpleExoPlayer.repeatMode = Player.REPEAT_MODE_ONE
-        simpleExoPlayer.playWhenReady = true
-    }
-
-    private fun prepareExoPlayer(audio: Int) {
-        val dataSpec = DataSpec(RawResourceDataSource.buildRawResourceUri(audio))
-        val rawResourceDataSource = RawResourceDataSource(this)
-        rawResourceDataSource.open(dataSpec)
-        val factory = DataSource.Factory { rawResourceDataSource }
-        val audioSource = ExtractorMediaSource(
-            rawResourceDataSource.uri,
-            factory, DefaultExtractorsFactory(), null, null
-        )
-        simpleExoPlayer.prepare(audioSource)
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        releaseExoPlayer()
+        QuirkyPlayer.releaseExoPlayer()
     }
 
     private fun initTimeData() {
