@@ -221,10 +221,25 @@
                         android:layout_marginEnd="@dimen/dp_5"
                         android:padding="@dimen/dp_15"
                         android:scaleType="centerInside"
-                        android:src="@drawable/volume"
+                        android:src="@drawable/ic_volume"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
+
+                    <net.cachapa.expandablelayout.ExpandableLayout
+                        android:id="@+id/expandable_volume_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="visible"
+                        app:el_duration="1000"
+                        app:el_expanded="false"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <include layout="@layout/include_volume" />
+
+                    </net.cachapa.expandablelayout.ExpandableLayout>
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -446,9 +461,9 @@
         android:id="@+id/bottom_view"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_60"
+        android:background="@color/background_color"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:background="@color/background_color"
         app:layout_constraintStart_toStartOf="parent" />
 
     <Button

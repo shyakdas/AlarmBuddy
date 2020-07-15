@@ -46,6 +46,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     private val fragmentManager = supportFragmentManager
     private lateinit var expandableRepeatLayout: ExpandableLayout
     private lateinit var expandableSnoozeLayout: ExpandableLayout
+    private lateinit var expandableVolumeLayout: ExpandableLayout
     open lateinit var mRepeatList: ArrayList<RepeatModel>
     open lateinit var mSnoozeList: ArrayList<SnoozeModel>
     private lateinit var homeViewModel: HomeViewModel
@@ -80,6 +81,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         delete.visibility = View.GONE
         expandableRepeatLayout = findViewById(R.id.expandable_repeat_layout)
         expandableSnoozeLayout = findViewById(R.id.expandable_snooze_layout)
+        expandableVolumeLayout = findViewById(R.id.expandable_volume_layout)
     }
 
     private fun initLayoutManager() {
@@ -106,6 +108,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         repeat_layout.setOnClickListener(this)
         label_layout.setOnClickListener(this)
         snooze_layout.setOnClickListener(this)
+        volume_layout.setOnClickListener(this)
         save_alarm.setOnClickListener(this)
     }
 
@@ -242,6 +245,9 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                     alarmSettingViewModel.alarmSnoozeClickEvent()
                     navigateToSnooze()
                 }
+                R.id.volume_layout -> {
+                    navigateToVolumeLayout()
+                }
                 R.id.save_alarm -> {
                     onSaveClick()
                 }
@@ -251,6 +257,10 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                 R.id.expandable_snooze_layout -> {
                     navigateToSnooze()
                 }
+
+                R.id.expandable_volume_layout -> {
+                    navigateToVolumeLayout()
+                }
             }
         } else {
             collapseExpandableView()
@@ -258,13 +268,22 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     private fun collapseExpandableView() {
-        if (expandableRepeatLayout.isExpanded) {
-            expandableRepeatLayout.collapse()
-        } else if (expandableSnoozeLayout.isExpanded) expandableSnoozeLayout.collapse()
+        when {
+            expandableRepeatLayout.isExpanded -> {
+                expandableRepeatLayout.collapse()
+            }
+            expandableSnoozeLayout.isExpanded -> {
+                expandableSnoozeLayout.collapse()
+            }
+            expandableVolumeLayout.isExpanded -> {
+                expandableVolumeLayout.collapse()
+            }
+        }
         isExpandable = false
         setAlphaValueForRepeat()
         setAlphaValueForSnooze()
         setButtonVisibility()
+        setAlphaValueForVolume()
     }
 
     private fun onSaveClick() {
@@ -327,7 +346,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     private fun navigateToSnooze() {
         if (expandableSnoozeLayout.isExpanded) {
-            view_six.visibility = View.VISIBLE
+            view_seven.visibility = View.VISIBLE
             expandableSnoozeLayout.collapse()
             isExpandable = false
             setAlphaValueForSnooze()
@@ -339,8 +358,28 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             isExpandable = true
             setAlphaValueForSnooze()
             viewVisibilityIsVisible(expandableSnoozeLayout)
-            view_six.visibility = View.GONE
+            view_seven.visibility = View.GONE
             expandableSnoozeLayout.expand()
+        }
+        setButtonVisibility()
+    }
+
+    private fun navigateToVolumeLayout() {
+        if (expandableVolumeLayout.isExpanded) {
+            view_four.visibility = View.VISIBLE
+            expandableVolumeLayout.collapse()
+            isExpandable = false
+            setAlphaValueForVolume()
+            viewVisibilityIsVisible(save_alarm)
+            viewVisibilityIsVisible(bottom_view)
+        } else {
+            viewVisibilityGone(save_alarm)
+            viewVisibilityGone(bottom_view)
+            isExpandable = true
+            setAlphaValueForVolume()
+            viewVisibilityIsVisible(expandableVolumeLayout)
+            view_four.visibility = View.GONE
+            expandableVolumeLayout.expand()
         }
         setButtonVisibility()
     }
@@ -377,7 +416,8 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     private fun setRepeatAdapter() {
         repeat_recycler_view.adapter =
-            RepeatAdapter(getWidthAndHeight(),
+            RepeatAdapter(
+                getWidthAndHeight(),
                 mRepeatList,
                 this
             )
@@ -402,12 +442,16 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             difficulty_layout.alpha = 0.3f
             label_layout.alpha = 0.3f
             snooze_layout.alpha = 0.3f
+            volume_layout.alpha = 0.3f
+            view_five.visibility = View.GONE
         } else {
             alarm_time_layout.alpha = 0.99f
             animation_layout.alpha = 0.99f
             difficulty_layout.alpha = 0.99f
             label_layout.alpha = 0.99f
             snooze_layout.alpha = 0.99f
+            volume_layout.alpha = 0.99f
+            view_five.visibility = View.VISIBLE
         }
     }
 
@@ -418,12 +462,36 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             difficulty_layout.alpha = 0.3f
             label_layout.alpha = 0.3f
             repeat_layout.alpha = 0.3f
+            volume_layout.alpha = 0.3f
+            view_seven.visibility = View.GONE
         } else {
             alarm_time_layout.alpha = 0.99f
             animation_layout.alpha = 0.99f
             difficulty_layout.alpha = 0.99f
             label_layout.alpha = 0.99f
             repeat_layout.alpha = 0.99f
+            volume_layout.alpha = 0.99f
+            view_seven.visibility = View.VISIBLE
+        }
+    }
+
+    private fun setAlphaValueForVolume() {
+        if (isExpandable) {
+            alarm_time_layout.alpha = 0.3f
+            animation_layout.alpha = 0.3f
+            difficulty_layout.alpha = 0.3f
+            label_layout.alpha = 0.3f
+            repeat_layout.alpha = 0.3f
+            snooze_layout.alpha = 0.3f
+            view_four.visibility = View.GONE
+        } else {
+            alarm_time_layout.alpha = 0.99f
+            animation_layout.alpha = 0.99f
+            difficulty_layout.alpha = 0.99f
+            label_layout.alpha = 0.99f
+            repeat_layout.alpha = 0.99f
+            snooze_layout.alpha = 0.99f
+            view_four.visibility = View.VISIBLE
         }
     }
 
