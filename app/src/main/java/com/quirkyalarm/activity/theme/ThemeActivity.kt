@@ -23,6 +23,7 @@ import com.quirkyalarm.R
 import com.quirkyalarm.activity.alarmsetting.AlarmSettingActivity
 import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.player.QuirkyPlayer
 import com.quirkyalarm.utils.GifViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.viewmodel.home.HomeViewModel
@@ -37,9 +38,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     TabLayout.OnTabSelectedListener {
     private lateinit var themeViewModel: ThemeViewModel
     private lateinit var homeViewModel: HomeViewModel
-    private lateinit var simpleExoPlayer: SimpleExoPlayer
     private lateinit var mThemeTone: ImageView
-    private var playbackPosition = 0L
     private var activateThemeId = 101
     private var position = 0
     private var themeList = ArrayList<ThemeModel>()
@@ -61,11 +60,26 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     }
 
     private fun initData() {
-        activateThemeId = intent.getIntExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.CAT_THEME_KEY)
+        activateThemeId = intent.getIntExtra(
+            QuirkyAlarmConstant.ACTIVATE_THEME,
+            QuirkyAlarmConstant.CAT_THEME_KEY
+        )
         when (activateThemeId) {
-            QuirkyAlarmConstant.CAT_THEME_KEY -> initializeExoPlayer(R.raw.kittyparty)
-            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> initializeExoPlayer(R.raw.hamster)
-            QuirkyAlarmConstant.PENGU_THEME_KEY -> initializeExoPlayer(R.raw.penguine)
+            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.kittyparty,
+                this,
+                false
+            )
+            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.hamster,
+                this,
+                false
+            )
+            QuirkyAlarmConstant.PENGU_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.penguine,
+                this,
+                false
+            )
         }
     }
 
@@ -177,11 +191,23 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     }
 
     private fun setUpMusic(position: Int) {
-        releaseExoPlayer()
+        QuirkyPlayer.releaseExoPlayer()
         when (position) {
-            QuirkyAlarmConstant.ZERO_POSITION -> initializeExoPlayer(R.raw.kittyparty)
-            QuirkyAlarmConstant.ONE_POSITION -> initializeExoPlayer(R.raw.hamster)
-            QuirkyAlarmConstant.TWO_POSITION -> initializeExoPlayer(R.raw.penguine)
+            QuirkyAlarmConstant.ZERO_POSITION -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.kittyparty,
+                this,
+                false
+            )
+            QuirkyAlarmConstant.ONE_POSITION -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.hamster,
+                this,
+                false
+            )
+            QuirkyAlarmConstant.TWO_POSITION -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.penguine,
+                this,
+                false
+            )
         }
     }
 
@@ -205,37 +231,8 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     }
 
     override fun onStop() {
-        releaseExoPlayer()
+        QuirkyPlayer.releaseExoPlayer()
         super.onStop()
-    }
-
-    private fun initializeExoPlayer(themeAudio: Int) {
-        simpleExoPlayer = ExoPlayerFactory.newSimpleInstance(
-            DefaultRenderersFactory(this),
-            DefaultTrackSelector(adaptiveTrackSelectionFactory),
-            DefaultLoadControl()
-        )
-
-        prepareExoPlayer(themeAudio)
-        simpleExoPlayer.repeatMode = Player.REPEAT_MODE_ONE
-        simpleExoPlayer.playWhenReady = !isMute
-    }
-
-    private fun releaseExoPlayer() {
-        playbackPosition = simpleExoPlayer.currentPosition
-        simpleExoPlayer.release()
-    }
-
-    private fun prepareExoPlayer(audio: Int) {
-        val dataSpec = DataSpec(RawResourceDataSource.buildRawResourceUri(audio))
-        val rawResourceDataSource = RawResourceDataSource(this)
-        rawResourceDataSource.open(dataSpec)
-        val factory = DataSource.Factory { rawResourceDataSource }
-        val audioSource = ExtractorMediaSource(
-            rawResourceDataSource.uri,
-            factory, DefaultExtractorsFactory(), null, null
-        )
-        simpleExoPlayer.prepare(audioSource)
     }
 
     private fun onToggleMute() {
@@ -247,9 +244,9 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                     R.drawable.ic_unmute
                 )
             })
-            simpleExoPlayer.volume = simpleExoPlayer.volume
-            simpleExoPlayer.volume = 100f
-            simpleExoPlayer.playWhenReady = true
+            QuirkyPlayer.simpleExoPlayer.volume = QuirkyPlayer.simpleExoPlayer.volume
+            QuirkyPlayer.simpleExoPlayer.volume = 100f
+            QuirkyPlayer.simpleExoPlayer.playWhenReady = true
 
         } else {
             isMute = true
@@ -259,7 +256,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                     R.drawable.ic_mute
                 )
             })
-            simpleExoPlayer.volume = 0f
+            QuirkyPlayer.simpleExoPlayer.volume = 0f
         }
         themeViewModel.onMuteTuneLogEvent(isMute)
     }
@@ -279,13 +276,22 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
         val intent = Intent(this, AlarmSettingActivity::class.java)
         when (position) {
             QuirkyAlarmConstant.ZERO_POSITION -> {
-                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.CAT_THEME_KEY)
+                intent.putExtra(
+                    QuirkyAlarmConstant.ACTIVATE_THEME,
+                    QuirkyAlarmConstant.CAT_THEME_KEY
+                )
             }
             QuirkyAlarmConstant.ONE_POSITION -> {
-                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.HAMSTER_THEME_KEY)
+                intent.putExtra(
+                    QuirkyAlarmConstant.ACTIVATE_THEME,
+                    QuirkyAlarmConstant.HAMSTER_THEME_KEY
+                )
             }
             QuirkyAlarmConstant.TWO_POSITION -> {
-                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_THEME, QuirkyAlarmConstant.PENGU_THEME_KEY)
+                intent.putExtra(
+                    QuirkyAlarmConstant.ACTIVATE_THEME,
+                    QuirkyAlarmConstant.PENGU_THEME_KEY
+                )
             }
         }
         setResult(QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME, intent)
