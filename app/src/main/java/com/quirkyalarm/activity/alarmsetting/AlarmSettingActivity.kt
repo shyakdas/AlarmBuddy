@@ -6,7 +6,6 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.SeekBar
@@ -68,7 +67,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     open var isDataChange = false
     var isExpandable: Boolean = false
     private var isVolumeChanged = false
-    private var volumePercentage = "100 %"
+    open var volumePercentage = "100 %"
     var volumeValue = 100
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -94,7 +93,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         expandableVolumeLayout = findViewById(R.id.expandable_volume_layout)
     }
 
-    private fun initVolumeData() {
+    fun initVolumeData() {
         volumeRateView.text = volumePercentage
     }
 
@@ -391,6 +390,8 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             viewVisibilityIsVisible(save_alarm)
             viewVisibilityIsVisible(bottom_view)
         } else {
+            volumeSeekBar.progress = volumeValue
+            volumeLevelText.text = volumePercentage
             initMusicForVolume()
             viewVisibilityGone(save_alarm)
             viewVisibilityGone(bottom_view)
@@ -702,7 +703,8 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     override fun onBackPressed() {
-        QuirkyPlayer.releaseExoPlayer()
+        if (isVolumeChanged)
+            QuirkyPlayer.releaseExoPlayer()
         if (isDataChange)
             showBackPopup()
         else

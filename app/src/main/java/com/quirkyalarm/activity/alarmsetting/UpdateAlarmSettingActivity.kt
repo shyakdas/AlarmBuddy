@@ -66,6 +66,9 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         setTime()
         initRepeatList()
         initSnoozeList()
+        volumePercentage = alarmModel.volume.toString().plus(" %")
+        volumeValue = alarmModel.volume
+        initVolumeData()
     }
 
     override fun initRepeatList() {
