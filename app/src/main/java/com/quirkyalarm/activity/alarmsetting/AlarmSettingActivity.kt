@@ -68,10 +68,12 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     open var isDataChange = false
     var isExpandable: Boolean = false
     private var isVolumeChanged = false
+    private var volumePercentage = "100 %"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initView()
+        initVolumeData()
         initLayoutManager()
         initListener()
         initThemeAndDifficulty()
@@ -89,6 +91,10 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         expandableRepeatLayout = findViewById(R.id.expandable_repeat_layout)
         expandableSnoozeLayout = findViewById(R.id.expandable_snooze_layout)
         expandableVolumeLayout = findViewById(R.id.expandable_volume_layout)
+    }
+
+    private fun initVolumeData() {
+        volumeRateView.text = volumePercentage
     }
 
     private fun initLayoutManager() {
@@ -293,6 +299,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         setButtonVisibility()
         setAlphaValueForVolume()
         QuirkyPlayer.releaseExoPlayer()
+        initVolumeData()
     }
 
     private fun onSaveClick() {
@@ -409,8 +416,9 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                 fromUser: Boolean
             ) {
                 isVolumeChanged = true
+                volumePercentage = progress.toString().plus(" % ")
                 QuirkyPlayer.setVolume(false, progress.toFloat())
-                volumeLevelText.text = progress.toString().plus(" % ")
+                volumeLevelText.text = volumePercentage
             }
         })
     }
@@ -691,6 +699,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     override fun onBackPressed() {
+        QuirkyPlayer.releaseExoPlayer()
         if (isDataChange)
             showBackPopup()
         else
