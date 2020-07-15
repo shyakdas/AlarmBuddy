@@ -25,4 +25,5 @@
     <color name="pale_grey">#706E6B</color>
     <color name="day_view_time_text_color">#989898</color>
     <color name="background_color">#b2ffffff</color>
+    <color name="seek_bar_color">#c6ceff</color>
 </resources>
