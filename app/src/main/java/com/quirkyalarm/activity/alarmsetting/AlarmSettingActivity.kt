@@ -6,6 +6,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.SeekBar
@@ -15,6 +16,7 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.activity.difficulty.DifficultyActivity
@@ -26,6 +28,7 @@ import com.quirkyalarm.dialog.addlabel.AddLabelDialog
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
+import com.quirkyalarm.player.QuirkyPlayer
 import com.quirkyalarm.services.AlarmTriggerService
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -64,6 +67,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     open var activateDifficultyId = QuirkyAlarmConstant.LABEL_LOW
     open var isDataChange = false
     var isExpandable: Boolean = false
+    private var isVolumeChanged = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -288,6 +292,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         setAlphaValueForSnooze()
         setButtonVisibility()
         setAlphaValueForVolume()
+        QuirkyPlayer.releaseExoPlayer()
     }
 
     private fun onSaveClick() {
@@ -377,6 +382,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             viewVisibilityIsVisible(save_alarm)
             viewVisibilityIsVisible(bottom_view)
         } else {
+            initMusicForVolume()
             viewVisibilityGone(save_alarm)
             viewVisibilityGone(bottom_view)
             isExpandable = true
@@ -402,9 +408,44 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                 progress: Int,
                 fromUser: Boolean
             ) {
+                isVolumeChanged = true
+                QuirkyPlayer.setVolume(false, progress.toFloat())
                 volumeLevelText.text = progress.toString().plus(" % ")
             }
         })
+    }
+
+    private fun initMusicForVolume() {
+        when (activateThemeId) {
+            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.kittyparty,
+                QuirkyAlarmApplication.applicationContext(),
+                false
+            )
+            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.hamster,
+                QuirkyAlarmApplication.applicationContext(),
+                false
+            )
+            QuirkyAlarmConstant.PENGU_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                R.raw.penguine,
+                QuirkyAlarmApplication.applicationContext(),
+                false
+            )
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (isVolumeChanged)
+            QuirkyPlayer.releaseExoPlayer()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (isVolumeChanged) {
+            QuirkyPlayer.releaseExoPlayer()
+        }
     }
 
     open fun navigateToAlarmLabel() {
