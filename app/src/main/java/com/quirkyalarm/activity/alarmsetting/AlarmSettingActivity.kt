@@ -69,6 +69,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     var isExpandable: Boolean = false
     private var isVolumeChanged = false
     private var volumePercentage = "100 %"
+    var volumeValue = 100
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -350,7 +351,8 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             mAlarmStatus = true,
             snoozeTime = snoozeModel.snoozeTime,
             themeId = themeModel.themeId,
-            difficultyId = difficultyModel.difficultyId
+            difficultyId = difficultyModel.difficultyId,
+            volume = volumeValue
         )
         alarmSettingViewModel.alarmSaveClickEvent(alarmModel)
         createORUpdateAlarm()
@@ -415,6 +417,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                 progress: Int,
                 fromUser: Boolean
             ) {
+                volumeValue = progress
                 isVolumeChanged = true
                 volumePercentage = progress.toString().plus(" % ")
                 QuirkyPlayer.setVolume(false, progress.toFloat())

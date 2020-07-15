@@ -38,6 +38,9 @@ data class AlarmModel(
     var themeId: Int,
 
     @ColumnInfo(name = "difficulty_level")
-    var difficultyId: Int
+    var difficultyId: Int,
+
+    @ColumnInfo(name = "volume_level")
+    var volume: Int
 
 ) : Parcelable

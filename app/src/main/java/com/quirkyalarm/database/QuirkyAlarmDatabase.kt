@@ -12,7 +12,7 @@ import com.quirkyalarm.utils.ConverterUtils
 
 @Database(
     entities = [(AlarmModel::class), (ThemeModel::class), (DifficultyModel::class)],
-    version = 1
+    version = 2
 )
 @TypeConverters(ConverterUtils::class)
 abstract class QuirkyAlarmDatabase : RoomDatabase() {
@@ -29,7 +29,7 @@ abstract class QuirkyAlarmDatabase : RoomDatabase() {
                         context.applicationContext,
                         QuirkyAlarmDatabase::class.java,
                         "quirky_database"
-                    ).build()
+                    ).fallbackToDestructiveMigration().build()
                 }
             }
             return INSTANCE
