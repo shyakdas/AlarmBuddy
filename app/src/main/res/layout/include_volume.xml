@@ -58,6 +58,7 @@
             android:id="@+id/selectedIcon"
             android:layout_width="@dimen/dp_40"
             android:layout_height="@dimen/dp_40"
+            android:padding="@dimen/dp_5"
             android:background="@drawable/background_circle_blue"
             android:scaleType="centerCrop"
             android:src="@drawable/ic_vibration_white"
@@ -66,7 +67,7 @@
             app:layout_constraintTop_toTopOf="@+id/volumeSeekBar" />
 
         <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/volumeLevel"
+            android:id="@+id/volumeLevelText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/dp_10"

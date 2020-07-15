@@ -8,6 +8,8 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.SeekBar
+import android.widget.SeekBar.OnSeekBarChangeListener
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
@@ -34,6 +36,7 @@ import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
 import kotlinx.android.synthetic.main.include_snooze.*
+import kotlinx.android.synthetic.main.include_volume.*
 import net.cachapa.expandablelayout.ExpandableLayout
 import java.util.*
 import kotlin.collections.ArrayList
@@ -98,6 +101,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                 false
             )
     }
+
 
     private fun initListener() {
         expandableRepeatLayout.setOnClickListener(this)
@@ -380,8 +384,27 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             viewVisibilityIsVisible(expandableVolumeLayout)
             view_four.visibility = View.GONE
             expandableVolumeLayout.expand()
+            adjustAlarmVolume()
         }
         setButtonVisibility()
+    }
+
+    private fun adjustAlarmVolume() {
+        volumeSeekBar.setOnSeekBarChangeListener(object : OnSeekBarChangeListener {
+            override fun onStopTrackingTouch(seekBar: SeekBar) {
+            }
+
+            override fun onStartTrackingTouch(seekBar: SeekBar) {
+            }
+
+            override fun onProgressChanged(
+                seekBar: SeekBar,
+                progress: Int,
+                fromUser: Boolean
+            ) {
+                volumeLevelText.text = progress.toString().plus(" % ")
+            }
+        })
     }
 
     open fun navigateToAlarmLabel() {
