@@ -39,7 +39,7 @@ object QuirkyPlayer {
         simpleExoPlayer.playWhenReady = !isMute
     }
 
-    fun prepareExoPlayer(audio: Int, context: Context) {
+    private fun prepareExoPlayer(audio: Int, context: Context) {
         val dataSpec = DataSpec(RawResourceDataSource.buildRawResourceUri(audio))
         val rawResourceDataSource = RawResourceDataSource(context)
         rawResourceDataSource.open(dataSpec)
@@ -49,5 +49,14 @@ object QuirkyPlayer {
             factory, DefaultExtractorsFactory(), null, null
         )
         simpleExoPlayer.prepare(audioSource)
+    }
+
+    fun setVolume(isMute: Boolean, volume: Float) {
+        if (isMute) {
+            simpleExoPlayer.volume = volume
+            simpleExoPlayer.playWhenReady = true
+        } else {
+            simpleExoPlayer.volume = volume
+        }
     }
 }

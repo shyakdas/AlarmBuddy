@@ -9,15 +9,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
-import com.google.android.exoplayer2.*
-import com.google.android.exoplayer2.extractor.DefaultExtractorsFactory
-import com.google.android.exoplayer2.source.ExtractorMediaSource
-import com.google.android.exoplayer2.trackselection.AdaptiveTrackSelection
-import com.google.android.exoplayer2.trackselection.DefaultTrackSelector
-import com.google.android.exoplayer2.upstream.DataSource
-import com.google.android.exoplayer2.upstream.DataSpec
-import com.google.android.exoplayer2.upstream.DefaultBandwidthMeter
-import com.google.android.exoplayer2.upstream.RawResourceDataSource
 import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.alarmsetting.AlarmSettingActivity
@@ -43,12 +34,6 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     private var position = 0
     private var themeList = ArrayList<ThemeModel>()
     private var isAlreadySelected = false
-    private val bandwidthMeter by lazy {
-        DefaultBandwidthMeter()
-    }
-    private val adaptiveTrackSelectionFactory by lazy {
-        AdaptiveTrackSelection.Factory(bandwidthMeter)
-    }
     private var isMute: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,17 +53,17 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
                 R.raw.kittyparty,
                 this,
-                false
+                isMute
             )
             QuirkyAlarmConstant.HAMSTER_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
                 R.raw.hamster,
                 this,
-                false
+                isMute
             )
             QuirkyAlarmConstant.PENGU_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
                 R.raw.penguine,
                 this,
-                false
+                isMute
             )
         }
     }
@@ -196,17 +181,17 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             QuirkyAlarmConstant.ZERO_POSITION -> QuirkyPlayer.initializeExoPlayer(
                 R.raw.kittyparty,
                 this,
-                false
+                isMute
             )
             QuirkyAlarmConstant.ONE_POSITION -> QuirkyPlayer.initializeExoPlayer(
                 R.raw.hamster,
                 this,
-                false
+                isMute
             )
             QuirkyAlarmConstant.TWO_POSITION -> QuirkyPlayer.initializeExoPlayer(
                 R.raw.penguine,
                 this,
-                false
+                isMute
             )
         }
     }
@@ -244,10 +229,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                     R.drawable.ic_unmute
                 )
             })
-            QuirkyPlayer.simpleExoPlayer.volume = QuirkyPlayer.simpleExoPlayer.volume
-            QuirkyPlayer.simpleExoPlayer.volume = 100f
-            QuirkyPlayer.simpleExoPlayer.playWhenReady = true
-
+            QuirkyPlayer.setVolume(true, 100f)
         } else {
             isMute = true
             mThemeTone.setImageDrawable(this.let {
@@ -256,7 +238,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                     R.drawable.ic_mute
                 )
             })
-            QuirkyPlayer.simpleExoPlayer.volume = 0f
+            QuirkyPlayer.setVolume(false, 0f)
         }
         themeViewModel.onMuteTuneLogEvent(isMute)
     }
