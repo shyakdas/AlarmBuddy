@@ -2,8 +2,10 @@ package com.quirkyalarm.activity.alarmsetting
 
 import android.app.AlertDialog
 import android.app.TimePickerDialog
+import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -69,6 +71,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     private var isVolumeChanged = false
     open var volumePercentage = "100 %"
     var volumeValue = 100
+    private lateinit var audioManager: AudioManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -79,6 +82,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         initThemeAndDifficulty()
         initDataList()
         initCurrentTime()
+        audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
     }
 
     private fun initThemeAndDifficulty() {
@@ -418,10 +422,10 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                 progress: Int,
                 fromUser: Boolean
             ) {
+                audioManager.setStreamVolume(QuirkyPlayer.simpleExoPlayer.audioStreamType, progress, 0);
                 volumeValue = progress
                 isVolumeChanged = true
                 volumePercentage = progress.toString().plus(" % ")
-                QuirkyPlayer.setVolume(false, progress.toFloat())
                 volumeLevelText.text = volumePercentage
             }
         })
