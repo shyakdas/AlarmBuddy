@@ -53,14 +53,13 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         initTimeData()
         initThemeData()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        //setSystemVolumeMax()
     }
 
-    private fun setSystemVolumeMax() {
+    private fun setAlarmVolume(volume: Int) {
         val audioManager: AudioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         audioManager.setStreamVolume(
             AudioManager.STREAM_MUSIC,
-            audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC),
+            volume,
             0
         )
     }
@@ -89,6 +88,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
             val intentData: String? = intent?.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
             alarmModel = Gson().fromJson(intentData, AlarmModel::class.java)
             themeViewModel.onAlarmSuccessLogEvent(alarmModel!!)
+            setAlarmVolume(alarmModel!!.volume)
         }
     }
 
