@@ -68,10 +68,10 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     open var activateDifficultyId = QuirkyAlarmConstant.LABEL_LOW
     open var isDataChange = false
     var isExpandable: Boolean = false
-    private var isVolumeChanged = false
     open var volumePercentage = "100 %"
     var volumeValue = 100
     private lateinit var audioManager: AudioManager
+    private var isVolumeInit = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -143,6 +143,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         initSetAlarmRepeatDaysText()
         initSnoozeTimeText()
         initOnSuccessDeleteAlarm()
+        isVolumeInit = false
     }
 
     private fun initSetAlarmRepeatDaysText() {
@@ -304,6 +305,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         setAlphaValueForVolume()
         QuirkyPlayer.releaseExoPlayer()
         initVolumeData()
+        isVolumeInit = false
     }
 
     private fun onSaveClick() {
@@ -396,7 +398,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         } else {
             volumeSeekBar.progress = volumeValue
             volumeLevelText.text = volumePercentage
-            initMusicForVolume()
             viewVisibilityGone(save_alarm)
             viewVisibilityGone(bottom_view)
             isExpandable = true
@@ -422,9 +423,14 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                 progress: Int,
                 fromUser: Boolean
             ) {
-                audioManager.setStreamVolume(QuirkyPlayer.simpleExoPlayer.audioStreamType, progress, 0);
+                if (!isVolumeInit)
+                    initMusicForVolume()
+                audioManager.setStreamVolume(
+                    QuirkyPlayer.simpleExoPlayer.audioStreamType,
+                    progress,
+                    0
+                );
                 volumeValue = progress
-                isVolumeChanged = true
                 volumePercentage = progress.toString().plus(" % ")
                 volumeLevelText.text = volumePercentage
             }
@@ -432,34 +438,37 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     private fun initMusicForVolume() {
-        when (activateThemeId) {
-            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.kittyparty,
-                QuirkyAlarmApplication.applicationContext(),
-                false
-            )
-            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.hamster,
-                QuirkyAlarmApplication.applicationContext(),
-                false
-            )
-            QuirkyAlarmConstant.PENGU_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.penguine,
-                QuirkyAlarmApplication.applicationContext(),
-                false
-            )
+        if (!isVolumeInit) {
+            isVolumeInit = true
+            when (activateThemeId) {
+                QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                    R.raw.kittyparty,
+                    QuirkyAlarmApplication.applicationContext(),
+                    false
+                )
+                QuirkyAlarmConstant.HAMSTER_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                    R.raw.hamster,
+                    QuirkyAlarmApplication.applicationContext(),
+                    false
+                )
+                QuirkyAlarmConstant.PENGU_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
+                    R.raw.penguine,
+                    QuirkyAlarmApplication.applicationContext(),
+                    false
+                )
+            }
         }
     }
 
     override fun onPause() {
         super.onPause()
-        if (isVolumeChanged)
+        if (isVolumeInit)
             QuirkyPlayer.releaseExoPlayer()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        if (isVolumeChanged) {
+        if (isVolumeInit) {
             QuirkyPlayer.releaseExoPlayer()
         }
     }
@@ -707,7 +716,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     override fun onBackPressed() {
-        if (isVolumeChanged)
+        if (isVolumeInit)
             QuirkyPlayer.releaseExoPlayer()
         if (isDataChange)
             showBackPopup()
