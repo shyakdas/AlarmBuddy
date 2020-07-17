@@ -72,6 +72,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         initVolumeData()
         isVibrationOn = alarmModel.vibrationStatus
         setVibrationStatus()
+        setAudioManagerVolume(volumeValue)
     }
 
     private fun setVibrationStatus() {

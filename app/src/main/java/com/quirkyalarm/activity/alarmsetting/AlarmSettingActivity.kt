@@ -8,7 +8,6 @@ import android.content.Intent
 import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.SeekBar
@@ -85,6 +84,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         initDataList()
         initCurrentTime()
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        setAudioManagerVolume(volumeValue)
     }
 
     private fun initThemeAndDifficulty() {
@@ -326,6 +326,9 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         setButtonVisibility()
         setAlphaValueForVolume()
         initVolumeData()
+        if (isVolumeInit) {
+            QuirkyPlayer.releaseExoPlayer()
+        }
         isVolumeInit = false
     }
 
@@ -448,16 +451,20 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             ) {
                 if (!isVolumeInit)
                     initMusicForVolume()
-                audioManager.setStreamVolume(
-                    QuirkyPlayer.simpleExoPlayer.audioStreamType,
-                    progress,
-                    0
-                );
+                setAudioManagerVolume(progress)
                 volumeValue = progress
                 volumePercentage = progress.toString().plus(" % ")
                 volumeLevelText.text = volumePercentage
             }
         })
+    }
+
+    open fun setAudioManagerVolume(progress: Int) {
+        audioManager.setStreamVolume(
+            AudioManager.STREAM_MUSIC,
+            progress,
+            0
+        )
     }
 
     private fun initMusicForVolume() {
