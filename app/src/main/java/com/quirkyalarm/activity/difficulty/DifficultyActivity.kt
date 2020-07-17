@@ -150,13 +150,22 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
         val intent = Intent(this, AlarmSettingActivity::class.java)
         when (position) {
             QuirkyAlarmConstant.ZERO_POSITION -> {
-                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, QuirkyAlarmConstant.LABEL_LOW)
+                intent.putExtra(
+                    QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
+                    QuirkyAlarmConstant.LABEL_LOW
+                )
             }
             QuirkyAlarmConstant.ONE_POSITION -> {
-                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, QuirkyAlarmConstant.LABEL_MEDIUM)
+                intent.putExtra(
+                    QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
+                    QuirkyAlarmConstant.LABEL_MEDIUM
+                )
             }
             QuirkyAlarmConstant.TWO_POSITION -> {
-                intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, QuirkyAlarmConstant.LABEL_HIGH)
+                intent.putExtra(
+                    QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
+                    QuirkyAlarmConstant.LABEL_HIGH
+                )
             }
         }
         themeViewModel.onActivateDifficultyLogEvent(position)

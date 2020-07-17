@@ -8,6 +8,7 @@ import android.content.Intent
 import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.SeekBar
@@ -72,6 +73,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     var volumeValue = 100
     private lateinit var audioManager: AudioManager
     private var isVolumeInit = false
+    open var isVibrationOn = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -282,7 +284,27 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                 }
             }
         } else {
-            collapseExpandableView()
+            if (v?.id == R.id.vibrationImage) {
+                setVibration()
+            } else {
+                collapseExpandableView()
+            }
+        }
+    }
+
+    private fun setVibration() {
+        if (expandableVolumeLayout.isExpanded) {
+            if (isVibrationOn) {
+                // Off the Vibration
+                isVibrationOn = false
+                vibrationImage.setImageResource(R.drawable.ic_vibration_black)
+                vibrationImage.setBackgroundResource(R.drawable.background_circle_white)
+            } else {
+                //  Vibration ON
+                isVibrationOn = true
+                vibrationImage.setImageResource(R.drawable.ic_vibration_white)
+                vibrationImage.setBackgroundResource(R.drawable.background_circle_blue)
+            }
         }
     }
 
@@ -303,7 +325,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         setAlphaValueForSnooze()
         setButtonVisibility()
         setAlphaValueForVolume()
-        QuirkyPlayer.releaseExoPlayer()
         initVolumeData()
         isVolumeInit = false
     }
@@ -357,7 +378,8 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             snoozeTime = snoozeModel.snoozeTime,
             themeId = themeModel.themeId,
             difficultyId = difficultyModel.difficultyId,
-            volume = volumeValue
+            volume = volumeValue,
+            vibrationStatus = isVibrationOn
         )
         alarmSettingViewModel.alarmSaveClickEvent(alarmModel)
         createORUpdateAlarm()
@@ -396,6 +418,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             viewVisibilityIsVisible(save_alarm)
             viewVisibilityIsVisible(bottom_view)
         } else {
+            vibrationImage.setOnClickListener(this)
             volumeSeekBar.progress = volumeValue
             volumeLevelText.text = volumePercentage
             viewVisibilityGone(save_alarm)

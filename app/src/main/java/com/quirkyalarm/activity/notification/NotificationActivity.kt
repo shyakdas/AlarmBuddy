@@ -3,8 +3,7 @@ package com.quirkyalarm.activity.notification
 import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
-import android.os.Bundle
-import android.os.Handler
+import android.os.*
 import android.view.Window
 import android.view.WindowManager
 import androidx.fragment.app.FragmentManager
@@ -27,6 +26,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 import kotlinx.android.synthetic.main.activity_notification.*
+
 
 class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemClickListener {
     private lateinit var themeViewModel: ThemeViewModel
@@ -89,6 +89,17 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
             alarmModel = Gson().fromJson(intentData, AlarmModel::class.java)
             themeViewModel.onAlarmSuccessLogEvent(alarmModel!!)
             setAlarmVolume(alarmModel!!.volume)
+            enableOrDisableVibration(alarmModel!!.vibrationStatus)
+        }
+    }
+
+    private fun enableOrDisableVibration(isVibration: Boolean) {
+        val pattern = longArrayOf(2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000)
+        var vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        if (isVibration) {
+            vibrator.vibrate(pattern, 2)
+        } else {
+            vibrator.cancel()
         }
     }
 
@@ -176,6 +187,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         if (position >= 0) {
             if (mMasterList[position].isActiveTheme) {
                 isCorrectSelection = true
+                enableOrDisableVibration(false)
                 QuirkyPlayer.releaseExoPlayer()
                 QuirkyCustomToast.cancelAllToast()
                 navigateToNotificationOptionFragment()

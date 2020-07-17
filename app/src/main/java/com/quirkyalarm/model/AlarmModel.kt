@@ -41,6 +41,9 @@ data class AlarmModel(
     var difficultyId: Int,
 
     @ColumnInfo(name = "volume_level")
-    var volume: Int
+    var volume: Int,
+
+    @ColumnInfo(name = "vibration_status")
+    var vibrationStatus: Boolean
 
 ) : Parcelable

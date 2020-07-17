@@ -24,6 +24,7 @@ import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
 import kotlinx.android.synthetic.main.include_snooze.*
+import kotlinx.android.synthetic.main.include_volume.*
 import java.util.*
 
 class UpdateAlarmSettingActivity : AlarmSettingActivity() {
@@ -69,6 +70,18 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         volumePercentage = alarmModel.volume.toString().plus(" %")
         volumeValue = alarmModel.volume
         initVolumeData()
+        isVibrationOn = alarmModel.vibrationStatus
+        setVibrationStatus()
+    }
+
+    private fun setVibrationStatus() {
+        if (isVibrationOn) {
+            vibrationImage.setImageResource(R.drawable.ic_vibration_white)
+            vibrationImage.setBackgroundResource(R.drawable.background_circle_blue)
+        } else {
+            vibrationImage.setImageResource(R.drawable.ic_vibration_black)
+            vibrationImage.setBackgroundResource(R.drawable.background_circle_white)
+        }
     }
 
     override fun initRepeatList() {
@@ -177,7 +190,8 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
             snoozeTime = snoozeModel.snoozeTime,
             themeId = themeModel.themeId,
             difficultyId = difficultyModel.difficultyId,
-            volume = volumeValue
+            volume = volumeValue,
+            vibrationStatus = isVibrationOn
         )
         alarmSettingViewModel.alarmUpdateClickEvent(updateAlarmModel)
         alarmSettingViewModel.saveAlarmIntoDB(updateAlarmModel)
