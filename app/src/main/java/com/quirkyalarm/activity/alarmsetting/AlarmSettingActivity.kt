@@ -8,6 +8,7 @@ import android.content.Intent
 import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.SeekBar
@@ -460,9 +461,10 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     open fun setAudioManagerVolume(progress: Int) {
+        Log.e("TAG", "progress $progress")
         audioManager.setStreamVolume(
             AudioManager.STREAM_MUSIC,
-            progress,
+            progress / 5,
             0
         )
     }
