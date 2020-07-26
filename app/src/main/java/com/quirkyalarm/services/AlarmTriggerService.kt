@@ -37,8 +37,6 @@ class AlarmTriggerService : Service() {
                 .build()
             startForeground(1, notification)
         }
-        //do heavy work on a background thread
-        //stopSelf();
         return START_STICKY
     }
 
@@ -48,10 +46,6 @@ class AlarmTriggerService : Service() {
         intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
         startActivity(intent)
-
-        if (!isRepeatOn) {
-            stopSelf()
-        }
     }
 
     @Nullable
