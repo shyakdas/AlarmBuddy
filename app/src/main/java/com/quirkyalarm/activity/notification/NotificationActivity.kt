@@ -59,7 +59,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         val audioManager: AudioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         audioManager.setStreamVolume(
             AudioManager.STREAM_MUSIC,
-            volume,
+            volume / 5,
             0
         )
     }

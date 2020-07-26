@@ -193,9 +193,9 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
     override fun onResume() {
         super.onResume()
         // Android 10 Permission
-        specificAndroid10Permission()
+        //  specificAndroid10Permission()
         // MI Permission
-        autoStartPermissionForMIDevices()
+        //   autoStartPermissionForMIDevices()
         // Check for PlayStore Update
         checkPlayStoreUpdate()
     }
@@ -220,7 +220,7 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
 
             if (isAutoStartPermissionEnabled == null || !isAutoStartPermissionEnabled) {
                 showPermissionAlertForAutoStartInMI()
-            }else{
+            } else {
                 displayPopUpWindowPermissionForMIDevices()
             }
         }
@@ -265,7 +265,8 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
     }
 
     private fun enableDisplayPopUpWindow() {
-        SharedPreferenceUtils.getInstance(this)?.setValue(QuirkyAlarmConstant.DISPLAY_POP_UP_WINDOW, true)
+        SharedPreferenceUtils.getInstance(this)
+            ?.setValue(QuirkyAlarmConstant.DISPLAY_POP_UP_WINDOW, true)
         val intent = Intent("miui.intent.action.APP_PERM_EDITOR")
         intent.setClassName(
             "com.miui.securitycenter",
