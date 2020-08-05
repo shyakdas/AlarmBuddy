@@ -1,6 +1,8 @@
 package com.quirkyalarm.viewmodel.home
 
 import android.app.Application
+import android.content.Intent
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.multidex.BuildConfig
@@ -10,6 +12,7 @@ import com.quirkyalarm.R
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.*
+import com.quirkyalarm.services.AlarmTriggerService
 import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -42,6 +45,9 @@ import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
+import java.util.*
+import kotlin.collections.ArrayList
+import kotlin.collections.HashMap
 
 class HomeViewModel(application: Application) : BaseViewModel(application) {
     private var mutableAlarmItem = MutableLiveData<List<AlarmModel>>()
@@ -95,18 +101,18 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
 
     private fun insertDifficultyLevelIntoDb() {
         Single.fromCallable {
-                quirkyThemeDao?.insertDifficultyLevel(
-                    getDifficultyData()
-                )
-            }
+            quirkyThemeDao?.insertDifficultyLevel(
+                getDifficultyData()
+            )
+        }
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
     }
 
     fun updateAlarmStatus(alarmId: Long, alarmStatus: Boolean) {
         compositeDisposable.addAll(
             Single.fromCallable {
-                    quirkyThemeDao?.updateAlarmStatus(alarmStatus, alarmId)
-                }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
+                quirkyThemeDao?.updateAlarmStatus(alarmStatus, alarmId)
+            }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
                 .subscribe()
         )
     }
@@ -143,10 +149,10 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
 
     private fun insertThemeIntoDb() {
         Single.fromCallable {
-                quirkyThemeDao?.insertTheme(
-                    getThemeListData()
-                )
-            }
+            quirkyThemeDao?.insertTheme(
+                getThemeListData()
+            )
+        }
             .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
     }
 

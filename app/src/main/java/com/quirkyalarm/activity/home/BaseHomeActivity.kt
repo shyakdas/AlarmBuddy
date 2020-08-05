@@ -153,15 +153,13 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == QuirkyAlarmConstant.ACTION_MANAGE_OVERLAY_PERMISSION_REQUEST_CODE) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                if (!Settings.canDrawOverlays(this)) {
-                    SharedPreferenceUtils.getInstance(this)
-                        ?.setValue(QuirkyAlarmConstant.DRAW_OVER_APPS, false)
-                    showPermissionAlertForAndroidX(true)
-                } else {
-                    SharedPreferenceUtils.getInstance(this)
-                        ?.setValue(QuirkyAlarmConstant.DRAW_OVER_APPS, true)
-                }
+            if (!Settings.canDrawOverlays(this)) {
+                SharedPreferenceUtils.getInstance(this)
+                    ?.setValue(QuirkyAlarmConstant.DRAW_OVER_APPS, false)
+                showPermissionAlertForAndroidX(true)
+            } else {
+                SharedPreferenceUtils.getInstance(this)
+                    ?.setValue(QuirkyAlarmConstant.DRAW_OVER_APPS, true)
             }
         }
         if (requestCode == QuirkyAlarmConstant.APP_UPDATE_REQUEST_CODE) {
@@ -358,18 +356,16 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
     }
 
     private fun requestAppOverLayPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            // Show alert dialog to the user saying a separate permission is needed
-            // Launch the settings activity if the user prefers
-            val intent = Intent(
-                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                Uri.parse("package:" + this.packageName)
-            )
-            startActivityForResult(
-                intent,
-                QuirkyAlarmConstant.ACTION_MANAGE_OVERLAY_PERMISSION_REQUEST_CODE
-            )
-        }
+        // Show alert dialog to the user saying a separate permission is needed
+        // Launch the settings activity if the user prefers
+        val intent = Intent(
+            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+            Uri.parse("package:" + this.packageName)
+        )
+        startActivityForResult(
+            intent,
+            QuirkyAlarmConstant.ACTION_MANAGE_OVERLAY_PERMISSION_REQUEST_CODE
+        )
     }
 
     override fun onClick(v: View?) {

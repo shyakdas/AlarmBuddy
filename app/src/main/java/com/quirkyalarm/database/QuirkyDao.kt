@@ -15,6 +15,9 @@ interface QuirkyDao {
     @Query("SELECT * FROM quirky_alarm")
     fun getAlarmList(): Flowable<List<AlarmModel>>
 
+    @Query("SELECT * FROM quirky_alarm WHERE alarm_status=:alarmStatus")
+    fun getActivatedAlarm(alarmStatus: Boolean):Flowable<List<AlarmModel>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAlarm(vararg alarmItem: AlarmModel)
 
