@@ -1,7 +1,6 @@
 package com.quirkyalarm.viewmodel.home
 
 import android.app.Application
-import android.content.Intent
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -12,7 +11,6 @@ import com.quirkyalarm.R
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.*
-import com.quirkyalarm.services.AlarmTriggerService
 import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -48,6 +46,7 @@ import io.reactivex.schedulers.Schedulers
 import java.util.*
 import kotlin.collections.ArrayList
 import kotlin.collections.HashMap
+import kotlin.math.abs
 
 class HomeViewModel(application: Application) : BaseViewModel(application) {
     private var mutableAlarmItem = MutableLiveData<List<AlarmModel>>()
@@ -84,6 +83,36 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         }?.let { compositeDisposable.add(it) }
 
         return mutableAlarmItem
+    }
+
+    /**
+     * This is a method by which we can find the activated alarm
+     */
+    fun getActivatedAlarm() {
+        quirkyAlarmDatabase?.quirkyDao()?.getActivatedAlarm(true)?.subscribeOn(Schedulers.io())
+            ?.observeOn(
+                AndroidSchedulers.mainThread()
+            )?.subscribe { alarmList ->
+                val now = System.currentTimeMillis()
+
+                val tempArrayList = ArrayList<AlarmModel>()
+                alarmList.forEach {
+                    if (it.alarm_time_millis > now) {
+                        tempArrayList.add(it)
+                    }
+                }
+
+                if (tempArrayList.isNotEmpty()) {
+                    val closest: AlarmModel =
+                        Collections.min(tempArrayList, Comparator<AlarmModel> { d1, d2 ->
+                            val diff1: Long = abs(now - d1.alarm_time_millis)
+                            val diff2: Long = abs(now - d2.alarm_time_millis)
+                            diff1.compareTo(diff2)
+                        })
+                    Log.e("TAG", "alarmList $closest")
+                }
+
+            }?.let { compositeDisposable.add(it) }
     }
 
     fun initDifficultyData(): LiveData<List<DifficultyModel>> {

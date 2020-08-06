@@ -29,6 +29,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
         initThemeData()
         initDifficultyData()
         initData()
+        homeViewModel.getActivatedAlarm()
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
