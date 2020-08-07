@@ -99,6 +99,8 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                 alarmList.forEach {
                     if (it.alarm_time_millis > now) {
                         tempArrayList.add(it)
+                    }else{
+                        tempArrayList.add(it)
                     }
                 }
 
