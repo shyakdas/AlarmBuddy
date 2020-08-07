@@ -56,7 +56,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     private lateinit var expandableVolumeLayout: ExpandableLayout
     open lateinit var mRepeatList: ArrayList<RepeatModel>
     open lateinit var mSnoozeList: ArrayList<SnoozeModel>
-    private lateinit var homeViewModel: HomeViewModel
+    lateinit var homeViewModel: HomeViewModel
     open lateinit var themeModel: ThemeModel
     private lateinit var alarmModel: AlarmModel
     open lateinit var difficultyModel: DifficultyModel
@@ -731,6 +731,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     override fun initAlarmManager() {
+        homeViewModel.initActivatedAlarm()
         QuirkyAlarmManager.getInstance().setAlarmManager(this, alarmModel)
         navigateBackToHomeActivity()
     }

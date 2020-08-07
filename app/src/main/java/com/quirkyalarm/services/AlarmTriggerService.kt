@@ -6,8 +6,10 @@ import android.os.Build
 import android.os.IBinder
 import androidx.annotation.Nullable
 import androidx.core.app.NotificationCompat
+import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.notification.NotificationActivity
+import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 
 
@@ -18,21 +20,31 @@ class AlarmTriggerService : Service() {
     }
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
-        if (intent.getBooleanExtra("TRIGGER_ALARM", false)) {
-            sendNotification(intent)
-        } else {
-            createNotificationChannel()
-            val notificationIntent = Intent(this, NotificationActivity::class.java)
-            val pendingIntent = PendingIntent.getActivity(
-                this,
-                0, notificationIntent, 0
-            )
-            val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle("Foreground Service")
-                .setSmallIcon(R.mipmap.ic_app_logo)
-                .setContentIntent(pendingIntent)
-                .build()
-            startForeground(1, notification)
+        when {
+            intent.getBooleanExtra(QuirkyAlarmConstant.TRIGGER_ALARM, false) -> {
+                sendNotification(intent)
+            }
+            intent.getBooleanExtra(QuirkyAlarmConstant.CREATE_NOTIFICATION,false) -> {
+                val alarmModel = intent.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
+                val alarmData: AlarmModel = Gson().fromJson(alarmModel, AlarmModel::class.java)
+
+                createNotificationChannel()
+                val notificationIntent = Intent(this, NotificationActivity::class.java)
+                val pendingIntent = PendingIntent.getActivity(
+                    this,
+                    0, notificationIntent, 0
+                )
+                val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
+                    .setContentTitle(alarmData.mAlarmTime)
+                    .setSmallIcon(R.mipmap.ic_app_logo)
+                    .setContentIntent(pendingIntent)
+                    .build()
+                startForeground(1, notification)
+            }
+            intent.getBooleanExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION,false) -> {
+                stopSelf()
+                stopForeground(true)
+            }
         }
         return START_STICKY
     }

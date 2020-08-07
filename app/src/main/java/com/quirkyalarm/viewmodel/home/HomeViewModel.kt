@@ -1,16 +1,22 @@
 package com.quirkyalarm.viewmodel.home
 
+import android.app.ActivityManager
 import android.app.Application
+import android.content.Context
+import android.content.Intent
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.multidex.BuildConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
+import com.google.gson.Gson
+import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.R
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.*
+import com.quirkyalarm.services.AlarmTriggerService
 import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -47,6 +53,7 @@ import java.util.*
 import kotlin.collections.ArrayList
 import kotlin.collections.HashMap
 import kotlin.math.abs
+
 
 class HomeViewModel(application: Application) : BaseViewModel(application) {
     private var mutableAlarmItem = MutableLiveData<List<AlarmModel>>()
@@ -88,7 +95,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
     /**
      * This is a method by which we can find the activated alarm
      */
-    fun getActivatedAlarm() {
+    fun initActivatedAlarm() {
         quirkyAlarmDatabase?.quirkyDao()?.getActivatedAlarm(true)?.subscribeOn(Schedulers.io())
             ?.observeOn(
                 AndroidSchedulers.mainThread()
@@ -103,7 +110,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                         tempArrayList.add(it)
                     }
                 }
-
                 if (tempArrayList.isNotEmpty()) {
                     val closest: AlarmModel =
                         Collections.min(tempArrayList, Comparator<AlarmModel> { d1, d2 ->
@@ -112,9 +118,36 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                             diff1.compareTo(diff2)
                         })
                     Log.e("TAG", "alarmList $closest")
+
+                    val serviceIntent = Intent(QuirkyAlarmApplication.applicationContext(), AlarmTriggerService::class.java)
+                    serviceIntent.putExtra(QuirkyAlarmConstant.CREATE_NOTIFICATION, true)
+                    serviceIntent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(closest))
+                    QuirkyAlarmApplication.applicationContext().startService(serviceIntent)
+                }else{
+                    if (isServiceRunningInForeground(QuirkyAlarmApplication.applicationContext(),AlarmTriggerService::class.java)){
+                        val serviceIntent = Intent(QuirkyAlarmApplication.applicationContext(), AlarmTriggerService::class.java)
+                        serviceIntent.putExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION,true)
+                        QuirkyAlarmApplication.applicationContext().startService(serviceIntent)
+                    }
                 }
 
             }?.let { compositeDisposable.add(it) }
+    }
+
+    private fun isServiceRunningInForeground(
+        context: Context,
+        serviceClass: Class<*>
+    ): Boolean {
+        val manager =
+            context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        for (service in manager.getRunningServices(Int.MAX_VALUE)) {
+            if (serviceClass.name == service.service.className) {
+                if (service.foreground) {
+                    return true
+                }
+            }
+        }
+        return false
     }
 
     fun initDifficultyData(): LiveData<List<DifficultyModel>> {
@@ -146,6 +179,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
                 .subscribe()
         )
+        initActivatedAlarm()
     }
 
     private fun getDifficultyData(): ArrayList<DifficultyModel> {

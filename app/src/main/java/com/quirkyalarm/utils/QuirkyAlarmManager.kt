@@ -57,31 +57,7 @@ class QuirkyAlarmManager {
             calendar.add(Calendar.DATE, 1)
             calendar.timeInMillis
         }
-
-        val selectedRepeatDays = ArrayList<Int>()
-        val repeatDays: ArrayList<RepeatModel> =
-            converterUtils.jsonToRepeatItemList(alarmModel.mAlarmRepeatDays) as ArrayList<RepeatModel>
-
-        repeatDays.forEach {
-            if (it.isSelected) {
-                selectedRepeatDays.add(1)
-            }
-        }
-
-        if (selectedRepeatDays.isNotEmpty()) {
-            setRepeatAlarm(time)
-        } else {
-            setNonRepeatAlarm(time)
-        }
-    }
-
-    private fun setRepeatAlarm(time: Long) {
-        alarmManager.setRepeating(
-            AlarmManager.RTC_WAKEUP,
-            time,
-            AlarmManager.INTERVAL_DAY,
-            pendingIntent
-        )
+        setNonRepeatAlarm(time)
     }
 
     private fun setNonRepeatAlarm(time: Long) {

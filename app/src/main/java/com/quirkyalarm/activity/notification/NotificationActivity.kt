@@ -95,7 +95,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
     private fun enableOrDisableVibration(isVibration: Boolean) {
         val pattern = longArrayOf(2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000)
-        var vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        val vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
         if (isVibration) {
             vibrator.vibrate(pattern, 2)
         } else {

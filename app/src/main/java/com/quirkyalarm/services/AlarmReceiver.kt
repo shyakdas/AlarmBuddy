@@ -3,7 +3,6 @@ package com.quirkyalarm.services
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
@@ -15,6 +14,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.MONDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SATURDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SUNDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THURSDAY
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TRIGGER_ALARM
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUESDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WEDNESDAY
 import com.quirkyalarm.utils.WakeLocker
@@ -75,13 +75,8 @@ class AlarmReceiver : BroadcastReceiver() {
 
     private fun startNotificationService(context: Context?, alarmModel: String?) {
         val serviceIntent = Intent(context, AlarmTriggerService::class.java)
-        serviceIntent.putExtra("TRIGGER_ALARM", true)
+        serviceIntent.putExtra(TRIGGER_ALARM, true)
         serviceIntent.putExtra(ALARM_KEY, alarmModel)
-        if (selectedRepeatDays.isEmpty()) {
-            serviceIntent.putExtra("IS_REPEAT", false)
-        } else {
-            serviceIntent.putExtra("IS_REPEAT", false)
-        }
         context?.startService(serviceIntent)
     }
 

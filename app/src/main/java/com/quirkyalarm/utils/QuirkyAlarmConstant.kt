@@ -78,5 +78,8 @@ class QuirkyAlarmConstant {
         const val DRAW_OVER_APPS = "DRAW_OVER_APPS"
         const val AUTO_START = "AUTO_START"
         const val DISPLAY_POP_UP_WINDOW = "DISPLAY_POP_UP_WINDOW"
+        const val TRIGGER_ALARM = "TRIGGER_ALARM"
+        const val CREATE_NOTIFICATION = "CREATE_NOTIFICATION"
+        const val DELETE_NOTIFICATION = "DELETE_NOTIFICATION"
     }
 }
