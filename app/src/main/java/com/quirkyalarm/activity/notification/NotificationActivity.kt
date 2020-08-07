@@ -99,6 +99,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         if (isVibration) {
             vibrator.vibrate(pattern, 2)
         } else {
+            vibrator.vibrate(pattern,0)
             vibrator.cancel()
         }
     }

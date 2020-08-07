@@ -732,7 +732,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     override fun initAlarmManager() {
         homeViewModel.initActivatedAlarm()
-        QuirkyAlarmManager.getInstance().setAlarmManager(this, alarmModel)
+   //     QuirkyAlarmManager.getInstance().setAlarmManager(this, alarmModel)
         navigateBackToHomeActivity()
     }
 

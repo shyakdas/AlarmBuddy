@@ -120,7 +120,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                     Log.e("TAG", "alarmList $closest")
 
                     val serviceIntent = Intent(QuirkyAlarmApplication.applicationContext(), AlarmTriggerService::class.java)
-                    serviceIntent.putExtra(QuirkyAlarmConstant.CREATE_NOTIFICATION, true)
+                    serviceIntent.putExtra(QuirkyAlarmConstant.TRIGGER_ALARM,true)
                     serviceIntent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(closest))
                     QuirkyAlarmApplication.applicationContext().startService(serviceIntent)
                 }else{

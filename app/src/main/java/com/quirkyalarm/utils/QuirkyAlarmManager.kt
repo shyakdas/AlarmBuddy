@@ -9,13 +9,11 @@ import android.content.Intent
 import android.os.Build
 import com.google.gson.Gson
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.services.AlarmReceiver
 import com.quirkyalarm.services.SnoozeReceiver
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_RECEIVER_ACTION
 import java.util.*
-import kotlin.collections.ArrayList
 
 class QuirkyAlarmManager {
     private lateinit var alarmManager: AlarmManager

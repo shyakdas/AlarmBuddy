@@ -1,8 +1,10 @@
 package com.quirkyalarm.services
 
 import android.app.*
+import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.CountDownTimer
 import android.os.IBinder
 import androidx.annotation.Nullable
 import androidx.core.app.NotificationCompat
@@ -11,6 +13,8 @@ import com.quirkyalarm.R
 import com.quirkyalarm.activity.notification.NotificationActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import java.util.*
+import kotlin.math.absoluteValue
 
 
 class AlarmTriggerService : Service() {
@@ -19,14 +23,30 @@ class AlarmTriggerService : Service() {
         val CHANNEL_ID = "FOREGROUND_NOTIFICATION_SERVICE"
     }
 
+    private var timer: CountDownTimer? = null
+
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         when {
             intent.getBooleanExtra(QuirkyAlarmConstant.TRIGGER_ALARM, false) -> {
-                sendNotification(intent)
-            }
-            intent.getBooleanExtra(QuirkyAlarmConstant.CREATE_NOTIFICATION,false) -> {
                 val alarmModel = intent.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
                 val alarmData: AlarmModel = Gson().fromJson(alarmModel, AlarmModel::class.java)
+
+
+                val calendar = Calendar.getInstance()
+                calendar.timeInMillis = alarmData.alarm_time_millis
+
+                val timerDuration = alarmData.alarm_time_millis - Calendar.getInstance().timeInMillis
+
+                timer = object : CountDownTimer(timerDuration, 1000) {
+
+                    override fun onTick(millisUntilFinished: Long) {
+
+                    }
+
+                    override fun onFinish() {
+                        sendNotification(intent)
+                    }
+                }.start()
 
                 createNotificationChannel()
                 val notificationIntent = Intent(this, NotificationActivity::class.java)
@@ -41,7 +61,7 @@ class AlarmTriggerService : Service() {
                     .build()
                 startForeground(1, notification)
             }
-            intent.getBooleanExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION,false) -> {
+            intent.getBooleanExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION, false) -> {
                 stopSelf()
                 stopForeground(true)
             }
