@@ -9,12 +9,15 @@ import android.os.IBinder
 import androidx.annotation.Nullable
 import androidx.core.app.NotificationCompat
 import com.google.gson.Gson
+import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.notification.NotificationActivity
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.RepeatModel
+import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import java.util.*
-import kotlin.math.absoluteValue
+import kotlin.collections.ArrayList
 
 
 class AlarmTriggerService : Service() {
@@ -24,27 +27,55 @@ class AlarmTriggerService : Service() {
     }
 
     private var timer: CountDownTimer? = null
+    private val converterUtils = ConverterUtils()
+    private lateinit var manager: NotificationManager
+    val builder = NotificationCompat.Builder(this, CHANNEL_ID)
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
+        manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         when {
             intent.getBooleanExtra(QuirkyAlarmConstant.TRIGGER_ALARM, false) -> {
                 val alarmModel = intent.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
                 val alarmData: AlarmModel = Gson().fromJson(alarmModel, AlarmModel::class.java)
-
-
+                val alarmRepeatDaysArrayList =
+                    converterUtils.jsonToRepeatItemList(alarmData.mAlarmRepeatDays)
+                val selectedDayList = ArrayList<RepeatModel>()
                 val calendar = Calendar.getInstance()
                 calendar.timeInMillis = alarmData.alarm_time_millis
+                val hours = calendar.get(Calendar.HOUR_OF_DAY)
+                val min = calendar.get(Calendar.MINUTE)
+
+                var systemTimeMillis = System.currentTimeMillis()
 
                 val timerDuration = alarmData.alarm_time_millis - Calendar.getInstance().timeInMillis
 
                 timer = object : CountDownTimer(timerDuration, 1000) {
 
                     override fun onTick(millisUntilFinished: Long) {
-
+                        systemTimeMillis += 1000
                     }
 
                     override fun onFinish() {
-                        sendNotification(intent)
+                        val systemCalendar: Calendar = Calendar.getInstance()
+                        systemCalendar.timeInMillis = systemTimeMillis
+                        val systemHours = systemCalendar.get(Calendar.HOUR_OF_DAY)
+                        val systemMin = systemCalendar.get(Calendar.MINUTE)
+                        val systemDay = systemCalendar.get(Calendar.DAY_OF_WEEK)
+
+                        alarmRepeatDaysArrayList?.forEach {
+                            if (it.isSelected) {
+                                selectedDayList.add(it)
+                                if (weekOfDays(it) == systemDay && hours == systemHours && min == systemMin) {
+                                    sendNotification(intent)
+                                }
+                            }
+                        }
+
+                        if (selectedDayList.isEmpty()) {
+                            if (hours == systemHours && min == systemMin) {
+                                sendNotification(intent)
+                            }
+                        }
                     }
                 }.start()
 
@@ -54,12 +85,13 @@ class AlarmTriggerService : Service() {
                     this,
                     0, notificationIntent, 0
                 )
-                val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
-                    .setContentTitle(alarmData.mAlarmTime)
-                    .setSmallIcon(R.mipmap.ic_app_logo)
-                    .setContentIntent(pendingIntent)
-                    .build()
-                startForeground(1, notification)
+                builder.setContentTitle(alarmData.mAlarmTime)
+                builder.setSmallIcon(R.drawable.ic_home_app)
+                builder.setAutoCancel(false)
+                builder.setShowWhen(true)
+                builder.setWhen(System.currentTimeMillis())
+                builder.setContentIntent(pendingIntent).build()
+                startForeground(1005, builder.build())
             }
             intent.getBooleanExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION, false) -> {
                 stopSelf()
@@ -67,6 +99,19 @@ class AlarmTriggerService : Service() {
             }
         }
         return START_STICKY
+    }
+
+    private fun weekOfDays(repeatModel: RepeatModel): Int {
+        when (repeatModel.days) {
+            QuirkyAlarmConstant.SUNDAY -> return 1
+            QuirkyAlarmConstant.MONDAY -> return 2
+            QuirkyAlarmConstant.TUESDAY -> return 3
+            QuirkyAlarmConstant.WEDNESDAY -> return 4
+            QuirkyAlarmConstant.THURSDAY -> return 5
+            QuirkyAlarmConstant.FRIDAY -> return 6
+            QuirkyAlarmConstant.SATURDAY -> return 7
+        }
+        return 1
     }
 
     private fun sendNotification(dataIntent: Intent) {
