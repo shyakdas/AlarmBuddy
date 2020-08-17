@@ -145,6 +145,7 @@ class AlarmTriggerService : Service() {
                 "Quirky Alarm Service",
                 NotificationManager.IMPORTANCE_DEFAULT
             )
+            serviceChannel.setSound(null,null)
             val manager = getSystemService(NotificationManager::class.java)
             manager.createNotificationChannel(serviceChannel)
         }
