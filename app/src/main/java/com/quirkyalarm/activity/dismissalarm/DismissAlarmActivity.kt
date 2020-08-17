@@ -11,10 +11,9 @@ import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.services.NotificationAlarmService
+import com.quirkyalarm.services.SnoozeService
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmEvent
-import com.quirkyalarm.utils.QuirkyAlarmManager
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
 
 
@@ -42,22 +41,20 @@ class DismissAlarmActivity : BaseActivity(R.layout.activity_dismiss_alarm) {
         val alarmModel = intent.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
         val alarmData = Gson().fromJson(alarmModel, AlarmModel::class.java)
         themeViewModel.dismissSnoozeAlarmLogEvent(QuirkyAlarmEvent.DISMISS_ALARM_EVENT, alarmData)
-        QuirkyAlarmManager.getInstance().cancelSnoozeAlarmManager(this, alarmData)
+        //QuirkyAlarmManager.getInstance().cancelSnoozeAlarmManager(this, alarmData)
         finishActivity()
     }
 
     private fun stopBackgroundService() {
-        val intent = Intent(this, NotificationAlarmService::class.java)
-        intent.putExtra(QuirkyAlarmConstant.STOP_SNOOZE_SERVICE, true)
+        val intent = Intent(this, SnoozeService::class.java)
+        intent.putExtra(QuirkyAlarmConstant.SNOOZE_SERVICE, false)
         startService(intent)
     }
 
     private fun finishActivity() {
         Handler().postDelayed({
             run {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                    finishAndRemoveTask()
-                }
+                finishAndRemoveTask()
             }
         }, QuirkyAlarmConstant.SNOOZE_CONSTANT)
     }

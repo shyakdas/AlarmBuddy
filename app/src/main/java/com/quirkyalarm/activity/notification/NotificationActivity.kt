@@ -21,7 +21,7 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.player.QuirkyPlayer
-import com.quirkyalarm.services.NotificationAlarmService
+import com.quirkyalarm.services.BackgroundSoundService
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
@@ -65,7 +65,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     }
 
     private fun stopBackgroundService() {
-        val intent = Intent(this, NotificationAlarmService::class.java)
+        val intent = Intent(this, BackgroundSoundService::class.java)
         intent.putExtra(QuirkyAlarmConstant.SOUND_SERVICE, false)
         startService(intent)
     }
@@ -89,7 +89,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
             alarmModel = Gson().fromJson(intentData, AlarmModel::class.java)
             themeViewModel.onAlarmSuccessLogEvent(alarmModel!!)
             setAlarmVolume(alarmModel!!.volume)
-            enableOrDisableVibration(alarmModel!!.vibrationStatus)
+          //  enableOrDisableVibration(alarmModel!!.vibrationStatus)
         }
     }
 
@@ -225,12 +225,12 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
             finish()
             // clear notification
         } else {
-            sendNotification()
+            startBackgroundServiceForAlarmSound()
         }
     }
 
-    private fun sendNotification() {
-        val intent = Intent(this, NotificationAlarmService::class.java)
+    private fun startBackgroundServiceForAlarmSound() {
+        val intent = Intent(this, BackgroundSoundService::class.java)
         intent.putExtra(QuirkyAlarmConstant.SOUND_SERVICE, true)
         intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(alarmModel))
         startService(intent)
@@ -283,6 +283,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     override fun onDestroy() {
         super.onDestroy()
         QuirkyPlayer.releaseExoPlayer()
+        stopBackgroundService()
     }
 
     private fun initTimeData() {

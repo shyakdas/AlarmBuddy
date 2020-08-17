@@ -33,7 +33,6 @@ import com.quirkyalarm.model.*
 import com.quirkyalarm.player.QuirkyPlayer
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmManager
 import com.quirkyalarm.viewmodel.alarmsetting.AlarmSettingViewModel
 import com.quirkyalarm.viewmodel.home.HomeViewModel
 import kotlinx.android.synthetic.main.activity_alarm_setting.*

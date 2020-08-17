@@ -1,6 +1,5 @@
 package com.quirkyalarm.services
 
-import android.app.ActivityManager.RunningTaskInfo
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -8,9 +7,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import android.os.CountDownTimer
 import android.os.IBinder
-import android.util.Log
 import androidx.annotation.Nullable
 import androidx.core.app.NotificationCompat
 import com.google.gson.Gson
@@ -27,10 +24,10 @@ import kotlin.collections.ArrayList
 class AlarmTriggerService : Service() {
 
     companion object {
-        val CHANNEL_ID = "FOREGROUND_NOTIFICATION_SERVICE"
+        const val CHANNEL_ID = "FOREGROUND_NOTIFICATION_SERVICE"
+        const val NOTIFICATION_ID=1005
+        const val INTERVAL = 1000L
     }
-
-    private val INTERVAL = 1000L
     private var stopTask = false
     private val converterUtils = ConverterUtils()
     private lateinit var manager: NotificationManager
@@ -100,7 +97,7 @@ class AlarmTriggerService : Service() {
                 builder.setShowWhen(true)
                 builder.setWhen(System.currentTimeMillis())
                 builder.setContentIntent(pendingIntent).build()
-                startForeground(1005, builder.build())
+                startForeground(NOTIFICATION_ID, builder.build())
             }
             intent.getBooleanExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION, false) -> {
                 stopTask = true

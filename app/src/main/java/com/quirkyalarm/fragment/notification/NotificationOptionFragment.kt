@@ -54,6 +54,19 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
     }
 
     private fun navigateToOffAlarm() {
+        updateAlarm()
+        themeViewModel.dismissSnoozeAlarmLogEvent(QuirkyAlarmEvent.SNOOZE_ALARM_EVENT, alarmModel)
+        WakeLocker.release()
+        themeViewModel.setTurnOffAlarm(true)
+        val intent = getNotificationStatusActivity()
+        intent.putExtra(QuirkyAlarmConstant.IS_ALARM_OFF, true)
+        intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
+        activity?.startActivity(intent)
+        activity?.finish()
+        activity?.finishAffinity()
+    }
+
+    private fun updateAlarm(){
         val alarmRepeatDaysArrayList = converterUtils.jsonToRepeatItemList(alarmModel!!.mAlarmRepeatDays)
         val selectedRepeatList=ArrayList<RepeatModel>()
         alarmRepeatDaysArrayList?.forEach {
@@ -67,16 +80,6 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
         }else{
             homeViewModel.initActivatedAlarm()
         }
-
-        themeViewModel.dismissSnoozeAlarmLogEvent(QuirkyAlarmEvent.SNOOZE_ALARM_EVENT, alarmModel)
-        WakeLocker.release()
-        themeViewModel.setTurnOffAlarm(true)
-        val intent = getNotificationStatusActivity()
-        intent.putExtra(QuirkyAlarmConstant.IS_ALARM_OFF, true)
-        intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
-        activity?.startActivity(intent)
-        activity?.finish()
-        activity?.finishAffinity()
     }
 
     private fun getNotificationStatusActivity(): Intent {
@@ -84,7 +87,7 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
     }
 
     private fun navigateToSnoozeAlarm() {
-        homeViewModel.initActivatedAlarm()
+        updateAlarm()
         themeViewModel.dismissSnoozeAlarmLogEvent(QuirkyAlarmEvent.ALARM_OFF_EVENT, alarmModel)
         WakeLocker.release()
         themeViewModel.setSnoozeAlarm(true)
