@@ -62,6 +62,7 @@ class BackgroundSoundService : Service() {
             val channelName = CHANNEL_NAME
             val importance = NotificationManager.IMPORTANCE_HIGH
             val notificationChannel = NotificationChannel(CHANNEL_ID, channelName, importance)
+            notificationChannel.setSound(null, null)
             manager.createNotificationChannel(notificationChannel)
         }
 

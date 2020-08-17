@@ -50,7 +50,7 @@ class SnoozeService : Service() {
         return START_STICKY
     }
 
-    private fun showSnoozeNotification(dataIntent:Intent) {
+    private fun showSnoozeNotification(dataIntent: Intent) {
         val intent = Intent(this, DismissAlarmActivity::class.java)
         intent.putExtra(ALARM_KEY, alarmModel)
         intent.putExtra(NOTIFICATION_SNOOZE, true)
@@ -59,6 +59,7 @@ class SnoozeService : Service() {
             val channelName = CHANNEL_NAME
             val importance = NotificationManager.IMPORTANCE_HIGH
             val notificationChannel = NotificationChannel(CHANNEL_ID, channelName, importance)
+            notificationChannel.setSound(null, null)
             manager.createNotificationChannel(notificationChannel)
         }
 
@@ -86,7 +87,7 @@ class SnoozeService : Service() {
         startForeground(NOTIFICATION_ID, builder.build())
     }
 
-    private fun startTimerToUpdateNotification(dataIntent:Intent) {
+    private fun startTimerToUpdateNotification(dataIntent: Intent) {
         timer = object : CountDownTimer(alarmModelData.snoozeTime.toLong() * 60 * 1000, 1000) {
 
             override fun onTick(millisUntilFinished: Long) {
