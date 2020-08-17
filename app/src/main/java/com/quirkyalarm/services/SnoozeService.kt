@@ -17,7 +17,6 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_NAME
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_REQUEST_CODE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_SNOOZE
 import kotlin.math.absoluteValue
 
@@ -78,7 +77,7 @@ class SnoozeService : Service() {
             getString(R.string.dismiss_notification),
             PendingIntent.getActivity(
                 this,
-                NOTIFICATION_REQUEST_CODE,
+                QuirkyAlarmConstant.NOTIFICATION_REQUEST_CODE_FOR_SNOOZE_SERVICE,
                 intent,
                 PendingIntent.FLAG_CANCEL_CURRENT
             )

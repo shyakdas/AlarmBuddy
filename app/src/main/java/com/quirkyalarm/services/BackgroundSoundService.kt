@@ -18,7 +18,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.HAMSTER_THEME_KEY
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_REQUEST_CODE
+import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_REQUEST_CODE_FOR_BACKGROUND_SERVICE
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.PENGU_THEME_KEY
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.ALARM_BACKGROUND_RINGING_NOTIFICATION_EVENT
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.BACKGROUND_MUSIC_EVENT
@@ -83,7 +83,7 @@ class BackgroundSoundService : Service() {
         val pendingIntent =
             PendingIntent.getActivity(
                 this,
-                NOTIFICATION_REQUEST_CODE,
+                QuirkyAlarmConstant.NOTIFICATION_REQUEST_CODE_FOR_ALARM_SERVICE,
                 intent,
                 PendingIntent.FLAG_UPDATE_CURRENT
             )

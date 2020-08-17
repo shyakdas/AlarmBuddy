@@ -18,7 +18,9 @@ class QuirkyAlarmConstant {
         const val ALARM_SERVICE_JOB_ID = 100
         const val REQUEST_CODE_FOR_THEME = 1001
         const val REQUEST_CODE_FOR_DIFFICULTY_LEVEL = 1002
-        const val NOTIFICATION_REQUEST_CODE = 113
+        const val NOTIFICATION_REQUEST_CODE_FOR_BACKGROUND_SERVICE = 113
+        const val NOTIFICATION_REQUEST_CODE_FOR_ALARM_SERVICE = 115
+        const val NOTIFICATION_REQUEST_CODE_FOR_SNOOZE_SERVICE = 116
         const val SNOOZE_REQUEST_CODE = 114
         const val ZERO_POSITION = 0
         const val ONE_POSITION = 1

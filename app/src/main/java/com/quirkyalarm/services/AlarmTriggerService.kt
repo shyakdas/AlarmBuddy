@@ -12,6 +12,7 @@ import androidx.annotation.Nullable
 import androidx.core.app.NotificationCompat
 import com.google.gson.Gson
 import com.quirkyalarm.R
+import com.quirkyalarm.activity.home.HomeActivity
 import com.quirkyalarm.activity.notification.NotificationActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
@@ -86,17 +87,20 @@ class AlarmTriggerService : Service() {
                 val timer = Timer()
                 timer.scheduleAtFixedRate(task, 0, INTERVAL)
                 createNotificationChannel()
-                val notificationIntent = Intent(this, NotificationActivity::class.java)
-                val pendingIntent = PendingIntent.getActivity(
-                    this,
-                    0, notificationIntent, 0
-                )
-                builder.setContentTitle(alarmData.mAlarmTime)
+                val notificationIntent = Intent(this, HomeActivity::class.java)
+                val pendingIntent =
+                    PendingIntent.getActivity(
+                        this,
+                        QuirkyAlarmConstant.NOTIFICATION_REQUEST_CODE_FOR_BACKGROUND_SERVICE,
+                        notificationIntent,
+                        PendingIntent.FLAG_UPDATE_CURRENT
+                    )
+                builder.setContentIntent(pendingIntent)
+                builder.setContentTitle("Alarm set at ${alarmData.mAlarmTime}")
                 builder.setSmallIcon(R.drawable.ic_home_app)
                 builder.setAutoCancel(false)
                 builder.setShowWhen(true)
                 builder.setWhen(System.currentTimeMillis())
-                builder.setContentIntent(pendingIntent).build()
                 startForeground(NOTIFICATION_ID, builder.build())
             }
             intent.getBooleanExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION, false) -> {
