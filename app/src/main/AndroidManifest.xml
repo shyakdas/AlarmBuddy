@@ -41,6 +41,7 @@
             android:name=".activity.notification.NotificationActivity"
             android:screenOrientation="portrait"
             android:showWhenLocked="true"
+            android:showOnLockScreen="true"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen"
             android:turnScreenOn="true"
             tools:ignore="LockedOrientationActivity" />
@@ -74,6 +75,7 @@
         <activity
             android:name=".activity.home.HomeActivity"
             android:screenOrientation="portrait"
+            android:showOnLockScreen="true"
             tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".activity.home.BaseHomeActivity"

@@ -66,12 +66,14 @@ class AlarmTriggerService : Service() {
 
                         selectedDayList.forEach {
                             if (weekOfDays(it) == systemDay && hours == systemHours && min == systemMin) {
+                                cancel()
                                 sendNotification(intent)
                             }
                         }
 
                         if (selectedDayList.isEmpty()) {
                             if (hours == systemHours && min == systemMin) {
+                                cancel()
                                 sendNotification(intent)
                             }
                         }
