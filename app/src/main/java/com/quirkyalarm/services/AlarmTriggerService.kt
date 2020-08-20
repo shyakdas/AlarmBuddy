@@ -7,6 +7,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.CountDownTimer
 import android.os.IBinder
 import androidx.annotation.Nullable
 import androidx.core.app.NotificationCompat
@@ -21,18 +22,17 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant
 import java.util.*
 import kotlin.collections.ArrayList
 
-
 class AlarmTriggerService : Service() {
 
     companion object {
         const val CHANNEL_ID = "FOREGROUND_NOTIFICATION_SERVICE"
-        const val NOTIFICATION_ID=1005
-        const val INTERVAL = 1000L
+        const val NOTIFICATION_ID = 1005
     }
-    private var stopTask = false
+
     private val converterUtils = ConverterUtils()
     private lateinit var manager: NotificationManager
     val builder = NotificationCompat.Builder(this, CHANNEL_ID)
+    private var timer: CountDownTimer? = null
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -47,14 +47,10 @@ class AlarmTriggerService : Service() {
                 calendar.timeInMillis = alarmData.alarm_time_millis
                 val hours = calendar.get(Calendar.HOUR_OF_DAY)
                 val min = calendar.get(Calendar.MINUTE)
-                stopTask = false
-                val task: TimerTask = object : TimerTask() {
-                    override fun run() {
 
-                        // If you wish to stop the task/polling
-                        if (stopTask) {
-                            cancel()
-                        }
+                timer = object : CountDownTimer(86400000, 1000) {
+
+                    override fun onTick(millisUntilFinished: Long) {
                         var systemMillis = Calendar.getInstance().timeInMillis
                         val systemCalendar: Calendar = Calendar.getInstance()
                         systemCalendar.timeInMillis = systemMillis
@@ -70,22 +66,23 @@ class AlarmTriggerService : Service() {
 
                         selectedDayList.forEach {
                             if (weekOfDays(it) == systemDay && hours == systemHours && min == systemMin) {
-                                cancel()
                                 sendNotification(intent)
                             }
                         }
 
                         if (selectedDayList.isEmpty()) {
                             if (hours == systemHours && min == systemMin) {
-                                cancel()
                                 sendNotification(intent)
                             }
                         }
                         systemMillis += 1000000
                     }
-                }
-                val timer = Timer()
-                timer.scheduleAtFixedRate(task, 0, INTERVAL)
+
+                    override fun onFinish() {
+                        timer?.start()
+                    }
+                }.start()
+
                 createNotificationChannel()
                 val notificationIntent = Intent(this, HomeActivity::class.java)
                 val pendingIntent =
@@ -104,7 +101,6 @@ class AlarmTriggerService : Service() {
                 startForeground(NOTIFICATION_ID, builder.build())
             }
             intent.getBooleanExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION, false) -> {
-                stopTask = true
                 stopSelf()
                 stopForeground(true)
             }
@@ -145,9 +141,14 @@ class AlarmTriggerService : Service() {
                 "Quirky Alarm Service",
                 NotificationManager.IMPORTANCE_DEFAULT
             )
-            serviceChannel.setSound(null,null)
+            serviceChannel.setSound(null, null)
             val manager = getSystemService(NotificationManager::class.java)
             manager.createNotificationChannel(serviceChannel)
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        timer?.cancel()
     }
 }
