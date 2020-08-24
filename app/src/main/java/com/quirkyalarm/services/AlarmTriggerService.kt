@@ -1,9 +1,6 @@
 package com.quirkyalarm.services
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.app.PendingIntent
-import android.app.Service
+import android.app.*
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -99,6 +96,7 @@ class AlarmTriggerService : Service() {
                 builder.setSmallIcon(R.drawable.ic_home_app)
                 builder.setAutoCancel(false)
                 builder.setShowWhen(true)
+                builder.priority = Notification.PRIORITY_HIGH
                 builder.setWhen(System.currentTimeMillis())
                 startForeground(NOTIFICATION_ID, builder.build())
             }
