@@ -13,7 +13,6 @@ import com.quirkyalarm.R
 import com.quirkyalarm.activity.home.HomeActivity
 import com.quirkyalarm.activity.notification.NotificationActivity
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 
 class AlarmTriggerService : Service() {
@@ -24,7 +23,7 @@ class AlarmTriggerService : Service() {
     }
 
     private lateinit var manager: NotificationManager
-    val builder = NotificationCompat.Builder(this, CHANNEL_ID)
+    private val builder = NotificationCompat.Builder(this, CHANNEL_ID)
     private var timer: CountDownTimer? = null
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
@@ -72,19 +71,6 @@ class AlarmTriggerService : Service() {
             }
         }
         return START_STICKY
-    }
-
-    private fun weekOfDays(repeatModel: RepeatModel): Int {
-        when (repeatModel.days) {
-            QuirkyAlarmConstant.SUNDAY -> return 1
-            QuirkyAlarmConstant.MONDAY -> return 2
-            QuirkyAlarmConstant.TUESDAY -> return 3
-            QuirkyAlarmConstant.WEDNESDAY -> return 4
-            QuirkyAlarmConstant.THURSDAY -> return 5
-            QuirkyAlarmConstant.FRIDAY -> return 6
-            QuirkyAlarmConstant.SATURDAY -> return 7
-        }
-        return 1
     }
 
     private fun sendNotification(dataIntent: Intent) {
