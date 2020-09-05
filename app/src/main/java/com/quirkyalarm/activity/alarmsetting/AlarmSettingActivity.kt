@@ -659,7 +659,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         val mMinute = calendar.get(Calendar.MINUTE)
         val timePickerDialog = TimePickerDialog(
             this, R.style.TimePickerStyle,
-            TimePickerDialog.OnTimeSetListener { _, hourOfDay, minute ->
+            { _, hourOfDay, minute ->
                 isDataChange = true
                 calculateTime(hourOfDay, minute)
             },
@@ -731,7 +731,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     override fun initAlarmManager() {
         homeViewModel.initActivatedAlarm()
-   //     QuirkyAlarmManager.getInstance().setAlarmManager(this, alarmModel)
         navigateBackToHomeActivity()
     }
 

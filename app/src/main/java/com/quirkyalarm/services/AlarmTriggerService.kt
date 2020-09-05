@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.CountDownTimer
 import android.os.IBinder
+import android.util.Log
 import androidx.annotation.Nullable
 import androidx.core.app.NotificationCompat
 import com.google.gson.Gson
@@ -38,10 +39,12 @@ class AlarmTriggerService : Service() {
                 timer = object : CountDownTimer(counterDownTimerMaxTime, 60000) {
 
                     override fun onTick(millisUntilFinished: Long) {
+                        Log.e("TAG", "onTick")
                     }
 
                     override fun onFinish() {
-                        timer?.start()
+                        timer?.cancel()
+                        stopSelf()
                         sendNotification(intent)
 
                     }
