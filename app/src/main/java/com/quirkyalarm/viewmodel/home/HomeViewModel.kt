@@ -8,10 +8,8 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.multidex.BuildConfig
-import com.google.android.gms.dynamic.IFragmentWrapper
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
-import com.google.gson.Gson
 import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.R
 import com.quirkyalarm.database.QuirkyAlarmDatabase
@@ -50,6 +48,7 @@ import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
+import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.collections.ArrayList
 import kotlin.collections.HashMap
@@ -120,31 +119,52 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                         }
 
                     // Remaining time Calculation
-                    var remainingTime: Long = 0
-                    if (closest.alarm_time_millis > System.currentTimeMillis()) {
-                        remainingTime = closest.alarm_time_millis - System.currentTimeMillis()
-                    } else {
-                        val millis = System.currentTimeMillis() - closest.alarm_time_millis
-                        val calendar = Calendar.getInstance()
-                        calendar.timeInMillis = millis
-                        val hours = calendar.get(Calendar.HOUR_OF_DAY)
-                        val min = calendar.get(Calendar.MINUTE)
-                        Log.e("TAG", "hours $hours min $min")
+                    val systemCalendar = Calendar.getInstance()
+                    systemCalendar.timeInMillis = System.currentTimeMillis()
+
+                    val alarmCalendar = Calendar.getInstance()
+                    alarmCalendar.timeInMillis = closest.alarm_time_millis
+
+
+                    val simpleDateFormat = SimpleDateFormat("HH:mm", Locale.US)
+                    val startDate: Date =
+                        simpleDateFormat.parse(simpleDateFormat.format(systemCalendar.timeInMillis))!!
+                    val endDate =
+                        simpleDateFormat.parse(simpleDateFormat.format(alarmCalendar.timeInMillis))!!
+
+                    var difference = endDate.time - startDate.time
+                    if (difference < 0) {
+                        val dateMax = simpleDateFormat.parse("24:00:00")
+                        val dateMin = simpleDateFormat.parse("00:00:00")
+                        dateMax?.let { max ->
+                            dateMin?.let { min ->
+                                difference = max.time - startDate.time + (endDate.time - min.time)
+                            }
+                        }
                     }
+                    val days = (difference / (1000 * 60 * 60 * 24)).toInt()
+                    val hours =
+                        ((difference - 1000 * 60 * 60 * 24 * days) / (1000 * 60 * 60)).toInt()
+                    val min =
+                        (difference - 1000 * 60 * 60 * 24 * days - 1000 * 60 * 60 * hours).toInt() / (1000 * 60)
+                    val sec =
+                        (difference - 1000 * 60 * 60 * 24 * days - 1000 * 60 * 60 * hours - 1000 * 60 * min).toInt() / 1000
+
+                    Log.i("log_tag", "Hours: $hours, Mins: $min, Secs: $sec")
 
 
                     // Call the service and pass the remaining time
-                    val serviceIntent = Intent(
-                        QuirkyAlarmApplication.applicationContext(),
-                        AlarmTriggerService::class.java
-                    )
-                    serviceIntent.putExtra(QuirkyAlarmConstant.TRIGGER_ALARM, true)
-                    serviceIntent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(closest))
-                    serviceIntent.putExtra(
-                        QuirkyAlarmConstant.REMAINING_ALARM_TIME,
-                        remainingTime.toString()
-                    )
-                    QuirkyAlarmApplication.applicationContext().startService(serviceIntent)
+//                    val serviceIntent = Intent(
+//                        QuirkyAlarmApplication.applicationContext(),
+//                        AlarmTriggerService::class.java
+//                    )
+//                    serviceIntent.putExtra(QuirkyAlarmConstant.TRIGGER_ALARM, true)
+//                    serviceIntent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(closest))
+//                    serviceIntent.putExtra(
+//                        QuirkyAlarmConstant.REMAINING_ALARM_TIME,
+//                        remainingTime.toString()
+//                    )
+//                    QuirkyAlarmApplication.applicationContext().startService(serviceIntent)
 
                 } else {
                     // If the there is no other alarm stop the foreground service
@@ -162,6 +182,20 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                     }
                 }
             }?.let { compositeDisposable.add(it) }
+    }
+
+
+    private fun weekOfDays(repeatModel: RepeatModel): Int {
+        when (repeatModel.days) {
+            QuirkyAlarmConstant.SUNDAY -> return 1
+            QuirkyAlarmConstant.MONDAY -> return 2
+            QuirkyAlarmConstant.TUESDAY -> return 3
+            QuirkyAlarmConstant.WEDNESDAY -> return 4
+            QuirkyAlarmConstant.THURSDAY -> return 5
+            QuirkyAlarmConstant.FRIDAY -> return 6
+            QuirkyAlarmConstant.SATURDAY -> return 7
+        }
+        return 1
     }
 
     private fun isServiceRunningInForeground(

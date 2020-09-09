@@ -46,7 +46,6 @@ class AlarmTriggerService : Service() {
                         timer?.cancel()
                         stopSelf()
                         sendNotification(intent)
-
                     }
                 }.start()
 
