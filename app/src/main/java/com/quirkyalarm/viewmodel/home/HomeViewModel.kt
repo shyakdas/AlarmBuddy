@@ -119,7 +119,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                             diff1.compareTo(diff2)
                         }
 
-
                     // Remaining time Calculation
                     var remainingTime: Long = 0
                     if (closest.alarm_time_millis > System.currentTimeMillis()) {
@@ -133,6 +132,8 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                         Log.e("TAG", "hours $hours min $min")
                     }
 
+
+                    // Call the service and pass the remaining time
                     val serviceIntent = Intent(
                         QuirkyAlarmApplication.applicationContext(),
                         AlarmTriggerService::class.java
@@ -144,7 +145,9 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                         remainingTime.toString()
                     )
                     QuirkyAlarmApplication.applicationContext().startService(serviceIntent)
+
                 } else {
+                    // If the there is no other alarm stop the foreground service
                     if (isServiceRunningInForeground(
                             QuirkyAlarmApplication.applicationContext(),
                             AlarmTriggerService::class.java
