@@ -152,28 +152,38 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                         (difference - 1000 * 60 * 60 * 24 * days - 1000 * 60 * 60 * hours - 1000 * 60 * min).toInt() / 1000
 
                     Log.i("log_tag", "Hours: $hours, Mins: $min, Secs: $sec")
-
+                    var remainingTime = 0
 
                     val alarmRepeatDaysArrayList =
                         converterUtils.jsonToRepeatItemList(closest.mAlarmRepeatDays)!!
 
-
-                    var systemCurrentDay = systemCalendar.get(Calendar.DAY_OF_WEEK)
-                    var numberOfDayRemaining = 0
-                    for (i in 1..7) {
-                        if (systemCurrentDay >= 9) {
-                            systemCurrentDay = 2
-                        }
-
-                        if (!alarmRepeatDaysArrayList[systemCurrentDay - 2].isSelected) {
-                            numberOfDayRemaining++
-                            systemCurrentDay++
-                        } else {
-                            break
+                    val selectedWeekDays = ArrayList<RepeatModel>()
+                    alarmRepeatDaysArrayList.forEach {
+                        if (it.isSelected) {
+                            selectedWeekDays.add(it)
                         }
                     }
-                    Log.e("TAG", "remainingData $numberOfDayRemaining")
-                    val remainingTime=(hours * 3600000) + (min * 60000) +(numberOfDayRemaining * 86400000)
+
+                    if (selectedWeekDays.isNotEmpty()) {
+                        var systemCurrentDay = systemCalendar.get(Calendar.DAY_OF_WEEK)
+                        var numberOfDayRemaining = 0
+                        for (i in 1..7) {
+                            if (systemCurrentDay >= 9) {
+                                systemCurrentDay = 2
+                            }
+
+                            if (!alarmRepeatDaysArrayList[systemCurrentDay - 2].isSelected) {
+                                numberOfDayRemaining++
+                                systemCurrentDay++
+                            } else {
+                                break
+                            }
+                        }
+                        Log.e("TAG", "remainingData $numberOfDayRemaining")
+                        remainingTime = (hours * 3600000) + (min * 60000) + (numberOfDayRemaining * 86400000)
+                    } else {
+                        remainingTime = (hours * 3600000) + (min * 60000)
+                    }
 
                     // Call the service and pass the remaining time
                     val serviceIntent = Intent(
@@ -204,20 +214,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                     }
                 }
             }?.let { compositeDisposable.add(it) }
-    }
-
-
-    private fun weekOfDays(repeatModel: RepeatModel): Int {
-        when (repeatModel.days) {
-            QuirkyAlarmConstant.SUNDAY -> return 1
-            QuirkyAlarmConstant.MONDAY -> return 2
-            QuirkyAlarmConstant.TUESDAY -> return 3
-            QuirkyAlarmConstant.WEDNESDAY -> return 4
-            QuirkyAlarmConstant.THURSDAY -> return 5
-            QuirkyAlarmConstant.FRIDAY -> return 6
-            QuirkyAlarmConstant.SATURDAY -> return 7
-        }
-        return 1
     }
 
     private fun isServiceRunningInForeground(
