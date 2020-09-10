@@ -10,6 +10,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.multidex.BuildConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
+import com.google.gson.Gson
 import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.R
 import com.quirkyalarm.database.QuirkyAlarmDatabase
@@ -153,18 +154,39 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                     Log.i("log_tag", "Hours: $hours, Mins: $min, Secs: $sec")
 
 
+                    val alarmRepeatDaysArrayList =
+                        converterUtils.jsonToRepeatItemList(closest.mAlarmRepeatDays)!!
+
+
+                    var systemCurrentDay = systemCalendar.get(Calendar.DAY_OF_WEEK)
+                    var numberOfDayRemaining = 0
+                    for (i in 1..7) {
+                        if (systemCurrentDay >= 9) {
+                            systemCurrentDay = 2
+                        }
+
+                        if (!alarmRepeatDaysArrayList[systemCurrentDay - 2].isSelected) {
+                            numberOfDayRemaining++
+                            systemCurrentDay++
+                        } else {
+                            break
+                        }
+                    }
+                    Log.e("TAG", "remainingData $numberOfDayRemaining")
+                    val remainingTime=(hours * 3600000) + (min * 60000) +(numberOfDayRemaining * 86400000)
+
                     // Call the service and pass the remaining time
-//                    val serviceIntent = Intent(
-//                        QuirkyAlarmApplication.applicationContext(),
-//                        AlarmTriggerService::class.java
-//                    )
-//                    serviceIntent.putExtra(QuirkyAlarmConstant.TRIGGER_ALARM, true)
-//                    serviceIntent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(closest))
-//                    serviceIntent.putExtra(
-//                        QuirkyAlarmConstant.REMAINING_ALARM_TIME,
-//                        remainingTime.toString()
-//                    )
-//                    QuirkyAlarmApplication.applicationContext().startService(serviceIntent)
+                    val serviceIntent = Intent(
+                        QuirkyAlarmApplication.applicationContext(),
+                        AlarmTriggerService::class.java
+                    )
+                    serviceIntent.putExtra(QuirkyAlarmConstant.TRIGGER_ALARM, true)
+                    serviceIntent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(closest))
+                    serviceIntent.putExtra(
+                        QuirkyAlarmConstant.REMAINING_ALARM_TIME,
+                        remainingTime.toString()
+                    )
+                    QuirkyAlarmApplication.applicationContext().startService(serviceIntent)
 
                 } else {
                     // If the there is no other alarm stop the foreground service
