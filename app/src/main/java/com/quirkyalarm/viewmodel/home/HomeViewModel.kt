@@ -107,16 +107,20 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                 alarmList.forEach {
                     if (it.alarm_time_millis > now) {
                         tempArrayList.add(it)
-                    } else {
-                        tempArrayList.add(it)
+                        Log.e("TAG", "AddingAlarm $it")
                     }
                 }
+
+                if (tempArrayList.isEmpty()) {
+                    tempArrayList.addAll(alarmList)
+                }
+
                 if (tempArrayList.isNotEmpty()) {
                     val closest: AlarmModel =
                         Collections.min(tempArrayList) { d1, d2 ->
                             val diff1: Long = abs(now - d1.alarm_time_millis)
                             val diff2: Long = abs(now - d2.alarm_time_millis)
-                            diff1.compareTo(diff2)
+                            diff2.compareTo(diff1)
                         }
 
                     // Remaining time Calculation
@@ -180,7 +184,8 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                             }
                         }
                         Log.e("TAG", "remainingData $numberOfDayRemaining")
-                        remainingTime = (hours * 3600000) + (min * 60000) + (numberOfDayRemaining * 86400000)
+                        remainingTime =
+                            (hours * 3600000) + (min * 60000) + (numberOfDayRemaining * 86400000)
                     } else {
                         remainingTime = (hours * 3600000) + (min * 60000)
                     }
