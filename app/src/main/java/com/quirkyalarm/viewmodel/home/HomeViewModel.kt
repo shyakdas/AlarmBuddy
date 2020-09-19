@@ -120,7 +120,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
                         Collections.min(tempArrayList) { d1, d2 ->
                             val diff1: Long = abs(d1.alarm_time_millis)
                             val diff2: Long = abs(d2.alarm_time_millis)
-                            diff2.compareTo(diff1)
+                            diff1.compareTo(diff2)
                         }
 
                     // Remaining time Calculation
