@@ -8,7 +8,7 @@ apply plugin: 'kotlin-kapt'
 
 apply plugin: 'io.fabric'
 
-String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.1.6"
+String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.1.7"
 
 def keystorePropertiesFile = rootProject.file("quirkyalarm.keystore")
 def keystoreProperties = new Properties()
