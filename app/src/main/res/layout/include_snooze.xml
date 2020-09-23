@@ -8,34 +8,40 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/dp_10"
-        android:orientation="vertical"
         android:background="@android:color/white"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/dp_20"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:paddingBottom="@dimen/dp_20">
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:id="@+id/dividerOne"
+            android:layout_width="1dp"
+            android:layout_height="100dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <ImageView
             android:id="@+id/snooze_icon"
             android:layout_width="50dp"
             android:layout_height="50dp"
+            android:layout_marginStart="@dimen/dp_5"
             android:src="@drawable/ic_snooze"
-            app:layout_constraintStart_toEndOf="@id/snooze_message"
+            app:layout_constraintStart_toEndOf="@id/dividerOne"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/snooze_message"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/dp_5"
-            android:layout_marginEnd="@dimen/dp_20"
             android:fontFamily="@font/proza_libre_semi_bold"
             android:text="@string/snooze"
             android:textColor="@android:color/black"
             android:textSize="@dimen/sp_20"
             app:layout_constraintBottom_toBottomOf="@id/snooze_icon"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/dividerOne"
             app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.recyclerview.widget.RecyclerView
