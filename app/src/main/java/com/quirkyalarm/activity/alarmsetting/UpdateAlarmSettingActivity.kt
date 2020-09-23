@@ -59,6 +59,8 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     private fun initData() {
         viewVisibilityIsVisible(delete)
         alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY)!!
+        activateThemeId = alarmModel.themeId
+        setActivatedThemeImage()
         currentTimeInMillis = alarmModel.alarm_time_millis
         alarmSettingViewModel.getThemeForUpdate(alarmModel.themeId)
         alarmSettingViewModel.getDifficultyForUpdate(alarmModel.difficultyId)
@@ -153,7 +155,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
 
     override fun initAlarmManager() {
         homeViewModel.initActivatedAlarm()
-    //    QuirkyAlarmManager.getInstance().setAlarmManager(this, updateAlarmModel)
+        //    QuirkyAlarmManager.getInstance().setAlarmManager(this, updateAlarmModel)
         setResult(QuirkyAlarmConstant.ALARM_SAVED, intent)
         navigateBackToHomeActivity()
     }
@@ -221,7 +223,7 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
                 )
                 alarmModel.themeId = activateThemeId
                 activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
-
+                setActivatedThemeImage()
             } else if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
                 if (activateDifficultyId != data.getIntExtra(
                         QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,

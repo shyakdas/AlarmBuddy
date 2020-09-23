@@ -18,6 +18,7 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.bumptech.glide.Glide
 import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
@@ -84,6 +85,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         initCurrentTime()
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         setAudioManagerVolume(volumeValue)
+        setActivatedThemeImage()
     }
 
     private fun initThemeAndDifficulty() {
@@ -636,7 +638,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                     QuirkyAlarmConstant.CAT_THEME_KEY
                 )
                 activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
-
+                setActivatedThemeImage()
             } else if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
                 if (activateDifficultyId != data.getIntExtra(
                         QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
@@ -787,5 +789,18 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                     }
                 }
             })
+    }
+
+    fun setActivatedThemeImage() {
+        when (activateThemeId) {
+            QuirkyAlarmConstant.CAT_THEME_KEY -> setActivatedThemeGif(R.drawable.cat01)
+            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> setActivatedThemeGif(R.drawable.hamster01)
+            QuirkyAlarmConstant.PENGU_THEME_KEY -> setActivatedThemeGif(R.drawable.pengu01)
+            else -> setActivatedThemeGif(R.drawable.cat01)
+        }
+    }
+
+    private fun setActivatedThemeGif(theme: Int) {
+        Glide.with(this).asGif().load(theme).into(animation_image)
     }
 }
