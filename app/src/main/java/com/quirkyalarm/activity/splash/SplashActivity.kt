@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.quirkyalarm.activity.home.HomeActivity
+import com.quirkyalarm.activity.introduction.IntroductionActivity
 import com.quirkyalarm.viewmodel.splash.SplashViewModel
 
 class SplashActivity : AppCompatActivity() {
@@ -35,7 +36,7 @@ class SplashActivity : AppCompatActivity() {
     }
 
     private fun navigateToHome() {
-        val homeIntent = Intent(this, HomeActivity::class.java)
+        val homeIntent = Intent(this, IntroductionActivity::class.java)
         startActivity(homeIntent)
         finish()
     }
