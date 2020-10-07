@@ -9,7 +9,7 @@
         android:id="@+id/indicatorContainer"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_40"
-        android:layout_marginBottom="@dimen/dp_40"
+        android:layout_marginBottom="@dimen/dp_20"
         android:gravity="center"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
