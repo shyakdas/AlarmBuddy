@@ -49,6 +49,8 @@
             android:id="@+id/repeat_recycler_view"
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="@dimen/dp_12"
             app:layout_constraintTop_toBottomOf="@+id/repeat_icon" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
