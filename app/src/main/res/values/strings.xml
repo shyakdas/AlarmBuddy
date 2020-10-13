@@ -82,4 +82,5 @@
     <string name="intro_animation_sub_header">Pick your favourite animation</string>
     <string name="intro_difficulty_levels">3 Difficulty Levels</string>
     <string name="intro_difficulty_sub_header">Challenge yourself with more characters.</string>
+    <string name="let_start">Let\'s Start</string>
 </resources>

@@ -38,7 +38,7 @@ class QuirkyAlarmConstant {
         const val GIF_KEY: String = "gif_key"
         const val THEME_KEY: String = "theme_key"
         const val ALARM_KEY: String = "alarm_key"
-        const val REMAINING_ALARM_TIME="REMAINING_ALARM_TIME"
+        const val REMAINING_ALARM_TIME = "REMAINING_ALARM_TIME"
         const val NOTIFICATION_SNOOZE: String = "notification_snooze"
         const val KITTY_PARTY_THEME: String = "Kitty Party"
         const val WORKOUT_HAM_THEME: String = "Workout Ham"
@@ -84,5 +84,6 @@ class QuirkyAlarmConstant {
         const val TRIGGER_ALARM = "TRIGGER_ALARM"
         const val CREATE_NOTIFICATION = "CREATE_NOTIFICATION"
         const val DELETE_NOTIFICATION = "DELETE_NOTIFICATION"
+        const val FIRST_TIME_USER = "FIRST_TIME_USER"
     }
 }

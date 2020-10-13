@@ -7,6 +7,8 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.quirkyalarm.activity.home.HomeActivity
 import com.quirkyalarm.activity.introduction.IntroductionActivity
+import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.SharedPreferenceUtils
 import com.quirkyalarm.viewmodel.splash.SplashViewModel
 
 class SplashActivity : AppCompatActivity() {
@@ -29,14 +31,33 @@ class SplashActivity : AppCompatActivity() {
         splashViewModel.splash().observe(this, Observer {
             it?.let { resources ->
                 if (resources) {
-                    navigateToHome()
+                    navigateToNextScreen()
                 }
             }
         })
     }
 
+    private fun navigateToNextScreen() {
+        var isFirstTimeUser: Boolean
+        val sharedPreferenceUtils = SharedPreferenceUtils.getInstance(this)
+        sharedPreferenceUtils?.let {
+            isFirstTimeUser = it.getBoolanValue(QuirkyAlarmConstant.FIRST_TIME_USER, true)
+            if (isFirstTimeUser) {
+                navigateToIntroduction()
+            } else {
+                navigateToHome()
+            }
+        }
+    }
+
+    private fun navigateToIntroduction() {
+        val intent = Intent(this, IntroductionActivity::class.java)
+        startActivity(intent)
+        finish()
+    }
+
     private fun navigateToHome() {
-        val homeIntent = Intent(this, IntroductionActivity::class.java)
+        val homeIntent = Intent(this, HomeActivity::class.java)
         startActivity(homeIntent)
         finish()
     }
