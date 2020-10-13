@@ -14,7 +14,9 @@ import com.quirkyalarm.R
 import com.quirkyalarm.activity.home.HomeActivity
 import com.quirkyalarm.activity.notification.NotificationActivity
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAlarmEvent
 
 class AlarmTriggerService : Service() {
 
@@ -26,6 +28,7 @@ class AlarmTriggerService : Service() {
     private lateinit var manager: NotificationManager
     private val builder = NotificationCompat.Builder(this, CHANNEL_ID)
     private var timer: CountDownTimer? = null
+    private var osKilledService = true
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -45,6 +48,7 @@ class AlarmTriggerService : Service() {
                     override fun onFinish() {
                         timer?.cancel()
                         stopSelf()
+                        osKilledService = false
                         sendNotification(intent)
                     }
                 }.start()
@@ -69,6 +73,7 @@ class AlarmTriggerService : Service() {
             }
             intent.getBooleanExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION, false) -> {
                 stopSelf()
+                osKilledService = false
                 stopForeground(true)
             }
         }
@@ -104,5 +109,14 @@ class AlarmTriggerService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         timer?.cancel()
+        sendServiceAnalytics(osKilledService)
+    }
+
+    private fun sendServiceAnalytics(isServiceKilledAutomatically: Boolean) {
+        if (isServiceKilledAutomatically) {
+            Analytics.event(QuirkyAlarmEvent.SERVICE_KILLED_BY_OS).logEvent()
+        } else {
+            Analytics.event(QuirkyAlarmEvent.SERVICE_KILLED_USER).logEvent()
+        }
     }
 }
