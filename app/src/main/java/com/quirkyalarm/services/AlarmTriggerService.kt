@@ -59,7 +59,7 @@ class AlarmTriggerService : Service() {
                         PendingIntent.FLAG_UPDATE_CURRENT
                     )
                 builder.setContentIntent(pendingIntent)
-                builder.setContentTitle("Alarm set at ${alarmData.mAlarmTime}")
+                builder.setContentTitle("Next alarm at ${alarmData.mAlarmTime}")
                 builder.setSmallIcon(R.drawable.ic_home_app)
                 builder.setAutoCancel(false)
                 builder.setShowWhen(true)
