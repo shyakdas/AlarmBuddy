@@ -15,23 +15,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <View
-            android:id="@+id/dividerOne"
-            android:layout_width="1dp"
-            android:layout_height="100dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageView
-            android:id="@+id/volume_icon"
-            android:layout_width="@dimen/dp_50"
-            android:layout_height="@dimen/dp_50"
-            app:layout_constraintStart_toEndOf="@id/dividerOne"
-            android:layout_marginStart="@dimen/dp_5"
-            android:src="@drawable/ic_volume"
-            app:layout_constraintTop_toTopOf="parent" />
-
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/volume_message"
             android:layout_width="wrap_content"
@@ -39,10 +22,11 @@
             android:fontFamily="@font/proza_libre_semi_bold"
             android:gravity="center_vertical"
             android:text="@string/volume"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:drawableEnd="@drawable/ic_header_volume"
             android:textColor="@android:color/black"
             android:textSize="@dimen/sp_20"
-            app:layout_constraintEnd_toStartOf="@id/dividerOne"
-            app:layout_constraintBottom_toBottomOf="@id/volume_icon"
             app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.appcompat.widget.AppCompatSeekBar
@@ -59,7 +43,7 @@
             android:splitTrack="false"
             android:thumb="@drawable/custom_thumb"
             app:layout_constraintEnd_toStartOf="@id/vibrationImage"
-            app:layout_constraintTop_toBottomOf="@+id/volume_icon" />
+            app:layout_constraintTop_toBottomOf="@+id/volume_message" />
 
         <ImageView
             android:id="@+id/vibrationImage"

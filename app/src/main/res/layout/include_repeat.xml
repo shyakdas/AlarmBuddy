@@ -15,23 +15,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <View
-            android:id="@+id/dividerOne"
-            android:layout_width="1dp"
-            android:layout_height="100dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
-
-        <ImageView
-            android:id="@+id/repeat_icon"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="@dimen/dp_5"
-            android:src="@drawable/ic_repeat"
-            app:layout_constraintStart_toEndOf="@id/dividerOne"
-            app:layout_constraintTop_toTopOf="parent" />
-
         <TextView
             android:id="@+id/repeat_message"
             android:layout_width="wrap_content"
@@ -41,9 +24,10 @@
             android:text="@string/repeat"
             android:textColor="@android:color/black"
             android:textSize="@dimen/sp_20"
-            app:layout_constraintBottom_toBottomOf="@id/repeat_icon"
+            android:drawableEnd="@drawable/ic_header_repeat"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/dividerOne"/>
+            app:layout_constraintEnd_toEndOf="parent"/>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/repeat_recycler_view"
@@ -51,7 +35,7 @@
             android:layout_height="0dp"
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginStart="@dimen/dp_12"
-            app:layout_constraintTop_toBottomOf="@+id/repeat_icon" />
+            app:layout_constraintTop_toBottomOf="@+id/repeat_message" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
