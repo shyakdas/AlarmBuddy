@@ -73,6 +73,7 @@ class AlarmTriggerService : Service() {
             }
             intent.getBooleanExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION, false) -> {
                 stopSelf()
+                timer?.cancel()
                 osKilledService = false
                 stopForeground(true)
             }
