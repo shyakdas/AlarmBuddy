@@ -68,8 +68,8 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     open var activateDifficultyId = QuirkyAlarmConstant.LABEL_LOW
     open var isDataChange = false
     var isExpandable: Boolean = false
-    open var volumePercentage = "100 %"
-    var volumeValue = 100
+    open var volumePercentage = "50 %"
+    var volumeValue = 50
     private lateinit var audioManager: AudioManager
     private var isVolumeInit = false
     open var isVibrationOn = true
