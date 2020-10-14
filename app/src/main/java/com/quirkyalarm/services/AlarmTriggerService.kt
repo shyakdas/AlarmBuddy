@@ -30,52 +30,54 @@ class AlarmTriggerService : Service() {
     private var timer: CountDownTimer? = null
     private var osKilledService = true
 
-    override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
-        manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        when {
-            intent.getBooleanExtra(QuirkyAlarmConstant.TRIGGER_ALARM, false) -> {
-                val alarmModel = intent.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
-                val alarmData: AlarmModel = Gson().fromJson(alarmModel, AlarmModel::class.java)
-                val remainingAlarmTime =
-                    intent.getStringExtra(QuirkyAlarmConstant.REMAINING_ALARM_TIME)
-                val counterDownTimerMaxTime = remainingAlarmTime?.toLong()!!
-                timer = object : CountDownTimer(counterDownTimerMaxTime, 60000) {
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        intent?.let {
+            manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            when {
+                it.getBooleanExtra(QuirkyAlarmConstant.TRIGGER_ALARM, false) -> {
+                    val alarmModel = it.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
+                    val alarmData: AlarmModel = Gson().fromJson(alarmModel, AlarmModel::class.java)
+                    val remainingAlarmTime =
+                        it.getStringExtra(QuirkyAlarmConstant.REMAINING_ALARM_TIME)
+                    val counterDownTimerMaxTime = remainingAlarmTime?.toLong()!!
+                    timer = object : CountDownTimer(counterDownTimerMaxTime, 60000) {
 
-                    override fun onTick(millisUntilFinished: Long) {
-                        Log.e("TAG", "onTick")
-                    }
+                        override fun onTick(millisUntilFinished: Long) {
+                            Log.e("TAG", "onTick")
+                        }
 
-                    override fun onFinish() {
-                        timer?.cancel()
-                        stopSelf()
-                        osKilledService = false
-                        sendNotification(intent)
-                    }
-                }.start()
+                        override fun onFinish() {
+                            timer?.cancel()
+                            stopSelf()
+                            osKilledService = false
+                            sendNotification(it)
+                        }
+                    }.start()
 
-                createNotificationChannel()
-                val notificationIntent = Intent(this, HomeActivity::class.java)
-                val pendingIntent =
-                    PendingIntent.getActivity(
-                        this,
-                        QuirkyAlarmConstant.NOTIFICATION_REQUEST_CODE_FOR_BACKGROUND_SERVICE,
-                        notificationIntent,
-                        PendingIntent.FLAG_UPDATE_CURRENT
-                    )
-                builder.setContentIntent(pendingIntent)
-                builder.setContentTitle("Next alarm at ${alarmData.mAlarmTime}")
-                builder.setSmallIcon(R.drawable.ic_home_app)
-                builder.setAutoCancel(false)
-                builder.setShowWhen(true)
-                builder.priority = Notification.PRIORITY_HIGH
-                builder.setWhen(System.currentTimeMillis())
-                startForeground(NOTIFICATION_ID, builder.build())
-            }
-            intent.getBooleanExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION, false) -> {
-                stopSelf()
-                timer?.cancel()
-                osKilledService = false
-                stopForeground(true)
+                    createNotificationChannel()
+                    val notificationIntent = Intent(this, HomeActivity::class.java)
+                    val pendingIntent =
+                        PendingIntent.getActivity(
+                            this,
+                            QuirkyAlarmConstant.NOTIFICATION_REQUEST_CODE_FOR_BACKGROUND_SERVICE,
+                            notificationIntent,
+                            PendingIntent.FLAG_UPDATE_CURRENT
+                        )
+                    builder.setContentIntent(pendingIntent)
+                    builder.setContentTitle("Next alarm at ${alarmData.mAlarmTime}")
+                    builder.setSmallIcon(R.drawable.ic_home_app)
+                    builder.setAutoCancel(false)
+                    builder.setShowWhen(true)
+                    builder.priority = Notification.PRIORITY_HIGH
+                    builder.setWhen(System.currentTimeMillis())
+                    startForeground(NOTIFICATION_ID, builder.build())
+                }
+                it.getBooleanExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION, false) -> {
+                    stopSelf()
+                    timer?.cancel()
+                    osKilledService = false
+                    stopForeground(true)
+                }
             }
         }
         return START_STICKY
