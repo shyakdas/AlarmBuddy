@@ -14,10 +14,12 @@ import com.quirkyalarm.R
 import com.quirkyalarm.activity.dismissalarm.DismissAlarmActivity
 import com.quirkyalarm.activity.notification.NotificationActivity
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_KEY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CHANNEL_NAME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.NOTIFICATION_SNOOZE
+import com.quirkyalarm.utils.QuirkyAlarmEvent
 import kotlin.math.absoluteValue
 
 class SnoozeService : Service() {
@@ -26,6 +28,7 @@ class SnoozeService : Service() {
     private lateinit var alarmModel: String
     private lateinit var manager: NotificationManager
     private var timer: CountDownTimer? = null
+    private var osKilledService = true
 
     companion object {
         const val NOTIFICATION_ID = 1007
@@ -118,7 +121,9 @@ class SnoozeService : Service() {
             }
 
             override fun onFinish() {
+                osKilledService = false
                 manager.cancel(NOTIFICATION_ID)
+                timer?.cancel()
                 sendNotification(dataIntent)
                 stopSelf()
             }
@@ -148,5 +153,14 @@ class SnoozeService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         timer?.cancel()
+        sendServiceAnalytics(osKilledService)
+    }
+
+    private fun sendServiceAnalytics(isServiceKilledAutomatically: Boolean) {
+        if (isServiceKilledAutomatically) {
+            Analytics.event(QuirkyAlarmEvent.SNOOZE_SERVICE_KILLED_BY_OS).logEvent()
+        } else {
+            Analytics.event(QuirkyAlarmEvent.SNOOZE_SERVICE_KILLED_USER).logEvent()
+        }
     }
 }

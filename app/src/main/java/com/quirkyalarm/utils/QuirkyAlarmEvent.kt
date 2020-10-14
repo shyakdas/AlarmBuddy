@@ -45,8 +45,9 @@ class QuirkyAlarmEvent {
         const val ALARM_BACKGROUND_RINGING_NOTIFICATION_EVENT = "AlarmBackgroundRingingNotification"
         const val BACKGROUND_MUSIC_EVENT = "BACKGROUND_MUSIC"
         const val ON_SUCCESS_ALARM_RECEIVE_EVENT = "OnSuccessAlarmReceive"
-        const val ALARM_TRIGGER_SERVICE = "AlarmTriggerService"
-        const val SERVICE_KILLED_BY_OS = "ServiceKilledByOS"
-        const val SERVICE_KILLED_USER = "ServiceKilledByUser"
+        const val ALARM_SERVICE_KILLED_BY_OS = "AlarmServiceKilledByOS"
+        const val ALARM_SERVICE_KILLED_USER = "AlarmServiceKilledByUser"
+        const val SNOOZE_SERVICE_KILLED_BY_OS = "SnoozeServiceKilledByOS"
+        const val SNOOZE_SERVICE_KILLED_USER = "SnoozeServiceKilledByUser"
     }
 }

@@ -115,9 +115,9 @@ class AlarmTriggerService : Service() {
 
     private fun sendServiceAnalytics(isServiceKilledAutomatically: Boolean) {
         if (isServiceKilledAutomatically) {
-            Analytics.event(QuirkyAlarmEvent.SERVICE_KILLED_BY_OS).logEvent()
+            Analytics.event(QuirkyAlarmEvent.ALARM_SERVICE_KILLED_BY_OS).logEvent()
         } else {
-            Analytics.event(QuirkyAlarmEvent.SERVICE_KILLED_USER).logEvent()
+            Analytics.event(QuirkyAlarmEvent.ALARM_SERVICE_KILLED_USER).logEvent()
         }
     }
 }
