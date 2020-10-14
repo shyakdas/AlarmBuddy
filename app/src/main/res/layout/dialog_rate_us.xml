@@ -52,14 +52,12 @@
 
         <Button
             android:id="@+id/rate_application"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/dp_150"
+            android:layout_height="@dimen/dp_56"
             android:layout_marginTop="@dimen/dp_30"
             android:background="@drawable/background_text_rectangle_blue"
             android:elevation="@dimen/dp_5"
             android:fontFamily="@font/proza_libre_semi_bold"
-            android:paddingStart="@dimen/dp_40"
-            android:paddingEnd="@dimen/dp_40"
             android:text="@string/rate_us"
             android:textAllCaps="false"
             android:textColor="@android:color/white"

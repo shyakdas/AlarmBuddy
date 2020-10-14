@@ -61,8 +61,8 @@
 
     <TextView
         android:id="@+id/currently_active"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/dp_50"
+        android:layout_width="@dimen/dp_150"
+        android:layout_height="@dimen/dp_56"
         android:background="@drawable/gradient_background"
         android:fontFamily="@font/proza_libre_semi_bold"
         android:gravity="center"
