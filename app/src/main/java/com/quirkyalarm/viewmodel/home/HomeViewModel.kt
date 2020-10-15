@@ -101,9 +101,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             ?.observeOn(
                 AndroidSchedulers.mainThread()
             )?.subscribe { alarmList ->
-                alarmList?.let {
-
-                }
                 val now = System.currentTimeMillis()
 
                 val tempArrayList = ArrayList<AlarmModel>()
