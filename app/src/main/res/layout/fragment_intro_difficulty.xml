@@ -41,7 +41,6 @@
         android:id="@+id/letStart"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/dp_20"
         android:background="@drawable/background_text_rectange_white"
         android:fontFamily="@font/proza_libre_semi_bold"
         android:paddingStart="@dimen/dp_30"
@@ -55,5 +54,19 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView
+        android:id="@+id/slideImageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/dp_10"
+        android:paddingEnd="@dimen/dp_10"
+        android:layout_marginBottom="@dimen/dp_20"
+        android:paddingTop="@dimen/dp_20"
+        android:src="@drawable/slide3"
+        app:layout_constraintBottom_toTopOf="@+id/letStart"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/subHeaderText" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

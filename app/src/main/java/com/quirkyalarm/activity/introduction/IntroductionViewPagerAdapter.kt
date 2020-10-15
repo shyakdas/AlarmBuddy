@@ -1,32 +1,23 @@
 package com.quirkyalarm.activity.introduction
 
-import android.content.Context
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import androidx.viewpager.widget.PagerAdapter
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
 
 
-class IntroductionViewPagerAdapter(var layouts: IntArray,var context: Context) : PagerAdapter() {
-    private lateinit var layoutInflater: LayoutInflater
+class IntroductionViewPagerAdapter(fm: FragmentManager) :
+    FragmentPagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
+
+    override fun getItem(position: Int): Fragment {
+        when (position) {
+            0 -> return IntroPuzzleFragment()
+            1 -> return IntroAnimationFragment()
+            2 -> return IntroDifficultyFragment()
+        }
+        return IntroPuzzleFragment()
+    }
 
     override fun getCount(): Int {
-        return layouts.size
-    }
-
-    override fun instantiateItem(container: ViewGroup, position: Int): Any {
-        layoutInflater= context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-        val view = layoutInflater.inflate(layouts[position], container, false)
-        container.addView(view)
-
-        return view
-    }
-
-    override fun isViewFromObject(view: View, `object`: Any): Boolean {
-        return view == `object`
-    }
-
-    override fun destroyItem(container: ViewGroup, position: Int, `object`: Any) {
-        container.removeView(`object` as View)
+        return 3
     }
 }

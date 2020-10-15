@@ -1,6 +1,5 @@
 package com.quirkyalarm.activity.introduction
 
-import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.text.Html
@@ -12,18 +11,12 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
-import com.quirkyalarm.activity.home.HomeActivity
-import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.SharedPreferenceUtils
 import kotlinx.android.synthetic.main.activity_introduction.*
-import kotlinx.android.synthetic.main.fragment_intro_difficulty.*
 
-
-class IntroductionActivity : BaseActivity(R.layout.activity_introduction), View.OnClickListener {
+class IntroductionActivity : BaseActivity(R.layout.activity_introduction) {
     private lateinit var introductionViewModel: IntroductionViewModel
     private lateinit var pagerAdapter: IntroductionViewPagerAdapter
     private lateinit var dots: Array<TextView?>
-    private lateinit var layouts: IntArray
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,22 +33,16 @@ class IntroductionActivity : BaseActivity(R.layout.activity_introduction), View.
     }
 
     private fun initData() {
-        layouts = intArrayOf(
-            R.layout.fragment_intro_puzzle,
-            R.layout.fragment_intro_animaition,
-            R.layout.fragment_intro_difficulty
-        )
         addBottomDots(0)
-        pagerAdapter = IntroductionViewPagerAdapter(layouts, this)
+        pagerAdapter = IntroductionViewPagerAdapter(supportFragmentManager)
         introductionViewPager.adapter = pagerAdapter
-
         //  viewpager change listener
         val viewPagerPageChangeListener: OnPageChangeListener = object : OnPageChangeListener {
             override fun onPageSelected(position: Int) {
-                addBottomDots(position)
                 if (position == 2) {
-                    letStart.setOnClickListener(this@IntroductionActivity)
-                }
+                    indicatorContainer.visibility = View.GONE
+                } else
+                    addBottomDots(position)
             }
 
             override fun onPageScrolled(arg0: Int, arg1: Float, arg2: Int) {}
@@ -65,7 +52,7 @@ class IntroductionActivity : BaseActivity(R.layout.activity_introduction), View.
     }
 
     private fun addBottomDots(currentPage: Int) {
-        dots = arrayOfNulls(layouts.size)
+        dots = arrayOfNulls(3)
         val colorsActive = resources.getIntArray(R.array.array_dot_active)
         val colorsInactive = resources.getIntArray(R.array.array_dot_inactive)
         indicatorContainer.removeAllViews()
@@ -88,20 +75,5 @@ class IntroductionActivity : BaseActivity(R.layout.activity_introduction), View.
 
     override fun initAlarmManager() {
         // No need
-    }
-
-    override fun onClick(p0: View?) {
-        when (p0?.id) {
-            R.id.letStart -> navigateToHomeActivity()
-        }
-    }
-
-    private fun navigateToHomeActivity() {
-        //Setting the sharedPref value, that user is on boarded
-        val sharedPreferenceUtils = SharedPreferenceUtils.getInstance(this)
-        sharedPreferenceUtils?.setValue(QuirkyAlarmConstant.FIRST_TIME_USER, false)
-        val intent = Intent(this, HomeActivity::class.java)
-        startActivity(intent)
-        finish()
     }
 }
