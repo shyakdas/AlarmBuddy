@@ -207,9 +207,6 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
         }
     }
 
-    override fun initAlarmManager() {
-    }
-
     override fun onStart() {
         super.onStart()
         initData()

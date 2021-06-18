@@ -72,8 +72,4 @@ class IntroductionActivity : BaseActivity(R.layout.activity_introduction) {
             defaultViewModelProviderFactory
         ).get(IntroductionViewModel::class.java)
     }
-
-    override fun initAlarmManager() {
-        // No need
-    }
 }

@@ -78,7 +78,7 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
         if (selectedRepeatList.isNullOrEmpty()){
             homeViewModel.updateAlarmStatus(alarmModel!!.alarm_time_millis,false)
         }else{
-            homeViewModel.initActivatedAlarm()
+           // TODO Set alarm
         }
     }
 

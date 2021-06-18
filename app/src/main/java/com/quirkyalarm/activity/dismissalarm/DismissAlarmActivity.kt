@@ -3,7 +3,6 @@ package com.quirkyalarm.activity.dismissalarm
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import androidx.lifecycle.ViewModelProvider
@@ -11,7 +10,6 @@ import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.services.SnoozeService
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmEvent
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
@@ -28,10 +26,6 @@ class DismissAlarmActivity : BaseActivity(R.layout.activity_dismiss_alarm) {
         stopBackgroundService()
     }
 
-    override fun initAlarmManager() {
-
-    }
-
      override fun initViewModel() {
         themeViewModel =
             ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
@@ -46,9 +40,7 @@ class DismissAlarmActivity : BaseActivity(R.layout.activity_dismiss_alarm) {
     }
 
     private fun stopBackgroundService() {
-        val intent = Intent(this, SnoozeService::class.java)
-        intent.putExtra(QuirkyAlarmConstant.SNOOZE_SERVICE, false)
-        startService(intent)
+       // Todo Need to handle
     }
 
     private fun finishActivity() {

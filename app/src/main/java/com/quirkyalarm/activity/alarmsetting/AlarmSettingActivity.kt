@@ -49,6 +49,7 @@ import kotlin.collections.ArrayList
 open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     View.OnClickListener, ItemClickListener,
     OnSnoozeListener {
+
     open lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private val fragmentManager = supportFragmentManager
     private lateinit var expandableRepeatLayout: ExpandableLayout
@@ -335,7 +336,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     private fun onSaveClick() {
         onSaveAlarm()
-        initAlarmManager()
     }
 
     private fun showBackPopup() {
@@ -729,11 +729,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     private fun navigateToHome() {
         onBackPressed()
-    }
-
-    override fun initAlarmManager() {
-        homeViewModel.initActivatedAlarm()
-        navigateBackToHomeActivity()
     }
 
     open fun navigateBackToHomeActivity() {

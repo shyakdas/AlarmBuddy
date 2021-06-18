@@ -11,7 +11,6 @@ import com.quirkyalarm.R
 import com.quirkyalarm.activity.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
-import com.quirkyalarm.services.SnoozeService
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import kotlinx.android.synthetic.main.fragment_alarm_status.*
@@ -29,10 +28,6 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
     }
 
     override fun initViewModel() {
-        // No Need
-    }
-
-    override fun initAlarmManager() {
         // No Need
     }
 
@@ -110,9 +105,6 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
     }
 
     private fun sendSnoozeNotification() {
-        val intent = Intent(this, SnoozeService::class.java)
-        intent.putExtra(QuirkyAlarmConstant.SNOOZE_SERVICE, true)
-        intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(alarmModel))
-        startService(intent)
+       // Todo Need to handle
     }
 }

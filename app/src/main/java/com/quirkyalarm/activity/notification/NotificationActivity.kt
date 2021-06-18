@@ -1,9 +1,10 @@
 package com.quirkyalarm.activity.notification
 
 import android.content.Context
-import android.content.Intent
 import android.media.AudioManager
-import android.os.*
+import android.os.Bundle
+import android.os.Handler
+import android.os.Vibrator
 import android.view.Window
 import android.view.WindowManager
 import androidx.fragment.app.FragmentManager
@@ -21,7 +22,6 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.player.QuirkyPlayer
-import com.quirkyalarm.services.BackgroundSoundService
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast
 import com.quirkyalarm.viewmodel.theme.ThemeViewModel
@@ -65,9 +65,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     }
 
     private fun stopBackgroundService() {
-        val intent = Intent(this, BackgroundSoundService::class.java)
-        intent.putExtra(QuirkyAlarmConstant.SOUND_SERVICE, false)
-        startService(intent)
+        // TODO Need to Handle
     }
 
     override fun onResume() {
@@ -101,10 +99,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         } else {
             vibrator.cancel()
         }
-    }
-
-    override fun initAlarmManager() {
-
     }
 
     override fun onBackPressed() {
@@ -229,10 +223,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     }
 
     private fun startBackgroundServiceForAlarmSound() {
-        val intent = Intent(this, BackgroundSoundService::class.java)
-        intent.putExtra(QuirkyAlarmConstant.SOUND_SERVICE, true)
-        intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(alarmModel))
-        startService(intent)
+        // Todo Need to handle
     }
 
     private fun initAlarmOffViewModel() {

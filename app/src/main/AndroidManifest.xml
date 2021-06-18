@@ -24,6 +24,7 @@
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup">
+
         <activity
             android:name=".activity.dismissalarm.DismissAlarmActivity"
             android:screenOrientation="portrait"
@@ -86,24 +87,6 @@
             android:name=".activity.home.BaseHomeActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
-
-        <service
-            android:name=".services.AlarmTriggerService"
-            android:enabled="true"
-            android:exported="true"
-            android:process=":AlarmTriggerService" />
-
-        <service
-            android:name=".services.BackgroundSoundService"
-            android:enabled="true"
-            android:exported="true"
-            android:process=":BackgroundSoundService" />
-
-        <service
-            android:name=".services.SnoozeService"
-            android:enabled="true"
-            android:exported="true"
-            android:process=":SnoozeService" />
 
     </application>
 </manifest>

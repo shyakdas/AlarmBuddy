@@ -1,22 +1,13 @@
 package com.quirkyalarm.viewmodel.home
 
-import android.app.ActivityManager
 import android.app.Application
-import android.content.Context
-import android.content.Intent
-import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.multidex.BuildConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
-import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
-import com.google.gson.Gson
-import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.R
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.*
-import com.quirkyalarm.services.AlarmTriggerService
 import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -49,11 +40,6 @@ import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
-import java.text.SimpleDateFormat
-import java.util.*
-import kotlin.collections.ArrayList
-import kotlin.collections.HashMap
-import kotlin.math.abs
 
 
 class HomeViewModel(application: Application) : BaseViewModel(application) {
@@ -65,8 +51,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
     private var compositeDisposable = CompositeDisposable()
     private val mutableDifficultyLevelList = MutableLiveData<List<DifficultyModel>>()
     private val converterL: ConverterUtils = ConverterUtils()
-    private var mFireBaseRemoteConfig: FirebaseRemoteConfig = FirebaseRemoteConfig.getInstance()
-    private var fireBaseDefaultMap: HashMap<String, Any>? = null
     var fireBaseRemoteData = MutableLiveData<Int>()
     private var converterUtils = ConverterUtils()
 
@@ -91,150 +75,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
         }?.let { compositeDisposable.add(it) }
 
         return mutableAlarmItem
-    }
-
-    /**
-     * This is a method by which we can find the activated alarm
-     */
-    fun initActivatedAlarm() {
-        quirkyAlarmDatabase?.quirkyDao()?.getActivatedAlarm(true)?.subscribeOn(Schedulers.io())
-            ?.observeOn(
-                AndroidSchedulers.mainThread()
-            )?.subscribe { alarmList ->
-                val now = System.currentTimeMillis()
-
-                val tempArrayList = ArrayList<AlarmModel>()
-                alarmList.forEach {
-                    if (it.alarm_time_millis > now) {
-                        tempArrayList.add(it)
-                        Log.e("TAG", "AddingAlarm $it")
-                    }
-                }
-
-                if (tempArrayList.isEmpty()) {
-                    tempArrayList.addAll(alarmList)
-                }
-
-                if (tempArrayList.isNotEmpty()) {
-                    val closest: AlarmModel =
-                        Collections.min(tempArrayList) { d1, d2 ->
-                            val diff1: Long = abs(d1.alarm_time_millis)
-                            val diff2: Long = abs(d2.alarm_time_millis)
-                            diff1.compareTo(diff2)
-                        }
-
-                    // Remaining time Calculation
-                    val systemCalendar = Calendar.getInstance()
-                    systemCalendar.timeInMillis = System.currentTimeMillis()
-
-                    val alarmCalendar = Calendar.getInstance()
-                    alarmCalendar.timeInMillis = closest.alarm_time_millis
-
-
-                    val simpleDateFormat = SimpleDateFormat("HH:mm", Locale.US)
-                    val startDate: Date =
-                        simpleDateFormat.parse(simpleDateFormat.format(systemCalendar.timeInMillis))!!
-                    val endDate =
-                        simpleDateFormat.parse(simpleDateFormat.format(alarmCalendar.timeInMillis))!!
-
-                    var difference = endDate.time - startDate.time
-                    if (difference < 0) {
-                        val dateMax = simpleDateFormat.parse("24:00:00")
-                        val dateMin = simpleDateFormat.parse("00:00:00")
-                        dateMax?.let { max ->
-                            dateMin?.let { min ->
-                                difference = max.time - startDate.time + (endDate.time - min.time)
-                            }
-                        }
-                    }
-                    val days = (difference / (1000 * 60 * 60 * 24)).toInt()
-                    val hours =
-                        ((difference - 1000 * 60 * 60 * 24 * days) / (1000 * 60 * 60)).toInt()
-                    val min =
-                        (difference - 1000 * 60 * 60 * 24 * days - 1000 * 60 * 60 * hours).toInt() / (1000 * 60)
-                    val sec =
-                        (difference - 1000 * 60 * 60 * 24 * days - 1000 * 60 * 60 * hours - 1000 * 60 * min).toInt() / 1000
-
-                    Log.i("log_tag", "Hours: $hours, Mins: $min, Secs: $sec")
-                    var remainingTime = 0
-
-                    val alarmRepeatDaysArrayList =
-                        converterUtils.jsonToRepeatItemList(closest.mAlarmRepeatDays)!!
-
-                    val selectedWeekDays = ArrayList<RepeatModel>()
-                    alarmRepeatDaysArrayList.forEach {
-                        if (it.isSelected) {
-                            selectedWeekDays.add(it)
-                        }
-                    }
-
-                    if (selectedWeekDays.isNotEmpty()) {
-                        var systemCurrentDay = systemCalendar.get(Calendar.DAY_OF_WEEK)
-                        var numberOfDayRemaining = 0
-                        for (i in 1..7) {
-                            if (systemCurrentDay >= 9) {
-                                systemCurrentDay = 2
-                            }
-
-                            if (!alarmRepeatDaysArrayList[systemCurrentDay - 2].isSelected) {
-                                numberOfDayRemaining++
-                                systemCurrentDay++
-                            } else {
-                                break
-                            }
-                        }
-                        Log.e("TAG", "remainingData $numberOfDayRemaining")
-                        remainingTime =
-                            (hours * 3600000) + (min * 60000) + (numberOfDayRemaining * 86400000)
-                    } else {
-                        remainingTime = (hours * 3600000) + (min * 60000)
-                    }
-
-                    // Call the service and pass the remaining time
-                    val serviceIntent = Intent(
-                        QuirkyAlarmApplication.applicationContext(),
-                        AlarmTriggerService::class.java
-                    )
-                    serviceIntent.putExtra(QuirkyAlarmConstant.TRIGGER_ALARM, true)
-                    serviceIntent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(closest))
-                    serviceIntent.putExtra(
-                        QuirkyAlarmConstant.REMAINING_ALARM_TIME,
-                        remainingTime.toString()
-                    )
-                    QuirkyAlarmApplication.applicationContext().startService(serviceIntent)
-
-                } else {
-                    // If the there is no other alarm stop the foreground service
-                    if (isServiceRunningInForeground(
-                            QuirkyAlarmApplication.applicationContext(),
-                            AlarmTriggerService::class.java
-                        )
-                    ) {
-                        val serviceIntent = Intent(
-                            QuirkyAlarmApplication.applicationContext(),
-                            AlarmTriggerService::class.java
-                        )
-                        serviceIntent.putExtra(QuirkyAlarmConstant.DELETE_NOTIFICATION, true)
-                        QuirkyAlarmApplication.applicationContext().startService(serviceIntent)
-                    }
-                }
-            }?.let { compositeDisposable.add(it) }
-    }
-
-    private fun isServiceRunningInForeground(
-        context: Context,
-        serviceClass: Class<*>
-    ): Boolean {
-        val manager =
-            context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-        for (service in manager.getRunningServices(Int.MAX_VALUE)) {
-            if (serviceClass.name == service.service.className) {
-                if (service.foreground) {
-                    return true
-                }
-            }
-        }
-        return false
     }
 
     fun initDifficultyData(): LiveData<List<DifficultyModel>> {
@@ -266,7 +106,6 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
             }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
                 .subscribe()
         )
-        initActivatedAlarm()
     }
 
     private fun getDifficultyData(): ArrayList<DifficultyModel> {

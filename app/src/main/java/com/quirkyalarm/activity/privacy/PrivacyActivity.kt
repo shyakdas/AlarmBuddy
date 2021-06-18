@@ -20,14 +20,10 @@ class PrivacyActivity : BaseActivity(R.layout.activity_privacy), View.OnClickLis
         // No Need
     }
 
-     override fun initView() {
+    override fun initView() {
         back_button.setOnClickListener(this)
         delete.visibility = View.GONE
         screen_name.text = getString(R.string.privacy_policy)
-    }
-
-    override fun initAlarmManager() {
-
     }
 
     private fun loadPrivacyPolicy() {

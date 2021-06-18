@@ -146,10 +146,6 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         }
     }
 
-    override fun initAlarmManager() {
-
-    }
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == QuirkyAlarmConstant.ACTION_MANAGE_OVERLAY_PERMISSION_REQUEST_CODE) {

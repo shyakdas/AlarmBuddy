@@ -142,10 +142,6 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
         onBackPressed()
     }
 
-    override fun initAlarmManager() {
-        // No Need
-    }
-
     private fun activateDifficulty() {
         val intent = Intent(this, AlarmSettingActivity::class.java)
         when (position) {

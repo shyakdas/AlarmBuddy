@@ -153,13 +153,6 @@ class UpdateAlarmSettingActivity : AlarmSettingActivity() {
         }
     }
 
-    override fun initAlarmManager() {
-        homeViewModel.initActivatedAlarm()
-        //    QuirkyAlarmManager.getInstance().setAlarmManager(this, updateAlarmModel)
-        setResult(QuirkyAlarmConstant.ALARM_SAVED, intent)
-        navigateBackToHomeActivity()
-    }
-
     override fun navigateToClock() {
         val calendar: Calendar = Calendar.getInstance()
         calendar.timeInMillis = currentTimeInMillis
