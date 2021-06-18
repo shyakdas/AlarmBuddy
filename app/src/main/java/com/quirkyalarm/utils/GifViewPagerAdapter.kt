@@ -4,7 +4,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentStatePagerAdapter
 import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.fragment.theme.ThemeFragment
+import com.quirkyalarm.screens.theme.fragment.ThemeFragment
 
 class GifViewPagerAdapter(
     fm: FragmentManager,

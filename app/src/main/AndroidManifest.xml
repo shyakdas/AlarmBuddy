@@ -26,20 +26,20 @@
         tools:replace="android:allowBackup">
 
         <activity
-            android:name=".activity.dismissalarm.DismissAlarmActivity"
+            android:name="com.quirkyalarm.screens.dimiss.DismissAlarmActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name=".activity.alarmsetting.UpdateAlarmSettingActivity"
+            android:name="com.quirkyalarm.screens.alarmsetting.activity.UpdateAlarmSettingActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name=".activity.privacy.PrivacyActivity"
+            android:name="com.quirkyalarm.screens.privacy.PrivacyActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name=".activity.notification.NotificationActivity"
+            android:name="com.quirkyalarm.screens.notification.activity.NotificationActivity"
             android:screenOrientation="portrait"
             android:showOnLockScreen="true"
             android:showWhenLocked="true"
@@ -47,23 +47,23 @@
             android:turnScreenOn="true"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name=".activity.difficulty.DifficultyActivity"
+            android:name="com.quirkyalarm.screens.difficulty.activity.DifficultyActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name=".activity.alarmsetting.AlarmSettingActivity"
+            android:name="com.quirkyalarm.screens.alarmsetting.activity.AlarmSettingActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name=".activity.theme.ThemeActivity"
+            android:name="com.quirkyalarm.screens.theme.activity.ThemeActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name=".activity.notification.NotificationStatusActivity"
+            android:name="com.quirkyalarm.screens.notification.activity.NotificationStatusActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name=".activity.splash.SplashActivity"
+            android:name="com.quirkyalarm.screens.splash.activity.SplashActivity"
             android:screenOrientation="portrait"
             android:theme="@style/SplashTheme"
             tools:ignore="LockedOrientationActivity">
@@ -74,17 +74,17 @@
         </activity>
 
         <activity
-            android:name=".activity.introduction.IntroductionActivity"
+            android:name="com.quirkyalarm.screens.intro.activity.IntroductionActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
 
         <activity
-            android:name=".activity.home.HomeActivity"
+            android:name="com.quirkyalarm.screens.home.activity.HomeActivity"
             android:screenOrientation="portrait"
             android:showOnLockScreen="true"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name=".activity.home.BaseHomeActivity"
+            android:name="com.quirkyalarm.screens.home.activity.BaseHomeActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
 

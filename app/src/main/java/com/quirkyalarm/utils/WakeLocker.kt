@@ -2,7 +2,7 @@ package com.quirkyalarm.utils
 
 import android.content.Context
 import android.os.PowerManager
-import com.quirkyalarm.activity.notification.NotificationActivity
+import com.quirkyalarm.screens.notification.activity.NotificationActivity
 
 
 abstract class WakeLocker {
