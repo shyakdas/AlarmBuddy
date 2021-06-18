@@ -484,22 +484,7 @@ class HomeViewModel(application: Application) : BaseViewModel(application) {
     }
 
     fun initFireBaseRemoteConfig() {
-        fireBaseDefaultMap = HashMap()
-        fireBaseDefaultMap!![QuirkyAlarmConstant.VERSION_CODE_KEY] =
-            mFireBaseRemoteConfig.setDefaults(fireBaseDefaultMap!!)
-        mFireBaseRemoteConfig.setConfigSettings(
-            FirebaseRemoteConfigSettings.Builder().setDeveloperModeEnabled(BuildConfig.DEBUG)
-                .build()
-        )
-        mFireBaseRemoteConfig.fetch()
-            .addOnCompleteListener { task ->
-                if (task.isSuccessful) {
-                    mFireBaseRemoteConfig.activateFetched()
-                    fireBaseRemoteData.value =
-                        mFireBaseRemoteConfig.getDouble(QuirkyAlarmConstant.VERSION_CODE_KEY)
-                            .toInt()
-                }
-            }
+        // TODO Need to Add Remote Config
     }
 
     fun addAlarmClickLogEvent() {
