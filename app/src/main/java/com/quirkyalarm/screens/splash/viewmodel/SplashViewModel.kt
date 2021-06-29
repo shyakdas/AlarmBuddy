@@ -1,22 +1,41 @@
 package com.quirkyalarm.screens.splash.viewmodel
 
-import android.app.Application
-import android.os.Handler
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
+import android.content.Context
+import androidx.lifecycle.liveData
 import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
-import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.SPLASH_CONSTANT
+import com.quirkyalarm.screens.splash.SplashEnum
+import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.SharedPreferenceUtils
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import javax.inject.Inject
 
-class SplashViewModel(application: Application) : BaseViewModel(application) {
-    private var mSplashData = MutableLiveData<Boolean>()
+/**
+ * Splash ViewModel which will take decisions on screen to navigate with some delay
+ */
+@HiltViewModel
+class SplashViewModel @Inject constructor(@ApplicationContext context: Context) : BaseViewModel() {
 
-    fun splash(): LiveData<Boolean> {
-        Handler().postDelayed({
-            run {
-                mSplashData.value = true
-            }
-        }, SPLASH_CONSTANT)
+    companion object {
+        const val SPLASH_CONSTANT: Long = 500
+    }
 
-        return mSplashData;
+    var splashData = liveData(Dispatchers.IO) {
+        delay(SPLASH_CONSTANT)
+        if (isFirstTimeUser((context))) {
+            emit(SplashEnum.INTRODUCTION)
+        } else {
+            emit(SplashEnum.HOME)
+        }
+    }
+
+    private fun isFirstTimeUser(context: Context): Boolean {
+        val sharedPreferenceUtils = SharedPreferenceUtils.getInstance(context)
+        sharedPreferenceUtils?.let {
+            return it.getBoolanValue(QuirkyAlarmConstant.FIRST_TIME_USER, true)
+        }
+        return false
     }
 }

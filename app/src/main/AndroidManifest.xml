@@ -3,15 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.quirkyalarm">
 
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="com.quirkyalarm.alarm.permission.SET_ALARM" />
-    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
 
     <application
         android:name=".QuirkyAlarmApplication"
@@ -26,12 +18,12 @@
         tools:replace="android:allowBackup">
 
         <activity
-            android:name="com.quirkyalarm.screens.dimiss.DismissAlarmActivity"
+            android:name="com.quirkyalarm.screens.dismiss.DismissAlarmActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name="com.quirkyalarm.screens.alarmsetting.activity.UpdateAlarmSettingActivity"
+            android:name="com.quirkyalarm.screens.alarmsettings.activity.UpdateAlarmSettingActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
@@ -51,7 +43,7 @@
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name="com.quirkyalarm.screens.alarmsetting.activity.AlarmSettingActivity"
+            android:name="com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity

@@ -9,7 +9,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.DialogFragment
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.alarmsetting.viewmodel.AlarmSettingViewModel
+import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import kotlinx.android.synthetic.main.dialog_add_label.*
 
 

@@ -7,7 +7,7 @@ import android.view.MenuItem
 import androidx.lifecycle.Observer
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.alarmsetting.activity.UpdateAlarmSettingActivity
+import com.quirkyalarm.screens.alarmsettings.activity.UpdateAlarmSettingActivity
 import com.quirkyalarm.screens.privacy.PrivacyActivity
 import com.quirkyalarm.screens.home.adapter.AlarmAdapter
 import com.quirkyalarm.screens.rateus.RateUsPopUp

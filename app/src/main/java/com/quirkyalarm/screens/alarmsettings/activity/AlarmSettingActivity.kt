@@ -1,4 +1,4 @@
-package com.quirkyalarm.screens.alarmsetting.activity
+package com.quirkyalarm.screens.alarmsettings.activity
 
 import android.app.AlertDialog
 import android.app.TimePickerDialog
@@ -32,7 +32,7 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
 import com.quirkyalarm.player.QuirkyPlayer
-import com.quirkyalarm.screens.alarmsetting.viewmodel.AlarmSettingViewModel
+import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.screens.home.viewmodel.HomeViewModel

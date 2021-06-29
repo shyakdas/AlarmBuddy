@@ -1,4 +1,4 @@
-package com.quirkyalarm.screens.alarmsetting.activity
+package com.quirkyalarm.screens.alarmsettings.activity
 
 import android.app.AlertDialog
 import android.app.TimePickerDialog

@@ -4,7 +4,9 @@ import android.app.Application
 import android.content.Context
 import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.BuildUtils
+import dagger.hilt.android.HiltAndroidApp
 
+@HiltAndroidApp
 class QuirkyAlarmApplication : Application() {
 
     init {

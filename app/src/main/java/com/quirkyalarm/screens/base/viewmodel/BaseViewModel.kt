@@ -1,15 +1,17 @@
 package com.quirkyalarm.screens.base.viewmodel
 
-import android.app.Application
 import android.text.TextUtils
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import java.util.ArrayList
+import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.*
+import javax.inject.Inject
 
-open class BaseViewModel(application: Application) : AndroidViewModel(application){
+@HiltViewModel
+open class BaseViewModel @Inject constructor() : ViewModel() {
     protected var themeConverter: ConverterUtils = ConverterUtils()
 
     protected fun getRepeatDays(alarmModel: AlarmModel): String {

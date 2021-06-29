@@ -1,12 +1,13 @@
 package com.quirkyalarm.screens.home.viewmodel
 
-import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.R
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.*
+import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
 import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -34,17 +35,16 @@ import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.CLICK
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.PRIVACY_POLICY_EVENT
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.RATE_US_EVENT
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
-import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
 
 
-class HomeViewModel(application: Application) : BaseViewModel(application) {
+class HomeViewModel : BaseViewModel() {
     private var mutableAlarmItem = MutableLiveData<List<AlarmModel>>()
     private var quirkyAlarmDatabase: QuirkyAlarmDatabase? =
-        QuirkyAlarmDatabase.getAppDatabase(getApplication())
+        QuirkyAlarmDatabase.getAppDatabase(QuirkyAlarmApplication.applicationContext())
     private var quirkyThemeDao: QuirkyDao? = quirkyAlarmDatabase?.quirkyDao()
     private var mutableThemeList = MutableLiveData<List<ThemeModel>>()
     private var compositeDisposable = CompositeDisposable()

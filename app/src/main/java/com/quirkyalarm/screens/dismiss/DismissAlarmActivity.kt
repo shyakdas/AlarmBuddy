@@ -1,4 +1,4 @@
-package com.quirkyalarm.screens.dimiss
+package com.quirkyalarm.screens.dismiss
 
 import android.app.NotificationManager
 import android.content.Context

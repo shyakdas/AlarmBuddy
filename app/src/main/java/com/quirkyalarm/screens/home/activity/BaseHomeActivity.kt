@@ -28,11 +28,11 @@ import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.alarmsetting.activity.AlarmSettingActivity
+import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
 import com.quirkyalarm.screens.base.activity.BaseActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.*
-import com.quirkyalarm.screens.alarmsetting.viewmodel.AlarmSettingViewModel
+import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import kotlinx.android.synthetic.main.activity_home.*
 

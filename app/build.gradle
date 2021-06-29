@@ -8,6 +8,8 @@ apply plugin: 'kotlin-kapt'
 
 apply plugin: 'com.google.firebase.crashlytics'
 
+apply plugin: 'dagger.hilt.android.plugin'
+
 String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.1.8"
 
 def keystorePropertiesFile = rootProject.file("quirkyalarm.keystore")
@@ -50,6 +52,10 @@ android {
                 }
             }
         }
+
+        debug {
+            clean
+        }
     }
     splits {
         abi {
@@ -75,7 +81,7 @@ android {
     }
 
     kotlinOptions {
-        jvmTarget = '1.8'
+        jvmTarget = "1.8"
     }
 }
 
@@ -85,8 +91,7 @@ dependencies {
 
     // App
     implementation 'androidx.appcompat:appcompat:1.3.0'
-    implementation 'androidx.appcompat:appcompat:1.3.0'
-    implementation 'androidx.appcompat:appcompat:1.3.0'
+    implementation 'androidx.activity:activity-ktx:1.2.3'
     implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'com.android.support.test:runner:1.0.2'
@@ -126,6 +131,7 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.8.6'
 
     // Exo Player
+    // TODO need to change the version
     implementation 'com.google.android.exoplayer:exoplayer-core:2.7.3'
     implementation 'com.google.android.exoplayer:exoplayer-dash:2.7.3'
     implementation 'com.google.android.exoplayer:exoplayer-ui:2.7.3'
@@ -139,5 +145,13 @@ dependencies {
 
     // Play Core
     implementation 'com.google.android.play:core:1.10.0'
+
+    // Hilt
+    implementation 'com.google.dagger:hilt-android:2.35'
+    kapt 'com.google.dagger:hilt-android-compiler:2.35'
+
+    // Coroutine
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.4.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.4.1'
 }
 apply plugin: 'com.google.gms.google-services'

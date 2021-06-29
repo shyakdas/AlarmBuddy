@@ -1,8 +1,8 @@
 package com.quirkyalarm.screens.theme.viewmodel
 
-import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
@@ -32,11 +32,11 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
 import java.util.*
 
-open class ThemeViewModel(application: Application) : BaseViewModel(application) {
+open class ThemeViewModel : BaseViewModel() {
     private var mutableThemeItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
     private var mutableDifficultyItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
     private var quirkyAlarmDatabase: QuirkyAlarmDatabase =
-        QuirkyAlarmDatabase.getAppDatabase(application)!!
+        QuirkyAlarmDatabase.getAppDatabase(QuirkyAlarmApplication.applicationContext())!!
     private var compositeDisposable: CompositeDisposable = CompositeDisposable()
     var mutableIsAlarmOff = MutableLiveData<Boolean>()
     var mutableSnoozeAlarm = MutableLiveData<Boolean>()
