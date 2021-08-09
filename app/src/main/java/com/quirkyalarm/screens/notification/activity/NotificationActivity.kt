@@ -18,7 +18,7 @@ import com.quirkyalarm.R
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
-import com.quirkyalarm.screens.base.activity.BaseActivity
+import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.screens.notification.adapter.NotificationAdapter
 import com.quirkyalarm.screens.notification.fragment.NotificationOptionFragment
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel

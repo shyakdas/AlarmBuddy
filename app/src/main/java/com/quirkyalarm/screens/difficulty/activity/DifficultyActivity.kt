@@ -10,7 +10,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
-import com.quirkyalarm.screens.base.activity.BaseActivity
+import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.DifficultyLabelPagerAdapter

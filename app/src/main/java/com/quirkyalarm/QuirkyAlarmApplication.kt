@@ -23,6 +23,7 @@ class QuirkyAlarmApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         if (BuildUtils.isReleaseBuild()) {
+
         }
     }
 }

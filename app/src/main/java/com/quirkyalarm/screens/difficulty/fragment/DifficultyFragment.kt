@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.difficulty.adapter.DifficultyItemAdapter
-import com.quirkyalarm.screens.base.fragment.BaseFragment
+import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel

@@ -6,13 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.Build
-import android.os.VibrationEffect
-import android.os.Vibrator
-import android.view.View
-import androidx.core.content.ContextCompat
-import com.google.android.material.snackbar.Snackbar
-import com.quirkyalarm.R
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.USER_RATED
 
 
@@ -57,12 +50,6 @@ class QuirkyAlarmUtils {
     fun setUserRated(context: Context, isToRate: Boolean) {
         val sharedPreferenceUtils = SharedPreferenceUtils.getInstance(context)
         sharedPreferenceUtils.run { this?.setValue(USER_RATED, isToRate) }
-    }
-
-    fun snackBar(context: Context?, message: String, rootView: View) {
-        val snackBar = Snackbar.make(rootView, message, Snackbar.LENGTH_SHORT)
-        snackBar.view.setBackgroundColor(ContextCompat.getColor(context!!, R.color.colorAccent))
-        snackBar.show()
     }
 
     fun onVibration(activity: Context) {

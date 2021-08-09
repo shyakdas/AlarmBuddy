@@ -10,7 +10,7 @@ import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.base.activity.BaseActivity
+import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.screens.intro.adapter.IntroductionViewPagerAdapter
 import com.quirkyalarm.screens.intro.viewmodel.IntroductionViewModel
 import dagger.hilt.android.AndroidEntryPoint

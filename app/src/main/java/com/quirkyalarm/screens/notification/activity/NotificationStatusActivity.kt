@@ -6,7 +6,7 @@ import android.os.Handler
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.base.activity.BaseActivity
+import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.utils.ConverterUtils

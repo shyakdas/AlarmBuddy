@@ -8,7 +8,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.quirkyalarm.R
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
-import com.quirkyalarm.screens.base.fragment.BaseFragment
+import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.screens.notification.activity.NotificationStatusActivity
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel

@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.view.View
 import android.webkit.WebView
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.base.activity.BaseActivity
+import com.quirkyalarm.base.BaseActivity
 import kotlinx.android.synthetic.main.activity_privacy.*
 import kotlinx.android.synthetic.main.header_layout.*
 

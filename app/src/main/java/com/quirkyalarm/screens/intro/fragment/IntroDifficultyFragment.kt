@@ -5,7 +5,7 @@ import android.view.View
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.home.activity.HomeActivity
-import com.quirkyalarm.screens.base.fragment.BaseFragment
+import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.SharedPreferenceUtils
 import kotlinx.android.synthetic.main.fragment_intro_difficulty.*

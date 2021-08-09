@@ -25,7 +25,7 @@ import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
 import com.quirkyalarm.screens.addlabel.AddLabelDialog
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
-import com.quirkyalarm.screens.base.activity.BaseActivity
+import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
 import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.screens.home.viewmodel.HomeViewModel

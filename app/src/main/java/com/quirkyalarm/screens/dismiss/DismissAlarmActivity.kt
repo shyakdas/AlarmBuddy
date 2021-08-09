@@ -6,7 +6,7 @@ import android.os.Bundle
 import android.os.Handler
 import androidx.lifecycle.ViewModelProvider
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.base.activity.BaseActivity
+import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 

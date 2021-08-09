@@ -2,7 +2,7 @@ package com.quirkyalarm.screens.intro.fragment
 
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.base.fragment.BaseFragment
+import com.quirkyalarm.base.BaseFragment
 import kotlinx.android.synthetic.main.fragment_intro_puzzle.*
 
 class IntroPuzzleFragment : BaseFragment(R.layout.fragment_intro_puzzle) {

@@ -2,13 +2,11 @@ package com.quirkyalarm.screens.theme.fragment
 
 import android.os.Bundle
 import android.widget.TextView
-import androidx.activity.viewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.base.fragment.BaseFragment
+import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.theme.adapter.ThemeItemAdapter

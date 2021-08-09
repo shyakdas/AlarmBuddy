@@ -1,4 +1,4 @@
-package com.quirkyalarm.screens.base.activity
+package com.quirkyalarm.base
 
 import android.os.Bundle
 import android.view.View
