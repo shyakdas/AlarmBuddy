@@ -9,7 +9,6 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
 import com.quirkyalarm.screens.theme.repository.ThemeRepository
-import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_DIFFICULTY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.EASY
@@ -84,87 +83,5 @@ open class ThemeViewModel @Inject constructor(private val themeRepository: Theme
 
     fun setSnoozeAlarm(isSnoozeOff: Boolean) {
         mutableSnoozeAlarm.value = isSnoozeOff
-    }
-
-    fun onTapAnimationChangeLogEvent(position: Int) {
-        Analytics.event(ANIMATION_TAB_CHANGE_EVENT).prop(TYPE, CLICK)
-            .prop(ANIMATION_TAB_CHANGE_NAME_EVENT, getThemeNameByPosition(position)).logEvent()
-    }
-
-    fun onMuteTuneLogEvent(isMute: Boolean) {
-        val muteStatus = if (isMute) {
-            TUNE_MUTE_EVENT
-        } else {
-            TUNE_NOT_MUTE
-        }
-        Analytics.event(TUNE_MUTE_EVENT).prop(TUNE_MUTE_EVENT, muteStatus).prop(TYPE, CLICK)
-            .logEvent()
-    }
-
-    fun onActivateThemeLogEvent(position: Int) {
-        Analytics.event(ACTIVATE_ANIMATION_EVENT)
-            .prop(ACTIVATE_ANIMATION_EVENT, getThemeNameByPosition(position))
-            .prop(TYPE, CLICK).logEvent()
-    }
-
-    private fun getThemeNameByPosition(position: Int): String {
-        return when (position) {
-            0 -> CAT_THEME
-            1 -> HAMSTER_THEME
-            2 -> PENGUE_THEME
-            else -> CAT_THEME
-        }
-    }
-
-    fun onTapDifficultyChangeLogEvent(position: Int) {
-        Analytics.event(DIFFICULTY_TAB_CHANGE_EVENT).prop(TYPE, CLICK)
-            .prop(DIFFICULTY_TAB_CHANGE_NAME_EVENT, getDifficultyNameByPosition(position))
-            .logEvent()
-    }
-
-    fun onActivateDifficultyLogEvent(position: Int) {
-        Analytics.event(QuirkyAlarmEvent.ACTIVATE_DIFFICULTY_EVENT)
-            .prop(ACTIVATE_DIFFICULTY, getDifficultyNameByPosition(position))
-            .prop(TYPE, CLICK).logEvent()
-    }
-
-    private fun getDifficultyNameByPosition(position: Int): String {
-        return when (position) {
-            0 -> EASY
-            1 -> MEDIUM
-            2 -> HARD
-            else -> EASY
-        }
-    }
-
-    fun onWrongTapLogEvent() {
-        Analytics.event(WRONG_TAP_IN_NOTIFICATION_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-
-    fun onCorrectTapLogEvent() {
-        Analytics.event(CORRECT_TAP_IN_NOTIFICATION_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun dismissSnoozeAlarmLogEvent(type: String, alarmModel: AlarmModel?) {
-        Analytics.event(type)
-            .prop(TYPE, CLICK)
-            .prop(QuirkyAlarmEvent.ALARM_TIME_EVENT, alarmModel?.mAlarmTime)
-            .prop(QuirkyAlarmEvent.ALARM_DIFFICULTY_LEVEL_EVENT, getDifficultyLevel(alarmModel!!))
-            .prop(QuirkyAlarmEvent.ALARM_THEME_EVENT, getThemeName(alarmModel))
-            .prop(QuirkyAlarmEvent.ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
-            .prop(QuirkyAlarmEvent.ALARM_REPEAT_EVENT, getRepeatDays(alarmModel))
-            .prop(QuirkyAlarmEvent.ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
-    }
-
-    fun onAlarmSuccessLogEvent(alarmModel: AlarmModel) {
-        Analytics.event(QuirkyAlarmEvent.ON_SUCCESS_ALARM_RECEIVE_EVENT)
-            .prop(TYPE, CLICK)
-            .prop(QuirkyAlarmEvent.ALARM_TIME_EVENT, alarmModel.mAlarmTime)
-            .prop(QuirkyAlarmEvent.ALARM_DIFFICULTY_LEVEL_EVENT, getDifficultyLevel(alarmModel))
-            .prop(QuirkyAlarmEvent.ALARM_THEME_EVENT, getThemeName(alarmModel))
-            .prop(QuirkyAlarmEvent.ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
-            .prop(QuirkyAlarmEvent.ALARM_REPEAT_EVENT, getRepeatDays(alarmModel))
-            .prop(QuirkyAlarmEvent.ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
     }
 }

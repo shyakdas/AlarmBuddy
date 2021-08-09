@@ -14,7 +14,6 @@ import com.quirkyalarm.screens.notification.activity.NotificationStatusActivity
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmEvent
 import kotlinx.android.synthetic.main.fragment_notification_option.*
 
 class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_option),
@@ -53,7 +52,6 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
 
     private fun navigateToOffAlarm() {
         updateAlarm()
-        themeViewModel.dismissSnoozeAlarmLogEvent(QuirkyAlarmEvent.SNOOZE_ALARM_EVENT, alarmModel)
         themeViewModel.setTurnOffAlarm(true)
         val intent = getNotificationStatusActivity()
         intent.putExtra(QuirkyAlarmConstant.IS_ALARM_OFF, true)
@@ -85,7 +83,6 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
 
     private fun navigateToSnoozeAlarm() {
         updateAlarm()
-        themeViewModel.dismissSnoozeAlarmLogEvent(QuirkyAlarmEvent.ALARM_OFF_EVENT, alarmModel)
         themeViewModel.setSnoozeAlarm(true)
         val intent = getNotificationStatusActivity()
         intent.putExtra(QuirkyAlarmConstant.IS_SNOOZE_ON, true)

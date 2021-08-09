@@ -85,7 +85,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         if (intent != null) {
             val intentData: String? = intent?.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
             alarmModel = Gson().fromJson(intentData, AlarmModel::class.java)
-            themeViewModel.onAlarmSuccessLogEvent(alarmModel!!)
             setAlarmVolume(alarmModel!!.volume)
             enableOrDisableVibration(alarmModel!!.vibrationStatus)
         }
@@ -179,11 +178,9 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
                 enableOrDisableVibration(false)
                 QuirkyCustomToast.cancelAllToast()
                 navigateToNotificationOptionFragment()
-                themeViewModel.onCorrectTapLogEvent()
             } else {
                 QuirkyCustomToast.initToast(this)
                 QuirkyCustomToast.infoToast(this, getString(R.string.try_again))
-                themeViewModel.onWrongTapLogEvent()
             }
         }
     }

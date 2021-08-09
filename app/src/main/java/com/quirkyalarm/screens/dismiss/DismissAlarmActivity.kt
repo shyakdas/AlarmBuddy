@@ -5,12 +5,9 @@ import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import androidx.lifecycle.ViewModelProvider
-import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.base.activity.BaseActivity
-import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmEvent
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 
 
@@ -31,10 +28,6 @@ class DismissAlarmActivity : BaseActivity(R.layout.activity_dismiss_alarm) {
     }
 
     private fun initData() {
-        val alarmModel = intent.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
-        val alarmData = Gson().fromJson(alarmModel, AlarmModel::class.java)
-        themeViewModel.dismissSnoozeAlarmLogEvent(QuirkyAlarmEvent.DISMISS_ALARM_EVENT, alarmData)
-        //QuirkyAlarmManager.getInstance().cancelSnoozeAlarmManager(this, alarmData)
         finishActivity()
     }
 

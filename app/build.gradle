@@ -2,7 +2,6 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
 apply plugin: 'kotlin-kapt'
-apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'dagger.hilt.android.plugin'
 
 String APK_NAME = "QuirkyAlarm", VERSION_NAME = "1.0.1.8"
@@ -81,69 +80,58 @@ android {
 }
 
 dependencies {
-    def arch_version = '2.3.1'
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     // App
-    implementation 'androidx.appcompat:appcompat:1.3.1'
-    implementation 'androidx.activity:activity-ktx:1.3.1'
-    implementation 'androidx.fragment:fragment-ktx:1.3.6'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.0'
-    testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'com.android.support.test:runner:1.0.2'
-    androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
-    implementation 'com.android.support:multidex:1.0.3'
-    implementation 'androidx.cardview:cardview:1.0.0'
-    implementation 'androidx.recyclerview:recyclerview:1.2.1'
-    implementation 'com.google.android.material:material:1.4.0'
+    implementation deps.app_compat
+    implementation deps.activity.activity_ktx
+    implementation deps.fragment.runtime_ktx
+    implementation deps.constraint_layout
+    testImplementation deps.junit
+    implementation deps.cardview
+    implementation deps.recyclerview
+    implementation deps.material
+    testImplementation deps.arch_core.testing
 
     // Glide
-    implementation 'com.github.bumptech.glide:glide:4.12.0'
+    implementation deps.glide.runtime
+    implementation deps.glide.compiler
 
     // Life cycle
-    implementation 'android.arch.lifecycle:extensions:1.1.1'
-    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$arch_version"
-    implementation "androidx.lifecycle:lifecycle-livedata-ktx:$arch_version"
-    implementation "androidx.lifecycle:lifecycle-runtime-ktx:$arch_version"
-    implementation "androidx.lifecycle:lifecycle-viewmodel-savedstate:$arch_version"
-    implementation "androidx.lifecycle:lifecycle-common-java8:$arch_version"
+    implementation deps.lifecycle.viewmodel_ktx
+    implementation deps.lifecycle.livedata_ktx
+    implementation deps.lifecycle.java8
 
     // Expandable layout
     // TODO Need to remove this
     implementation 'net.cachapa.expandablelayout:expandablelayout:2.9.2'
 
     // Room
-    implementation "androidx.room:room-runtime:2.3.0"
-    kapt 'androidx.room:room-compiler:2.3.0'
-    androidTestImplementation 'androidx.room:room-testing:2.3.0'
-    androidTestImplementation 'androidx.arch.core:core-testing:2.1.0'
-    implementation 'androidx.room:room-ktx:2.3.0'
+    implementation deps.room.runtime
+    kapt deps.room.compiler
+    androidTestImplementation deps.room.testing
+    androidTestImplementation deps.arch_core.testing
+    implementation deps.room.ktx
 
     // Rx Java
-    implementation 'io.reactivex.rxjava2:rxjava:2.2.19'
-    implementation 'io.reactivex.rxjava2:rxandroid:2.1.1'
-    implementation 'io.reactivex.rxjava2:rxkotlin:2.2.0'
-    implementation 'androidx.room:room-rxjava2:2.3.0'
+    implementation deps.rxjava2
+    implementation deps.rx_android
+    implementation deps.room.rxjava2
 
     // Model
-    implementation 'com.google.code.gson:gson:2.8.7'
+    implementation deps.gson
 
     // Firebase
-    implementation platform('com.google.firebase:firebase-bom:25.12.0')
-    implementation 'com.google.firebase:firebase-crashlytics-ktx'
-    implementation 'com.google.firebase:firebase-analytics-ktx'
-    implementation 'com.amplitude:android-sdk:2.23.2'
-    implementation 'com.google.firebase:firebase-config:21.0.1'
+    implementation deps.remoteConfig
 
     // Play Core
-    implementation 'com.google.android.play:core:1.10.0'
+    implementation deps.playCore
 
     // Hilt
-    implementation 'com.google.dagger:hilt-android:2.35'
-    kapt 'com.google.dagger:hilt-android-compiler:2.35'
+    implementation deps.dagger_hilt.android
+    kapt deps.dagger_hilt.compiler
 
     // Coroutine
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.4.1'
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.4.1'
+    implementation deps.coroutines.android
+    implementation deps.coroutines.test
 }
-apply plugin: 'com.google.gms.google-services'

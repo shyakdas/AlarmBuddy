@@ -7,7 +7,6 @@ import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.*
 import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
-import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIFTEEN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIVE_MIN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRIDAY
@@ -137,93 +136,5 @@ class AlarmSettingViewModel : BaseViewModel() {
                         updateDifficultyModel.value = difficultyModel
                     }
                 })
-    }
-
-    fun alarmClockClickEvent() {
-        Analytics.event(QuirkyAlarmEvent.ALARM_CLOCK_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun alarmAnimationClickEvent() {
-        Analytics.event(QuirkyAlarmEvent.ALARM_ANIMATION_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun alarmDifficultyClickEvent() {
-        Analytics.event(QuirkyAlarmEvent.ALARM_DIFFICULTY_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun alarmRepeatClickEvent() {
-        Analytics.event(ALARM_REPEAT_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun alarmLabelClickEvent() {
-        Analytics.event(ALARM_LABEL_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun alarmSnoozeClickEvent() {
-        Analytics.event(ALARM_SNOOZE_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun alarmSaveClickEvent(alarmModel: AlarmModel) {
-        Analytics.event(SAVE_ALARM_EVENT)
-            .prop(TYPE, CLICK)
-            .prop(ALARM_TIME_EVENT, alarmModel.mAlarmTime)
-            .prop(ALARM_DIFFICULTY_LEVEL_EVENT, getDifficultyLevel(alarmModel))
-            .prop(ALARM_THEME_EVENT, getThemeName(alarmModel))
-            .prop(ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
-            .prop(ALARM_REPEAT_EVENT, getRepeatDays(alarmModel))
-            .prop(ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
-    }
-
-    fun onClockCancelEventLog() {
-        Analytics.event(ON_CANCEL_CLOCK_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun onClockSetForAlarmEventLog(alarmTime: String) {
-        Analytics.event(ON_ALARM_TIME_SET_EVENT).prop(TYPE, CLICK).prop(ALARM_TIME_EVENT, alarmTime)
-            .logEvent()
-    }
-
-    fun onRepeatDaysSelectEventLog(days: String, isSelected: Boolean) {
-        val selectionStatus = if (isSelected) {
-            SELECTED
-        } else {
-            NOT_SELECTED
-        }
-        Analytics.event(REPEAT_DAYS_SELECT_EVENT).prop(TYPE, CLICK)
-            .prop(REPEAT_DAYS_SELECT_EVENT, days)
-            .prop(REPEAT_DAYS_STATUS_EVENT, selectionStatus)
-            .logEvent()
-    }
-
-    fun onAlarmLabelEventLog(alarmLabel: String) {
-        Analytics.event(SAVE_ALARM_NOTE_EVENT).prop(TYPE, CLICK)
-            .prop(SAVE_ALARM_NOTE_EVENT, alarmLabel)
-            .logEvent()
-    }
-
-    fun onAlarmLabelDismissEventLog() {
-        Analytics.event(CANCEL_ALARM_NOTE_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun alarmUpdateClickEvent(alarmModel: AlarmModel) {
-        Analytics.event(UPDATE_ALARM_EVENT)
-            .prop(TYPE, CLICK)
-            .prop(ALARM_TIME_EVENT, alarmModel.mAlarmTime)
-            .prop(ALARM_DIFFICULTY_LEVEL_EVENT, getDifficultyLevel(alarmModel))
-            .prop(ALARM_THEME_EVENT, getThemeName(alarmModel))
-            .prop(ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
-            .prop(ALARM_REPEAT_EVENT, getRepeatDays(alarmModel))
-            .prop(ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
-    }
-
-    fun deleteAlarmEventLog(alarmModel: AlarmModel) {
-        Analytics.event(DELETE_ALARM_EVENT)
-            .prop(TYPE, CLICK)
-            .prop(ALARM_TIME_EVENT, alarmModel.mAlarmTime)
-            .prop(ALARM_DIFFICULTY_LEVEL_EVENT, getDifficultyLevel(alarmModel))
-            .prop(ALARM_THEME_EVENT, getThemeName(alarmModel))
-            .prop(ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
-            .prop(ALARM_REPEAT_EVENT, getRepeatDays(alarmModel))
-            .prop(ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
     }
 }

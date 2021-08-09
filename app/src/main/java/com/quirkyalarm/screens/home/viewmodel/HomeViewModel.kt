@@ -8,7 +8,6 @@ import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.database.QuirkyDao
 import com.quirkyalarm.model.*
 import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
-import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ALARM_ON
@@ -323,77 +322,5 @@ class HomeViewModel : BaseViewModel() {
 
     fun initFireBaseRemoteConfig() {
         // TODO Need to Add Remote Config
-    }
-
-    fun addAlarmClickLogEvent() {
-        Analytics.event(ADD_ALARM_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun privacyClickLogEvent() {
-        Analytics.event(PRIVACY_POLICY_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun rateUsClickLogEvent() {
-        Analytics.event(RATE_US_EVENT).prop(TYPE, CLICK).logEvent()
-    }
-
-    fun alarmClickLogEvent(alarmModel: AlarmModel) {
-
-        val alarmDifficultyLevel: String = when (alarmModel.difficultyId) {
-            DIFFICULTY_LABEL_LOW -> EASY
-            DIFFICULTY_LABEL_MEDIUM -> MEDIUM
-            DIFFICULTY_LABEL_HIGH -> HARD
-            else -> EASY
-        }
-
-        val alarmTheme: String = when (alarmModel.themeId) {
-            CAT_THEME_KEY -> KITTY_PARTY_THEME
-            DIFFICULTY_LABEL_MEDIUM -> WORKOUT_HAM_THEME
-            DIFFICULTY_LABEL_HIGH -> HAPPY_PENGU_THEME
-            else -> KITTY_PARTY_THEME
-        }
-
-        Analytics.event(ALARM_TAP_EVENT).prop(ALARM_TIME_EVENT, alarmModel.mAlarmTime)
-            .prop(ALARM_DIFFICULTY_LEVEL_EVENT, alarmDifficultyLevel)
-            .prop(ALARM_THEME_EVENT, alarmTheme)
-            .logEvent()
-
-    }
-
-    fun alarmToogleOffORONEventLog(alarmToogleStatus: Boolean, alarmModel: AlarmModel) {
-        var alarmStatus = if (alarmToogleStatus) {
-            ALARM_ON
-        } else {
-            QuirkyAlarmConstant.ALARM_OFF
-        }
-        val alarmDifficultyLevel: String = when (alarmModel.difficultyId) {
-            DIFFICULTY_LABEL_LOW -> EASY
-            DIFFICULTY_LABEL_MEDIUM -> MEDIUM
-            DIFFICULTY_LABEL_HIGH -> HARD
-            else -> EASY
-        }
-
-        val alarmTheme: String = when (alarmModel.themeId) {
-            CAT_THEME_KEY -> KITTY_PARTY_THEME
-            DIFFICULTY_LABEL_MEDIUM -> WORKOUT_HAM_THEME
-            DIFFICULTY_LABEL_HIGH -> HAPPY_PENGU_THEME
-            else -> KITTY_PARTY_THEME
-        }
-        val selectedRepeatDays = ArrayList<String>()
-        val repeatDays: ArrayList<RepeatModel> =
-            converterUtils.jsonToRepeatItemList(alarmModel.mAlarmRepeatDays) as ArrayList<RepeatModel>
-
-        repeatDays.forEach {
-            if (it.isSelected) selectedRepeatDays.add(it.days)
-        }
-        val days = android.text.TextUtils.join(" , ", selectedRepeatDays)
-        Analytics.event(ALARM_TOGGLE_STATUS_EVENT)
-            .prop(ALARM_TOGGLE_STATUS_EVENT, alarmStatus)
-            .prop(ALARM_TIME_EVENT, alarmModel.mAlarmTime)
-            .prop(ALARM_DIFFICULTY_LEVEL_EVENT, alarmDifficultyLevel)
-            .prop(ALARM_THEME_EVENT, alarmTheme)
-            .prop(QuirkyAlarmEvent.ALARM_LABEL_EVENT, alarmModel.mAlarmLabel)
-            .prop(QuirkyAlarmEvent.ALARM_REPEAT_EVENT, days)
-            .prop(QuirkyAlarmEvent.ALARM_SNOOZE_EVENT, alarmModel.snoozeTime.toString()).logEvent()
     }
 }

@@ -373,7 +373,6 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
     }
 
     private fun navigateToAlarmSetting() {
-        homeViewModel.addAlarmClickLogEvent()
         val intent = Intent(this, AlarmSettingActivity::class.java)
         startActivityForResult(intent, QuirkyAlarmConstant.ALARM_SAVED)
     }

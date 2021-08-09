@@ -164,7 +164,6 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
                 )
             }
         }
-        themeViewModel.onActivateDifficultyLogEvent(position)
         setResult(QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL, intent)
         finish()
     }
@@ -203,6 +202,5 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
         pager.currentItem = tab?.position as Int
         position = tab.position
         initButton(difficultyLabelList[position])
-        themeViewModel.onTapDifficultyChangeLogEvent(tab.position)
     }
 }

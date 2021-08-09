@@ -165,7 +165,6 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
         position = tab.position
         initButton(themeList[position])
         setUpMusic(position)
-        themeViewModel.onTapAnimationChangeLogEvent(tab.position)
     }
 
     private fun setUpMusic(position: Int) {
@@ -218,7 +217,6 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             })
             // TODO Need to set Volume
         }
-        themeViewModel.onMuteTuneLogEvent(isMute)
     }
 
     private fun initButton(themeModel: ThemeModel) {
@@ -232,7 +230,6 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     }
 
     private fun activateTheme() {
-        themeViewModel.onActivateThemeLogEvent(position)
         val intent = Intent(this, AlarmSettingActivity::class.java)
         when (position) {
             QuirkyAlarmConstant.ZERO_POSITION -> {

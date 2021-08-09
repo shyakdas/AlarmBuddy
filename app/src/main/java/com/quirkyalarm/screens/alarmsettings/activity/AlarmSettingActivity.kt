@@ -212,14 +212,14 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     open fun initRepeatList() {
         alarmSettingViewModel.repeatList()
-            .observe(this, androidx.lifecycle.Observer { mRepeatData ->
+            .observe(this, { mRepeatData ->
                 mRepeatList = mRepeatData
             })
     }
 
     open fun initSnoozeList() {
         alarmSettingViewModel.snoozeList()
-            .observe(this, androidx.lifecycle.Observer { mSnoozeData ->
+            .observe(this, { mSnoozeData ->
                 mSnoozeList = mSnoozeData
                 snoozeModel = mSnoozeList[0]
                 snooze_recycler_view.adapter =
@@ -243,27 +243,21 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             when (v?.id) {
                 R.id.back_button -> navigateToHome()
                 R.id.alarm_time_layout -> {
-                    alarmSettingViewModel.alarmClockClickEvent()
                     navigateToClock()
                 }
                 R.id.animation_layout -> {
-                    alarmSettingViewModel.alarmAnimationClickEvent()
                     navigateToAnimation()
                 }
                 R.id.difficulty_layout -> {
-                    alarmSettingViewModel.alarmDifficultyClickEvent()
                     navigateToAnimationDifficulty()
                 }
                 R.id.repeat_layout -> {
-                    alarmSettingViewModel.alarmRepeatClickEvent()
                     navigateToAlarmRepeat()
                 }
                 R.id.label_layout -> {
-                    alarmSettingViewModel.alarmLabelClickEvent()
                     navigateToAlarmLabel()
                 }
                 R.id.snooze_layout -> {
-                    alarmSettingViewModel.alarmSnoozeClickEvent()
                     navigateToSnooze()
                 }
                 R.id.volume_layout -> {
@@ -377,7 +371,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             volume = volumeValue,
             vibrationStatus = isVibrationOn
         )
-        alarmSettingViewModel.alarmSaveClickEvent(alarmModel)
         createORUpdateAlarm()
     }
 
@@ -662,9 +655,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             mMinute,
             false
         )
-        timePickerDialog.setOnDismissListener {
-            alarmSettingViewModel.onClockCancelEventLog()
-        }
         timePickerDialog.show()
         setClockView(timePickerDialog)
     }
@@ -715,7 +705,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         val selectedTime: String =
             StringBuilder().append(hour).append(':').append(min).append(" ").append(amOrPM)
                 .toString().trim()
-        alarmSettingViewModel.onClockSetForAlarmEventLog(selectedTime)
         initSetAlarmTimeText(selectedTime)
         currentTimeInMillis = calendar.timeInMillis
     }
@@ -743,10 +732,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         if (position >= 0 && position <= mRepeatList.size) {
             isDataChange = true
             mRepeatList[position].isSelected = !mRepeatList[position].isSelected
-            alarmSettingViewModel.onRepeatDaysSelectEventLog(
-                mRepeatList[position].days,
-                mRepeatList[position].isSelected
-            )
         }
         initSetAlarmRepeatDaysText()
     }
