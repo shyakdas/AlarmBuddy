@@ -10,13 +10,11 @@ import io.reactivex.Single
 @Dao
 interface QuirkyDao {
 
-    // Below DAO is for Alarm List
-
     @Query("SELECT * FROM quirky_alarm")
     fun getAlarmList(): Flowable<List<AlarmModel>>
 
     @Query("SELECT * FROM quirky_alarm WHERE alarm_status=:alarmStatus")
-    fun getActivatedAlarm(alarmStatus: Boolean):Flowable<List<AlarmModel>>
+    fun getActivatedAlarm(alarmStatus: Boolean): Flowable<List<AlarmModel>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAlarm(vararg alarmItem: AlarmModel)
@@ -27,21 +25,17 @@ interface QuirkyDao {
     @Delete
     fun deleteAlarm(item: AlarmModel)
 
-    // Below DAO is for Theme
-
     @Query("SELECT * FROM theme")
     fun getThemeList(): Flowable<List<ThemeModel>>
 
     @Query("SELECT * FROM theme WHERE theme_id=:themeId")
-    fun getThemeItem(themeId: Int): Single<ThemeModel>
+    suspend fun getThemeItem(themeId: Int): List<ThemeModel>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertTheme(alarmItem: ArrayList<ThemeModel>)
 
     @Query("SELECT * FROM theme WHERE theme_id=:themeId")
     fun getThemeById(themeId: Int): ThemeModel
-
-    // Below Dao is for Difficulty level
 
     @Query("SELECT * FROM difficulty_level")
     fun getDifficultyList(): Flowable<List<DifficultyModel>>

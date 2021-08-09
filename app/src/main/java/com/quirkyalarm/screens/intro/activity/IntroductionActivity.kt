@@ -7,23 +7,36 @@ import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.TextView
-import androidx.lifecycle.ViewModelProvider
+import androidx.activity.viewModels
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.base.activity.BaseActivity
 import com.quirkyalarm.screens.intro.adapter.IntroductionViewPagerAdapter
 import com.quirkyalarm.screens.intro.viewmodel.IntroductionViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_introduction.*
 
+@AndroidEntryPoint
 class IntroductionActivity : BaseActivity(R.layout.activity_introduction) {
-    private lateinit var introductionViewModel: IntroductionViewModel
+
+    private val introductionViewModel by viewModels<IntroductionViewModel> { defaultViewModelProviderFactory }
     private lateinit var pagerAdapter: IntroductionViewPagerAdapter
     private lateinit var dots: Array<TextView?>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initView()
+        initThemeAndDifficultyData()
         initData()
+    }
+
+    private fun initThemeAndDifficultyData() {
+        introductionViewModel.saveTheme()
+        introductionViewModel.saveDifficulty()
+    }
+
+    override fun initViewModel() {
+        // TODO Need to delete
     }
 
     override fun initView() {
@@ -66,12 +79,5 @@ class IntroductionActivity : BaseActivity(R.layout.activity_introduction) {
             indicatorContainer.addView(dots[i])
         }
         if (dots.isNotEmpty()) dots[currentPage]?.setTextColor(colorsActive[currentPage])
-    }
-
-    override fun initViewModel() {
-        introductionViewModel = ViewModelProvider(
-            this,
-            defaultViewModelProviderFactory
-        ).get(IntroductionViewModel::class.java)
     }
 }

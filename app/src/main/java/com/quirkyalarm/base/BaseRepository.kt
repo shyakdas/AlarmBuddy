@@ -1,4 +1,4 @@
 package com.quirkyalarm.base
 
-class BaseRepository {
+open class BaseRepository {
 }

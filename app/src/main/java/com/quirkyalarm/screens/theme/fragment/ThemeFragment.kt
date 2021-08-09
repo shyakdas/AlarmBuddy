@@ -2,6 +2,8 @@ package com.quirkyalarm.screens.theme.fragment
 
 import android.os.Bundle
 import android.widget.TextView
+import androidx.activity.viewModels
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
@@ -12,14 +14,16 @@ import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.theme.adapter.ThemeItemAdapter
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_theme.*
 import kotlinx.android.synthetic.main.fragment_theme.view.*
 
 /**
  * This class is our dynamic class, Data is getting load from View Model, with the pager alarm_id.
  */
+@AndroidEntryPoint
 class ThemeFragment : BaseFragment(R.layout.fragment_theme), ItemClickListener {
-    private lateinit var themeViewModel: ThemeViewModel
+    private val themeViewModel by viewModels<ThemeViewModel> { defaultViewModelProviderFactory }
     private lateinit var mGifList: ArrayList<ThemeModel>
     private var position: Int = 0
     private var themeId: Int = 0
@@ -47,8 +51,7 @@ class ThemeFragment : BaseFragment(R.layout.fragment_theme), ItemClickListener {
     }
 
     override fun initViewModel() {
-        themeViewModel =
-            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
+        // No Need
     }
 
     // Initialize the Bundle data

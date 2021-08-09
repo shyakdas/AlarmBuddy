@@ -2,10 +2,13 @@ package com.quirkyalarm.screens.theme.viewmodel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
+import com.quirkyalarm.screens.theme.repository.ThemeRepository
 import com.quirkyalarm.utils.Analytics
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.ACTIVATE_DIFFICULTY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.CAT_THEME
@@ -26,13 +29,20 @@ import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.DIFFICULTY_TAB_CHANGE_NA
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TUNE_MUTE_EVENT
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.TYPE
 import com.quirkyalarm.utils.QuirkyAlarmEvent.Companion.WRONG_TAP_IN_NOTIFICATION_EVENT
-import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
-import java.util.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import javax.inject.Inject
+import kotlin.collections.ArrayList
 
-open class ThemeViewModel : BaseViewModel() {
+@HiltViewModel
+open class ThemeViewModel @Inject constructor(private val themeRepository: ThemeRepository) :
+    BaseViewModel() {
+
     private var mutableThemeItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
     private var mutableDifficultyItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
     private var quirkyAlarmDatabase: QuirkyAlarmDatabase =
@@ -42,23 +52,23 @@ open class ThemeViewModel : BaseViewModel() {
     var mutableSnoozeAlarm = MutableLiveData<Boolean>()
 
     fun getThemeItemData(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
-        compositeDisposable.add(quirkyAlarmDatabase.quirkyDao().getThemeItem(themeId).subscribeOn(
-                Schedulers.io()
-            )
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe { item ->
+        viewModelScope.launch(Dispatchers.IO) {
+            val themeData = themeRepository.getThemeData(themeId = themeId)
+            withContext(Dispatchers.Main) {
+                // TODO Need to change the way to get theme itemModel
                 val itemList: ArrayList<ThemeItemModel> =
-                    themeConverter.jsonToThemeItemList(item.mList) as ArrayList<ThemeItemModel>
-                mutableThemeItemData.value = itemList
-            })
+                    themeConverter.jsonToThemeItemList(themeData[0].mList) as ArrayList<ThemeItemModel>
+                mutableThemeItemData.postValue(itemList)
+            }
+        }
         return mutableThemeItemData
     }
 
     fun getDifficultyData(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
         compositeDisposable.add(
             quirkyAlarmDatabase.quirkyDao().getDifficultyItem(themeId).subscribeOn(
-                    Schedulers.io()
-                ).observeOn(AndroidSchedulers.mainThread())
+                Schedulers.io()
+            ).observeOn(AndroidSchedulers.mainThread())
                 .subscribe { item ->
                     val itemList: List<ThemeItemModel> =
                         themeConverter.jsonToThemeItemList(item.mList) as ArrayList<ThemeItemModel>
@@ -87,7 +97,8 @@ open class ThemeViewModel : BaseViewModel() {
         } else {
             TUNE_NOT_MUTE
         }
-        Analytics.event(TUNE_MUTE_EVENT).prop(TUNE_MUTE_EVENT, muteStatus).prop(TYPE, CLICK).logEvent()
+        Analytics.event(TUNE_MUTE_EVENT).prop(TUNE_MUTE_EVENT, muteStatus).prop(TYPE, CLICK)
+            .logEvent()
     }
 
     fun onActivateThemeLogEvent(position: Int) {
@@ -107,7 +118,8 @@ open class ThemeViewModel : BaseViewModel() {
 
     fun onTapDifficultyChangeLogEvent(position: Int) {
         Analytics.event(DIFFICULTY_TAB_CHANGE_EVENT).prop(TYPE, CLICK)
-            .prop(DIFFICULTY_TAB_CHANGE_NAME_EVENT, getDifficultyNameByPosition(position)).logEvent()
+            .prop(DIFFICULTY_TAB_CHANGE_NAME_EVENT, getDifficultyNameByPosition(position))
+            .logEvent()
     }
 
     fun onActivateDifficultyLogEvent(position: Int) {

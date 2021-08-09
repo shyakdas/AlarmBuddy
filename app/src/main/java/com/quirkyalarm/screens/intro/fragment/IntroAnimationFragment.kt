@@ -6,8 +6,9 @@ import com.quirkyalarm.screens.base.fragment.BaseFragment
 import kotlinx.android.synthetic.main.fragment_intro_animaition.*
 
 class IntroAnimationFragment : BaseFragment(R.layout.fragment_intro_animaition){
-    override fun initViewModel() {
 
+    override fun initViewModel() {
+        // TODO Need to delete
     }
 
     override fun initData() {

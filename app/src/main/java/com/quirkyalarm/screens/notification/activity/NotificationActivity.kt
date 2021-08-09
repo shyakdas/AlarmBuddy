@@ -15,16 +15,15 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.base.activity.BaseActivity
-import com.quirkyalarm.screens.notification.adapter.NotificationAdapter
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
-import com.quirkyalarm.player.QuirkyPlayer
+import com.quirkyalarm.screens.base.activity.BaseActivity
+import com.quirkyalarm.screens.notification.adapter.NotificationAdapter
 import com.quirkyalarm.screens.notification.fragment.NotificationOptionFragment
+import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast
-import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import kotlinx.android.synthetic.main.activity_notification.*
 
 
@@ -70,8 +69,9 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
     override fun onResume() {
         super.onResume()
-        if (isCorrectSelection) QuirkyPlayer.releaseExoPlayer()
-        else {
+        if (isCorrectSelection) {
+            // TODO Need to handle
+        } else {
             stopBackgroundService()
             setUpMusic(alarmModel?.themeId as Int)
         }
@@ -94,11 +94,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     private fun enableOrDisableVibration(isVibration: Boolean) {
         val pattern = longArrayOf(2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000)
         val vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        if (isVibration) {
-            vibrator.vibrate(pattern, 2)
-        } else {
-            vibrator.cancel()
-        }
     }
 
     override fun onBackPressed() {
@@ -182,7 +177,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
             if (mMasterList[position].isActiveTheme) {
                 isCorrectSelection = true
                 enableOrDisableVibration(false)
-                QuirkyPlayer.releaseExoPlayer()
                 QuirkyCustomToast.cancelAllToast()
                 navigateToNotificationOptionFragment()
                 themeViewModel.onCorrectTapLogEvent()
@@ -213,7 +207,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
     override fun onPause() {
         super.onPause()
-        QuirkyPlayer.releaseExoPlayer()
         if (isAlarmOff || isSnoozeOff) {
             finish()
             // clear notification
@@ -252,27 +245,20 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
     private fun setUpMusic(position: Int) {
         when (position) {
-            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.kittyparty,
-                this,
-                false
-            )
-            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.hamster,
-                this,
-                false
-            )
-            QuirkyAlarmConstant.PENGU_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.penguine,
-                this,
-                false
-            )
+            QuirkyAlarmConstant.CAT_THEME_KEY -> {
+                // TODO Need to handle
+            }
+            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
+                // TODO Need to handle
+            }
+            QuirkyAlarmConstant.PENGU_THEME_KEY -> {
+                // TODO Need to handle
+            }
         }
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        QuirkyPlayer.releaseExoPlayer()
         stopBackgroundService()
     }
 

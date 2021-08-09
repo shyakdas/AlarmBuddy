@@ -12,8 +12,9 @@ import kotlinx.android.synthetic.main.fragment_intro_difficulty.*
 
 class IntroDifficultyFragment : BaseFragment(R.layout.fragment_intro_difficulty),
     View.OnClickListener {
+
     override fun initViewModel() {
-        // No Need
+        // TODO Need to delete
     }
 
     override fun initData() {

@@ -1,0 +1,21 @@
+package com.quirkyalarm.di
+
+import com.quirkyalarm.screens.intro.repository.IntroductionRepository
+import com.quirkyalarm.screens.intro.repository.IntroductionRepositoryImpl
+import com.quirkyalarm.screens.theme.repository.ThemeRepository
+import com.quirkyalarm.screens.theme.repository.ThemeRepositoryImpl
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+
+    @Binds
+    abstract fun provideUserRepository(userRepositoryImpl: IntroductionRepositoryImpl): IntroductionRepository
+
+    @Binds
+    abstract fun provideThemeRepository(themeRepositoryImpl: ThemeRepositoryImpl): ThemeRepository
+}

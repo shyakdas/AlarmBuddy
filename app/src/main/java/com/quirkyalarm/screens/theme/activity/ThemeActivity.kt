@@ -5,29 +5,30 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
+import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
+import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
 import com.quirkyalarm.screens.base.activity.BaseActivity
-import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.player.QuirkyPlayer
-import com.quirkyalarm.utils.GifViewPagerAdapter
-import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
+import com.quirkyalarm.utils.GifViewPagerAdapter
+import com.quirkyalarm.utils.QuirkyAlarmConstant
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
-
+@AndroidEntryPoint
 open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickListener,
     TabLayout.OnTabSelectedListener {
-    private lateinit var themeViewModel: ThemeViewModel
+
+    private val themeViewModel by viewModels<ThemeViewModel> { defaultViewModelProviderFactory }
     private lateinit var homeViewModel: HomeViewModel
     private lateinit var mThemeTone: ImageView
     private var activateThemeId = 101
@@ -50,21 +51,15 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             QuirkyAlarmConstant.CAT_THEME_KEY
         )
         when (activateThemeId) {
-            QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.kittyparty,
-                this,
-                isMute
-            )
-            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.hamster,
-                this,
-                isMute
-            )
-            QuirkyAlarmConstant.PENGU_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.penguine,
-                this,
-                isMute
-            )
+            QuirkyAlarmConstant.CAT_THEME_KEY -> {
+                // TODO need to handle
+            }
+            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
+                // TODO need to handle
+            }
+            QuirkyAlarmConstant.PENGU_THEME_KEY -> {
+                // TODO need to handle
+            }
         }
     }
 
@@ -77,15 +72,13 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
 
     // Initialize the ViewModel
     override fun initViewModel() {
-        themeViewModel =
-            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
         homeViewModel =
             ViewModelProvider(this, defaultViewModelProviderFactory).get(HomeViewModel::class.java)
     }
 
     // Initialize the view model data
     open fun initThemeData() {
-        homeViewModel.initThemeData().observe(this, Observer { mList ->
+        homeViewModel.initThemeData().observe(this, { mList ->
             themeList = mList as ArrayList<ThemeModel>
             mList.forEach {
                 it.isActiveTheme = activateThemeId == it.themeId
@@ -176,23 +169,16 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     }
 
     private fun setUpMusic(position: Int) {
-        QuirkyPlayer.releaseExoPlayer()
         when (position) {
-            QuirkyAlarmConstant.ZERO_POSITION -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.kittyparty,
-                this,
-                isMute
-            )
-            QuirkyAlarmConstant.ONE_POSITION -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.hamster,
-                this,
-                isMute
-            )
-            QuirkyAlarmConstant.TWO_POSITION -> QuirkyPlayer.initializeExoPlayer(
-                R.raw.penguine,
-                this,
-                isMute
-            )
+            QuirkyAlarmConstant.ZERO_POSITION -> {
+                // TODO need to handle
+            }
+            QuirkyAlarmConstant.ONE_POSITION -> {
+                // TODO need to handle
+            }
+            QuirkyAlarmConstant.TWO_POSITION -> {
+                // TODO need to handle
+            }
         }
     }
 
@@ -212,11 +198,6 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
         initData()
     }
 
-    override fun onStop() {
-        QuirkyPlayer.releaseExoPlayer()
-        super.onStop()
-    }
-
     private fun onToggleMute() {
         if (isMute) {
             isMute = false
@@ -226,7 +207,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                     R.drawable.ic_unmute
                 )
             })
-            QuirkyPlayer.setVolume(true, 100f)
+            // TODO Need to set Volume
         } else {
             isMute = true
             mThemeTone.setImageDrawable(this.let {
@@ -235,7 +216,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                     R.drawable.ic_mute
                 )
             })
-            QuirkyPlayer.setVolume(false, 0f)
+            // TODO Need to set Volume
         }
         themeViewModel.onMuteTuneLogEvent(isMute)
     }

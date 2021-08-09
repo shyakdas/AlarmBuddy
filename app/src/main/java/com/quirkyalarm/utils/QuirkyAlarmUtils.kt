@@ -66,17 +66,7 @@ class QuirkyAlarmUtils {
     }
 
     fun onVibration(activity: Context) {
-        val vibrator: Vibrator = activity.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-        if (Build.VERSION.SDK_INT >= 26) {
-            vibrator.vibrate(
-                VibrationEffect.createOneShot(
-                    QuirkyAlarmConstant.VIBRATION_TIME,
-                    VibrationEffect.DEFAULT_AMPLITUDE
-                )
-            )
-        } else {
-            vibrator.vibrate(QuirkyAlarmConstant.VIBRATION_TIME)
-        }
+
     }
 
     fun getVersionCode(activity: Activity): Int {

@@ -19,23 +19,21 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
-import com.quirkyalarm.QuirkyAlarmApplication
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.base.activity.BaseActivity
-import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
-import com.quirkyalarm.screens.home.activity.HomeActivity
-import com.quirkyalarm.screens.theme.activity.ThemeActivity
-import com.quirkyalarm.screens.repeat.RepeatAdapter
-import com.quirkyalarm.screens.snooze.SnoozeAdapter
-import com.quirkyalarm.screens.addlabel.AddLabelDialog
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
-import com.quirkyalarm.player.QuirkyPlayer
+import com.quirkyalarm.screens.addlabel.AddLabelDialog
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
+import com.quirkyalarm.screens.base.activity.BaseActivity
+import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
+import com.quirkyalarm.screens.home.activity.HomeActivity
+import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
+import com.quirkyalarm.screens.repeat.RepeatAdapter
+import com.quirkyalarm.screens.snooze.SnoozeAdapter
+import com.quirkyalarm.screens.theme.activity.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
@@ -170,7 +168,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     open fun initAlarmNote() {
-        alarmSettingViewModel.mutableNote.observe(this, androidx.lifecycle.Observer { note ->
+        alarmSettingViewModel.mutableNote.observe(this, { note ->
             if (alarmNote != note) {
                 isDataChange = true
             }
@@ -194,7 +192,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     open fun initTheme() {
         alarmSettingViewModel.updateThemeModel.observe(
             this,
-            androidx.lifecycle.Observer { themeData ->
+            { themeData ->
                 run {
                     themeModel = themeData
                     animation_name.text = themeModel.themeName
@@ -204,7 +202,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     open fun initDifficultyTheme() {
         alarmSettingViewModel.updateDifficultyModel
-            .observe(this, androidx.lifecycle.Observer { difficultyData ->
+            .observe(this, { difficultyData ->
                 run {
                     difficultyModel = difficultyData
                     difficulty_name.text = difficultyModel.label
@@ -329,7 +327,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         setAlphaValueForVolume()
         initVolumeData()
         if (isVolumeInit) {
-            QuirkyPlayer.releaseExoPlayer()
+            // TODO Need to handle
         }
         isVolumeInit = false
     }
@@ -467,35 +465,30 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         if (!isVolumeInit) {
             isVolumeInit = true
             when (activateThemeId) {
-                QuirkyAlarmConstant.CAT_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                    R.raw.kittyparty,
-                    QuirkyAlarmApplication.applicationContext(),
-                    false
-                )
-                QuirkyAlarmConstant.HAMSTER_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                    R.raw.hamster,
-                    QuirkyAlarmApplication.applicationContext(),
-                    false
-                )
-                QuirkyAlarmConstant.PENGU_THEME_KEY -> QuirkyPlayer.initializeExoPlayer(
-                    R.raw.penguine,
-                    QuirkyAlarmApplication.applicationContext(),
-                    false
-                )
+                QuirkyAlarmConstant.CAT_THEME_KEY -> {
+                    // TODO Need to handle
+                }
+                QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
+                    // TODO Need to handle
+                }
+                QuirkyAlarmConstant.PENGU_THEME_KEY -> {
+                    // TODO Need to handle
+                }
             }
         }
     }
 
     override fun onPause() {
         super.onPause()
-        if (isVolumeInit)
-            QuirkyPlayer.releaseExoPlayer()
+        if (isVolumeInit) {
+            // TODO Need to handle
+        }
     }
 
     override fun onDestroy() {
         super.onDestroy()
         if (isVolumeInit) {
-            QuirkyPlayer.releaseExoPlayer()
+            // TODO Need to handle
         }
     }
 
@@ -737,8 +730,9 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     override fun onBackPressed() {
-        if (isVolumeInit)
-            QuirkyPlayer.releaseExoPlayer()
+        if (isVolumeInit) {
+            // TODO Need to handle
+        }
         if (isDataChange)
             showBackPopup()
         else
@@ -769,7 +763,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     private fun initOnSuccessDeleteAlarm() {
         alarmSettingViewModel.mutableOnAlarmDeleteSuccess.observe(
             this,
-            androidx.lifecycle.Observer { isSuccess ->
+            { isSuccess ->
                 run {
                     if (isSuccess) {
                         val intent = Intent(this, HomeActivity::class.java)
