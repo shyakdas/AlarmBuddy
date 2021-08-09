@@ -46,7 +46,15 @@ versions.transition = "1.3.0"
 versions.truth = "1.0.1"
 versions.work = "2.2.0"
 versions.firebase = "21.0.1"
-versions.playCore="1.10.0"
+versions.playCore = "1.10.0"
+versions.compileSdkVersion = 30
+versions.minSdkVersion = 24
+versions.targetSdkVersion = 30
+versions.applicationId = "com.quirkyalarm"
+versions.versionCode = 10
+versions.apkName = "QuirkyAlarm"
+versions.versionName = "1.0.1.8"
+versions.javaVersion = 1.8
 ext.versions = versions
 
 def build_versions = [:]
