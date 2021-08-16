@@ -7,14 +7,12 @@ import android.view.View
 import android.widget.ImageView
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
+import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
-import com.quirkyalarm.base.BaseActivity
-import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -29,7 +27,6 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     TabLayout.OnTabSelectedListener {
 
     private val themeViewModel by viewModels<ThemeViewModel> { defaultViewModelProviderFactory }
-    private lateinit var homeViewModel: HomeViewModel
     private lateinit var mThemeTone: ImageView
     private var activateThemeId = 101
     private var position = 0
@@ -72,13 +69,12 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
 
     // Initialize the ViewModel
     override fun initViewModel() {
-        homeViewModel =
-            ViewModelProvider(this, defaultViewModelProviderFactory).get(HomeViewModel::class.java)
+        // TODO delete this
     }
 
     // Initialize the view model data
     open fun initThemeData() {
-        homeViewModel.initThemeData().observe(this, { mList ->
+        themeViewModel.getThemeListItem().observe(this, { mList ->
             themeList = mList as ArrayList<ThemeModel>
             mList.forEach {
                 it.isActiveTheme = activateThemeId == it.themeId

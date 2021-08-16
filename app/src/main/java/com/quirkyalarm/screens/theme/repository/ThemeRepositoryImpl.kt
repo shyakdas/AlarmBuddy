@@ -16,4 +16,8 @@ class ThemeRepositoryImpl @Inject constructor(private val dao: QuirkyDao) : Base
     override suspend fun getThemeData(themeId: Int): ArrayList<ThemeModel> {
         return dao.getThemeItem(themeId = themeId) as ArrayList<ThemeModel>
     }
+
+    override suspend fun getThemeItems(): ArrayList<ThemeModel> {
+        return dao.getThemeList() as ArrayList<ThemeModel>
+    }
 }

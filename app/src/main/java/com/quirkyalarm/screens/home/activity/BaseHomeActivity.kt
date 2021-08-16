@@ -28,12 +28,12 @@ import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.utils.*
+import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
+import com.quirkyalarm.utils.*
 import kotlinx.android.synthetic.main.activity_home.*
 
 open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClickListener {
@@ -59,7 +59,6 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initView()
-        homeViewModel.initFireBaseRemoteConfig()
         initRemoteConfig()
         checkForAppUpdate()
     }

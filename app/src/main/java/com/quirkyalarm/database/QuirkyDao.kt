@@ -26,7 +26,7 @@ interface QuirkyDao {
     fun deleteAlarm(item: AlarmModel)
 
     @Query("SELECT * FROM theme")
-    fun getThemeList(): Flowable<List<ThemeModel>>
+    fun getThemeList(): List<ThemeModel>
 
     @Query("SELECT * FROM theme WHERE theme_id=:themeId")
     suspend fun getThemeItem(themeId: Int): List<ThemeModel>

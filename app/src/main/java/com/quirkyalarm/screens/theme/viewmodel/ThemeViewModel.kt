@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
 import com.quirkyalarm.screens.theme.repository.ThemeRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -19,6 +20,7 @@ open class ThemeViewModel @Inject constructor(private val themeRepository: Theme
     private var mutableThemeItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
     var mutableIsAlarmOff = MutableLiveData<Boolean>()
     var mutableSnoozeAlarm = MutableLiveData<Boolean>()
+    private var mutableThemeList = MutableLiveData<List<ThemeModel>>()
 
     fun getThemeItemData(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
         viewModelScope.launch(Dispatchers.IO) {
@@ -30,6 +32,16 @@ open class ThemeViewModel @Inject constructor(private val themeRepository: Theme
             }
         }
         return mutableThemeItemData
+    }
+
+    fun getThemeListItem(): LiveData<List<ThemeModel>> {
+        viewModelScope.launch(Dispatchers.IO) {
+            val themeItemData = themeRepository.getThemeItems()
+            withContext(Dispatchers.Main) {
+                mutableThemeList.value = themeItemData
+            }
+        }
+        return mutableThemeList
     }
 
     fun setTurnOffAlarm(isTurnOff: Boolean) {

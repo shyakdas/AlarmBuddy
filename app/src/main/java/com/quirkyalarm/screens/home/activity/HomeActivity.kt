@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import androidx.lifecycle.Observer
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.alarmsettings.activity.UpdateAlarmSettingActivity
@@ -25,7 +24,6 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        initThemeData()
         initData()
     }
 
@@ -55,7 +53,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
 
 
     private fun initData() {
-        homeViewModel.initAlarmData().observe(this, Observer { mAlarmList ->
+        homeViewModel.initAlarmData().observe(this, { mAlarmList ->
             if (mAlarmList.isEmpty()) {
                 viewVisibilityIsVisible(alarm_empty_state)
                 Glide.with(this).asGif().load(R.drawable.empty_state)
@@ -89,10 +87,6 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
         showRateUsPopUp()
     }
 
-    private fun initThemeData() {
-        homeViewModel.initThemeData()
-    }
-
     override fun onItemClick(position: Int) {
         if (position >= 0 && position < alarmList.size) {
             val intent = Intent(this, UpdateAlarmSettingActivity::class.java)
@@ -110,10 +104,8 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
     override fun onAlarmToogle(alarmModel: AlarmModel, alarmStatus: Boolean) {
         if (alarmModel.mAlarmStatus) {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, true)
-           // QuirkyAlarmManager.getInstance().setAlarmManager(this, alarmModel)
         } else {
             homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, false)
-          //  QuirkyAlarmManager.getInstance().cancelAlarmManager(this, alarmModel)
         }
     }
 

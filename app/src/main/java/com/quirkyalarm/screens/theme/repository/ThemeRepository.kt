@@ -9,5 +9,15 @@ import java.util.ArrayList
  */
 interface ThemeRepository {
 
+    /**
+     * This method will return list of theme from the database with respect to theme id
+     */
     suspend fun getThemeData(themeId: Int): ArrayList<ThemeModel>
+
+    /**
+     * This method will return list of themes
+     * For now we have three themes
+     * Kitty party, Workout Ham, Happy Pengu
+     */
+    suspend fun getThemeItems(): ArrayList<ThemeModel>
 }
