@@ -15,25 +15,25 @@ import android.widget.SeekBar
 import android.widget.SeekBar.OnSeekBarChangeListener
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
+import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.*
 import com.quirkyalarm.screens.addlabel.AddLabelDialog
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
-import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
 import com.quirkyalarm.screens.home.activity.HomeActivity
-import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.screens.repeat.RepeatAdapter
 import com.quirkyalarm.screens.snooze.SnoozeAdapter
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
@@ -43,19 +43,18 @@ import net.cachapa.expandablelayout.ExpandableLayout
 import java.util.*
 import kotlin.collections.ArrayList
 
-
+@AndroidEntryPoint
 open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     View.OnClickListener, ItemClickListener,
     OnSnoozeListener {
 
-    open lateinit var alarmSettingViewModel: AlarmSettingViewModel
+    open val alarmSettingViewModel by viewModels<AlarmSettingViewModel> { defaultViewModelProviderFactory }
     private val fragmentManager = supportFragmentManager
     private lateinit var expandableRepeatLayout: ExpandableLayout
     private lateinit var expandableSnoozeLayout: ExpandableLayout
     private lateinit var expandableVolumeLayout: ExpandableLayout
     open lateinit var mRepeatList: ArrayList<RepeatModel>
     open lateinit var mSnoozeList: ArrayList<SnoozeModel>
-    lateinit var homeViewModel: HomeViewModel
     open lateinit var themeModel: ThemeModel
     private lateinit var alarmModel: AlarmModel
     open lateinit var difficultyModel: DifficultyModel
@@ -231,11 +230,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     override fun initViewModel() {
-        alarmSettingViewModel = ViewModelProvider(this, defaultViewModelProviderFactory)
-            .get(AlarmSettingViewModel::class.java)
-
-        homeViewModel =
-            ViewModelProvider(this, defaultViewModelProviderFactory).get(HomeViewModel::class.java)
     }
 
     override fun onClick(v: View?) {

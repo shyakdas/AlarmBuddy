@@ -1,5 +1,7 @@
 package com.quirkyalarm.di
 
+import com.quirkyalarm.screens.alarmsettings.repository.AlarmSettingRepository
+import com.quirkyalarm.screens.alarmsettings.repository.AlarmSettingRepositoryImpl
 import com.quirkyalarm.screens.difficulty.repository.DifficultyRepository
 import com.quirkyalarm.screens.difficulty.repository.DifficultyRepositoryImpl
 import com.quirkyalarm.screens.intro.repository.IntroductionRepository
@@ -23,4 +25,7 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun provideDifficultyRepository(difficultyRepositoryImpl: DifficultyRepositoryImpl): DifficultyRepository
+
+    @Binds
+    abstract fun provideAlarmSettingRepository(alarmSettingRepositoryImpl: AlarmSettingRepositoryImpl): AlarmSettingRepository
 }

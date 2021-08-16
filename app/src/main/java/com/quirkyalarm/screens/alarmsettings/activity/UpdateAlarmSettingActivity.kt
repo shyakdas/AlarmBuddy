@@ -19,6 +19,7 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
@@ -26,6 +27,7 @@ import kotlinx.android.synthetic.main.include_snooze.*
 import kotlinx.android.synthetic.main.include_volume.*
 import java.util.*
 
+@AndroidEntryPoint
 class UpdateAlarmSettingActivity : AlarmSettingActivity() {
     private val converterUtils = ConverterUtils()
     private lateinit var alarmModel: AlarmModel

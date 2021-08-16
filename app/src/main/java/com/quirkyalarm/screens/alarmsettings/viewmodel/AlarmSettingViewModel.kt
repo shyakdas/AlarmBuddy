@@ -2,10 +2,9 @@ package com.quirkyalarm.screens.alarmsettings.viewmodel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.quirkyalarm.QuirkyAlarmApplication
-import com.quirkyalarm.database.QuirkyAlarmDatabase
-import com.quirkyalarm.database.QuirkyDao
+import androidx.lifecycle.viewModelScope
 import com.quirkyalarm.model.*
+import com.quirkyalarm.screens.alarmsettings.repository.AlarmSettingRepository
 import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIFTEEN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIVE_MIN
@@ -17,20 +16,18 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TEN_MIN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THURSDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUESDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WEDNESDAY
-import io.reactivex.Single
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.schedulers.Schedulers
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-
-class AlarmSettingViewModel : BaseViewModel() {
+@HiltViewModel
+class AlarmSettingViewModel @Inject constructor(private val alarmSettingRepository: AlarmSettingRepository) :
+    BaseViewModel() {
     private var mutableRepeatItem = MutableLiveData<ArrayList<RepeatModel>>()
     private var mutableSnoozeList = MutableLiveData<ArrayList<SnoozeModel>>()
     var mutableNote = MutableLiveData<String>()
-    private var quirkyDatabase: QuirkyAlarmDatabase? =
-        QuirkyAlarmDatabase.getAppDatabase(QuirkyAlarmApplication.applicationContext())
-    private var quirkyDao: QuirkyDao? = quirkyDatabase?.quirkyDao()
-    private var compositeDisposable = CompositeDisposable()
     var mutableOnAlarmDeleteSuccess = MutableLiveData<Boolean>()
     var updateThemeModel = MutableLiveData<ThemeModel>()
     var updateDifficultyModel = MutableLiveData<DifficultyModel>()
@@ -58,13 +55,9 @@ class AlarmSettingViewModel : BaseViewModel() {
     }
 
     fun saveAlarmIntoDB(alarmModel: AlarmModel) {
-
-        compositeDisposable.addAll(Single.fromCallable {
-            quirkyDao?.insertAlarm(
-                alarmModel
-            )
+        viewModelScope.launch(Dispatchers.IO) {
+            alarmSettingRepository.saveAlarm(alarmModel = alarmModel)
         }
-            .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe())
     }
 
     fun addNoteInAlarm(note: String): LiveData<String> {
@@ -73,19 +66,12 @@ class AlarmSettingViewModel : BaseViewModel() {
     }
 
     private fun deleteAlarm(alarmModel: AlarmModel) {
-        compositeDisposable.addAll(Single.fromCallable {
-            quirkyDao?.deleteAlarm(
-                alarmModel
-            )
+        viewModelScope.launch(Dispatchers.IO) {
+            alarmSettingRepository.deleteAlarm(alarmModel = alarmModel)
+            withContext(Dispatchers.Main) {
+                mutableOnAlarmDeleteSuccess.value = true
+            }
         }
-            .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(
-                {
-                    mutableOnAlarmDeleteSuccess.value = true
-                }, {
-                    mutableOnAlarmDeleteSuccess.value = false
-                }
-
-            ))
     }
 
     fun confirmDelete(isToDelete: Boolean, alarmModel: AlarmModel) {
@@ -95,26 +81,21 @@ class AlarmSettingViewModel : BaseViewModel() {
     }
 
     fun getThemeForUpdate(themeId: Int) {
-        compositeDisposable.addAll(
-            Single.fromCallable {
-                quirkyDao?.getThemeById(themeId)
-            }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
-                .subscribe { themeModel ->
-                    run {
-                        updateThemeModel.value = themeModel
-                    }
-                })
+        viewModelScope.launch(Dispatchers.IO) {
+            val themeModel = alarmSettingRepository.getThemeById(themeId = themeId)
+            withContext(Dispatchers.Main) {
+                updateThemeModel.value = themeModel
+            }
+        }
     }
 
     fun getDifficultyForUpdate(difficultyId: Int) {
-        compositeDisposable.addAll(
-            Single.fromCallable {
-                quirkyDao?.getDifficultyLabelById(difficultyId)
-            }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
-                .subscribe { difficultyModel ->
-                    run {
-                        updateDifficultyModel.value = difficultyModel
-                    }
-                })
+        viewModelScope.launch(Dispatchers.IO) {
+            val difficultyModel =
+                alarmSettingRepository.getDifficultyById(difficultyId = difficultyId)
+            withContext(Dispatchers.Main) {
+                updateDifficultyModel.value = difficultyModel
+            }
+        }
     }
 }

@@ -41,7 +41,6 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
     open var isPopUpVisible = false
     open lateinit var alarmList: ArrayList<AlarmModel>
     lateinit var homeViewModel: HomeViewModel
-    lateinit var alarmSettingViewModel: AlarmSettingViewModel
     private val appUpdateManager: AppUpdateManager by lazy { AppUpdateManagerFactory.create(this) }
     private val appUpdatedListener: InstallStateUpdatedListener by lazy {
         object : InstallStateUpdatedListener {
@@ -76,10 +75,6 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
     override fun initViewModel() {
         homeViewModel =
             ViewModelProvider(this, defaultViewModelProviderFactory).get(HomeViewModel::class.java)
-        alarmSettingViewModel = ViewModelProvider(
-            this,
-            defaultViewModelProviderFactory
-        ).get(AlarmSettingViewModel::class.java)
     }
 
     private fun initRemoteConfig() {

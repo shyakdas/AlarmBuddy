@@ -6,13 +6,12 @@ import android.view.Menu
 import android.view.MenuItem
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.alarmsettings.activity.UpdateAlarmSettingActivity
-import com.quirkyalarm.screens.privacy.PrivacyActivity
-import com.quirkyalarm.screens.home.adapter.AlarmAdapter
-import com.quirkyalarm.screens.rateus.RateUsPopUp
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.screens.alarmsettings.activity.UpdateAlarmSettingActivity
+import com.quirkyalarm.screens.home.adapter.AlarmAdapter
+import com.quirkyalarm.screens.privacy.PrivacyActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import kotlinx.android.synthetic.main.activity_home.*
@@ -109,9 +108,10 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
         }
     }
 
+    // TODO Need to check this code
     private fun initToRateUs() {
-        val alarmLabelDialogFragment = RateUsPopUp()
-        alarmLabelDialogFragment.newInstance(alarmSettingViewModel, "")
-        alarmLabelDialogFragment.show(fragmentManager, getString(R.string.alarm_label_dialog))
+//        val alarmLabelDialogFragment = RateUsPopUp()
+//        alarmLabelDialogFragment.newInstance(alarmSettingViewModel, "")
+//        alarmLabelDialogFragment.show(fragmentManager, getString(R.string.alarm_label_dialog))
     }
 }
