@@ -2,8 +2,7 @@ package com.quirkyalarm.screens.difficulty.fragment
 
 import android.os.Bundle
 import android.view.View
-import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
@@ -13,12 +12,15 @@ import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.screens.difficulty.viewmodel.DifficultyViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_difficulty_label.*
 
+@AndroidEntryPoint
 class DifficultyFragment : BaseFragment(R.layout.fragment_difficulty_label), ItemClickListener {
-    private lateinit var themeViewModel: ThemeViewModel
+
+    private val difficultyViewModel by viewModels<DifficultyViewModel> { defaultViewModelProviderFactory }
     private lateinit var mDifficultyList: ArrayList<DifficultyModel>
     private var position: Int = 0
     private var difficultiesId: Int = 0
@@ -64,11 +66,10 @@ class DifficultyFragment : BaseFragment(R.layout.fragment_difficulty_label), Ite
     }
 
     override fun initViewModel() {
-        themeViewModel =
-            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
+        // TODO Need to delete
     }
 
-     override fun initData() {
+    override fun initData() {
         mMasterList = ArrayList()
         mDifficultyList =
             arguments?.getParcelableArrayList<DifficultyModel>(QuirkyAlarmConstant.GIF_KEY) as ArrayList<DifficultyModel>
@@ -84,8 +85,8 @@ class DifficultyFragment : BaseFragment(R.layout.fragment_difficulty_label), Ite
     }
 
     private fun initTheme() {
-        themeViewModel.getDifficultyData(themeModel?.themeId as Int)
-            .observe(viewLifecycleOwner, Observer { theme ->
+        difficultyViewModel.getDifficultyData(themeModel?.themeId as Int)
+            .observe(viewLifecycleOwner, { theme ->
                 run {
                     if (theme != null) {
                         when (position) {

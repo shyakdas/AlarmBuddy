@@ -4,30 +4,32 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
+import com.quirkyalarm.screens.difficulty.viewmodel.DifficultyViewModel
+import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
-import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_difficulty.*
 import kotlinx.android.synthetic.main.activity_theme.pager
 import kotlinx.android.synthetic.main.activity_theme.tabs_container
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
-
+@AndroidEntryPoint
 class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnClickListener,
     TabLayout.OnTabSelectedListener {
-    private lateinit var themeViewModel: ThemeViewModel
-    private lateinit var homeViewModel: HomeViewModel
+
+    private val difficultyViewModel by viewModels<DifficultyViewModel> { defaultViewModelProviderFactory }
     private var themeModel: ThemeModel? = null
     private var position = 0
     private lateinit var difficultyLabelList: ArrayList<DifficultyModel>
@@ -53,14 +55,11 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
     }
 
     override fun initViewModel() {
-        themeViewModel =
-            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
-        homeViewModel =
-            ViewModelProvider(this, defaultViewModelProviderFactory).get(HomeViewModel::class.java)
+        // TODO Delete this
     }
 
     private fun initThemeData() {
-        homeViewModel.initDifficultyData().observe(this, Observer { mList ->
+        difficultyViewModel.getDifficultyStateList().observe(this, { mList ->
             difficultyLabelList = mList as ArrayList<DifficultyModel>
             if (difficultyModel != null) {
                 difficultyLabelList.forEach {

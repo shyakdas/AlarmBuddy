@@ -43,7 +43,7 @@ class ThemeFragment : BaseFragment(R.layout.fragment_theme), ItemClickListener {
     }
 
     override fun initView() {
-        mThemeName = view!!.findViewById(R.id.theme_name)
+        mThemeName = requireView().findViewById(R.id.theme_name)
         view?.notification_recycler_view?.layoutManager =
             GridLayoutManager(context, 3)
     }

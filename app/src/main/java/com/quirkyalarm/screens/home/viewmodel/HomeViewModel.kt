@@ -65,28 +65,6 @@ class HomeViewModel : BaseViewModel() {
         return mutableAlarmItem
     }
 
-    fun initDifficultyData(): LiveData<List<DifficultyModel>> {
-        quirkyAlarmDatabase?.quirkyDao()?.getDifficultyList()?.subscribeOn(Schedulers.io())
-            ?.observeOn(AndroidSchedulers.mainThread())
-            ?.subscribe { itemList ->
-                if (itemList.isEmpty()) {
-                    insertDifficultyLevelIntoDb()
-                } else {
-                    mutableDifficultyLevelList.value = itemList as ArrayList<DifficultyModel>?
-                }
-            }?.let { compositeDisposable.add(it) }
-        return mutableDifficultyLevelList
-    }
-
-    private fun insertDifficultyLevelIntoDb() {
-        Single.fromCallable {
-            quirkyThemeDao?.insertDifficultyLevel(
-                getDifficultyData()
-            )
-        }
-            .subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe()
-    }
-
     fun updateAlarmStatus(alarmId: Long, alarmStatus: Boolean) {
         compositeDisposable.addAll(
             Single.fromCallable {
@@ -94,36 +72,6 @@ class HomeViewModel : BaseViewModel() {
             }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
                 .subscribe()
         )
-    }
-
-    private fun getDifficultyData(): ArrayList<DifficultyModel> {
-        val demoList: ArrayList<DifficultyModel> = ArrayList()
-        demoList.add(
-            DifficultyModel(
-                difficultyId = DIFFICULTY_LABEL_LOW,
-                label = EASY,
-                isActive = true,
-                mList = converterL.themeItemListToJson(getAllCatItems())
-            )
-        )
-        demoList.add(
-            DifficultyModel(
-                difficultyId = DIFFICULTY_LABEL_MEDIUM,
-                label = MEDIUM,
-                isActive = false,
-                mList = converterL.themeItemListToJson(getAllHamsterItem())
-            )
-        )
-        demoList.add(
-            DifficultyModel(
-                difficultyId = DIFFICULTY_LABEL_HIGH,
-                label = HARD,
-                isActive = false,
-                mList = converterL.themeItemListToJson(getAllPengueItem())
-            )
-        )
-
-        return demoList
     }
 
     private fun insertThemeIntoDb() {

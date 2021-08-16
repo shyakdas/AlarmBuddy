@@ -1,0 +1,53 @@
+package com.quirkyalarm.utils
+
+class QuirkyAlarmEvent {
+
+    companion object {
+        const val TYPE: String = "Type"
+        const val CLICK: String = "Click"
+
+        // Home
+        const val ADD_ALARM_EVENT: String = "AddAlarm"
+        const val PRIVACY_POLICY_EVENT: String = "PrivacyPolicy"
+        const val RATE_US_EVENT: String = "RateUs"
+        const val ALARM_TAP_EVENT: String = "AlarmTap"
+        const val ALARM_TIME_EVENT: String = "AlarmTime"
+        const val ALARM_DIFFICULTY_LEVEL_EVENT = "AlarmDifficultyLabel"
+        const val ALARM_THEME_EVENT = "AlarmTheme"
+        const val ALARM_CLOCK_EVENT = "AlarmClock"
+        const val ALARM_ANIMATION_EVENT = "AlarmAnimation"
+        const val ALARM_DIFFICULTY_EVENT = "AlarmDifficulty"
+        const val ALARM_REPEAT_EVENT = "AlarmRepeat"
+        const val ALARM_LABEL_EVENT = "AlarmLabel"
+        const val ALARM_SNOOZE_EVENT = "AlarmSnooze"
+        const val SAVE_ALARM_EVENT = "SaveAlarm"
+        const val ON_ALARM_TIME_SET_EVENT = "OnAlarmTimeSet"
+        const val ON_CANCEL_CLOCK_EVENT = "OnCancelClock"
+        const val ANIMATION_TAB_CHANGE_EVENT = "AnimationTabChange"
+        const val ANIMATION_TAB_CHANGE_NAME_EVENT = "AnimationTabChange"
+        const val TUNE_MUTE_EVENT = "TuneMute"
+        const val ACTIVATE_ANIMATION_EVENT = "ActivateAnimation"
+        const val DIFFICULTY_TAB_CHANGE_EVENT = "DifficultyTabChange"
+        const val DIFFICULTY_TAB_CHANGE_NAME_EVENT = "DifficultyTabChangeName"
+        const val ACTIVATE_DIFFICULTY_EVENT = "ActivateDifficulty"
+        const val REPEAT_DAYS_SELECT_EVENT = "RepeatDaysSelect"
+        const val REPEAT_DAYS_STATUS_EVENT = "RepeatDaysStatus"
+        const val SAVE_ALARM_NOTE_EVENT = "SaveAlarmNote"
+        const val CANCEL_ALARM_NOTE_EVENT = "CancelAlarmNote"
+        const val UPDATE_ALARM_EVENT = "UpdateAlarm"
+        const val DELETE_ALARM_EVENT = "DeleteAlarm"
+        const val WRONG_TAP_IN_NOTIFICATION_EVENT = "WrongTapInNotification"
+        const val CORRECT_TAP_IN_NOTIFICATION_EVENT = "CorrectTapInNotification"
+        const val SNOOZE_ALARM_EVENT = "SnoozeAlarm"
+        const val ALARM_OFF_EVENT = "AlarmOff"
+        const val ALARM_TOGGLE_STATUS_EVENT = "AlarmToogleStatus"
+        const val DISMISS_ALARM_EVENT = "DismissAlarmFromNotification"
+        const val ALARM_BACKGROUND_RINGING_NOTIFICATION_EVENT = "AlarmBackgroundRingingNotification"
+        const val BACKGROUND_MUSIC_EVENT = "BACKGROUND_MUSIC"
+        const val ON_SUCCESS_ALARM_RECEIVE_EVENT = "OnSuccessAlarmReceive"
+        const val ALARM_SERVICE_KILLED_BY_OS = "AlarmServiceKilledByOS"
+        const val ALARM_SERVICE_KILLED_USER = "AlarmServiceKilledByUser"
+        const val SNOOZE_SERVICE_KILLED_BY_OS = "SnoozeServiceKilledByOS"
+        const val SNOOZE_SERVICE_KILLED_USER = "SnoozeServiceKilledByUser"
+    }
+}

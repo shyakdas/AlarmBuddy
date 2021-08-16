@@ -7,6 +7,6 @@ import javax.inject.Inject
 
 @HiltViewModel
 open class BaseViewModel @Inject constructor() : ViewModel() {
-    protected var themeConverter: ConverterUtils = ConverterUtils()
+    protected var baseConverter: ConverterUtils = ConverterUtils()
 
 }

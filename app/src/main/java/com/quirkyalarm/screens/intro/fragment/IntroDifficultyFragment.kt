@@ -13,6 +13,10 @@ import kotlinx.android.synthetic.main.fragment_intro_difficulty.*
 class IntroDifficultyFragment : BaseFragment(R.layout.fragment_intro_difficulty),
     View.OnClickListener {
 
+    companion object {
+
+    }
+
     override fun initViewModel() {
         // TODO Need to delete
     }
@@ -32,7 +36,8 @@ class IntroDifficultyFragment : BaseFragment(R.layout.fragment_intro_difficulty)
     private fun navigateToHomeActivity() {
         //Setting the sharedPref value, that user is on boarded
         val sharedPreferenceUtils = SharedPreferenceUtils.getInstance(requireContext())
-        sharedPreferenceUtils?.setValue(QuirkyAlarmConstant.FIRST_TIME_USER, false)
+        // TODO Need to shift in viewModel
+      //  sharedPreferenceUtils?.setValue(QuirkyAlarmConstant.FIRST_TIME_USER, false)
         val intent = Intent(requireActivity(), HomeActivity::class.java)
         startActivity(intent)
         requireActivity().finish()

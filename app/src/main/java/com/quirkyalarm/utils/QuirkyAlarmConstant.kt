@@ -57,6 +57,5 @@ class QuirkyAlarmConstant {
         const val DRAW_OVER_APPS = "DRAW_OVER_APPS"
         const val AUTO_START = "AUTO_START"
         const val DISPLAY_POP_UP_WINDOW = "DISPLAY_POP_UP_WINDOW"
-        const val FIRST_TIME_USER = "FIRST_TIME_USER"
     }
 }

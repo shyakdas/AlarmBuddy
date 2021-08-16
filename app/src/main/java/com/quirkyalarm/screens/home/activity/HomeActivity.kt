@@ -26,7 +26,6 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initThemeData()
-        initDifficultyData()
         initData()
     }
 
@@ -92,10 +91,6 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
 
     private fun initThemeData() {
         homeViewModel.initThemeData()
-    }
-
-    private fun initDifficultyData() {
-        homeViewModel.initDifficultyData()
     }
 
     override fun onItemClick(position: Int) {

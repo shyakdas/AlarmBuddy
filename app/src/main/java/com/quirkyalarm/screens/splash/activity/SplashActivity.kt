@@ -20,24 +20,32 @@ class SplashActivity : AppCompatActivity() {
         initSplash()
     }
 
+    /**
+     * Observing the data to navigate
+     */
     private fun initSplash() {
         splashViewModel.splashData.observe(this, { splashEnum ->
             splashEnum?.let {
                 when (it) {
                     SplashEnum.INTRODUCTION -> navigateToIntroduction()
-
                     SplashEnum.HOME -> navigateToHome()
                 }
             }
         })
     }
 
+    /**
+     * Navigate to Introduction Activity
+     */
     private fun navigateToIntroduction() {
         val intent = Intent(this, IntroductionActivity::class.java)
         startActivity(intent)
         finish()
     }
 
+    /**
+     * Navigate to Home Activity
+     */
     private fun navigateToHome() {
         val homeIntent = Intent(this, HomeActivity::class.java)
         startActivity(homeIntent)

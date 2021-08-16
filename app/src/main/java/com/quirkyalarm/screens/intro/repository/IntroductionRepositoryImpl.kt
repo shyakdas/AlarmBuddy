@@ -25,6 +25,14 @@ class IntroductionRepositoryImpl @Inject constructor(private val dao: QuirkyDao)
         )
     }
 
+    override suspend fun addRepeatData() {
+        // TODO Need to add repeat data
+    }
+
+    override suspend fun addSnoozeData() {
+        // TODO need to add snooze data
+    }
+
     private fun getThemeListData(converterL: ConverterUtils): ArrayList<ThemeModel> {
         val demoList: ArrayList<ThemeModel> = ArrayList()
         demoList.add(

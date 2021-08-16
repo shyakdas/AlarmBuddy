@@ -7,28 +7,28 @@ import android.os.Handler
 import android.os.Vibrator
 import android.view.Window
 import android.view.WindowManager
+import androidx.activity.viewModels
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
-import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import com.quirkyalarm.R
+import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
-import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.screens.difficulty.viewmodel.DifficultyViewModel
 import com.quirkyalarm.screens.notification.adapter.NotificationAdapter
 import com.quirkyalarm.screens.notification.fragment.NotificationOptionFragment
-import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_notification.*
 
-
+@AndroidEntryPoint
 class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemClickListener {
-    private lateinit var themeViewModel: ThemeViewModel
+    private val difficultyViewModel by viewModels<DifficultyViewModel> { defaultViewModelProviderFactory }
     private lateinit var mMasterList: ArrayList<ThemeItemModel>
     private var isAlarmOff: Boolean = false
     private var isSnoozeOff: Boolean = false
@@ -113,13 +113,12 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
 
     override fun initViewModel() {
-        themeViewModel =
-            ViewModelProvider(this, defaultViewModelProviderFactory).get(ThemeViewModel::class.java)
+        // TODO delete
     }
 
     private fun initThemeData() {
-        themeViewModel.getDifficultyData(alarmModel?.themeId as Int)
-            .observe(this, Observer { theme ->
+        difficultyViewModel.getDifficultyData(alarmModel?.themeId as Int)
+            .observe(this, { theme ->
                 if (theme != null) {
                     mMasterList.clear()
                     when (alarmModel?.difficultyId) {
@@ -217,27 +216,30 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     }
 
     private fun initAlarmOffViewModel() {
-        themeViewModel.mutableIsAlarmOff.observe(this, Observer { alarmOff ->
-            run {
-                if (!alarmOff) {
-                    isAlarmOff = false
-                } else if (alarmOff) {
-                    isAlarmOff = true
-                }
-            }
-        })
+        // TODO Need to fix this logic
+//        themeViewModel.mutableIsAlarmOff.observe(this, Observer { alarmOff ->
+//            run {
+//                if (!alarmOff) {
+//                    isAlarmOff = false
+//                } else if (alarmOff) {
+//                    isAlarmOff = true
+//                }
+//            }
+//        })
     }
 
     private fun initSnoozeViewModel() {
-        themeViewModel.mutableSnoozeAlarm.observe(this, Observer { snoozeOff ->
-            run {
-                if (!snoozeOff) {
-                    isSnoozeOff = false
-                } else if (snoozeOff) {
-                    isSnoozeOff = true
-                }
-            }
-        })
+        // TODO Need to fix this logic
+
+//        themeViewModel.mutableSnoozeAlarm.observe(this, Observer { snoozeOff ->
+//            run {
+//                if (!snoozeOff) {
+//                    isSnoozeOff = false
+//                } else if (snoozeOff) {
+//                    isSnoozeOff = true
+//                }
+//            }
+//        })
     }
 
     private fun setUpMusic(position: Int) {
