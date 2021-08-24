@@ -25,10 +25,6 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
         initData()
     }
 
-    override fun initViewModel() {
-        // No Need
-    }
-
     private fun initData() {
         isAlarmOff = intent.getBooleanExtra(QuirkyAlarmConstant.IS_ALARM_OFF, false)
         isSnoozeOn = intent.getBooleanExtra(QuirkyAlarmConstant.IS_SNOOZE_ON, false)
@@ -103,6 +99,6 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
     }
 
     private fun sendSnoozeNotification() {
-       // Todo Need to handle
+        // Todo Need to handle
     }
 }

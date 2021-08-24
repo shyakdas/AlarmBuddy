@@ -13,10 +13,7 @@ abstract class BaseActivity(int: Int) : AppCompatActivity(int) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        initViewModel()
     }
-
-    abstract fun initViewModel();
 
     open fun initView() {
         // Child class will handle this method

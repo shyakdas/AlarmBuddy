@@ -229,9 +229,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             })
     }
 
-    override fun initViewModel() {
-    }
-
     override fun onClick(v: View?) {
         if (!isExpandable) {
             when (v?.id) {

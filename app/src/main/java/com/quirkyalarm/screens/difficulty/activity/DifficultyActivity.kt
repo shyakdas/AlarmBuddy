@@ -54,10 +54,6 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
         activate.setOnClickListener(this)
     }
 
-    override fun initViewModel() {
-        // TODO Delete this
-    }
-
     private fun initThemeData() {
         difficultyViewModel.getDifficultyStateList().observe(this, { mList ->
             difficultyLabelList = mList as ArrayList<DifficultyModel>

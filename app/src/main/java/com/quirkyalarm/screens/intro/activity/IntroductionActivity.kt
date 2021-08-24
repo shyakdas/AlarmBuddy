@@ -35,10 +35,6 @@ class IntroductionActivity : BaseActivity(R.layout.activity_introduction) {
         introductionViewModel.saveDifficulty()
     }
 
-    override fun initViewModel() {
-        // TODO Need to delete
-    }
-
     override fun initView() {
         window.decorView.systemUiVisibility =
             View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN

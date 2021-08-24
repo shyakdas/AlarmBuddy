@@ -59,9 +59,6 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         alarmList = ArrayList()
     }
 
-    override fun initViewModel() {
-    }
-
     private fun popupSnackBarForCompleteUpdate() {
         val snackBar = Snackbar.make(
             findViewById(R.id.activity_home),

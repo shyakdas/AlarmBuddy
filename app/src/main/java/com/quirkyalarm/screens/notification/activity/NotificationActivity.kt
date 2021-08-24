@@ -111,11 +111,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         return GridLayoutManager(this, 3)
     }
 
-
-    override fun initViewModel() {
-        // TODO delete
-    }
-
     private fun initThemeData() {
         difficultyViewModel.getDifficultyData(alarmModel?.themeId as Int)
             .observe(this, { theme ->

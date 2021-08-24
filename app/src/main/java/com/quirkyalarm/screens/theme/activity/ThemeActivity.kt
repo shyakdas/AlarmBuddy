@@ -67,11 +67,6 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
         activate.setOnClickListener(this)
     }
 
-    // Initialize the ViewModel
-    override fun initViewModel() {
-        // TODO delete this
-    }
-
     // Initialize the view model data
     open fun initThemeData() {
         themeViewModel.getThemeListItem().observe(this, { mList ->

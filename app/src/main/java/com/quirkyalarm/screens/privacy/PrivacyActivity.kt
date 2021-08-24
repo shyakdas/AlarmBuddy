@@ -16,10 +16,6 @@ class PrivacyActivity : BaseActivity(R.layout.activity_privacy), View.OnClickLis
         initView()
     }
 
-    override fun initViewModel() {
-        // No Need
-    }
-
     override fun initView() {
         back_button.setOnClickListener(this)
         delete.visibility = View.GONE
