@@ -3,8 +3,8 @@ package com.quirkyalarm.screens.home.viewmodel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
 import com.quirkyalarm.screens.home.repository.HomeRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers

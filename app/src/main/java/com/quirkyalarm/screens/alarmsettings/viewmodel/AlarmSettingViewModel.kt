@@ -3,9 +3,9 @@ package com.quirkyalarm.screens.alarmsettings.viewmodel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.model.*
 import com.quirkyalarm.screens.alarmsettings.repository.AlarmSettingRepository
-import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIFTEEN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIVE_MIN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRIDAY

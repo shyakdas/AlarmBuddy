@@ -1,7 +1,7 @@
 package com.quirkyalarm.screens.intro.viewmodel
 
 import androidx.lifecycle.viewModelScope
-import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
+import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.screens.intro.repository.IntroductionRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers

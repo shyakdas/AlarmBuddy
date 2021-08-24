@@ -48,10 +48,6 @@ class ThemeFragment : BaseFragment(R.layout.fragment_theme), ItemClickListener {
             GridLayoutManager(context, 3)
     }
 
-    override fun initViewModel() {
-        // No Need
-    }
-
     // Initialize the Bundle data
     override fun initData() {
         mGifList = arguments?.getParcelableArrayList(QuirkyAlarmConstant.GIF_KEY)!!

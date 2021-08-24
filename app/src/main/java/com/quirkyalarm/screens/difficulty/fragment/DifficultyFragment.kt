@@ -65,10 +65,6 @@ class DifficultyFragment : BaseFragment(R.layout.fragment_difficulty_label), Ite
         return GridLayoutManager(context, 3)
     }
 
-    override fun initViewModel() {
-        // TODO Need to delete
-    }
-
     override fun initData() {
         mMasterList = ArrayList()
         mDifficultyList =

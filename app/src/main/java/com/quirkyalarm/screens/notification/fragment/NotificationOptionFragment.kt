@@ -3,22 +3,18 @@ package com.quirkyalarm.screens.notification.fragment
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import androidx.fragment.app.FragmentActivity
-import androidx.lifecycle.ViewModelProvider
 import com.quirkyalarm.R
+import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
-import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.screens.notification.activity.NotificationStatusActivity
-import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import kotlinx.android.synthetic.main.fragment_notification_option.*
 
 class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_option),
     View.OnClickListener {
-    private lateinit var themeViewModel: ThemeViewModel
     private var alarmModel: AlarmModel? = null
     private val converterUtils = ConverterUtils()
     private lateinit var homeViewModel: HomeViewModel
@@ -26,15 +22,6 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initSetTime()
-    }
-
-    override fun initViewModel() {
-        themeViewModel =
-            ViewModelProvider(activity as FragmentActivity, defaultViewModelProviderFactory).get(
-                ThemeViewModel::class.java
-            )
-        homeViewModel =
-            ViewModelProvider(this, defaultViewModelProviderFactory).get(HomeViewModel::class.java)
     }
 
     override fun initData() {
@@ -52,7 +39,8 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
 
     private fun navigateToOffAlarm() {
         updateAlarm()
-        themeViewModel.setTurnOffAlarm(true)
+        // TODO need to move in notification viewModel
+        // themeViewModel.setTurnOffAlarm(true)
         val intent = getNotificationStatusActivity()
         intent.putExtra(QuirkyAlarmConstant.IS_ALARM_OFF, true)
         intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
@@ -61,19 +49,20 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
         activity?.finishAffinity()
     }
 
-    private fun updateAlarm(){
-        val alarmRepeatDaysArrayList = converterUtils.jsonToRepeatItemList(alarmModel!!.mAlarmRepeatDays)
-        val selectedRepeatList=ArrayList<RepeatModel>()
+    private fun updateAlarm() {
+        val alarmRepeatDaysArrayList =
+            converterUtils.jsonToRepeatItemList(alarmModel!!.mAlarmRepeatDays)
+        val selectedRepeatList = ArrayList<RepeatModel>()
         alarmRepeatDaysArrayList?.forEach {
-            if (it.isSelected){
+            if (it.isSelected) {
                 selectedRepeatList.add(it)
             }
         }
 
-        if (selectedRepeatList.isNullOrEmpty()){
-            homeViewModel.updateAlarmStatus(alarmModel!!.alarm_time_millis,false)
-        }else{
-           // TODO Set alarm
+        if (selectedRepeatList.isNullOrEmpty()) {
+            homeViewModel.updateAlarmStatus(alarmModel!!.alarm_time_millis, false)
+        } else {
+            // TODO Set alarm
         }
     }
 
@@ -83,7 +72,8 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
 
     private fun navigateToSnoozeAlarm() {
         updateAlarm()
-        themeViewModel.setSnoozeAlarm(true)
+        // TODO need to move in notification viewModel
+        //  themeViewModel.setSnoozeAlarm(true)
         val intent = getNotificationStatusActivity()
         intent.putExtra(QuirkyAlarmConstant.IS_SNOOZE_ON, true)
         intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)

@@ -2,8 +2,9 @@ package com.quirkyalarm.screens.splash.viewmodel
 
 import android.content.Context
 import androidx.lifecycle.liveData
-import com.quirkyalarm.screens.base.viewmodel.BaseViewModel
+import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.screens.splash.SplashEnum
+import com.quirkyalarm.utils.QuirkyAlarmSharedPref
 import com.quirkyalarm.utils.SharedPreferenceUtils
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -19,7 +20,6 @@ class SplashViewModel @Inject constructor(@ApplicationContext context: Context) 
 
     companion object {
         const val SPLASH_CONSTANT: Long = 500
-        const val FIRST_TIME_USER = "FIRST_TIME_USER"
     }
 
     var splashData = liveData(Dispatchers.IO) {
@@ -40,7 +40,7 @@ class SplashViewModel @Inject constructor(@ApplicationContext context: Context) 
     private fun isFirstTimeUser(context: Context): Boolean {
         val sharedPreferenceUtils = SharedPreferenceUtils.getInstance(context)
         sharedPreferenceUtils?.let {
-            return it.getBoolanValue(FIRST_TIME_USER, true)
+            return it.getBoolanValue(QuirkyAlarmSharedPref.FIRST_TIME_USER, true)
         }
         return false
     }

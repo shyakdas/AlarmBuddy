@@ -8,12 +8,9 @@ abstract class BaseFragment(int: Int) : Fragment(int) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        initViewModel()
         initView()
         initData()
     }
-
-    abstract fun initViewModel()
 
     abstract fun initData()
 

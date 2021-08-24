@@ -4,22 +4,14 @@ import android.content.Intent
 import android.view.View
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.base.BaseFragment
-import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.screens.home.activity.HomeActivity
+import com.quirkyalarm.utils.QuirkyAlarmSharedPref
 import com.quirkyalarm.utils.SharedPreferenceUtils
 import kotlinx.android.synthetic.main.fragment_intro_difficulty.*
 
 class IntroDifficultyFragment : BaseFragment(R.layout.fragment_intro_difficulty),
     View.OnClickListener {
-
-    companion object {
-
-    }
-
-    override fun initViewModel() {
-        // TODO Need to delete
-    }
 
     override fun initData() {
         letStart.setOnClickListener(this)
@@ -35,9 +27,9 @@ class IntroDifficultyFragment : BaseFragment(R.layout.fragment_intro_difficulty)
 
     private fun navigateToHomeActivity() {
         //Setting the sharedPref value, that user is on boarded
-        val sharedPreferenceUtils = SharedPreferenceUtils.getInstance(requireContext())
         // TODO Need to shift in viewModel
-      //  sharedPreferenceUtils?.setValue(QuirkyAlarmConstant.FIRST_TIME_USER, false)
+        val sharedPreferenceUtils = SharedPreferenceUtils.getInstance(requireContext())
+        sharedPreferenceUtils?.setValue(QuirkyAlarmSharedPref.FIRST_TIME_USER, false)
         val intent = Intent(requireActivity(), HomeActivity::class.java)
         startActivity(intent)
         requireActivity().finish()
