@@ -44,7 +44,7 @@ import java.util.*
 import kotlin.collections.ArrayList
 
 @AndroidEntryPoint
-open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
+open class BaseAlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     View.OnClickListener, ItemClickListener,
     OnSnoozeListener {
 
@@ -62,9 +62,8 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     open lateinit var snoozeModel: SnoozeModel
     open var alarmNote: String = ""
     open lateinit var setAlarmTime: String
-    open var activateThemeId = QuirkyAlarmConstant.CAT_THEME_KEY
+    open var activateThemeId = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
     open var activateDifficultyId = QuirkyAlarmConstant.LABEL_LOW
-    open var isDataChange = false
     var isExpandable: Boolean = false
     open var volumePercentage = "50 %"
     var volumeValue = 50
@@ -74,11 +73,12 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        initTheme()
+        initDifficultyTheme()
         initView()
         initVolumeData()
         initLayoutManager()
         initListener()
-        initThemeAndDifficulty()
         initDataList()
         initCurrentTime()
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -86,13 +86,25 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         setActivatedThemeImage()
     }
 
-    private fun initThemeAndDifficulty() {
-        alarmSettingViewModel.getThemeForUpdate(QuirkyAlarmConstant.CAT_THEME_KEY)
-        alarmSettingViewModel.getDifficultyForUpdate(QuirkyAlarmConstant.LABEL_LOW)
+    open fun initTheme() {
+        alarmSettingViewModel.getThemeForUpdate().observe(this, { themeData ->
+            run {
+                themeModel = themeData
+                animation_name.text = themeModel.themeName
+            }
+        })
+    }
+
+    open fun initDifficultyTheme() {
+        alarmSettingViewModel.getDifficultyForUpdate().observe(this, { difficultyData ->
+            run {
+                difficultyModel = difficultyData
+                difficulty_name.text = difficultyModel.label
+            }
+        })
     }
 
     override fun initView() {
-        delete.visibility = View.GONE
         expandableRepeatLayout = findViewById(R.id.expandable_repeat_layout)
         expandableSnoozeLayout = findViewById(R.id.expandable_snooze_layout)
         expandableVolumeLayout = findViewById(R.id.expandable_volume_layout)
@@ -104,19 +116,10 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     private fun initLayoutManager() {
         repeat_recycler_view.layoutManager =
-            LinearLayoutManager(
-                this,
-                LinearLayoutManager.HORIZONTAL,
-                false
-            )
+            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         snooze_recycler_view.layoutManager =
-            LinearLayoutManager(
-                this,
-                LinearLayoutManager.HORIZONTAL,
-                false
-            )
+            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
     }
-
 
     private fun initListener() {
         expandableRepeatLayout.setOnClickListener(this)
@@ -132,14 +135,13 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     open fun initDataList() {
+        // TODO Need to remove this and get list of data from database
         initRepeatList()
         initSnoozeList()
     }
 
     override fun onResume() {
         super.onResume()
-        initTheme()
-        initDifficultyTheme()
         initAlarmNote()
         initSetAlarmRepeatDaysText()
         initSnoozeTimeText()
@@ -169,7 +171,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     open fun initAlarmNote() {
         alarmSettingViewModel.mutableNote.observe(this, { note ->
             if (alarmNote != note) {
-                isDataChange = true
             }
             alarmNote = note
             if (alarmNote.isEmpty()) label_name.text = getText(R.string.no_label)
@@ -184,49 +185,26 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     }
 
     open fun initSetAlarmTimeText(alarmTime: String) {
-        setAlarmTime = alarmTime.toUpperCase(Locale.getDefault())
+        setAlarmTime = alarmTime.uppercase()
         alarm_time.text = setAlarmTime
     }
 
-    open fun initTheme() {
-        alarmSettingViewModel.updateThemeModel.observe(
-            this,
-            { themeData ->
-                run {
-                    themeModel = themeData
-                    animation_name.text = themeModel.themeName
-                }
-            })
-    }
-
-    open fun initDifficultyTheme() {
-        alarmSettingViewModel.updateDifficultyModel
-            .observe(this, { difficultyData ->
-                run {
-                    difficultyModel = difficultyData
-                    difficulty_name.text = difficultyModel.label
-                }
-            })
-    }
-
     open fun initRepeatList() {
-        alarmSettingViewModel.repeatList()
-            .observe(this, { mRepeatData ->
-                mRepeatList = mRepeatData
-            })
+        alarmSettingViewModel.repeatList().observe(this, { mRepeatData ->
+            mRepeatList = mRepeatData
+        })
     }
 
     open fun initSnoozeList() {
-        alarmSettingViewModel.snoozeList()
-            .observe(this, { mSnoozeData ->
-                mSnoozeList = mSnoozeData
-                snoozeModel = mSnoozeList[0]
-                snooze_recycler_view.adapter =
-                    SnoozeAdapter(
-                        mSnoozeList,
-                        this
-                    )
-            })
+        alarmSettingViewModel.snoozeList().observe(this, { mSnoozeData ->
+            mSnoozeList = mSnoozeData
+            snoozeModel = mSnoozeList[0]
+            snooze_recycler_view.adapter =
+                SnoozeAdapter(
+                    mSnoozeList,
+                    this
+                )
+        })
     }
 
     override fun onClick(v: View?) {
@@ -255,7 +233,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                     navigateToVolumeLayout()
                 }
                 R.id.save_alarm -> {
-                    onSaveClick()
+                    onSaveAlarm()
                 }
                 R.id.expandable_repeat_layout -> {
                     navigateToAlarmRepeat()
@@ -315,36 +293,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             // TODO Need to handle
         }
         isVolumeInit = false
-    }
-
-    private fun onSaveClick() {
-        onSaveAlarm()
-    }
-
-    private fun showBackPopup() {
-        val builder = AlertDialog.Builder(this)
-        builder.setMessage(getString(R.string.save_this_alarm))
-        builder.setPositiveButton(getString(R.string.save)) { _, _ ->
-            onSaveClick()
-        }
-        builder.setNegativeButton(getString(R.string.discard)) { dialog, _ ->
-            finish()
-        }
-        val alert = builder.create()
-        alert.show()
-        val messageView = alert.findViewById<TextView>(android.R.id.message)
-
-        val mNegativeButton: Button = alert.getButton(DialogInterface.BUTTON_NEGATIVE)
-        mNegativeButton.setTextColor(ContextCompat.getColor(this, R.color.grey))
-
-        val mPositiveButton: Button = alert.getButton(DialogInterface.BUTTON_POSITIVE)
-        mPositiveButton.setTextColor(ContextCompat.getColor(this, R.color.colorAccent))
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            mPositiveButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
-            mNegativeButton.typeface = resources.getFont(R.font.proza_libre_semi_bold)
-            messageView.typeface = resources.getFont(R.font.open_sans_semi_bold)
-        }
     }
 
     private fun onSaveAlarm() {
@@ -449,7 +397,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         if (!isVolumeInit) {
             isVolumeInit = true
             when (activateThemeId) {
-                QuirkyAlarmConstant.CAT_THEME_KEY -> {
+                QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
                     // TODO Need to handle
                 }
                 QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
@@ -606,14 +554,13 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
             if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME) {
                 if (activateThemeId != data.getIntExtra(
                         QuirkyAlarmConstant.ACTIVATE_THEME,
-                        QuirkyAlarmConstant.CAT_THEME_KEY
+                        QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
                     )
                 )
-                    isDataChange = true
-                activateThemeId = data.getIntExtra(
-                    QuirkyAlarmConstant.ACTIVATE_THEME,
-                    QuirkyAlarmConstant.CAT_THEME_KEY
-                )
+                    activateThemeId = data.getIntExtra(
+                        QuirkyAlarmConstant.ACTIVATE_THEME,
+                        QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+                    )
                 activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
                 setActivatedThemeImage()
             } else if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
@@ -622,11 +569,10 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
                         QuirkyAlarmConstant.LABEL_LOW
                     )
                 )
-                    isDataChange = true
-                activateDifficultyId = data.getIntExtra(
-                    QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
-                    QuirkyAlarmConstant.LABEL_LOW
-                )
+                    activateDifficultyId = data.getIntExtra(
+                        QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
+                        QuirkyAlarmConstant.LABEL_LOW
+                    )
                 activateDifficultyId.let { alarmSettingViewModel.getDifficultyForUpdate(it) }
             }
         }
@@ -639,7 +585,6 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         val timePickerDialog = TimePickerDialog(
             this, R.style.TimePickerStyle,
             { _, hourOfDay, minute ->
-                isDataChange = true
                 calculateTime(hourOfDay, minute)
             },
             mHour,
@@ -704,24 +649,15 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
         onBackPressed()
     }
 
-    open fun navigateBackToHomeActivity() {
-        setResult(QuirkyAlarmConstant.ALARM_SAVED)
-        finish()
-    }
-
     override fun onBackPressed() {
         if (isVolumeInit) {
             // TODO Need to handle
         }
-        if (isDataChange)
-            showBackPopup()
-        else
-            super.onBackPressed()
+        super.onBackPressed()
     }
 
     override fun onItemClick(position: Int) {
         if (position >= 0 && position <= mRepeatList.size) {
-            isDataChange = true
             mRepeatList[position].isSelected = !mRepeatList[position].isSelected
         }
         initSetAlarmRepeatDaysText()
@@ -730,8 +666,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
     override fun onSnoozeClick(position: Int) {
         if (position > 0 && position <= mSnoozeList.size) {
             if (snoozeModel != mSnoozeList[position])
-                isDataChange = true
-            snoozeModel = mSnoozeList[position]
+                snoozeModel = mSnoozeList[position]
         }
         initSnoozeTimeText()
     }
@@ -758,7 +693,7 @@ open class AlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
 
     fun setActivatedThemeImage() {
         when (activateThemeId) {
-            QuirkyAlarmConstant.CAT_THEME_KEY -> setActivatedThemeGif(R.drawable.cat01)
+            QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> setActivatedThemeGif(R.drawable.cat01)
             QuirkyAlarmConstant.HAMSTER_THEME_KEY -> setActivatedThemeGif(R.drawable.hamster01)
             QuirkyAlarmConstant.PENGU_THEME_KEY -> setActivatedThemeGif(R.drawable.pengu01)
             else -> setActivatedThemeGif(R.drawable.cat01)

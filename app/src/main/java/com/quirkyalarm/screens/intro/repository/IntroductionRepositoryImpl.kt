@@ -37,7 +37,7 @@ class IntroductionRepositoryImpl @Inject constructor(private val dao: QuirkyDao)
         val demoList: ArrayList<ThemeModel> = ArrayList()
         demoList.add(
             ThemeModel(
-                themeId = QuirkyAlarmConstant.CAT_THEME_KEY,
+                themeId = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY,
                 themeResourceID = R.drawable.ic_thumb_kitty_party,
                 themeName = QuirkyAlarmConstant.KITTY_PARTY_THEME,
                 isActiveTheme = true,

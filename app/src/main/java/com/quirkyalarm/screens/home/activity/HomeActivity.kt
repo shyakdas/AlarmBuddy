@@ -10,7 +10,6 @@ import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.screens.alarmsettings.activity.UpdateAlarmSettingActivity
 import com.quirkyalarm.screens.home.adapter.AlarmAdapter
 import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.screens.privacy.PrivacyActivity
@@ -93,10 +92,11 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
 
     override fun onItemClick(position: Int) {
         if (position >= 0 && position < alarmList.size) {
-            val intent = Intent(this, UpdateAlarmSettingActivity::class.java)
-            intent.putExtra(QuirkyAlarmConstant.IS_ALARM_ITEM, true)
-            intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmList[position])
-            startActivityForResult(intent, QuirkyAlarmConstant.ALARM_SAVED)
+            // TODO Need to handle
+//            val intent = Intent(this, ::class.java)
+//            intent.putExtra(QuirkyAlarmConstant.IS_ALARM_ITEM, true)
+//            intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmList[position])
+//            startActivityForResult(intent, QuirkyAlarmConstant.ALARM_SAVED)
         }
     }
 

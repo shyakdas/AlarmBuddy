@@ -6,16 +6,13 @@ import android.view.LayoutInflater
 import android.view.View
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
+import com.quirkyalarm.screens.alarmsettings.activity.BaseAlarmSettingActivity
 import com.quirkyalarm.screens.difficulty.viewmodel.DifficultyViewModel
-import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import dagger.hilt.android.AndroidEntryPoint
@@ -138,7 +135,7 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
     }
 
     private fun activateDifficulty() {
-        val intent = Intent(this, AlarmSettingActivity::class.java)
+        val intent = Intent(this, BaseAlarmSettingActivity::class.java)
         when (position) {
             QuirkyAlarmConstant.ZERO_POSITION -> {
                 intent.putExtra(

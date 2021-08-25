@@ -5,7 +5,7 @@ class QuirkyAlarmConstant {
     companion object {
         // Intent Code
         const val SNOOZE_CONSTANT: Long = 800
-        const val CAT_THEME_KEY: Int = 101
+        const val KITTY_PARTY_THEME_KEY: Int = 101
         const val HAMSTER_THEME_KEY: Int = 102
         const val PENGU_THEME_KEY: Int = 103
         const val DIFFICULTY_LABEL_LOW = 101

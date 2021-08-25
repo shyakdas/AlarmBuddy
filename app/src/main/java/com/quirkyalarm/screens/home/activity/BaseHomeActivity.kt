@@ -20,7 +20,7 @@ import com.google.android.play.core.install.model.UpdateAvailability
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
+import com.quirkyalarm.screens.alarmsettings.activity.BaseAlarmSettingActivity
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast
@@ -141,7 +141,7 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
     }
 
     private fun navigateToAlarmSetting() {
-        val intent = Intent(this, AlarmSettingActivity::class.java)
+        val intent = Intent(this, BaseAlarmSettingActivity::class.java)
         startActivityForResult(intent, QuirkyAlarmConstant.ALARM_SAVED)
     }
 }

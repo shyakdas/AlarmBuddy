@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.model.*
 import com.quirkyalarm.screens.alarmsettings.repository.AlarmSettingRepository
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIFTEEN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIVE_MIN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FRIDAY
@@ -57,6 +58,9 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     fun saveAlarmIntoDB(alarmModel: AlarmModel) {
         viewModelScope.launch(Dispatchers.IO) {
             alarmSettingRepository.saveAlarm(alarmModel = alarmModel)
+            withContext(Dispatchers.Main) {
+
+            }
         }
     }
 
@@ -80,16 +84,25 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
         }
     }
 
-    fun getThemeForUpdate(themeId: Int) {
+    /**
+     * This method will return themeModel with respect to theme id
+     * By default it will pass Kitty party theme
+     */
+    fun getThemeForUpdate(themeId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY): LiveData<ThemeModel> {
         viewModelScope.launch(Dispatchers.IO) {
             val themeModel = alarmSettingRepository.getThemeById(themeId = themeId)
             withContext(Dispatchers.Main) {
                 updateThemeModel.value = themeModel
             }
         }
+        return updateThemeModel
     }
 
-    fun getDifficultyForUpdate(difficultyId: Int) {
+    /**
+     * This method will return difficultyModel with respect to difficulty id
+     * By default it will pass Low Level difficulty
+     */
+    fun getDifficultyForUpdate(difficultyId: Int = QuirkyAlarmConstant.LABEL_LOW): LiveData<DifficultyModel> {
         viewModelScope.launch(Dispatchers.IO) {
             val difficultyModel =
                 alarmSettingRepository.getDifficultyById(difficultyId = difficultyId)
@@ -97,5 +110,6 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
                 updateDifficultyModel.value = difficultyModel
             }
         }
+        return updateDifficultyModel
     }
 }

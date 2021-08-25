@@ -12,7 +12,7 @@ import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
+import com.quirkyalarm.screens.alarmsettings.activity.BaseAlarmSettingActivity
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -45,10 +45,10 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     private fun initData() {
         activateThemeId = intent.getIntExtra(
             QuirkyAlarmConstant.ACTIVATE_THEME,
-            QuirkyAlarmConstant.CAT_THEME_KEY
+            QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
         )
         when (activateThemeId) {
-            QuirkyAlarmConstant.CAT_THEME_KEY -> {
+            QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
                 // TODO need to handle
             }
             QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
@@ -118,7 +118,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             if (it.isActiveTheme) {
                 isAlreadySelected = true
                 when (it.themeId) {
-                    QuirkyAlarmConstant.CAT_THEME_KEY ->
+                    QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY ->
                         tabs_container.getTabAt(QuirkyAlarmConstant.ZERO_POSITION)?.select()
                     QuirkyAlarmConstant.HAMSTER_THEME_KEY ->
                         tabs_container.getTabAt(QuirkyAlarmConstant.ONE_POSITION)?.select()
@@ -221,12 +221,12 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     }
 
     private fun activateTheme() {
-        val intent = Intent(this, AlarmSettingActivity::class.java)
+        val intent = Intent(this, BaseAlarmSettingActivity::class.java)
         when (position) {
             QuirkyAlarmConstant.ZERO_POSITION -> {
                 intent.putExtra(
                     QuirkyAlarmConstant.ACTIVATE_THEME,
-                    QuirkyAlarmConstant.CAT_THEME_KEY
+                    QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
                 )
             }
             QuirkyAlarmConstant.ONE_POSITION -> {
