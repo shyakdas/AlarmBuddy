@@ -1,6 +1,5 @@
 package com.quirkyalarm.screens.alarmsettings.activity
 
-import android.app.AlertDialog
 import android.app.TimePickerDialog
 import android.content.Context
 import android.content.DialogInterface
@@ -13,7 +12,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.SeekBar
 import android.widget.SeekBar.OnSeekBarChangeListener
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
@@ -33,7 +31,6 @@ import com.quirkyalarm.screens.snooze.SnoozeAdapter
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
 import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.include_repeat.*
@@ -43,8 +40,7 @@ import net.cachapa.expandablelayout.ExpandableLayout
 import java.util.*
 import kotlin.collections.ArrayList
 
-@AndroidEntryPoint
-open class BaseAlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setting),
+abstract class BaseAlarmSettingActivity(layoutId: Int) : BaseActivity(layoutId),
     View.OnClickListener, ItemClickListener,
     OnSnoozeListener {
 
@@ -73,6 +69,7 @@ open class BaseAlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setti
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        initDeleteAlarm()
         initTheme()
         initDifficultyTheme()
         initView()
@@ -86,6 +83,15 @@ open class BaseAlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setti
         setActivatedThemeImage()
     }
 
+    /**
+     * This method will help to handle the operation of delete alarm in update alarm and alarm
+     * setting
+     */
+    abstract fun initDeleteAlarm()
+
+    /***
+     * Intializing the Theme Model data
+     */
     open fun initTheme() {
         alarmSettingViewModel.getThemeForUpdate().observe(this, { themeData ->
             run {
@@ -95,6 +101,9 @@ open class BaseAlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setti
         })
     }
 
+    /**
+     * Intializing the difficulty model data
+     */
     open fun initDifficultyTheme() {
         alarmSettingViewModel.getDifficultyForUpdate().observe(this, { difficultyData ->
             run {
@@ -170,8 +179,6 @@ open class BaseAlarmSettingActivity : BaseActivity(R.layout.activity_alarm_setti
 
     open fun initAlarmNote() {
         alarmSettingViewModel.mutableNote.observe(this, { note ->
-            if (alarmNote != note) {
-            }
             alarmNote = note
             if (alarmNote.isEmpty()) label_name.text = getText(R.string.no_label)
             else label_name.text = alarmNote
