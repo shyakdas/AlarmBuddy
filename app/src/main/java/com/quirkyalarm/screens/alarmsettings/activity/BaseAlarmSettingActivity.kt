@@ -373,6 +373,7 @@ abstract class BaseAlarmSettingActivity(layoutId: Int) : BaseActivity(layoutId),
             override fun onStartTrackingTouch(seekBar: SeekBar) {
             }
 
+
             override fun onProgressChanged(
                 seekBar: SeekBar,
                 progress: Int,
