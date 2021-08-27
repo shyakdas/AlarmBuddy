@@ -317,11 +317,8 @@ abstract class BaseAlarmSettingActivity(layoutId: Int) : BaseActivity(layoutId),
             volume = volumeValue,
             vibrationStatus = isVibrationOn
         )
-        createORUpdateAlarm()
-    }
-
-    open fun createORUpdateAlarm() {
         alarmSettingViewModel.saveAlarmIntoDB(alarmModel)
+        finish()
     }
 
     private fun navigateToSnooze() {
@@ -679,23 +676,21 @@ abstract class BaseAlarmSettingActivity(layoutId: Int) : BaseActivity(layoutId),
     }
 
     private fun initOnSuccessDeleteAlarm() {
-        alarmSettingViewModel.mutableOnAlarmDeleteSuccess.observe(
-            this,
-            { isSuccess ->
-                run {
-                    if (isSuccess) {
-                        val intent = Intent(this, HomeActivity::class.java)
-                        startActivity(intent)
-                        finish()
-                    } else {
-                        Toast.makeText(
-                            this,
-                            getString(R.string.some_thing_went_wrong),
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    }
+        alarmSettingViewModel.mutableOnAlarmDeleteSuccess.observe(this, { isSuccess ->
+            run {
+                if (isSuccess) {
+                    val intent = Intent(this, HomeActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(
+                        this,
+                        getString(R.string.some_thing_went_wrong),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
-            })
+            }
+        })
     }
 
     fun setActivatedThemeImage() {

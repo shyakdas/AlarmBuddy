@@ -27,6 +27,10 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+    }
+
+    override fun onResume() {
+        super.onResume()
         initData()
     }
 
@@ -65,12 +69,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
                 alarmList = mAlarmList as ArrayList<AlarmModel>
                 viewVisibilityGone(alarm_empty_state)
                 recycler_view.adapter =
-                    AlarmAdapter(
-                        mAlarmList,
-                        this,
-                        this,
-                        this
-                    )
+                    AlarmAdapter(mAlarmList, this, this, this)
                 showRateUsPopUp()
             }
         })
@@ -83,11 +82,6 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
                 initToRateUs()
             }
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        showRateUsPopUp()
     }
 
     override fun onItemClick(position: Int) {
