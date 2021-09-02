@@ -132,4 +132,10 @@ dependencies {
     // Coroutine
     implementation deps.coroutines.android
     implementation deps.coroutines.test
+
+    // WorkManager
+    implementation deps.work.runtime
+
+    // This is open source library, Before playing sound we should must request for audio focus
+    implementation deps.audioFocus
 }

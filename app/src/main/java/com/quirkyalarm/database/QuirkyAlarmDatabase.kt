@@ -7,11 +7,12 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.RepeatEntity
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.utils.ConverterUtils
 
 @Database(
-    entities = [(AlarmModel::class), (ThemeModel::class), (DifficultyModel::class)],
+    entities = [(AlarmModel::class), (ThemeModel::class), (DifficultyModel::class), (RepeatEntity::class)],
     version = 2
 )
 @TypeConverters(ConverterUtils::class)

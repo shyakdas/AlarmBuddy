@@ -303,21 +303,9 @@ abstract class BaseAlarmSettingActivity(layoutId: Int) : BaseActivity(layoutId),
     }
 
     private fun onSaveAlarm() {
-        val converterUtils = ConverterUtils()
-        alarmModel = AlarmModel(
-            alarmId = currentTimeInMillis,
-            alarm_time_millis = currentTimeInMillis,
-            mAlarmTime = setAlarmTime,
-            mAlarmRepeatDays = converterUtils.repeatItemListToJson(mRepeatList),
-            mAlarmLabel = alarmNote,
-            mAlarmStatus = true,
-            snoozeTime = snoozeModel.snoozeTime,
-            themeId = themeModel.themeId,
-            difficultyId = difficultyModel.difficultyId,
-            volume = volumeValue,
-            vibrationStatus = isVibrationOn
-        )
-        alarmSettingViewModel.saveAlarmIntoDB(alarmModel)
+//        val converterUtils = ConverterUtils()
+//        alarmModel = AlarmModel()
+//        alarmSettingViewModel.saveAlarmIntoDB(alarmModel)
         finish()
     }
 

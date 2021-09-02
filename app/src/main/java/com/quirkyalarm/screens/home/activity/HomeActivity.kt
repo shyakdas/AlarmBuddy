@@ -100,11 +100,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
     }
 
     override fun onAlarmToogle(alarmModel: AlarmModel, alarmStatus: Boolean) {
-        if (alarmModel.mAlarmStatus) {
-            homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, true)
-        } else {
-            homeViewModel.updateAlarmStatus(alarmModel.alarm_time_millis, false)
-        }
+
     }
 
     // TODO Need to check this code

@@ -28,7 +28,7 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
     private fun initData() {
         isAlarmOff = intent.getBooleanExtra(QuirkyAlarmConstant.IS_ALARM_OFF, false)
         isSnoozeOn = intent.getBooleanExtra(QuirkyAlarmConstant.IS_SNOOZE_ON, false)
-        alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY)
+    //    alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY)
         if (isAlarmOff) {
             setAlarmOff()
         } else {
@@ -39,22 +39,22 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
     }
 
     private fun setAlarmOff() {
-        val selectedRepeatDays = ArrayList<Int>()
-        val repeatDays: ArrayList<RepeatModel> =
-            converterUtils.jsonToRepeatItemList(alarmModel?.mAlarmRepeatDays as String) as ArrayList<RepeatModel>
-        repeatDays.forEach {
-            if (it.isSelected) {
-                selectedRepeatDays.add(1)
-            }
-        }
-
-        if (selectedRepeatDays.isEmpty()) {
-            //QuirkyAlarmManager.getInstance().cancelAlarmManager(this, alarmModel as AlarmModel)
-        }
-        alarm_status.text = getString(R.string.alarm_off)
-        reset_timer.visibility = View.GONE
-        alarm_status_icon.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_alarm))
-        finishActivity()
+//        val selectedRepeatDays = ArrayList<Int>()
+//        val repeatDays: ArrayList<RepeatModel> =
+//            converterUtils.jsonToRepeatItemList(alarmModel?.mAlarmRepeatDays as String) as ArrayList<RepeatModel>
+//        repeatDays.forEach {
+//            if (it.isSelected) {
+//                selectedRepeatDays.add(1)
+//            }
+//        }
+//
+//        if (selectedRepeatDays.isEmpty()) {
+//            //QuirkyAlarmManager.getInstance().cancelAlarmManager(this, alarmModel as AlarmModel)
+//        }
+//        alarm_status.text = getString(R.string.alarm_off)
+//        reset_timer.visibility = View.GONE
+//        alarm_status_icon.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_alarm))
+//        finishActivity()
     }
 
     private fun setSnoozeText() {
@@ -76,18 +76,18 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
     }
 
     private fun initTimer() {
-        object : CountDownTimer(alarmModel?.snoozeTime!!.toLong() * 60 * 1000, 1000) {
-
-            override fun onTick(millisUntilFinished: Long) {
-                val min = (millisUntilFinished / 1000) / 60
-                val seconds = ((millisUntilFinished / 1000) % 60)
-                reset_timer?.text = "Resets in: $min:$seconds"
-            }
-
-            override fun onFinish() {
-                // No need to do any thing
-            }
-        }.start()
+//        object : CountDownTimer(alarmModel?.snoozeTime!!.toLong() * 60 * 1000, 1000) {
+//
+//            override fun onTick(millisUntilFinished: Long) {
+//                val min = (millisUntilFinished / 1000) / 60
+//                val seconds = ((millisUntilFinished / 1000) % 60)
+//                reset_timer?.text = "Resets in: $min:$seconds"
+//            }
+//
+//            override fun onFinish() {
+//                // No need to do any thing
+//            }
+//        }.start()
     }
 
     private fun sendNotificationAfterSnooze() {

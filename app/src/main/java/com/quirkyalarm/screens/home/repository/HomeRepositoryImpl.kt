@@ -17,6 +17,6 @@ class HomeRepositoryImpl @Inject constructor(private val dao: QuirkyDao) : BaseR
     }
 
     override suspend fun toggleOnOffAlarm(alarmId: Long, alarmStatus: Boolean) {
-        dao.updateAlarmStatus(alarmStatus = alarmStatus, alarmId = alarmId)
+      //  dao.updateAlarmStatus(alarmStatus = alarmStatus, alarmId = alarmId)
     }
 }

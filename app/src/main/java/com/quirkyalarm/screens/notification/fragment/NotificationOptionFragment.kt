@@ -6,7 +6,6 @@ import android.view.View
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.screens.notification.activity.NotificationStatusActivity
 import com.quirkyalarm.utils.ConverterUtils
@@ -25,11 +24,11 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
     }
 
     override fun initData() {
-        alarmModel = arguments?.getParcelable(QuirkyAlarmConstant.ALARM_KEY)
+        //  alarmModel = arguments?.getParcelable(QuirkyAlarmConstant.ALARM_KEY)
     }
 
     private fun initSetTime() {
-        alarm_time.text = alarmModel?.mAlarmTime
+        //    alarm_time.text = alarmModel?.mAlarmTime
     }
 
     override fun initView() {
@@ -43,27 +42,27 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
         // themeViewModel.setTurnOffAlarm(true)
         val intent = getNotificationStatusActivity()
         intent.putExtra(QuirkyAlarmConstant.IS_ALARM_OFF, true)
-        intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
+        //    intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
         activity?.startActivity(intent)
         activity?.finish()
         activity?.finishAffinity()
     }
 
     private fun updateAlarm() {
-        val alarmRepeatDaysArrayList =
-            converterUtils.jsonToRepeatItemList(alarmModel!!.mAlarmRepeatDays)
-        val selectedRepeatList = ArrayList<RepeatModel>()
-        alarmRepeatDaysArrayList?.forEach {
-            if (it.isSelected) {
-                selectedRepeatList.add(it)
-            }
-        }
-
-        if (selectedRepeatList.isNullOrEmpty()) {
-            homeViewModel.updateAlarmStatus(alarmModel!!.alarm_time_millis, false)
-        } else {
-            // TODO Set alarm
-        }
+//        val alarmRepeatDaysArrayList =
+//            converterUtils.jsonToRepeatItemList(alarmModel!!.mAlarmRepeatDays)
+//        val selectedRepeatList = ArrayList<RepeatModel>()
+//        alarmRepeatDaysArrayList?.forEach {
+//            if (it.isSelected) {
+//                selectedRepeatList.add(it)
+//            }
+//        }
+//
+//        if (selectedRepeatList.isNullOrEmpty()) {
+//            homeViewModel.updateAlarmStatus(alarmModel!!.alarm_time_millis, false)
+//        } else {
+//            // TODO Set alarm
+//        }
     }
 
     private fun getNotificationStatusActivity(): Intent {
@@ -76,7 +75,7 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
         //  themeViewModel.setSnoozeAlarm(true)
         val intent = getNotificationStatusActivity()
         intent.putExtra(QuirkyAlarmConstant.IS_SNOOZE_ON, true)
-        intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
+        //       intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
         startActivity(intent)
         activity?.finish()
         activity?.finishAffinity()

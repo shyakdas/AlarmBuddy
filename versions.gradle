@@ -48,7 +48,7 @@ versions.work = "2.2.0"
 versions.firebase = "21.0.1"
 versions.playCore = "1.10.0"
 versions.compileSdkVersion = 30
-versions.minSdkVersion = 24
+versions.minSdkVersion = 26
 versions.targetSdkVersion = 30
 versions.applicationId = "com.quirkyalarm"
 versions.versionCode = 10
@@ -158,6 +158,8 @@ lifecycle.livedata_ktx = "androidx.lifecycle:lifecycle-livedata-ktx:$versions.li
 deps.lifecycle = lifecycle
 
 deps.material = "com.google.android.material:material:$versions.material"
+
+deps.audioFocus = "com.github.WrichikBasu:AudioFocusController:v1.0"
 
 def mockito = [:]
 mockito.core = "org.mockito:mockito-core:$versions.mockito"

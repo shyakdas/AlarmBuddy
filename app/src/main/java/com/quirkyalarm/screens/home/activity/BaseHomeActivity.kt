@@ -21,7 +21,6 @@ import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity
-import com.quirkyalarm.screens.alarmsettings.activity.BaseAlarmSettingActivity
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast

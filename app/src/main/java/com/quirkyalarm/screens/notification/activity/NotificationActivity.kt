@@ -8,11 +8,8 @@ import android.os.Vibrator
 import android.view.Window
 import android.view.WindowManager
 import androidx.activity.viewModels
-import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentTransaction
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
@@ -20,7 +17,6 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.screens.difficulty.viewmodel.DifficultyViewModel
 import com.quirkyalarm.screens.notification.adapter.NotificationAdapter
-import com.quirkyalarm.screens.notification.fragment.NotificationOptionFragment
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast
 import dagger.hilt.android.AndroidEntryPoint
@@ -69,12 +65,12 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
     override fun onResume() {
         super.onResume()
-        if (isCorrectSelection) {
-            // TODO Need to handle
-        } else {
-            stopBackgroundService()
-            setUpMusic(alarmModel?.themeId as Int)
-        }
+//        if (isCorrectSelection) {
+//            // TODO Need to handle
+//        } else {
+//            stopBackgroundService()
+//            setUpMusic(alarmModel?.themeId as Int)
+//        }
     }
 
     override fun initView() {
@@ -83,10 +79,10 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
     private fun initData() {
         if (intent != null) {
-            val intentData: String? = intent?.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
-            alarmModel = Gson().fromJson(intentData, AlarmModel::class.java)
-            setAlarmVolume(alarmModel!!.volume)
-            enableOrDisableVibration(alarmModel!!.vibrationStatus)
+//            val intentData: String? = intent?.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
+//            alarmModel = Gson().fromJson(intentData, AlarmModel::class.java)
+//            setAlarmVolume(alarmModel!!.volume)
+//            enableOrDisableVibration(alarmModel!!.vibrationStatus)
         }
     }
 
@@ -100,44 +96,44 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     }
 
     private fun getLayoutManager(): RecyclerView.LayoutManager {
-        when (alarmModel?.difficultyId) {
-            QuirkyAlarmConstant.LABEL_LOW ->
-                return GridLayoutManager(this, 3)
-            QuirkyAlarmConstant.LABEL_MEDIUM ->
-                return GridLayoutManager(this, 4)
-            QuirkyAlarmConstant.LABEL_HIGH ->
-                return GridLayoutManager(this, 4)
-        }
+//        when (alarmModel?.difficultyId) {
+//            QuirkyAlarmConstant.LABEL_LOW ->
+//                return GridLayoutManager(this, 3)
+//            QuirkyAlarmConstant.LABEL_MEDIUM ->
+//                return GridLayoutManager(this, 4)
+//            QuirkyAlarmConstant.LABEL_HIGH ->
+//                return GridLayoutManager(this, 4)
+//        }
         return GridLayoutManager(this, 3)
     }
 
     private fun initThemeData() {
-        difficultyViewModel.getDifficultyData(alarmModel?.themeId as Int)
-            .observe(this, { theme ->
-                if (theme != null) {
-                    mMasterList.clear()
-                    when (alarmModel?.difficultyId) {
-                        QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
-                            val activateTheme = (0..8).random()
-                            mMasterList.addAll(theme.subList(0, 9))
-                            mMasterList[activateTheme].isActiveTheme = true
-                            updateList(3, 3)
-                        }
-                        QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
-                            val activateTheme = (0..15).random()
-                            mMasterList.addAll(theme.subList(0, 16))
-                            mMasterList[activateTheme].isActiveTheme = true
-                            updateList(4, 4)
-                        }
-                        else -> {
-                            val activateTheme = (0..18).random()
-                            mMasterList.addAll(theme)
-                            mMasterList[activateTheme].isActiveTheme = true
-                            updateList(5, 4)
-                        }
-                    }
-                }
-            })
+//        difficultyViewModel.getDifficultyData(alarmModel?.themeId as Int)
+//            .observe(this, { theme ->
+//                if (theme != null) {
+//                    mMasterList.clear()
+//                    when (alarmModel?.difficultyId) {
+//                        QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
+//                            val activateTheme = (0..8).random()
+//                            mMasterList.addAll(theme.subList(0, 9))
+//                            mMasterList[activateTheme].isActiveTheme = true
+//                            updateList(3, 3)
+//                        }
+//                        QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
+//                            val activateTheme = (0..15).random()
+//                            mMasterList.addAll(theme.subList(0, 16))
+//                            mMasterList[activateTheme].isActiveTheme = true
+//                            updateList(4, 4)
+//                        }
+//                        else -> {
+//                            val activateTheme = (0..18).random()
+//                            mMasterList.addAll(theme)
+//                            mMasterList[activateTheme].isActiveTheme = true
+//                            updateList(5, 4)
+//                        }
+//                    }
+//                }
+//            })
     }
 
     private fun updateList(horizontal: Int, vertical: Int) {
@@ -180,20 +176,20 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     }
 
     private fun navigateToNotificationOptionFragment() {
-        val manager: FragmentManager = supportFragmentManager
-        val transaction: FragmentTransaction = manager.beginTransaction()
-
-        val notificationOptionFragment = NotificationOptionFragment()
-        val bundle = Bundle()
-        bundle.putParcelable(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
-        notificationOptionFragment.arguments = bundle
-        transaction.add(
-            R.id.notification,
-            notificationOptionFragment,
-            QuirkyAlarmConstant.NOTIFICATION_OPTION
-        )
-        transaction.addToBackStack(null)
-        transaction.commit()
+//        val manager: FragmentManager = supportFragmentManager
+//        val transaction: FragmentTransaction = manager.beginTransaction()
+//
+//        val notificationOptionFragment = NotificationOptionFragment()
+//        val bundle = Bundle()
+//        bundle.putParcelable(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
+//        notificationOptionFragment.arguments = bundle
+//        transaction.add(
+//            R.id.notification,
+//            notificationOptionFragment,
+//            QuirkyAlarmConstant.NOTIFICATION_OPTION
+//        )
+//        transaction.addToBackStack(null)
+//        transaction.commit()
     }
 
     override fun onPause() {
@@ -257,6 +253,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     }
 
     private fun initTimeData() {
-        alarm_time.text = alarmModel?.mAlarmTime
+//        alarm_time.text = alarmModel?.mAlarmTime
     }
 }

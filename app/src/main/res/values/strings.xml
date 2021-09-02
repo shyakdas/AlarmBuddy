@@ -83,4 +83,10 @@
     <string name="intro_difficulty_levels">3 Difficulty Levels</string>
     <string name="intro_difficulty_sub_header">Challenge yourself with more characters.</string>
     <string name="let_start">Let\'s Start</string>
+
+    <string name="notifContent_ring">Alarm ringing. Tap to launch alarm screen.</string>
+    <string name="notifContent_snooze">Alarm snoozed. Tap to dismiss it.</string>
+    <string name="updateAlarm_notifMessage">Activating alarms. This may take a while…</string>
+    <string name="updateAlarm_alarmMissedTitle">Alarm missed!</string>
+    <string name="updateAlarm_alarmMissedText">The alarm at %s did not ring.</string>
 </resources>

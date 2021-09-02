@@ -4,8 +4,6 @@ import androidx.room.*
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
-import io.reactivex.Flowable
-import io.reactivex.Single
 
 @Dao
 interface QuirkyDao {
@@ -13,14 +11,42 @@ interface QuirkyDao {
     @Query("SELECT * FROM quirky_alarm")
     fun getAlarmList(): List<AlarmModel>
 
-    @Query("SELECT * FROM quirky_alarm WHERE alarm_status=:alarmStatus")
-    fun getActivatedAlarm(alarmStatus: Boolean): Flowable<List<AlarmModel>>
+    @Query("SELECT * FROM quirky_alarm  WHERE alarmID=:alarmId")
+    fun getAlarmModel(alarmId: Int): AlarmModel
+
+    /**
+     * Toggles the alarm state in the database.
+     *
+     * @param alarmId       The unique id of the alarm.
+     * @param newAlarmState The new alarm state. {@code 0} means OFF and {code 1} means ON.
+     */
+    @Query("UPDATE quirky_alarm SET isAlarmOn = :newAlarmState WHERE alarmID = :alarmId")
+    fun toggleAlarm(alarmId: Int, newAlarmState: Int)
+
+    /**
+     * Get the days in which the alarm is to be repeated.
+     *
+     * @param alarmId The unique ID of the alarm.
+     * @return The days in which the alarm is to be repeated. If repeat is off, this may return null.
+     */
+    @Query("SELECT repeatDay from alarm_repeat_entity WHERE alarmID = :alarmId")
+    fun getAlarmRepeatDays(alarmId: Int): List<Int>?
+
+    @Query("UPDATE quirky_alarm SET alarmCount = :alarmCount WHERE alarmID = :alarmId")
+    fun updateCountAlarm(alarmId: Int, alarmCount: Int)
+
+    /**
+     * Get only the alarms that are currently active, i.e., in ON state.
+     *
+     * @return The alarms that are currently active, i.e., in ON state.
+     */
+    @Query("SELECT * FROM quirky_alarm WHERE isAlarmOn = 1 ORDER BY alarmHour, alarmMinutes")
+    fun getActiveAlarms(): List<AlarmModel>
+
+    ///// This are the old alarm model --  /////model
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAlarm(vararg alarmItem: AlarmModel)
-
-    @Query("UPDATE quirky_alarm SET alarm_status=:alarmStatus WHERE alarm_time_millis = :alarmId")
-    fun updateAlarmStatus(alarmStatus: Boolean, alarmId: Long)
 
     @Delete
     fun deleteAlarm(item: AlarmModel)
