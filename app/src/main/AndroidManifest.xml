@@ -32,6 +32,18 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup">
 
+        <provider
+            android:name="androidx.work.impl.WorkManagerInitializer"
+            android:authorities="in.basulabs.shakealarmclock.workmanager-init"
+            android:enabled="false"
+            android:exported="false"
+            tools:node="remove"/>
+
+        <provider
+            android:name=".worker.MyWorkManagerInitializer"
+            android:authorities="in.basulabs.shakealarmclock.MyWorkManagerInitializer"
+            android:exported="false" />
+
         <service
             android:name=".service.ServiceRingAlarm"
             android:enabled="true"
