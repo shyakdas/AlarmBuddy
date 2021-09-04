@@ -43,6 +43,25 @@ interface QuirkyDao {
     @Query("SELECT * FROM quirky_alarm WHERE isAlarmOn = 1 ORDER BY alarmHour, alarmMinutes")
     fun getActiveAlarms(): List<AlarmModel>
 
+    /**
+     * Inserts an alarm into the database. On conflict, the old alarm is replaced by the new alarm.
+     *
+     * @param alarmEntity The [AlarmModel] object that is to be inserted.
+     */
+    @Insert(entity = AlarmModel::class, onConflict = OnConflictStrategy.REPLACE)
+    fun addAlarm(alarmEntity: AlarmModel)
+
+    /**
+     * Get the unique id of an alarm.
+     *
+     * @param hour The alarm hour.
+     * @param mins The alarm mins.
+     * @return The unique alarm ID.
+     */
+    @Query("SELECT alarmID FROM quirky_alarm WHERE alarmHour = :hour AND alarmMinutes = :mins")
+    fun getAlarmId(hour: Int, mins: Int): Int
+
+
     ///// This are the old alarm model --  /////model
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
