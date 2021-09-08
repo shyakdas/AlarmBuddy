@@ -1,5 +1,6 @@
 package com.quirkyalarm.screens.theme.activity
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -242,7 +243,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                 )
             }
         }
-        setResult(QuirkyAlarmConstant.REQUEST_CODE_FOR_THEME, intent)
+        setResult(Activity.RESULT_OK, intent)
         finish()
     }
 }

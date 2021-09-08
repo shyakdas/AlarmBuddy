@@ -1,0 +1,91 @@
+package com.quirkyalarm.screens.alarmsettings.fragment
+
+import android.content.Context
+import android.os.Bundle
+import android.view.View
+import androidx.fragment.app.viewModels
+import com.quirkyalarm.R
+import com.quirkyalarm.base.BaseFragment
+import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
+import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.android.synthetic.main.activity_alarm_setting.*
+import net.cachapa.expandablelayout.ExpandableLayout
+
+
+@AndroidEntryPoint
+class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View.OnClickListener {
+
+    private val alarmSettingViewModel by viewModels<AlarmSettingViewModel> { defaultViewModelProviderFactory }
+    private lateinit var expandableRepeatLayout: ExpandableLayout
+    private lateinit var expandableSnoozeLayout: ExpandableLayout
+    private lateinit var expandableVolumeLayout: ExpandableLayout
+    private lateinit var listener: AlarmSettingListener
+    private lateinit var themeModel: ThemeModel
+
+    override fun initData() {
+
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        expandableRepeatLayout = view.findViewById(R.id.expandable_repeat_layout)
+        expandableSnoozeLayout = view.findViewById(R.id.expandable_snooze_layout)
+        expandableVolumeLayout = view.findViewById(R.id.expandable_volume_layout)
+        initListener()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        initTheme()
+    }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        listener = if (context is AlarmSettingListener) {
+            context
+        } else {
+            throw ClassCastException("must implement AlarmSettingListener")
+        }
+    }
+
+    private fun initListener() {
+        expandableRepeatLayout.setOnClickListener(this)
+        alarm_time_layout.setOnClickListener(this)
+        animation_layout.setOnClickListener(this)
+        difficulty_layout.setOnClickListener(this)
+        repeat_layout.setOnClickListener(this)
+        label_layout.setOnClickListener(this)
+        snooze_layout.setOnClickListener(this)
+        volume_layout.setOnClickListener(this)
+        save_alarm.setOnClickListener(this)
+    }
+
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.alarm_time_layout -> {
+                navigateToClock()
+            }
+            R.id.animation_layout -> {
+                listener.onRequestAlarmTheme()
+            }
+            R.id.difficulty_layout -> {
+                listener.onRequestDifficultyLevel()
+            }
+        }
+    }
+
+    private fun navigateToClock() {
+        // TODO Need to Implement
+    }
+
+    private fun initTheme() {
+        alarmSettingViewModel.updateThemeModel.observe(this, { themeData ->
+            run {
+                themeModel = themeData
+                animation_name.text = themeModel.themeName
+            }
+        })
+    }
+}

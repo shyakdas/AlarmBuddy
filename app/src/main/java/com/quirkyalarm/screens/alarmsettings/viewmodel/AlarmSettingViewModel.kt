@@ -98,6 +98,10 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
         return updateThemeModel
     }
 
+    fun abc(){
+
+    }
+
     /**
      * This method will return difficultyModel with respect to difficulty id
      * By default it will pass Low Level difficulty
