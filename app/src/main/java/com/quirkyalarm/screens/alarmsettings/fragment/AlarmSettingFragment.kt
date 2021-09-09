@@ -6,6 +6,7 @@ import android.view.View
 import androidx.fragment.app.activityViewModels
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
+import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.alarmsettings.alarmutils.AlarmViewUtils
 import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
@@ -24,10 +25,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     private lateinit var expandableVolumeLayout: ExpandableLayout
     private lateinit var listener: AlarmSettingListener
     private lateinit var themeModel: ThemeModel
-
-    override fun initData() {
-
-    }
+    private lateinit var difficultyModel: DifficultyModel
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -40,6 +38,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     override fun onResume() {
         super.onResume()
         initTheme()
+        initDifficultyLevel()
     }
 
     override fun onAttach(context: Context) {
@@ -72,13 +71,12 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 listener.onRequestAlarmTheme()
             }
             R.id.difficulty_layout -> {
-                listener.onRequestDifficultyLevel()
+                listener.onRequestDifficultyLevel(themeModel, difficultyModel)
             }
         }
     }
 
     private fun navigateToClock() {
-        // TODO Need to Implement
     }
 
     private fun initTheme() {
@@ -89,6 +87,15 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 context?.let {
                     AlarmViewUtils.setActivatedThemeImage(themeModel.themeId, it, animation_image)
                 }
+            }
+        })
+    }
+
+    private fun initDifficultyLevel() {
+        alarmSettingViewModel.getDifficultyForUpdate().observe(this, { diffData ->
+            run {
+                difficultyModel = diffData
+                difficulty_name.text = difficultyModel.label
             }
         })
     }

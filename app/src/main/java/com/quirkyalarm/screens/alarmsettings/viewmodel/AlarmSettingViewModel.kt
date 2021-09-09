@@ -32,7 +32,8 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     var mutableOnAlarmDeleteSuccess = MutableLiveData<Boolean>()
     var updateThemeModel = MutableLiveData<ThemeModel>()
     var updateDifficultyModel = MutableLiveData<DifficultyModel>()
-    var activatedThemeIdInt = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+    var activatedThemeDataId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+    var activatedDifficultyId = QuirkyAlarmConstant.LABEL_LOW
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
@@ -91,7 +92,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      */
     fun getThemeDataById(): LiveData<ThemeModel> {
         viewModelScope.launch(Dispatchers.IO) {
-            val themeModel = alarmSettingRepository.getThemeById(themeId = activatedThemeIdInt)
+            val themeModel = alarmSettingRepository.getThemeById(themeId = activatedThemeDataId)
             withContext(Dispatchers.Main) {
                 updateThemeModel.value = themeModel
             }
@@ -103,21 +104,28 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      * This method is using to set the activated alarm id
      */
     fun setActivatedThemeId(themeId: Int) {
-        activatedThemeIdInt = themeId
+        activatedThemeDataId = themeId
     }
 
     /**
      * This method will return difficultyModel with respect to difficulty id
      * By default it will pass Low Level difficulty
      */
-    fun getDifficultyForUpdate(difficultyId: Int = QuirkyAlarmConstant.LABEL_LOW): LiveData<DifficultyModel> {
+    fun getDifficultyForUpdate(): LiveData<DifficultyModel> {
         viewModelScope.launch(Dispatchers.IO) {
             val difficultyModel =
-                alarmSettingRepository.getDifficultyById(difficultyId = difficultyId)
+                alarmSettingRepository.getDifficultyById(difficultyId = activatedDifficultyId)
             withContext(Dispatchers.Main) {
                 updateDifficultyModel.value = difficultyModel
             }
         }
         return updateDifficultyModel
+    }
+
+    /**
+     * This method is using to set the activated difficulty level id
+     */
+    fun setActivatedDifficultyLevelId(diffLevelId: Int) {
+        activatedDifficultyId = diffLevelId
     }
 }

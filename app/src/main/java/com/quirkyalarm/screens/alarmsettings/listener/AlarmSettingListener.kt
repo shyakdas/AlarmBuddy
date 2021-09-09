@@ -1,5 +1,8 @@
 package com.quirkyalarm.screens.alarmsettings.listener
 
+import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.ThemeModel
+
 /**
  * This is the AlarmSettingFragment listener class
  */
@@ -17,8 +20,11 @@ interface AlarmSettingListener {
 
     /**
      * On difficulty level navigation
+     * @param themeModel
+     * @param difficultyModel
+     * This two params we need for populate the difficulty data based on theme selection
      */
-    fun onRequestDifficultyLevel()
+    fun onRequestDifficultyLevel(themeModel: ThemeModel, difficultyModel: DifficultyModel)
 
     /**
      * On Alarm notes request

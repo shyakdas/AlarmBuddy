@@ -565,7 +565,7 @@ abstract class BaseAlarmSettingActivity(layoutId: Int) : BaseActivity(layoutId),
                         QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
                         QuirkyAlarmConstant.LABEL_LOW
                     )
-                activateDifficultyId.let { alarmSettingViewModel.getDifficultyForUpdate(it) }
+                activateDifficultyId.let { alarmSettingViewModel.getDifficultyForUpdate() }
             }
         }
     }

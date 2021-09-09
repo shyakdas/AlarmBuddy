@@ -26,11 +26,9 @@ class QuirkyAlarmConstant {
         const val APP_UPDATE_REQUEST_CODE = 1991
         const val ALARM_SAVED = 1500
 
-        const val IS_ALARM_ITEM: String = "is_alarm_item"
         const val FRAGMENT_POSITION: String = "fragment_position"
         const val GIF_KEY: String = "gif_key"
         const val THEME_KEY: String = "theme_key"
-        const val ALARM_KEY: String = "alarm_key"
         const val KITTY_PARTY_THEME: String = "Kitty Party"
         const val WORKOUT_HAM_THEME: String = "Workout Ham"
         const val HAPPY_PENGU_THEME: String = "Happy Pengu"
@@ -53,9 +51,5 @@ class QuirkyAlarmConstant {
         const val MEDIUM = "Medium"
         const val HARD = "Hard"
         const val BUILD_TYPE_RELEASE = "release"
-        const val ACTION_MANAGE_OVERLAY_PERMISSION_REQUEST_CODE = 1003
-        const val DRAW_OVER_APPS = "DRAW_OVER_APPS"
-        const val AUTO_START = "AUTO_START"
-        const val DISPLAY_POP_UP_WINDOW = "DISPLAY_POP_UP_WINDOW"
     }
 }

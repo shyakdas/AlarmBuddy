@@ -12,7 +12,9 @@ abstract class BaseFragment(int: Int) : Fragment(int) {
         initData()
     }
 
-    abstract fun initData()
+    open fun initData() {
+
+    }
 
     open fun initView() {
         // Child class will implement

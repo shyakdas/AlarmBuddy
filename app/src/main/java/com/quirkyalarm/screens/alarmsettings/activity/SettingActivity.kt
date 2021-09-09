@@ -8,6 +8,8 @@ import androidx.activity.viewModels
 import androidx.fragment.app.FragmentManager
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.alarmsettings.fragment.AlarmSettingFragment
 import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
@@ -22,6 +24,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
     private var fragmentManager: FragmentManager? = null
     private val alarmSettingViewModel by viewModels<AlarmSettingViewModel> { defaultViewModelProviderFactory }
     private var activateThemeId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+    private var activateDiffId: Int = QuirkyAlarmConstant.LABEL_LOW
 
     private val themeResultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -36,16 +39,29 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             }
         }
 
+    private var difficultyResultLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                val intent: Intent? = result.data
+                intent?.let {
+                    activateDiffId = it.getIntExtra(
+                        QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
+                        QuirkyAlarmConstant.LABEL_LOW
+                    )
+                }
+            }
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         fragmentManager = supportFragmentManager
-        alarmSettingViewModel.setActivatedThemeId(activateThemeId)
         initAlarmSettingFragment()
     }
 
     override fun onResume() {
         super.onResume()
         alarmSettingViewModel.setActivatedThemeId(activateThemeId)
+        alarmSettingViewModel.setActivatedDifficultyLevelId(activateDiffId)
     }
 
     private fun initAlarmSettingFragment() {
@@ -64,31 +80,15 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         themeResultLauncher.launch(intent)
     }
 
-    override fun onRequestDifficultyLevel() {
+    override fun onRequestDifficultyLevel(
+        themeModel: ThemeModel,
+        difficultyModel: DifficultyModel
+    ) {
         val intent = Intent(this, DifficultyActivity::class.java)
-//        intent.putExtra(QuirkyAlarmConstant.THEME_KEY, themeModel)
-//        intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, difficultyModel)
+        intent.putExtra(QuirkyAlarmConstant.THEME_KEY, themeModel)
+        intent.putExtra(QuirkyAlarmConstant.ACTIVATE_DIFFICULTY, difficultyModel)
         difficultyResultLauncher.launch(intent)
     }
-
-    /**
-     * This is the launcher result for theme
-     */
-
-    private fun updateTheme() {
-
-    }
-
-    /**
-     * This is launcher result for difficulty
-     */
-    private var difficultyResultLauncher =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == Activity.RESULT_OK) {
-                // There are no request codes
-                val data: Intent? = result.data
-            }
-        }
 
     override fun onRequestAlarmNotes() {
     }

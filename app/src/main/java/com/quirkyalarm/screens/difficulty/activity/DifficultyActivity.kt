@@ -1,5 +1,6 @@
 package com.quirkyalarm.screens.difficulty.activity
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -156,7 +157,7 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
                 )
             }
         }
-        setResult(QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL, intent)
+        setResult(Activity.RESULT_OK, intent)
         finish()
     }
 
