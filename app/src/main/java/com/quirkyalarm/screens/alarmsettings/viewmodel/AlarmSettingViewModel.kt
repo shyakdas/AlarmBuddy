@@ -66,8 +66,11 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
         }
     }
 
-    fun addNoteInAlarm(note: String): LiveData<String> {
+    fun setNoteInAlarm(note: String) {
         mutableNote.value = note
+    }
+
+    fun getNoteForAlarm(): LiveData<String> {
         return mutableNote
     }
 

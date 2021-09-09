@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import com.quirkyalarm.screens.addlabel.AddLabelDialog
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import kotlinx.android.synthetic.main.dialog_rate_us.*
@@ -38,16 +37,15 @@ open class RateUsPopUp : AddLabelDialog() {
         // No Need
     }
 
-    override fun newInstance(viewModel: AlarmSettingViewModel, updateAlarmText:String): RateUsPopUp {
+    override fun newInstance(updateAlarmText:String): RateUsPopUp {
         val frag = RateUsPopUp()
-        alarmSettingViewModel = viewModel
         return frag
     }
 
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.rate_application -> context?.let {
-                QuirkyAlarmUtils.getInstance().setUserRated(context!!, true)
+                QuirkyAlarmUtils.getInstance().setUserRated(requireContext(), true)
                 QuirkyAlarmUtils.getInstance().navigateToPlayStore(it)
             }
         }

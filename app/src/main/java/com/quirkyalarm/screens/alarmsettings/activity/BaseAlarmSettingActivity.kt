@@ -417,11 +417,7 @@ abstract class BaseAlarmSettingActivity(layoutId: Int) : BaseActivity(layoutId),
     }
 
     open fun navigateToAlarmLabel() {
-        confirmDialog(getString(R.string.alarm_label_dialog))
-        val alarmLabelDialogFragment =
-            AddLabelDialog()
-        alarmLabelDialogFragment.newInstance(alarmSettingViewModel, alarmNote)
-        alarmLabelDialogFragment.show(fragmentManager, getString(R.string.alarm_label_dialog))
+
     }
 
     private fun navigateToAlarmRepeat() {

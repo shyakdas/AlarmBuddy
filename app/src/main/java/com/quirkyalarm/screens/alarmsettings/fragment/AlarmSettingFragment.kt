@@ -24,8 +24,11 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     private lateinit var expandableSnoozeLayout: ExpandableLayout
     private lateinit var expandableVolumeLayout: ExpandableLayout
     private lateinit var listener: AlarmSettingListener
+
+    // Initializing the data locally here
     private lateinit var themeModel: ThemeModel
     private lateinit var difficultyModel: DifficultyModel
+    private var alarmNotes: String = ""
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -39,6 +42,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         super.onResume()
         initTheme()
         initDifficultyLevel()
+        initAlarmNote()
     }
 
     override fun onAttach(context: Context) {
@@ -73,6 +77,10 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             R.id.difficulty_layout -> {
                 listener.onRequestDifficultyLevel(themeModel, difficultyModel)
             }
+
+            R.id.label_layout -> {
+                listener.onRequestAlarmNotes(alarmNote = alarmNotes)
+            }
         }
     }
 
@@ -97,6 +105,14 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 difficultyModel = diffData
                 difficulty_name.text = difficultyModel.label
             }
+        })
+    }
+
+    private fun initAlarmNote() {
+        alarmSettingViewModel.mutableNote.observe(this, { note ->
+            alarmNotes = note
+            if (note.isEmpty()) label_name.text = getText(R.string.no_label)
+            else label_name.text = note
         })
     }
 }

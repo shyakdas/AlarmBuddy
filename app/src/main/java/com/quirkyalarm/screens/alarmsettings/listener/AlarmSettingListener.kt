@@ -28,6 +28,8 @@ interface AlarmSettingListener {
 
     /**
      * On Alarm notes request
+     * @param alarmNote
+     * We are passing this string to persist the string
      */
-    fun onRequestAlarmNotes()
+    fun onRequestAlarmNotes(alarmNote: String)
 }

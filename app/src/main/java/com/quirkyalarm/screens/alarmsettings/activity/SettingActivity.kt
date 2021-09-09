@@ -10,6 +10,7 @@ import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.screens.addlabel.AddLabelDialog
 import com.quirkyalarm.screens.alarmsettings.fragment.AlarmSettingFragment
 import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
@@ -23,6 +24,8 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
 
     private var fragmentManager: FragmentManager? = null
     private val alarmSettingViewModel by viewModels<AlarmSettingViewModel> { defaultViewModelProviderFactory }
+
+    // Initializing the values
     private var activateThemeId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
     private var activateDiffId: Int = QuirkyAlarmConstant.LABEL_LOW
 
@@ -90,6 +93,11 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         difficultyResultLauncher.launch(intent)
     }
 
-    override fun onRequestAlarmNotes() {
+    override fun onRequestAlarmNotes(alarmNote: String) {
+        confirmDialog(getString(R.string.alarm_label_dialog))
+        val alarmLabelDialogFragment =
+            AddLabelDialog()
+        alarmLabelDialogFragment.newInstance(alarmNote)
+        alarmLabelDialogFragment.show(fragmentManager!!, getString(R.string.alarm_label_dialog))
     }
 }

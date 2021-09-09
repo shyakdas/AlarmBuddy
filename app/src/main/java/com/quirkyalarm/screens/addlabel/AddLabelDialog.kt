@@ -8,13 +8,15 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.activityViewModels
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import kotlinx.android.synthetic.main.dialog_add_label.*
 
 
 open class AddLabelDialog : DialogFragment(), View.OnClickListener {
-    open lateinit var alarmSettingViewModel: AlarmSettingViewModel
+
+    private val alarmSettingViewModel: AlarmSettingViewModel by activityViewModels()
     private var alarmText = ""
 
     override fun onCreateView(
@@ -31,12 +33,8 @@ open class AddLabelDialog : DialogFragment(), View.OnClickListener {
         initLabel()
     }
 
-    open fun newInstance(
-        viewModel: AlarmSettingViewModel,
-        updateAlarmText: String
-    ): AddLabelDialog {
+    open fun newInstance(updateAlarmText: String): AddLabelDialog {
         val frag = AddLabelDialog()
-        alarmSettingViewModel = viewModel
         alarmText = updateAlarmText
         return frag
     }
@@ -84,7 +82,7 @@ open class AddLabelDialog : DialogFragment(), View.OnClickListener {
     }
 
     private fun saveLabelForAlarm() {
-        alarmSettingViewModel.addNoteInAlarm(label_edit_text.text.toString().trim())
+        alarmSettingViewModel.setNoteInAlarm(label_edit_text.text.toString().trim())
         dismiss()
     }
 
