@@ -29,7 +29,6 @@ import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.screens.repeat.RepeatAdapter
 import com.quirkyalarm.screens.snooze.SnoozeAdapter
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
-import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import kotlinx.android.synthetic.main.activity_alarm_setting.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -93,7 +92,7 @@ abstract class BaseAlarmSettingActivity(layoutId: Int) : BaseActivity(layoutId),
      * Intializing the Theme Model data
      */
     open fun initTheme() {
-        alarmSettingViewModel.getThemeForUpdate().observe(this, { themeData ->
+        alarmSettingViewModel.getThemeDataById().observe(this, { themeData ->
             run {
                 themeModel = themeData
                 animation_name.text = themeModel.themeName
@@ -554,7 +553,7 @@ abstract class BaseAlarmSettingActivity(layoutId: Int) : BaseActivity(layoutId),
                         QuirkyAlarmConstant.ACTIVATE_THEME,
                         QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
                     )
-                activateThemeId.let { alarmSettingViewModel.getThemeForUpdate(it) }
+                activateThemeId.let { alarmSettingViewModel.getThemeDataById() }
                 setActivatedThemeImage()
             } else if (requestCode == QuirkyAlarmConstant.REQUEST_CODE_FOR_DIFFICULTY_LEVEL) {
                 if (activateDifficultyId != data.getIntExtra(

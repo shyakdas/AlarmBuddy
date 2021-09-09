@@ -21,7 +21,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
 
     private var fragmentManager: FragmentManager? = null
     private val alarmSettingViewModel by viewModels<AlarmSettingViewModel> { defaultViewModelProviderFactory }
-    private var activateThemeId: Int? = null
+    private var activateThemeId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
 
     private val themeResultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -39,14 +39,13 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         fragmentManager = supportFragmentManager
+        alarmSettingViewModel.setActivatedThemeId(activateThemeId)
         initAlarmSettingFragment()
     }
 
     override fun onResume() {
         super.onResume()
-        activateThemeId?.let {
-            alarmSettingViewModel.getThemeForUpdate(it)
-        }
+        alarmSettingViewModel.setActivatedThemeId(activateThemeId)
     }
 
     private fun initAlarmSettingFragment() {
@@ -61,7 +60,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
 
     override fun onRequestAlarmTheme() {
         val intent = Intent(this, ThemeActivity::class.java)
-        intent.putExtra(QuirkyAlarmConstant.ACTIVATE_THEME, 101)
+        intent.putExtra(QuirkyAlarmConstant.ACTIVATE_THEME, activateThemeId)
         themeResultLauncher.launch(intent)
     }
 

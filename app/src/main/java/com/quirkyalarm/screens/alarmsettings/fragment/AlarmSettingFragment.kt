@@ -3,10 +3,11 @@ package com.quirkyalarm.screens.alarmsettings.fragment
 import android.content.Context
 import android.os.Bundle
 import android.view.View
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.model.ThemeModel
+import com.quirkyalarm.screens.alarmsettings.alarmutils.AlarmViewUtils
 import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -17,7 +18,7 @@ import net.cachapa.expandablelayout.ExpandableLayout
 @AndroidEntryPoint
 class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View.OnClickListener {
 
-    private val alarmSettingViewModel by viewModels<AlarmSettingViewModel> { defaultViewModelProviderFactory }
+    private val alarmSettingViewModel: AlarmSettingViewModel by activityViewModels()
     private lateinit var expandableRepeatLayout: ExpandableLayout
     private lateinit var expandableSnoozeLayout: ExpandableLayout
     private lateinit var expandableVolumeLayout: ExpandableLayout
@@ -81,10 +82,13 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     }
 
     private fun initTheme() {
-        alarmSettingViewModel.updateThemeModel.observe(this, { themeData ->
+        alarmSettingViewModel.getThemeDataById().observe(this, { themeData ->
             run {
                 themeModel = themeData
                 animation_name.text = themeModel.themeName
+                context?.let {
+                    AlarmViewUtils.setActivatedThemeImage(themeModel.themeId, it, animation_image)
+                }
             }
         })
     }

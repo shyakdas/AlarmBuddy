@@ -32,6 +32,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     var mutableOnAlarmDeleteSuccess = MutableLiveData<Boolean>()
     var updateThemeModel = MutableLiveData<ThemeModel>()
     var updateDifficultyModel = MutableLiveData<DifficultyModel>()
+    var activatedThemeIdInt = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
@@ -88,9 +89,9 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      * This method will return themeModel with respect to theme id
      * By default it will pass Kitty party theme
      */
-    fun getThemeForUpdate(themeId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY): LiveData<ThemeModel> {
+    fun getThemeDataById(): LiveData<ThemeModel> {
         viewModelScope.launch(Dispatchers.IO) {
-            val themeModel = alarmSettingRepository.getThemeById(themeId = themeId)
+            val themeModel = alarmSettingRepository.getThemeById(themeId = activatedThemeIdInt)
             withContext(Dispatchers.Main) {
                 updateThemeModel.value = themeModel
             }
@@ -98,8 +99,11 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
         return updateThemeModel
     }
 
-    fun abc(){
-
+    /**
+     * This method is using to set the activated alarm id
+     */
+    fun setActivatedThemeId(themeId: Int) {
+        activatedThemeIdInt = themeId
     }
 
     /**
