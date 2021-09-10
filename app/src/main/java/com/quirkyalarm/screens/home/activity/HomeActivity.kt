@@ -4,14 +4,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import androidx.activity.viewModels
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.screens.home.adapter.AlarmAdapter
-import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.screens.privacy.PrivacyActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmUtils
@@ -22,8 +20,6 @@ import kotlinx.android.synthetic.main.alarm_empty_state.*
 @AndroidEntryPoint
 class HomeActivity : BaseHomeActivity(), ItemClickListener,
     AlarmListener {
-
-    private val homeViewModel by viewModels<HomeViewModel> { defaultViewModelProviderFactory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

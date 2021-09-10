@@ -2,7 +2,9 @@ package com.quirkyalarm.screens.alarmsettings.activity
 
 import android.app.Activity
 import android.content.Intent
+import android.media.AudioManager
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentManager
@@ -17,6 +19,7 @@ import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
+import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import dagger.hilt.android.AndroidEntryPoint
 import java.time.LocalDateTime
@@ -26,6 +29,11 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
 
     private var fragmentManager: FragmentManager? = null
     private val alarmSettingViewModel by viewModels<AlarmSettingViewModel> { defaultViewModelProviderFactory }
+
+    companion object {
+        const val MODE_NEW_ALARM = 0
+        const val MODE_EXISTING_ALARM = 1
+    }
 
     // Initializing the values
     private var activateThemeId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
@@ -62,6 +70,17 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         fragmentManager = supportFragmentManager
         initAlarmSettingFragment()
         alarmSettingViewModel.setAlarmDateTime(LocalDateTime.now())
+        // TODO Need to fix
+        alarmSettingViewModel.setAlarmType(ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY)
+        alarmSettingViewModel.setIsSnoozeOn(false)
+        alarmSettingViewModel.setIsRepeatOn(false)
+        val audioManager = getSystemService(AUDIO_SERVICE) as AudioManager
+        alarmSettingViewModel.setAlarmVolume(audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM))
+        alarmSettingViewModel.setSnoozeIntervalInMins(5)
+        alarmSettingViewModel.setSnoozeFreq(3)
+        alarmSettingViewModel.setRepeatDays(null)
+        alarmSettingViewModel.setAlarmToneUri(Settings.System.DEFAULT_ALARM_ALERT_URI)
+        alarmSettingViewModel.setMode(MODE_NEW_ALARM)
     }
 
     override fun onResume() {
@@ -77,7 +96,83 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
     }
 
     override fun onSaveButtonClick() {
+        val data = Bundle()
+        data.putInt(
+            ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR,
+            alarmSettingViewModel.getAlarmDateTime()!!.hour
+        )
+        data.putInt(
+            ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE,
+            alarmSettingViewModel.getAlarmDateTime()!!.minute
+        )
+        data.putInt(
+            ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY,
+            alarmSettingViewModel.getAlarmDateTime()!!.dayOfMonth
+        )
+        data.putInt(
+            ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH,
+            alarmSettingViewModel.getAlarmDateTime()!!.monthValue
+        )
+        data.putInt(
+            ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR,
+            alarmSettingViewModel.getAlarmDateTime()!!.year
+        )
+        data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE, alarmSettingViewModel.getAlarmType())
+        data.putBoolean(
+            ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON,
+            alarmSettingViewModel.getIsSnoozeOn()
+        )
+        data.putBoolean(
+            ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON,
+            alarmSettingViewModel.getIsRepeatOn()
+        )
+        data.putInt(
+            ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME,
+            alarmSettingViewModel.getAlarmVolume()
+        )
+        data.putInt(
+            ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS,
+            alarmSettingViewModel.getSnoozeIntervalInMins()
+        )
+        data.putInt(
+            ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY,
+            alarmSettingViewModel.getSnoozeFreq()
+        )
+        data.putIntegerArrayList(
+            ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS,
+            alarmSettingViewModel.getRepeatDays()
+        )
+        data.putParcelable(
+            ConstantsAndStatics.BUNDLE_KEY_ALARM_TONE_URI,
+            alarmSettingViewModel.getAlarmToneUri()
+        )
+        data.putString(
+            ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE,
+            alarmSettingViewModel.getNoteForAlarm()
+        )
 
+        if (alarmSettingViewModel.getIsRepeatOn()) {
+            data.putBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE, false)
+        } else {
+            data.putBoolean(
+                ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE,
+                alarmSettingViewModel.getHasUserChosenDate()
+            )
+        }
+
+        if (alarmSettingViewModel.getMode() == MODE_EXISTING_ALARM) {
+            data.putInt(
+                ConstantsAndStatics.BUNDLE_KEY_OLD_ALARM_HOUR,
+                alarmSettingViewModel.getOldAlarmHour()
+            )
+            data.putInt(
+                ConstantsAndStatics.BUNDLE_KEY_OLD_ALARM_MINUTE,
+                alarmSettingViewModel.getOldAlarmMinute()
+            )
+        }
+        val intent = Intent().putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, data)
+        setResult(RESULT_OK, intent)
+        finish()
     }
 
     override fun onRequestAlarmTheme() {

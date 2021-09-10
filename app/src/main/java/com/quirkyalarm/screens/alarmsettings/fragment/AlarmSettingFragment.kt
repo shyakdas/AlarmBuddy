@@ -84,6 +84,10 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             R.id.label_layout -> {
                 listener.onRequestAlarmNotes(alarmNote = alarmNotes)
             }
+
+            R.id.save_alarm -> {
+                listener.onSaveButtonClick()
+            }
         }
     }
 

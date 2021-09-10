@@ -1,11 +1,16 @@
 package com.quirkyalarm.screens.alarmsettings.viewmodel
 
+import android.media.RingtoneManager
+import android.net.Uri
+import android.provider.Settings
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.quirkyalarm.base.BaseViewModel
 import com.quirkyalarm.model.*
+import com.quirkyalarm.screens.alarmsettings.activity.SettingActivity
 import com.quirkyalarm.screens.alarmsettings.repository.AlarmSettingRepository
+import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIFTEEN
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.FIVE_MIN
@@ -39,6 +44,46 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     var onTimePickerDialogDismiss = MutableLiveData<Boolean>()
 
     /**
+     * This variable indicates whether the fragment has been created for a new alarm, or to show the details of an existing alarm. It can have two
+     * values only - [Activity_AlarmDetails.MODE_EXISTING_ALARM] or [Activity_AlarmDetails.MODE_NEW_ALARM].
+     */
+    private var mode: MutableLiveData<Int>? = null
+
+    /**
+     * The Uri of the alarm tone. Default value is [RingtoneManager.getActualDefaultRingtoneUri] with type [ ][RingtoneManager.TYPE_ALARM].
+     */
+    private var alarmToneUri: MutableLiveData<Uri>? = null
+
+    /**
+     * An integer ArrayList containing the days on which the alarm is to repeat.
+     *
+     *
+     * The values follow [java.time.DayOfWeek] enum, i.e. Monday is 1 and Sunday is 7.
+     *
+     */
+    private var repeatDays: MutableLiveData<ArrayList<Int>>? = null
+
+    /**
+     * The snooze frequency, i.e. the number of times the alarm will be snoozed before it is cancelled automatically.
+     */
+    private var snoozeFreq: MutableLiveData<Int>? = null
+
+    /**
+     * The snooze interval in minutes.
+     */
+    private var snoozeIntervalInMins: MutableLiveData<Int>? = null
+
+    /**
+     * Represents whether repeat is ON or OFF.
+     */
+    private var isRepeatOn: MutableLiveData<Boolean>? = null
+
+    /**
+     * Indicates whether snooze is ON or OFF.
+     */
+    private var isSnoozeOn: MutableLiveData<Boolean>? = null
+
+    /**
      * Represents the smallest date that the date picker should support.
      */
     private var minDate: MutableLiveData<LocalDate>? = null
@@ -60,6 +105,28 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      * to today even if the time is reachable today.
      */
     private var hasUserChosenDate: MutableLiveData<Boolean>? = null
+
+    /**
+     * Represents the alarm type.
+     */
+    private var alarmType: MutableLiveData<Int>? = null
+
+    /**
+     * The alarm volume.
+     */
+    private var alarmVolume: MutableLiveData<Int>? = null
+
+    /**
+     * The old alarm hour. This variable is useful only when [.mode] = [SettingActivity.MODE_EXISTING_ALARM]. This is passed to
+     * [SettingActivity] along with [.oldAlarmMinute] so that the old alarm can be identified and deleted.
+     */
+    private var oldAlarmHour: MutableLiveData<Int>? = null
+
+    /**
+     * The old alarm hour. This variable is useful only when [.mode] = [SettingActivity.MODE_EXISTING_ALARM]. This is passed to
+     * [SettingActivity] along with [.oldAlarmHour] so that the old alarm can be identified and deleted.
+     */
+    private var oldAlarmMinute: MutableLiveData<Int>? = null
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
@@ -101,8 +168,11 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     /**
      * Getter function to get back the notes
      */
-    fun getNoteForAlarm(): LiveData<String> {
-        return mutableNote
+    fun getNoteForAlarm(): String? {
+        if (mutableNote.value.isNullOrBlank()) {
+            mutableNote.value = ""
+        }
+        return mutableNote.value!!
     }
 
     private fun deleteAlarm(alarmModel: AlarmModel) {
@@ -169,66 +239,61 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
 
     /**
      * Set the alarm date and time.
-     *
      * @param alarmDateTime The value to be set. Cannot be null.
      */
     fun setAlarmDateTime(alarmDateTime: LocalDateTime) {
         if (this.alarmDateTime == null) {
             this.alarmDateTime = MutableLiveData()
         }
-        this.alarmDateTime!!.value = alarmDateTime
+        this.alarmDateTime?.value = alarmDateTime
     }
 
     /**
      * Get whether the chosen date is same as today's date.
-     *
      * @return Same as in description.
      */
     fun getIsChosenDateToday(): Boolean {
         if (isChosenDateToday == null) {
             isChosenDateToday =
-                MutableLiveData(getAlarmDateTime()!!.toLocalDate() == LocalDate.now())
+                MutableLiveData(getAlarmDateTime()?.toLocalDate() == LocalDate.now())
         }
-        if (isChosenDateToday!!.value == null) {
-            return getAlarmDateTime()!!.toLocalDate() == LocalDate.now()
+        if (isChosenDateToday?.value == null) {
+            return getAlarmDateTime()?.toLocalDate() == LocalDate.now()
         }
-        return isChosenDateToday!!.value!!
+        return isChosenDateToday?.value!!
     }
 
     /**
      * Set whether the chosen date is same as today.
-     *
      * @param isChosenDateToday The value to be set.
      */
     fun setIsChosenDateToday(isChosenDateToday: Boolean) {
         if (this.isChosenDateToday == null) {
             this.isChosenDateToday = MutableLiveData()
         }
-        this.isChosenDateToday!!.value = isChosenDateToday
+        this.isChosenDateToday?.value = isChosenDateToday
     }
 
     /**
      * Get whether the user has manually chosen a date. Default: `false`.
-     *
      * @return Same as in description.
      */
     fun getHasUserChosenDate(): Boolean {
         if (hasUserChosenDate == null) {
             hasUserChosenDate = MutableLiveData(false)
         }
-        return if (hasUserChosenDate!!.value == null) false else hasUserChosenDate!!.value!!
+        return if (hasUserChosenDate?.value == null) false else hasUserChosenDate?.value!!
     }
 
     /**
      * Set whether the user has manually chosen a date.
-     *
      * @param hasUserChosenDate The value to be set.
      */
     fun setHasUserChosenDate(hasUserChosenDate: Boolean) {
         if (this.hasUserChosenDate == null) {
             this.hasUserChosenDate = MutableLiveData()
         }
-        this.hasUserChosenDate!!.value = hasUserChosenDate
+        this.hasUserChosenDate?.value = hasUserChosenDate
     }
 
     /**
@@ -248,10 +313,260 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
         if (this.minDate == null) {
             this.minDate = MutableLiveData()
         }
-        this.minDate!!.value = minDate
+        this.minDate?.value = minDate
     }
 
+    /**
+     * This method will trigger on dismiss of the alarm picker dialog
+     */
     fun setAlarmTimePickerDialogDismiss() {
         onTimePickerDialogDismiss.value = true
     }
+
+    /**
+     * Get the alarm type.
+     * @return One of [ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY], [ConstantsAndStatics.ALARM_TYPE_VIBRATE_ONLY] or [ ][ConstantsAndStatics.ALARM_TYPE_SOUND_AND_VIBRATE]. Default is `ConstantsAndStatics#ALARM_TYPE_SOUND_ONLY`.
+     */
+    fun getAlarmType(): Int {
+        if (alarmType == null) {
+            alarmType = MutableLiveData(ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY)
+        }
+        return if (alarmType?.value == null) ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY else alarmType?.value!!
+    }
+
+    /**
+     * Set the alarm type.
+     * @param alarmType Should be one of [ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY], [ConstantsAndStatics.ALARM_TYPE_VIBRATE_ONLY] or
+     * [ConstantsAndStatics.ALARM_TYPE_SOUND_AND_VIBRATE].
+     */
+    fun setAlarmType(alarmType: Int) {
+        if (this.alarmType == null) {
+            this.alarmType = MutableLiveData()
+        }
+        this.alarmType?.value = alarmType
+    }
+
+    /**
+     * Get whether snooze is ON or OFF. Default: `true`.
+     * @return `true` is snooze is ON, otherwise `false`. Default: `true`.
+     */
+    fun getIsSnoozeOn(): Boolean {
+        if (isSnoozeOn == null) {
+            isSnoozeOn = MutableLiveData(true)
+        }
+        return if (isSnoozeOn?.value == null) true else isSnoozeOn?.value!!
+    }
+
+    /**
+     * Set whether snooze is ON or OFF.
+     * @param isSnoozeOn The value to be set.
+     */
+    fun setIsSnoozeOn(isSnoozeOn: Boolean) {
+        if (this.isSnoozeOn == null) {
+            this.isSnoozeOn = MutableLiveData()
+        }
+        this.isSnoozeOn?.value = isSnoozeOn
+    }
+
+    /**
+     * Get whether repeat is ON or OFF. Default: `false`.
+     * @return `true` is repeat is ON, otherwise `false`. Default: `false`.
+     */
+    fun getIsRepeatOn(): Boolean {
+        if (isRepeatOn == null) {
+            isRepeatOn = MutableLiveData(false)
+        }
+        return if (isRepeatOn?.value == null) false else isRepeatOn?.value!!
+    }
+
+    /**
+     * Set whether repeat is ON or OFF.
+     * @param isRepeatOn The value to be set.
+     */
+    fun setIsRepeatOn(isRepeatOn: Boolean) {
+        if (this.isRepeatOn == null) {
+            this.isRepeatOn = MutableLiveData()
+        }
+        this.isRepeatOn?.value = isRepeatOn
+    }
+
+    /**
+     * Get the alarm volume. Returns 3 if not set previously.
+     * @return Same as in description.
+     */
+    fun getAlarmVolume(): Int {
+        if (alarmVolume == null) {
+            alarmVolume = MutableLiveData(3)
+        }
+        return if (alarmVolume?.value == null) 3 else alarmVolume?.value!!
+    }
+
+    /**
+     * Set the alarm volume.
+     * @param alarmVolume The value to be set.
+     */
+    fun setAlarmVolume(alarmVolume: Int) {
+        if (this.alarmVolume == null) {
+            this.alarmVolume = MutableLiveData()
+        }
+        this.alarmVolume?.value = alarmVolume
+    }
+
+    /**
+     * Get the snooze interval, i.e. the period after which the alarm should ring again. Returns 5 if not set previously.
+     * @return Same as in description.
+     */
+    fun getSnoozeIntervalInMins(): Int {
+        if (snoozeIntervalInMins == null) {
+            snoozeIntervalInMins = MutableLiveData(5)
+        }
+        return if (snoozeIntervalInMins?.value == null) 5 else snoozeIntervalInMins?.value!!
+    }
+
+    /**
+     * Set the snooze interval, i.e. the period after which the alarm should ring again.
+     * @param snoozeIntervalInMins The value to be set.
+     */
+    fun setSnoozeIntervalInMins(snoozeIntervalInMins: Int) {
+        if (this.snoozeIntervalInMins == null) {
+            this.snoozeIntervalInMins = MutableLiveData()
+        }
+        this.snoozeIntervalInMins?.value = snoozeIntervalInMins
+    }
+
+    /**
+     * Get the number of times the alarm will be snoozed. Returns 3 if not set previously.
+     * @return Same as in description.
+     */
+    fun getSnoozeFreq(): Int {
+        if (snoozeFreq == null) {
+            snoozeFreq = MutableLiveData(3)
+        }
+        return if (snoozeFreq?.value == null) 3 else snoozeFreq?.value!!
+    }
+
+    /**
+     * Set the number of times the alarm will be snoozed before being dismissed.
+     * @param snoozeFreq The value to be set.
+     */
+    fun setSnoozeFreq(snoozeFreq: Int) {
+        if (this.snoozeFreq == null) {
+            this.snoozeFreq = MutableLiveData()
+        }
+        this.snoozeFreq?.value = snoozeFreq
+    }
+
+    /**
+     * Get the days on which the alarm should repeat.
+     * @return An ArrayList specifying the days on which the alarm should repeat. Follows [java.time.DayOfWeek] enum.
+     */
+    fun getRepeatDays(): java.util.ArrayList<Int>? {
+        return repeatDays?.value
+    }
+
+    /**
+     * Set the days on which the alarm should repeat.
+     * @param repeatDays An ArrayList specifying the days on which the alarm should repeat. Must follow [java.time.DayOfWeek] enum.
+     */
+    fun setRepeatDays(repeatDays: java.util.ArrayList<Int>?) {
+        if (this.repeatDays == null) {
+            this.repeatDays = MutableLiveData()
+        }
+        this.repeatDays?.value = repeatDays
+    }
+
+    /**
+     * Get the alarm tone Uri.
+     * @return The alarm tone Uri.
+     */
+    fun getAlarmToneUri(): Uri {
+        if (alarmToneUri == null) {
+            alarmToneUri = MutableLiveData(Settings.System.DEFAULT_ALARM_ALERT_URI)
+        }
+        return if (alarmToneUri?.value == null) Settings.System.DEFAULT_ALARM_ALERT_URI else alarmToneUri?.value!!
+    }
+
+    /**
+     * Set the alarm tone Uri.
+     * @param alarmToneUri The value to be set.
+     */
+    fun setAlarmToneUri(alarmToneUri: Uri) {
+        if (this.alarmToneUri == null) {
+            this.alarmToneUri = MutableLiveData()
+        }
+        this.alarmToneUri?.value = alarmToneUri
+    }
+
+    /**
+     * The mode in which this activity has been opened.
+     * @return Either [SettingActivity.MODE_EXISTING_ALARM] or [SettingActivity.MODE_NEW_ALARM].
+     */
+    fun getMode(): Int {
+        if (mode == null) {
+            mode = MutableLiveData(SettingActivity.MODE_NEW_ALARM)
+        }
+        return if (mode?.value == null) SettingActivity.MODE_NEW_ALARM else mode?.value!!
+    }
+
+    /**
+     * The mode in which this activity has been opened.
+     * @param mode The value to be set. Either [SettingActivity.MODE_EXISTING_ALARM] or [SettingActivity.MODE_NEW_ALARM].
+     */
+    fun setMode(mode: Int) {
+        if (this.mode == null) {
+            this.mode = MutableLiveData()
+        }
+        this.mode?.value = mode
+    }
+
+    /**
+     * Get the old alarm hour.
+     * This should be called if and only if `mode` = [SettingActivity.MODE_EXISTING_ALARM]. Otherwise this method will throw a
+     * `NullPointerException`.
+     * @return The old alarm hour, if available. Otherwise throws `NullPointerException`.
+     */
+    fun getOldAlarmHour(): Int {
+        if (oldAlarmHour == null || oldAlarmHour?.value == null) {
+            throw NullPointerException("Old alarm hour was null.")
+        }
+        return oldAlarmHour?.value!!
+    }
+
+    /**
+     * Set the old alarm hour.
+     * This should be called if and only if `mode` = [SettingActivity.MODE_EXISTING_ALARM].
+     * @param oldAlarmHour The value to be set.
+     */
+    fun setOldAlarmHour(oldAlarmHour: Int) {
+        if (this.oldAlarmHour == null) {
+            this.oldAlarmHour = MutableLiveData()
+        }
+        this.oldAlarmHour?.value = oldAlarmHour
+    }
+
+    /**
+     * Get the old alarm minute.
+     * This should be called if and only if `mode` = [SettingActivity.MODE_EXISTING_ALARM]. Otherwise this method will throw a
+     * `NullPointerException`.
+     * @return The old alarm minute, if available. Otherwise throws `NullPointerException`.
+     */
+    fun getOldAlarmMinute(): Int {
+        if (oldAlarmMinute == null || oldAlarmMinute?.value == null) {
+            throw java.lang.NullPointerException("Old alarm minute was null.")
+        }
+        return oldAlarmMinute?.value!!
+    }
+
+    /**
+     * Set the old alarm minute.
+     * This should be called if and only if `mode` = [SettingActivity.MODE_EXISTING_ALARM].
+     * @param oldAlarmMinute The value to be set.
+     */
+    fun setOldAlarmMinute(oldAlarmMinute: Int) {
+        if (this.oldAlarmMinute == null) {
+            this.oldAlarmMinute = MutableLiveData()
+        }
+        this.oldAlarmMinute?.value = oldAlarmMinute
+    }
+
 }

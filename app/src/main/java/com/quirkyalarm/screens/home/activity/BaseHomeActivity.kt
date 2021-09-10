@@ -2,51 +2,47 @@ package com.quirkyalarm.screens.home.activity
 
 import android.app.Activity
 import android.content.Intent
-import android.content.IntentSender
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
-import androidx.core.content.ContextCompat
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.material.snackbar.Snackbar
-import com.google.android.play.core.appupdate.AppUpdateManager
-import com.google.android.play.core.appupdate.AppUpdateManagerFactory
-import com.google.android.play.core.install.InstallState
-import com.google.android.play.core.install.InstallStateUpdatedListener
-import com.google.android.play.core.install.model.ActivityResult
-import com.google.android.play.core.install.model.AppUpdateType
-import com.google.android.play.core.install.model.InstallStatus
-import com.google.android.play.core.install.model.UpdateAvailability
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.screens.alarmsettings.activity.SettingActivity
+import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.utils.BottomOffsetDecoration
-import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyCustomToast
+import com.quirkyalarm.utils.ConstantsAndStatics
 import kotlinx.android.synthetic.main.activity_home.*
+import java.util.*
+import kotlin.collections.ArrayList
 
 open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClickListener {
     open var isPopUpVisible = false
     open lateinit var alarmList: ArrayList<AlarmModel>
-    private val appUpdateManager: AppUpdateManager by lazy { AppUpdateManagerFactory.create(this) }
-    private val appUpdatedListener: InstallStateUpdatedListener by lazy {
-        object : InstallStateUpdatedListener {
-            override fun onStateUpdate(installState: InstallState) {
-                when {
-                    installState.installStatus() == InstallStatus.DOWNLOADED -> popupSnackBarForCompleteUpdate()
-                    installState.installStatus() == InstallStatus.INSTALLED -> appUpdateManager.unregisterListener(
-                        this
-                    )
+    val homeViewModel by viewModels<HomeViewModel> { defaultViewModelProviderFactory }
+
+    companion object {
+        const val MODE_ADD_NEW_ALARM = 103
+        const val MODE_ACTIVATE_EXISTING_ALARM = 604
+        const val MODE_DELETE_ALARM = 504
+        const val MODE_DEACTIVATE_ONLY = 509
+    }
+
+    private val launcher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                val intent: Intent? = result.data
+                intent?.let {
+                    //      initAlarmData(intent)
                 }
             }
         }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initView()
-        checkForAppUpdate()
     }
 
     override fun initView() {
@@ -59,79 +55,6 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         alarmList = ArrayList()
     }
 
-    private fun popupSnackBarForCompleteUpdate() {
-        val snackBar = Snackbar.make(
-            findViewById(R.id.activity_home),
-            "An update has just been downloaded.",
-            Snackbar.LENGTH_INDEFINITE
-        )
-        snackBar.setAction("RESTART") { appUpdateManager.completeUpdate() }
-        snackBar.setActionTextColor(ContextCompat.getColor(this, R.color.colorAccent))
-        snackBar.show()
-    }
-
-    private fun checkForAppUpdate() {
-        // Returns an intent object that you use to check for an update.
-        val appUpdateInfoTask = appUpdateManager.appUpdateInfo
-
-        // Checks that the platform will allow the specified type of update.
-        appUpdateInfoTask.addOnSuccessListener { appUpdateInfo ->
-            if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE && appUpdateInfo.isUpdateTypeAllowed(
-                    AppUpdateType.FLEXIBLE
-                )
-            ) {
-                // Request the update.
-                try {
-                    val installType = when {
-                        appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE) -> AppUpdateType.FLEXIBLE
-                        appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) -> AppUpdateType.IMMEDIATE
-                        else -> null
-                    }
-                    if (installType == AppUpdateType.FLEXIBLE) appUpdateManager.registerListener(
-                        appUpdatedListener
-                    )
-
-                    appUpdateManager.startUpdateFlowForResult(
-                        appUpdateInfo,
-                        installType!!,
-                        this,
-                        QuirkyAlarmConstant.APP_UPDATE_REQUEST_CODE
-                    )
-                } catch (e: IntentSender.SendIntentException) {
-                    e.printStackTrace()
-                }
-            }
-        }
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == QuirkyAlarmConstant.APP_UPDATE_REQUEST_CODE) {
-            when {
-                resultCode != Activity.RESULT_OK -> {
-                    Toast.makeText(
-                        this,
-                        "App Update failed, please try again on the next app launch.",
-                        Toast.LENGTH_SHORT
-                    )
-                        .show()
-                }
-                resultCode == ActivityResult.RESULT_IN_APP_UPDATE_FAILED -> {
-                    Toast.makeText(
-                        this,
-                        "App Update failed, please try again.",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
-        }
-
-        if (resultCode == QuirkyAlarmConstant.ALARM_SAVED) {
-            QuirkyCustomToast.initToast(this)
-            QuirkyCustomToast.infoToast(this, getString(R.string.alarm_saved))
-        }
-    }
-
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.add_alarm -> {
@@ -142,6 +65,43 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
 
     private fun navigateToAlarmSetting() {
         val intent = Intent(this, SettingActivity::class.java)
-        startActivityForResult(intent, QuirkyAlarmConstant.ALARM_SAVED)
+        intent.action = ConstantsAndStatics.ACTION_NEW_ALARM
+        launcher.launch(intent)
     }
+
+//    private fun initAlarmData(intent: Intent) {
+//        val data = Objects.requireNonNull(intent.extras)!!
+//            .getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)!!
+//        if (homeViewModel.getAlarmId(
+//                alarmDatabase, data!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
+//                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)) !== 0) {
+//            deleteOrDeactivateAlarm(
+//                MODE_DELETE_ALARM,
+//                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
+//                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
+//            )
+//        }
+//        val alarmEntity = AlarmModel(
+//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
+//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE),
+//            true,
+//            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON),
+//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS),
+//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY),
+//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
+//            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON),
+//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE),
+//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
+//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
+//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
+//            data.getParcelable(ConstantsAndStatics.BUNDLE_KEY_ALARM_TONE_URI),
+//            data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE),
+//            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE), 0
+//        )
+//        addOrActivateAlarm(
+//            MODE_ADD_NEW_ALARM,
+//            alarmEntity,
+//            data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+//        )
+//    }
 }
