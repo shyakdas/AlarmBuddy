@@ -15,7 +15,7 @@ class AlarmViewUtils {
 
     companion object {
 
-        private fun setClockView(timePickerDialog: TimePickerDialog, context: Context) {
+        fun setClockView(timePickerDialog: TimePickerDialog, context: Context) {
             val mNegativeButton: Button =
                 timePickerDialog.getButton(DialogInterface.BUTTON_NEGATIVE)
             mNegativeButton.setTextColor(ContextCompat.getColor(context, R.color.grey))

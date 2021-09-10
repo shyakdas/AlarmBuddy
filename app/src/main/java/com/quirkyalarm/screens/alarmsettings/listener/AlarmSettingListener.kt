@@ -32,4 +32,9 @@ interface AlarmSettingListener {
      * We are passing this string to persist the string
      */
     fun onRequestAlarmNotes(alarmNote: String)
+
+    /**
+     * On alarm time dialog open method
+     */
+    fun onRequestAlarmTime()
 }

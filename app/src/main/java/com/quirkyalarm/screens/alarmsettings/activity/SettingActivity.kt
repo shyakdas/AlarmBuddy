@@ -11,6 +11,7 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.addlabel.AddLabelDialog
+import com.quirkyalarm.screens.alarmsettings.dialog.QuirkyAlarmTimePickerDialog
 import com.quirkyalarm.screens.alarmsettings.fragment.AlarmSettingFragment
 import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
@@ -18,6 +19,7 @@ import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import dagger.hilt.android.AndroidEntryPoint
+import java.time.LocalDateTime
 
 @AndroidEntryPoint
 class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingListener {
@@ -59,6 +61,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         super.onCreate(savedInstanceState)
         fragmentManager = supportFragmentManager
         initAlarmSettingFragment()
+        alarmSettingViewModel.setAlarmDateTime(LocalDateTime.now())
     }
 
     override fun onResume() {
@@ -99,5 +102,12 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             AddLabelDialog()
         alarmLabelDialogFragment.newInstance(alarmNote)
         alarmLabelDialogFragment.show(fragmentManager!!, getString(R.string.alarm_label_dialog))
+    }
+
+    override fun onRequestAlarmTime() {
+        confirmDialog(getString(R.string.alarm_time_dialog))
+        val alarmTimePicker = QuirkyAlarmTimePickerDialog()
+        alarmTimePicker.newInstance()
+        alarmTimePicker.show(fragmentManager!!, getString(R.string.alarm_time_dialog))
     }
 }

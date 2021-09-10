@@ -2,6 +2,7 @@ package com.quirkyalarm.screens.alarmsettings.fragment
 
 import android.content.Context
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.fragment.app.activityViewModels
 import com.quirkyalarm.R
@@ -43,6 +44,8 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         initTheme()
         initDifficultyLevel()
         initAlarmNote()
+        initAlarmTime()
+        initOnTimePickerDialogDismiss()
     }
 
     override fun onAttach(context: Context) {
@@ -69,7 +72,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.alarm_time_layout -> {
-                navigateToClock()
+                listener.onRequestAlarmTime()
             }
             R.id.animation_layout -> {
                 listener.onRequestAlarmTheme()
@@ -82,9 +85,6 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 listener.onRequestAlarmNotes(alarmNote = alarmNotes)
             }
         }
-    }
-
-    private fun navigateToClock() {
     }
 
     private fun initTheme() {
@@ -113,6 +113,23 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             alarmNotes = note
             if (note.isEmpty()) label_name.text = getText(R.string.no_label)
             else label_name.text = note
+        })
+    }
+
+    private fun initAlarmTime() {
+        alarmSettingViewModel.alarmDateTime?.observe(this, { dateTime ->
+            Log.d("TAG", "alarmABCTimeDataChangeHour" + dateTime.hour)
+            val alarmTime = dateTime.hour.toString().plus(":").plus(dateTime.minute)
+            alarm_time.text = alarmTime
+        })
+    }
+
+    private fun initOnTimePickerDialogDismiss() {
+        alarmSettingViewModel.onTimePickerDialogDismiss.observe(this, { onDismiss ->
+            run {
+                Log.d("TAG", "alarmABConDismiss")
+                if (onDismiss) initAlarmTime()
+            }
         })
     }
 }

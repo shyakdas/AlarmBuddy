@@ -21,6 +21,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
+import java.time.LocalDateTime
 import javax.inject.Inject
 
 @HiltViewModel
@@ -34,6 +36,30 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     var updateDifficultyModel = MutableLiveData<DifficultyModel>()
     var activatedThemeDataId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
     var activatedDifficultyId = QuirkyAlarmConstant.LABEL_LOW
+    var onTimePickerDialogDismiss = MutableLiveData<Boolean>()
+
+    /**
+     * Represents the smallest date that the date picker should support.
+     */
+    private var minDate: MutableLiveData<LocalDate>? = null
+
+    /**
+     * This variable indicates whether the date for the alarm is today. It will be `true` if the user does not choose a date via the date
+     * picker, or chooses today as the alarm date.
+     */
+    private var isChosenDateToday: MutableLiveData<Boolean>? = null
+
+    /**
+     * A [LocalDateTime] object representing the alarm date and time.
+     */
+    var alarmDateTime: MutableLiveData<LocalDateTime>? = null
+
+    /**
+     * Indicates whether the user has chosen the date explicitly.
+     * Say the user selects a time that is possible to reach today, but then explicitly choses tomorrow. In that case, the date will not be reverted
+     * to today even if the time is reachable today.
+     */
+    private var hasUserChosenDate: MutableLiveData<Boolean>? = null
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
@@ -61,15 +87,20 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
         viewModelScope.launch(Dispatchers.IO) {
             alarmSettingRepository.saveAlarm(alarmModel = alarmModel)
             withContext(Dispatchers.Main) {
-
             }
         }
     }
 
+    /**
+     * Setting alarm notes
+     */
     fun setNoteInAlarm(note: String) {
         mutableNote.value = note
     }
 
+    /**
+     * Getter function to get back the notes
+     */
     fun getNoteForAlarm(): LiveData<String> {
         return mutableNote
     }
@@ -130,5 +161,97 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      */
     fun setActivatedDifficultyLevelId(diffLevelId: Int) {
         activatedDifficultyId = diffLevelId
+    }
+
+    fun getAlarmDateTime(): LocalDateTime? {
+        return alarmDateTime?.value
+    }
+
+    /**
+     * Set the alarm date and time.
+     *
+     * @param alarmDateTime The value to be set. Cannot be null.
+     */
+    fun setAlarmDateTime(alarmDateTime: LocalDateTime) {
+        if (this.alarmDateTime == null) {
+            this.alarmDateTime = MutableLiveData()
+        }
+        this.alarmDateTime!!.value = alarmDateTime
+    }
+
+    /**
+     * Get whether the chosen date is same as today's date.
+     *
+     * @return Same as in description.
+     */
+    fun getIsChosenDateToday(): Boolean {
+        if (isChosenDateToday == null) {
+            isChosenDateToday =
+                MutableLiveData(getAlarmDateTime()!!.toLocalDate() == LocalDate.now())
+        }
+        if (isChosenDateToday!!.value == null) {
+            return getAlarmDateTime()!!.toLocalDate() == LocalDate.now()
+        }
+        return isChosenDateToday!!.value!!
+    }
+
+    /**
+     * Set whether the chosen date is same as today.
+     *
+     * @param isChosenDateToday The value to be set.
+     */
+    fun setIsChosenDateToday(isChosenDateToday: Boolean) {
+        if (this.isChosenDateToday == null) {
+            this.isChosenDateToday = MutableLiveData()
+        }
+        this.isChosenDateToday!!.value = isChosenDateToday
+    }
+
+    /**
+     * Get whether the user has manually chosen a date. Default: `false`.
+     *
+     * @return Same as in description.
+     */
+    fun getHasUserChosenDate(): Boolean {
+        if (hasUserChosenDate == null) {
+            hasUserChosenDate = MutableLiveData(false)
+        }
+        return if (hasUserChosenDate!!.value == null) false else hasUserChosenDate!!.value!!
+    }
+
+    /**
+     * Set whether the user has manually chosen a date.
+     *
+     * @param hasUserChosenDate The value to be set.
+     */
+    fun setHasUserChosenDate(hasUserChosenDate: Boolean) {
+        if (this.hasUserChosenDate == null) {
+            this.hasUserChosenDate = MutableLiveData()
+        }
+        this.hasUserChosenDate!!.value = hasUserChosenDate
+    }
+
+    /**
+     * Get the minimum date allowed.
+     * This will be set as the min date for the calendar shown while choosing date.
+     * @return Same as in description.
+     */
+    fun getMinDate(): LocalDate? {
+        return minDate?.value
+    }
+
+    /**
+     * Set the minimum allowed date. This will be set as the min date for the calendar shown while choosing date.
+     * @param minDate The value to be set.
+     */
+    fun setMinDate(minDate: LocalDate) {
+        if (this.minDate == null) {
+            this.minDate = MutableLiveData()
+        }
+        this.minDate!!.value = minDate
+    }
+
+    fun setAlarmTimePickerDialogDismiss() {
+        onTimePickerDialogDismiss.value = true
     }
 }
