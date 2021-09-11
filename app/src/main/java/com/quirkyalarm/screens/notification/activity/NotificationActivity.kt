@@ -1,10 +1,16 @@
 package com.quirkyalarm.screens.notification.activity
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.hardware.display.DisplayManager
 import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Vibrator
+import android.view.Display
+import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import androidx.activity.viewModels
@@ -17,13 +23,15 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.screens.difficulty.viewmodel.DifficultyViewModel
 import com.quirkyalarm.screens.notification.adapter.NotificationAdapter
+import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_notification.*
 
 @AndroidEntryPoint
-class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemClickListener {
+class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemClickListener,
+    View.OnClickListener {
     private val difficultyViewModel by viewModels<DifficultyViewModel> { defaultViewModelProviderFactory }
     private lateinit var mMasterList: ArrayList<ThemeItemModel>
     private var isAlarmOff: Boolean = false
@@ -31,6 +39,20 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     private var isCorrectSelection = false
     private var alarmModel: AlarmModel? = null
 
+    private val broadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == ConstantsAndStatics.ACTION_DESTROY_RING_ALARM_ACTIVITY) {
+                finish()
+            } else if (intent.action == Intent.ACTION_SCREEN_OFF) {
+                val displayManager = context.getSystemService(DISPLAY_SERVICE) as DisplayManager
+                for (display in displayManager.displays) {
+                    if (display.state == Display.STATE_OFF) {
+                     //   onPowerButtonPressed()
+                    }
+                }
+            }
+        }
+    }
     companion object {
         val TAG = NotificationActivity::class.java.name
     }
@@ -48,6 +70,16 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         initTimeData()
         initThemeData()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        // TODO Need to delete later
+        snoozeButton.setOnClickListener(this)
+        cancelButton.setOnClickListener(this)
+
+
+        val intentFilter = IntentFilter()
+        intentFilter.addAction(ConstantsAndStatics.ACTION_DESTROY_RING_ALARM_ACTIVITY)
+        intentFilter.addAction(Intent.ACTION_SCREEN_OFF)
+        intentFilter.addAction(Intent.ACTION_SCREEN_ON)
+        registerReceiver(broadcastReceiver, intentFilter)
     }
 
     private fun setAlarmVolume(volume: Int) {
@@ -249,10 +281,24 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
     override fun onDestroy() {
         super.onDestroy()
-        stopBackgroundService()
+        unregisterReceiver(broadcastReceiver)
     }
 
     private fun initTimeData() {
 //        alarm_time.text = alarmModel?.mAlarmTime
+    }
+
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.snoozeButton -> {
+
+            }
+
+            R.id.cancelButton -> {
+                val intent1 = Intent(ConstantsAndStatics.ACTION_CANCEL_ALARM)
+                sendBroadcast(intent1)
+                finish()
+            }
+        }
     }
 }
