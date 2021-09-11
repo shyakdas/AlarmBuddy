@@ -13,7 +13,7 @@ import com.google.android.material.tabs.TabLayout
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.ThemeModel
-import com.quirkyalarm.screens.alarmsettings.activity.BaseAlarmSettingActivity
+import com.quirkyalarm.screens.alarmsettings.activity.SettingActivity
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
@@ -222,7 +222,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     }
 
     private fun activateTheme() {
-        val intent = Intent(this, BaseAlarmSettingActivity::class.java)
+        val intent = Intent(this, SettingActivity::class.java)
         when (position) {
             QuirkyAlarmConstant.ZERO_POSITION -> {
                 intent.putExtra(

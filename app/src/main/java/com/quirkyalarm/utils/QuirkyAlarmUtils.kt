@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.view.View
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.USER_RATED
 import java.text.NumberFormat
 import java.time.Duration
@@ -108,6 +109,109 @@ class QuirkyAlarmUtils {
                 ))
             }
             return msg
+        }
+
+        fun setAlphaValueForRepeat(
+            isExpandable: Boolean,
+            alarmTimeView: View,
+            animationLayout: View,
+            difficultyLayout: View,
+            labelLayout: View,
+            snoozeLayout: View,
+            volumeLayout: View,
+            view: View
+        ) {
+            if (isExpandable) {
+                alarmTimeView.alpha = 0.3f
+                animationLayout.alpha = 0.3f
+                difficultyLayout.alpha = 0.3f
+                labelLayout.alpha = 0.3f
+                snoozeLayout.alpha = 0.3f
+                volumeLayout.alpha = 0.3f
+                view.visibility = View.GONE
+            } else {
+                alarmTimeView.alpha = 0.99f
+                animationLayout.alpha = 0.99f
+                difficultyLayout.alpha = 0.99f
+                labelLayout.alpha = 0.99f
+                snoozeLayout.alpha = 0.99f
+                volumeLayout.alpha = 0.99f
+                view.visibility = View.VISIBLE
+            }
+        }
+
+        fun setAlphaValueForSnooze(
+            isExpandable: Boolean,
+            alarmTimeView: View,
+            animationLayout: View,
+            difficultyLayout: View,
+            labelLayout: View,
+            repeatLayout: View,
+            volumeLayout: View,
+            view: View
+        ) {
+            if (isExpandable) {
+                alarmTimeView.alpha = 0.3f
+                animationLayout.alpha = 0.3f
+                difficultyLayout.alpha = 0.3f
+                labelLayout.alpha = 0.3f
+                repeatLayout.alpha = 0.3f
+                volumeLayout.alpha = 0.3f
+                view.visibility = View.GONE
+            } else {
+                alarmTimeView.alpha = 0.99f
+                animationLayout.alpha = 0.99f
+                difficultyLayout.alpha = 0.99f
+                labelLayout.alpha = 0.99f
+                repeatLayout.alpha = 0.99f
+                volumeLayout.alpha = 0.99f
+                view.visibility = View.VISIBLE
+            }
+        }
+
+        fun setAlphaValueForVolume(
+            isExpandable: Boolean,
+            alarmTimeView: View,
+            animationLayout: View,
+            difficultyLayout: View,
+            labelLayout: View,
+            repeatLayout: View,
+            snoozeLayout: View,
+            view: View
+        ) {
+            if (isExpandable) {
+                alarmTimeView.alpha = 0.3f
+                animationLayout.alpha = 0.3f
+                difficultyLayout.alpha = 0.3f
+                labelLayout.alpha = 0.3f
+                repeatLayout.alpha = 0.3f
+                snoozeLayout.alpha = 0.3f
+                view.visibility = View.GONE
+            } else {
+                alarmTimeView.alpha = 0.99f
+                animationLayout.alpha = 0.99f
+                difficultyLayout.alpha = 0.99f
+                labelLayout.alpha = 0.99f
+                repeatLayout.alpha = 0.99f
+                snoozeLayout.alpha = 0.99f
+                view.visibility = View.VISIBLE
+            }
+        }
+
+        fun initMusicForVolume(isVolumeInit: Boolean, activateThemeId: Int) {
+            if (!isVolumeInit) {
+                when (activateThemeId) {
+                    QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
+                        // TODO Need to handle
+                    }
+                    QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
+                        // TODO Need to handle
+                    }
+                    QuirkyAlarmConstant.PENGU_THEME_KEY -> {
+                        // TODO Need to handle
+                    }
+                }
+            }
         }
     }
 }

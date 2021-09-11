@@ -14,11 +14,6 @@ interface AlarmSettingRepository {
     suspend fun deleteAlarm(alarmModel: AlarmModel)
 
     /**
-     * This method will save the alarm
-     */
-    suspend fun saveAlarm(alarmModel: AlarmModel)
-
-    /**
      * This method will return the list of snooze data
      * Currently we have 3 snooze data
      * 5 min, 10 min, 15 min

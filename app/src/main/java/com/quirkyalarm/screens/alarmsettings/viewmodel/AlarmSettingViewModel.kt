@@ -45,7 +45,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
 
     /**
      * This variable indicates whether the fragment has been created for a new alarm, or to show the details of an existing alarm. It can have two
-     * values only - [Activity_AlarmDetails.MODE_EXISTING_ALARM] or [Activity_AlarmDetails.MODE_NEW_ALARM].
+     * values only - [SettingActivity.MODE_EXISTING_ALARM] or [SettingActivity.MODE_NEW_ALARM].
      */
     private var mode: MutableLiveData<Int>? = null
 
@@ -56,10 +56,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
 
     /**
      * An integer ArrayList containing the days on which the alarm is to repeat.
-     *
-     *
      * The values follow [java.time.DayOfWeek] enum, i.e. Monday is 1 and Sunday is 7.
-     *
      */
     private var repeatDays: MutableLiveData<ArrayList<Int>>? = null
 
@@ -150,14 +147,6 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
         return mutableSnoozeList
     }
 
-    fun saveAlarmIntoDB(alarmModel: AlarmModel) {
-        viewModelScope.launch(Dispatchers.IO) {
-            alarmSettingRepository.saveAlarm(alarmModel = alarmModel)
-            withContext(Dispatchers.Main) {
-            }
-        }
-    }
-
     /**
      * Setting alarm notes
      */
@@ -173,21 +162,6 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
             mutableNote.value = ""
         }
         return mutableNote.value!!
-    }
-
-    private fun deleteAlarm(alarmModel: AlarmModel) {
-        viewModelScope.launch(Dispatchers.IO) {
-            alarmSettingRepository.deleteAlarm(alarmModel = alarmModel)
-            withContext(Dispatchers.Main) {
-                mutableOnAlarmDeleteSuccess.value = true
-            }
-        }
-    }
-
-    fun confirmDelete(isToDelete: Boolean, alarmModel: AlarmModel) {
-        if (isToDelete) {
-            deleteAlarm(alarmModel)
-        }
     }
 
     /**

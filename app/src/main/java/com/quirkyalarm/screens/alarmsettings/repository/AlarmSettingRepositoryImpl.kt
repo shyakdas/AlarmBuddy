@@ -12,10 +12,6 @@ class AlarmSettingRepositoryImpl @Inject constructor(private val dao: QuirkyDao)
         dao.deleteAlarm(alarmModel)
     }
 
-    override suspend fun saveAlarm(alarmModel: AlarmModel) {
-        dao.insertAlarm(alarmModel)
-    }
-
     override suspend fun getSnoozeData(): List<SnoozeModel> {
         return emptyList()
     }

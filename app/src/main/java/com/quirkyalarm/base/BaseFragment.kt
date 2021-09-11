@@ -19,4 +19,12 @@ abstract class BaseFragment(int: Int) : Fragment(int) {
     open fun initView() {
         // Child class will implement
     }
+
+    fun viewVisibilityIsVisible(view: View) {
+        view.visibility = View.VISIBLE
+    }
+
+    fun viewVisibilityGone(view: View) {
+        view.visibility = View.GONE
+    }
 }

@@ -4,12 +4,14 @@ import android.app.TimePickerDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.os.Build
+import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import kotlinx.android.synthetic.main.activity_alarm_setting.*
 
 class AlarmViewUtils {
 
