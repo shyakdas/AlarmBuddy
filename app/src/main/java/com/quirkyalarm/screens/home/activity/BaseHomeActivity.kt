@@ -1,27 +1,41 @@
 package com.quirkyalarm.screens.home.activity
 
 import android.app.Activity
+import android.app.AlarmManager
+import android.app.AlarmManager.AlarmClockInfo
+import android.app.PendingIntent
 import android.content.Intent
 import android.os.Bundle
+import android.text.format.DateFormat
 import android.view.View
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.listener.AlarmListener
+import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.receiver.AlarmBroadcastReceiver
 import com.quirkyalarm.screens.alarmsettings.activity.SettingActivity
+import com.quirkyalarm.screens.home.adapter.AlarmAdapter
 import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.ConstantsAndStatics
+import com.quirkyalarm.utils.QuirkyAlarmUtils
 import kotlinx.android.synthetic.main.activity_home.*
+import java.time.*
+import java.time.format.DateTimeFormatter
 import java.util.*
 import kotlin.collections.ArrayList
 
-open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClickListener {
+open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClickListener,
+    ItemClickListener, AlarmListener {
     open var isPopUpVisible = false
     open lateinit var alarmList: ArrayList<AlarmModel>
     val homeViewModel by viewModels<HomeViewModel> { defaultViewModelProviderFactory }
+    lateinit var alarmAdapter: AlarmAdapter
 
     companion object {
         const val MODE_ADD_NEW_ALARM = 103
@@ -35,7 +49,7 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
             if (result.resultCode == Activity.RESULT_OK) {
                 val intent: Intent? = result.data
                 intent?.let {
-                    //      initAlarmData(intent)
+                    initAlarmData(intent)
                 }
             }
         }
@@ -43,6 +57,9 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initView()
+        // Initialise the view model:
+        homeViewModel.init()
+        initialiseRecyclerView()
     }
 
     override fun initView() {
@@ -69,39 +86,177 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         launcher.launch(intent)
     }
 
-//    private fun initAlarmData(intent: Intent) {
-//        val data = Objects.requireNonNull(intent.extras)!!
-//            .getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)!!
-//        if (homeViewModel.getAlarmId(
-//                alarmDatabase, data!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
-//                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)) !== 0) {
-//            deleteOrDeactivateAlarm(
-//                MODE_DELETE_ALARM,
-//                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
-//                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
-//            )
-//        }
-//        val alarmEntity = AlarmModel(
-//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
-//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE),
-//            true,
-//            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON),
-//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS),
-//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY),
-//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
-//            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON),
-//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE),
-//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
-//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
-//            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
-//            data.getParcelable(ConstantsAndStatics.BUNDLE_KEY_ALARM_TONE_URI),
-//            data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE),
-//            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE), 0
-//        )
-//        addOrActivateAlarm(
-//            MODE_ADD_NEW_ALARM,
-//            alarmEntity,
-//            data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
-//        )
-//    }
+    private fun initialiseRecyclerView() {
+        alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this, this)
+        recycler_view.adapter = alarmAdapter
+    }
+
+    private fun initAlarmData(intent: Intent) {
+        val data = Objects.requireNonNull(intent.extras)!!
+            .getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)!!
+        val alarmID: Int = homeViewModel.getAlarmId(
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
+        )
+        if (alarmID != 0) {
+            deleteOrDeactivateAlarm(
+                MODE_DELETE_ALARM,
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
+            )
+        }
+        val alarmEntity = AlarmModel(
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE),
+            true,
+            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
+            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
+            data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE)!!,
+            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE),
+            0
+        )
+        addOrActivateAlarm(
+            MODE_ADD_NEW_ALARM,
+            alarmEntity,
+            data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+        )
+    }
+
+    /**
+     * Activates an alarm.
+     * Adds the alarm to the database, depending on the `mode`, updates the `alarmAdapter`, and finally activates the alarm via [ ].
+     * @param mode The mode. Can be either [.MODE_ADD_NEW_ALARM] or [.MODE_ACTIVATE_EXISTING_ALARM].
+     * @param alarmEntity The [AlarmModel] object representing the alarm.
+     * @param repeatDays The days on which the alarm is to repeat. Can be `null` is repeat is OFF.
+     */
+    private fun addOrActivateAlarm(
+        mode: Int,
+        alarmEntity: AlarmModel,
+        repeatDays: java.util.ArrayList<Int>?
+    ) {
+        ConstantsAndStatics.cancelScheduledPeriodicWork(this)
+        val alarmManager = getSystemService(ALARM_SERVICE) as AlarmManager
+        repeatDays?.sort()
+        val alarmDateTime = ConstantsAndStatics.getAlarmDateTime(
+            LocalDate.of(
+                alarmEntity.alarmYear,
+                alarmEntity.alarmMonth, alarmEntity.alarmDay
+            ), LocalTime.of(
+                alarmEntity.alarmHour,
+                alarmEntity.alarmMinutes
+            ), alarmEntity.isRepeatOn, repeatDays
+        )
+
+        // IMPORTANT:
+        // The alarmModel object does NOT have an ID. So the ID has to be extracted after
+        // adding the alarm to the database because the ID will be auto-generated.
+        val alarmID: Int
+        if (mode == MODE_ADD_NEW_ALARM) {
+            val result: IntArray = homeViewModel.addAlarm(alarmEntity, repeatDays)
+            alarmID = result[0]
+            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this, this)
+            recycler_view.swapAdapter(alarmAdapter, false)
+            recycler_view.scrollToPosition(result[1])
+        } else {
+            homeViewModel.toggleAlarmState(
+                alarmEntity.alarmHour,
+                alarmEntity.alarmMinutes,
+                1
+            )
+            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this, this)
+            recycler_view.swapAdapter(alarmAdapter, false)
+            alarmID = alarmEntity.alarmID
+        }
+        val intent = Intent(applicationContext, AlarmBroadcastReceiver::class.java)
+        intent.action = ConstantsAndStatics.ACTION_DELIVER_ALARM
+        intent.flags = Intent.FLAG_RECEIVER_FOREGROUND
+        val data: Bundle = alarmEntity.alarmDetailsInABundle
+        data.putIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS, repeatDays)
+        data.remove(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
+        data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID, alarmID)
+        intent.putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, data)
+        val pendingIntent = PendingIntent.getBroadcast(applicationContext, alarmID, intent, 0)
+        val zonedDateTime = ZonedDateTime.of(alarmDateTime.withSecond(0), ZoneId.systemDefault())
+        alarmManager.setAlarmClock(
+            AlarmClockInfo(
+                zonedDateTime.toEpochSecond() * 1000,
+                pendingIntent
+            ), pendingIntent
+        )
+        Toast.makeText(
+            this, getString(
+                R.string.toast_alarmSwitchedOn,
+                QuirkyAlarmUtils.getDuration(
+                    Duration.between(
+                        ZonedDateTime.now(ZoneId.systemDefault()).withSecond(0), zonedDateTime
+                    ), this
+                )
+            ), Toast.LENGTH_LONG
+        ).show()
+        ConstantsAndStatics.schedulePeriodicWork(this)
+    }
+
+    /**
+     * Deletes or deactivates an alarm.
+     * @param mode Can have only two values: [.MODE_DEACTIVATE_ONLY] or [.MODE_DELETE_ALARM].
+     * @param hour The alarm hour.
+     * @param mins The alarm minutes.
+     */
+    private fun deleteOrDeactivateAlarm(mode: Int, hour: Int, mins: Int) {
+        ConstantsAndStatics.cancelScheduledPeriodicWork(this)
+        val alarmManager = getSystemService(ALARM_SERVICE) as AlarmManager
+        val intent = Intent(applicationContext, AlarmBroadcastReceiver::class.java)
+            .setAction(ConstantsAndStatics.ACTION_DELIVER_ALARM)
+            .setFlags(Intent.FLAG_RECEIVER_FOREGROUND)
+        val alarmID: Int = homeViewModel.getAlarmId(hour, mins)
+        val pendingIntent = PendingIntent.getBroadcast(
+            applicationContext,
+            alarmID,
+            intent,
+            PendingIntent.FLAG_NO_CREATE
+        )
+        if (pendingIntent != null) {
+            alarmManager.cancel(pendingIntent)
+        }
+        ConstantsAndStatics.killServices(this, alarmID)
+        val formatter: DateTimeFormatter = if (DateFormat.is24HourFormat(this)) {
+            DateTimeFormatter.ofPattern("HH:mm")
+        } else {
+            DateTimeFormatter.ofPattern("hh:mm a")
+        }
+        val alarmTime = LocalTime.of(hour, mins)
+        if (mode == MODE_DELETE_ALARM) {
+            homeViewModel.removeAlarm(hour, mins)
+            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this, this)
+            recycler_view.swapAdapter(alarmAdapter, false)
+            Toast.makeText(
+                this,
+                getString(R.string.toast_alarmDeleted, alarmTime.format(formatter)),
+                Toast.LENGTH_LONG
+            ).show()
+        } else {
+            homeViewModel.toggleAlarmState(hour, mins, 0)
+            Toast.makeText(
+                this,
+                getString(R.string.toast_alarmSwitchedOff, alarmTime.format(formatter)),
+                Toast.LENGTH_LONG
+            ).show()
+        }
+        ConstantsAndStatics.schedulePeriodicWork(this)
+    }
+
+    override fun onItemClick(position: Int) {
+
+    }
+
+    override fun onAlarmToogle(alarmModel: AlarmModel, alarmStatus: Boolean) {
+
+    }
 }

@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
+import com.quirkyalarm.model.AlarmData
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.utils.ConverterUtils
@@ -25,7 +26,7 @@ class AlarmViewHolder(
     private lateinit var repeatList: ArrayList<RepeatModel>
     private var converterUtils: ConverterUtils = ConverterUtils()
     private var selectedList: ArrayList<String> = ArrayList()
-    private lateinit var alarmData: AlarmModel
+    private lateinit var alarmData: AlarmData
 
     init {
         itemView.setOnClickListener {
@@ -34,9 +35,10 @@ class AlarmViewHolder(
         mAlarmSwitch.setOnCheckedChangeListener(this)
     }
 
-    fun bind(alarmModel: AlarmModel) {
+    fun bind(alarmModel: AlarmData) {
         alarmData = alarmModel
-//        mAlarmTime.text = alarmModel.mAlarmTime
+        mAlarmTime.text =
+            alarmModel.alarmTime.hour.toString().plus(":").plus(alarmModel.alarmTime.minute)
 //        mAlarmLabel.text = alarmModel.mAlarmLabel
 //        mAlarmSwitch.isChecked = alarmModel.mAlarmStatus
 //        repeatList =

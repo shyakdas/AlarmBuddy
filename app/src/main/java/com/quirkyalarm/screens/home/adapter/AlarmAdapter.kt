@@ -7,11 +7,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.AlarmData
 import com.quirkyalarm.screens.home.holder.AlarmViewHolder
 
 class AlarmAdapter(
-    private val mAlarmList: ArrayList<AlarmModel>,
+    private val mAlarmList: ArrayList<AlarmData>,
     private val context: Context,
     var itemClickListener: ItemClickListener,
     var alarmListener: AlarmListener

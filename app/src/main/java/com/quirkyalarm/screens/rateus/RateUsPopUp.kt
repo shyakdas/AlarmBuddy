@@ -45,14 +45,14 @@ open class RateUsPopUp : AddLabelDialog() {
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.rate_application -> context?.let {
-                QuirkyAlarmUtils.getInstance().setUserRated(requireContext(), true)
-                QuirkyAlarmUtils.getInstance().navigateToPlayStore(it)
+                QuirkyAlarmUtils.setUserRated(requireContext(), true)
+                QuirkyAlarmUtils.navigateToPlayStore(it)
             }
         }
     }
 
     private fun isToDismissPopup() {
-        if (QuirkyAlarmUtils.getInstance().isUserRated(context as Context)) {
+        if (QuirkyAlarmUtils.isUserRated(context as Context)) {
             dismiss()
         }
     }

@@ -3,6 +3,7 @@ package com.quirkyalarm.database
 import androidx.room.*
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.RepeatEntity
 import com.quirkyalarm.model.ThemeModel
 
 @Dao
@@ -25,7 +26,6 @@ interface QuirkyDao {
 
     /**
      * Get the days in which the alarm is to be repeated.
-     *
      * @param alarmId The unique ID of the alarm.
      * @return The days in which the alarm is to be repeated. If repeat is off, this may return null.
      */
@@ -46,10 +46,10 @@ interface QuirkyDao {
     /**
      * Inserts an alarm into the database. On conflict, the old alarm is replaced by the new alarm.
      *
-     * @param alarmEntity The [AlarmModel] object that is to be inserted.
+     * @param entity The [AlarmModel] object that is to be inserted.
      */
     @Insert(entity = AlarmModel::class, onConflict = OnConflictStrategy.REPLACE)
-    fun addAlarm(alarmEntity: AlarmModel)
+    fun addAlarm(entity: AlarmModel)
 
     /**
      * Get the unique id of an alarm.
@@ -61,6 +61,48 @@ interface QuirkyDao {
     @Query("SELECT alarmID FROM quirky_alarm WHERE alarmHour = :hour AND alarmMinutes = :mins")
     fun getAlarmId(hour: Int, mins: Int): Int
 
+    /**
+     * Executes a query to delete an alarm. The specific alarm is determined by the supplied arguments.
+     *
+     * @param hour The hour of the alarm.
+     * @param mins The minute of the alarm.
+     */
+    @Query("DELETE FROM quirky_alarm WHERE alarmHour = :hour AND alarmMinutes = :mins")
+    fun deleteAlarm(hour: Int, mins: Int)
+
+    /**
+     * Retrieves the alarm list from the database, ordered by the alarm hour and minutes.
+     * @return A list of [AlarmModel] type containing objects of the aforesaid class representing
+     * alarms.
+     */
+    @Query("SELECT * FROM quirky_alarm ORDER BY alarmHour, alarmMinutes")
+    fun getAlarms(): List<AlarmModel>?
+
+    /**
+     * Update an alarm date.
+     * @param hour          The alarm hour.
+     * @param mins          The alarm mins.
+     * @param newDayOfMonth The NEW day of month.
+     * @param newMonth      The NEW Month.
+     * @param newYear       The NEW Year.
+     */
+    @Query("UPDATE quirky_alarm SET alarmDay = :newDayOfMonth, alarmMonth = :newMonth, alarmYear = :newYear WHERE " + "alarmHour = :hour AND alarmMinutes = :mins")
+    fun updateAlarmDate(hour: Int, mins: Int, newDayOfMonth: Int, newMonth: Int, newYear: Int)
+
+    /**
+     * Changes the `hasUserChosenDate` variable in the database.
+     * @param alarmId  The alarm ID.
+     * @param newState The new state. Pass 0 if `false` and 1 if `true`.
+     */
+    @Query("UPDATE quirky_alarm SET hasUserChosenDate = :newState WHERE alarmID = :alarmId")
+    fun toggleHasUserChosenDate(alarmId: Int, newState: Int)
+
+    /**
+     * Inserts the repeat days into [RepeatEntity].
+     * @param repeatEntity The object to be inserted.
+     */
+    @Insert(entity = RepeatEntity::class, onConflict = OnConflictStrategy.REPLACE)
+    fun insertRepeatData(repeatEntity: RepeatEntity)
 
     ///// This are the old alarm model --  /////model
 

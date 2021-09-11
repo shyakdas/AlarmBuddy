@@ -1,34 +1,19 @@
 package com.quirkyalarm.screens.home.activity
 
 import android.content.Intent
-import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.screens.home.adapter.AlarmAdapter
 import com.quirkyalarm.screens.privacy.PrivacyActivity
-import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.activity_home.*
-import kotlinx.android.synthetic.main.alarm_empty_state.*
 
 @AndroidEntryPoint
 class HomeActivity : BaseHomeActivity(), ItemClickListener,
     AlarmListener {
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
-    override fun onResume() {
-        super.onResume()
-        initData()
-    }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.home_option_menu, menu)
@@ -38,7 +23,7 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.rate_us -> {
-                QuirkyAlarmUtils.getInstance().navigateToPlayStore(this)
+                QuirkyAlarmUtils.navigateToPlayStore(this)
                 return true
             }
             R.id.privacy_policy -> {
@@ -52,32 +37,6 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
     private fun navigateToPrivacy() {
         val intent = Intent(this, PrivacyActivity::class.java)
         startActivity(intent)
-    }
-
-
-    private fun initData() {
-        homeViewModel.initAlarmData().observe(this, { mAlarmList ->
-            if (mAlarmList.isEmpty()) {
-                viewVisibilityIsVisible(alarm_empty_state)
-                Glide.with(this).asGif().load(R.drawable.empty_state)
-                    .into(empty_image)
-            } else {
-                alarmList = mAlarmList as ArrayList<AlarmModel>
-                viewVisibilityGone(alarm_empty_state)
-                recycler_view.adapter =
-                    AlarmAdapter(mAlarmList, this, this, this)
-                showRateUsPopUp()
-            }
-        })
-    }
-
-    private fun showRateUsPopUp() {
-        if (alarmList.size == QuirkyAlarmConstant.SHOW_POP_UP_COUNT) {
-            if (!QuirkyAlarmUtils.getInstance().isUserRated(this) && !isPopUpVisible) {
-                isPopUpVisible = true
-                initToRateUs()
-            }
-        }
     }
 
     override fun onItemClick(position: Int) {
