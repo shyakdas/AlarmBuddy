@@ -6,7 +6,6 @@ import android.view.MenuItem
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.screens.privacy.PrivacyActivity
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import dagger.hilt.android.AndroidEntryPoint
@@ -52,10 +51,6 @@ class HomeActivity : BaseHomeActivity(), ItemClickListener,
     override fun onBackPressed() {
         super.onBackPressed()
         finishAffinity()
-    }
-
-    override fun onAlarmToogle(alarmModel: AlarmModel, alarmStatus: Boolean) {
-
     }
 
     // TODO Need to check this code

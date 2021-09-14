@@ -1,8 +1,16 @@
 package com.quirkyalarm.listener
 
-import com.quirkyalarm.model.AlarmModel
+import com.quirkyalarm.model.AlarmData
 
+/**
+ * Alarm click listener
+ */
 interface AlarmListener {
 
-    fun onAlarmToogle(alarmModel: AlarmModel, alarmStatus: Boolean)
+    /**
+     * This method will trigger once alarm toggle changes
+     * @param alarmModel passing the data
+     * @param alarmStatus passing the alarm status
+     */
+    fun onAlarmToggle(alarmModel: AlarmData, alarmStatus: Boolean)
 }

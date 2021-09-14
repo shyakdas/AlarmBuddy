@@ -16,6 +16,7 @@ import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
+import com.quirkyalarm.model.AlarmData
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.receiver.AlarmBroadcastReceiver
 import com.quirkyalarm.screens.alarmsettings.activity.SettingActivity
@@ -256,7 +257,7 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
 
     }
 
-    override fun onAlarmToogle(alarmModel: AlarmModel, alarmStatus: Boolean) {
+    override fun onAlarmToggle(alarmModel: AlarmData, alarmStatus: Boolean) {
 
     }
 }
