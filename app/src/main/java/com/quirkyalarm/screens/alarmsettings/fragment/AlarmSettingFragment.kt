@@ -7,6 +7,7 @@ import android.util.Log
 import android.view.View
 import android.widget.SeekBar
 import androidx.fragment.app.activityViewModels
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.listener.ItemClickListener
@@ -61,6 +62,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         expandableVolumeLayout = view.findViewById(R.id.expandable_volume_layout)
         initListener()
         audioManager = requireActivity().getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        initLayoutManager()
         setAudioManagerVolume(volumeValue)
     }
 
@@ -73,6 +75,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         initOnTimePickerDialogDismiss()
         initRepeatList()
         initSnoozeList()
+        initVolume()
     }
 
     override fun onAttach(context: Context) {
@@ -128,6 +131,17 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 R.id.volume_layout -> {
                     navigateToVolumeLayout()
                 }
+
+                R.id.expandable_repeat_layout -> {
+                    navigateToAlarmRepeat()
+                }
+                R.id.expandable_snooze_layout -> {
+                    navigateToSnooze()
+                }
+
+                R.id.expandable_volume_layout -> {
+                    navigateToVolumeLayout()
+                }
             }
         } else {
             if (v?.id == R.id.vibrationImage) {
@@ -136,6 +150,13 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 collapseExpandableView()
             }
         }
+    }
+
+    private fun initLayoutManager() {
+        repeat_recycler_view.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        snooze_recycler_view.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
     }
 
     private fun navigateToAlarmRepeat() {
@@ -318,7 +339,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             volume_layout,
             view_four
         )
-        volumeRateView.text = volumePercentage
+        initVolume()
         if (isVolumeInit) {
             // TODO Need to handle
         }
@@ -384,6 +405,10 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             snoozeModel = mSnoozeList[0]
             snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeList, this)
         })
+    }
+
+    private fun initVolume(){
+        volumeRateView.text = volumePercentage
     }
 
     override fun onSnoozeClick(position: Int) {

@@ -33,13 +33,44 @@ import javax.inject.Inject
 @HiltViewModel
 class AlarmSettingViewModel @Inject constructor(private val alarmSettingRepository: AlarmSettingRepository) :
     BaseViewModel() {
+
+    /**
+     * This the mutable repeat list, we are adding all the repeat data into this live data
+     */
     private var mutableRepeatItem = MutableLiveData<ArrayList<RepeatModel>>()
+
+    /**
+     * This the mutable snooze list, we are adding all the snooze data into this live data
+     */
     private var mutableSnoozeList = MutableLiveData<ArrayList<SnoozeModel>>()
+
+    /**
+     * This is the mutable note, we are observing the string value from the [AddLabelDialog::class]
+     */
     var mutableNote = MutableLiveData<String>()
-    var mutableOnAlarmDeleteSuccess = MutableLiveData<Boolean>()
+
+    /**
+     * This is always a active theme, this theme is observing from @AlarmSettingActivity,
+     * Default value of the theme is KittyParty
+     */
     var updateThemeModel = MutableLiveData<ThemeModel>()
+
+    /**
+     * This is always a active difficulty level, this level is observing from @AlarmSettingActivity
+     * Default value of the difficulty is LOW
+     */
     var updateDifficultyModel = MutableLiveData<DifficultyModel>()
+
+    /**
+     * To get data we are storing the active theme id, in this field,
+     * Default active theme id KittyParty
+     */
     var activatedThemeDataId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+
+    /**
+     * To get data we are storing the active difficulty id, in this field
+     * Default active level is LOW
+     */
     var activatedDifficultyId = QuirkyAlarmConstant.LABEL_LOW
     var onTimePickerDialogDismiss = MutableLiveData<Boolean>()
 
@@ -542,5 +573,4 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
         }
         this.oldAlarmMinute?.value = oldAlarmMinute
     }
-
 }
