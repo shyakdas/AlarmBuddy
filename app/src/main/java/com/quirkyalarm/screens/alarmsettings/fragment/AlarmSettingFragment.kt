@@ -28,6 +28,8 @@ import kotlinx.android.synthetic.main.include_repeat.*
 import kotlinx.android.synthetic.main.include_snooze.*
 import kotlinx.android.synthetic.main.include_volume.*
 import net.cachapa.expandablelayout.ExpandableLayout
+import java.util.*
+import kotlin.collections.ArrayList
 
 
 @AndroidEntryPoint
@@ -343,6 +345,12 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 selectedRepeatList.add(it.days.substring(0, 1))
             }
         }
+        if (selectedRepeatList.isNotEmpty()) {
+            // In case the selected repeat list is not empty we are setting the repeat on
+            alarmSettingViewModel.setIsRepeatOn(true)
+        } else {
+            alarmSettingViewModel.setIsRepeatOn(false)
+        }
         if (selectedRepeatList.size == 7) {
             repeat_name.text = getString(R.string.every_day)
         } else {
@@ -354,6 +362,13 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     override fun onItemClick(position: Int) {
         if (position >= 0 && position <= mRepeatList.size) {
             mRepeatList[position].isSelected = !mRepeatList[position].isSelected
+            if (mRepeatList[position].isSelected) {
+                alarmSettingViewModel.getRepeatDays()?.add(position + 1)
+                Log.d("TAG", "checking==" + alarmSettingViewModel.getRepeatDays())
+            } else {
+                alarmSettingViewModel.getRepeatDays()?.remove(position + 1)
+                Log.d("TAG", "checkingfuncking==" + alarmSettingViewModel.getRepeatDays())
+            }
         }
         initSetAlarmRepeatDaysText()
     }

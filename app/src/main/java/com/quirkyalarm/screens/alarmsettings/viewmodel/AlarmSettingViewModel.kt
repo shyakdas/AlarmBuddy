@@ -158,13 +158,13 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
 
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
+        demoList.add(RepeatModel(days = SUNDAY, isSelected = false))
         demoList.add(RepeatModel(days = MONDAY, isSelected = false))
         demoList.add(RepeatModel(days = TUESDAY, isSelected = false))
         demoList.add(RepeatModel(days = WEDNESDAY, isSelected = false))
         demoList.add(RepeatModel(days = THURSDAY, isSelected = false))
         demoList.add(RepeatModel(days = FRIDAY, isSelected = false))
         demoList.add(RepeatModel(days = SATURDAY, isSelected = false))
-        demoList.add(RepeatModel(days = SUNDAY, isSelected = false))
         mutableRepeatItem.value = demoList
         return mutableRepeatItem
     }
@@ -466,6 +466,9 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      * @return An ArrayList specifying the days on which the alarm should repeat. Follows [java.time.DayOfWeek] enum.
      */
     fun getRepeatDays(): java.util.ArrayList<Int>? {
+        if (repeatDays?.value.isNullOrEmpty()) {
+            repeatDays?.value = arrayListOf()
+        }
         return repeatDays?.value
     }
 
