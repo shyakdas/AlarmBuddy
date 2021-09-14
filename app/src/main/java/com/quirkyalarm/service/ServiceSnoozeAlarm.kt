@@ -61,7 +61,7 @@ class ServiceSnoozeAlarm : Service() {
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         wakeLock = powerManager.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "in.basulabs.shakealarmclock::AlarmSnoozeServiceWakelockTag"
+            "com.quirkyalarm::AlarmSnoozeServiceWakelockTag"
         )
         ConstantsAndStatics.cancelScheduledPeriodicWork(this)
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
@@ -155,7 +155,7 @@ class ServiceSnoozeAlarm : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val importance = NotificationManager.IMPORTANCE_HIGH
             val channel = NotificationChannel(
-                NOTIFICATION_ID.toString(), "in.basulabs.shakealarmclock Notifications",
+                NOTIFICATION_ID.toString(), "com.quirkyalarm Notifications",
                 importance
             )
             channel.setSound(null, null)

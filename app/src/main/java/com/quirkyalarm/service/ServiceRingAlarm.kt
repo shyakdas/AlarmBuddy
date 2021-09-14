@@ -101,10 +101,10 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
 
         // Kill Service_SnoozeAlarm if it is running for a different alarm.
-        if (ServiceSnoozeAlarm.isThisServiceRunning && ServiceSnoozeAlarm.alarmID !== alarmID) {
+        if (ServiceSnoozeAlarm.isThisServiceRunning && ServiceSnoozeAlarm.alarmID != alarmID) {
             stopService(Intent(this, ServiceSnoozeAlarm::class.java))
         }
-        alarmToneUri = Uri.parse("android.resource://in.basulabs.shakealarmclock/raw/kittyparty")
+        alarmToneUri = Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
         numberOfTimesTheAlarmHasBeenSnoozed = intent.extras!!
             .getInt(EXTRA_NO_OF_TIMES_SNOOZED, 0)
         ringTimer = object : CountDownTimer(60000, 1000) {
@@ -214,7 +214,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val importance = NotificationManager.IMPORTANCE_HIGH
             val channel = NotificationChannel(
-                Integer.toString(NOTIFICATION_ID), "in.basulabs.shakealarmclock Notifications",
+                Integer.toString(NOTIFICATION_ID), "com.quirkyalarm Notifications",
                 importance
             )
             val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
@@ -226,11 +226,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
 
     /**
      * Creates a notification that can be shown when the alarm is ringing.
-     *
-     *
-     * Has a full screen intent to [Activity_RingAlarm]. The content intent points to [Activity_AlarmsList].
-     *
-     *
+     * Has a full screen intent. The content intent points.
      * @return A [Notification] instance that can be displayed to the user.
      */
 
@@ -289,8 +285,6 @@ class ServiceRingAlarm : Service(), SensorEventListener,
                 mediaPlayer!!.isLooping = true
                 mediaPlayer!!.prepare()
             } catch (ignored: IOException) {
-            }
-            if (alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE) == ConstantsAndStatics.ALARM_TYPE_SOUND_AND_VIBRATE) {
             }
             alarmVibration()
             mediaPlayer!!.start()
@@ -370,7 +364,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
                 alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
                 alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
             )
-            Collections.sort(repeatDays)
+            repeatDays?.sort()
             var alarmDateTime = LocalDateTime.of(LocalDate.now(), alarmTime)
             val dayOfWeek = alarmDateTime.dayOfWeek.value
             for (i in repeatDays!!.indices) {
@@ -417,7 +411,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
     }
 
     /**
-     * Stops the ringing alarm. Also sends a broadcast to [Activity_RingAlarm] to finish itsef.
+     * Stops the ringing alarm. Also sends a broadcast to to finish itsef.
      */
     private fun stopRinging() {
         try {
@@ -583,6 +577,6 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         /**
          * Intent extra: Number of times this alarm has been snoozed.
          */
-        const val EXTRA_NO_OF_TIMES_SNOOZED = "in.basulabs.shakealarmclock.NO_OF_TIMES_SNOOZED"
+        const val EXTRA_NO_OF_TIMES_SNOOZED = "com.quirkyalarm.NO_OF_TIMES_SNOOZED"
     }
 }

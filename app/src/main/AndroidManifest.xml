@@ -34,14 +34,14 @@
 
         <provider
             android:name="androidx.work.impl.WorkManagerInitializer"
-            android:authorities="in.basulabs.shakealarmclock.workmanager-init"
+            android:authorities="com.quirkyalarm.workmanager-init"
             android:enabled="false"
             android:exported="false"
             tools:node="remove" />
 
         <provider
             android:name=".worker.MyWorkManagerInitializer"
-            android:authorities="in.basulabs.shakealarmclock.MyWorkManagerInitializer"
+            android:authorities="com.quirkyalarm.MyWorkManagerInitializer"
             android:exported="false" />
 
         <service
@@ -58,7 +58,7 @@
             android:name=".service.ServiceUpdateAlarm"
             android:enabled="true"
             android:exported="true"
-            android:permission="in.basulabs.shakealarmclock.PLUGIN_PERMISSION" />
+            android:permission="com.quirkyalarm.PLUGIN_PERMISSION" />
 
         <activity
             android:name="com.quirkyalarm.screens.dismiss.DismissAlarmActivity"
@@ -72,7 +72,7 @@
             android:exported="true"
             tools:ignore="ExportedReceiver">
             <intent-filter>
-                <action android:name="in.basulabs.shakealarmclock.DELIVER_ALARM" />
+                <action android:name="com.quirkyalarm.DELIVER_ALARM" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

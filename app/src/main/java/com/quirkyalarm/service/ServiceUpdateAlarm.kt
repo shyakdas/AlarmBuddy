@@ -62,7 +62,7 @@ class ServiceUpdateAlarm : Service() {
             val importance = NotificationManager.IMPORTANCE_HIGH
             val channel = NotificationChannel(
                 NOTIFICATION_ID.toString(),
-                "in.basulabs.shakealarmclock Notification", importance
+                "com.quirkyalarm Notification", importance
             )
             val notificationManager =
                 (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)

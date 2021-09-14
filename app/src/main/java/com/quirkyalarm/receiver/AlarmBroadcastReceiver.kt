@@ -17,7 +17,7 @@ class AlarmBroadcastReceiver : BroadcastReceiver() {
             val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
             val wakeLock = powerManager.newWakeLock(
                 PowerManager.PARTIAL_WAKE_LOCK,
-                "in.basulabs.shakealarmclock::AlarmRingServiceWakelockTag"
+                "com.quirkyalarm::AlarmRingServiceWakelockTag"
             )
             wakeLock.acquire(60000)
             val intent1 = Intent(context, ServiceRingAlarm::class.java)
@@ -31,7 +31,7 @@ class AlarmBroadcastReceiver : BroadcastReceiver() {
             val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
             val wakeLock = powerManager.newWakeLock(
                 PowerManager.PARTIAL_WAKE_LOCK,
-                "in.basulabs.shakealarmclock::AlarmUpdateServiceWakelockTag"
+                "com.quirkyalarm::AlarmUpdateServiceWakelockTag"
             )
             wakeLock.acquire(60000)
             val intent1 = Intent(context, ServiceUpdateAlarm::class.java)
