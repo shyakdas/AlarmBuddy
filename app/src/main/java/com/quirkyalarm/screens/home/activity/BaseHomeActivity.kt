@@ -63,6 +63,11 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         initialiseRecyclerView()
     }
 
+    override fun onResume() {
+        super.onResume()
+        initEmptyView()
+    }
+
     override fun initView() {
         add_alarm.setOnClickListener(this)
         recycler_view.layoutManager = LinearLayoutManager(this)
@@ -71,6 +76,14 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         recycler_view.addItemDecoration(bottomOffsetDecoration)
         setSupportActionBar(findViewById(R.id.toolbar))
         alarmList = ArrayList()
+    }
+
+    private fun initEmptyView() {
+        if (homeViewModel.getAlarmDataArrayList().isNullOrEmpty()) {
+            alarm_empty_state.visibility = View.GONE
+        } else {
+            alarm_empty_state.visibility = View.VISIBLE
+        }
     }
 
     override fun onClick(v: View?) {
