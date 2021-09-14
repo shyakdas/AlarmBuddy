@@ -165,31 +165,11 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             expandableRepeatLayout.collapse()
             viewVisibilityGone(expandableRepeatLayout)
             isExpandable = false
-            QuirkyAlarmUtils.setAlphaValueForRepeat(
-                isExpandable,
-                alarm_time_layout,
-                animation_layout,
-                difficulty_layout,
-                label_layout,
-                snooze_layout,
-                volume_layout,
-                view_five
-            )
             viewVisibilityIsVisible(save_alarm)
             viewVisibilityGone(bottom_view)
         } else {
             viewVisibilityIsVisible(bottom_view)
             isExpandable = true
-            QuirkyAlarmUtils.setAlphaValueForRepeat(
-                isExpandable,
-                alarm_time_layout,
-                animation_layout,
-                difficulty_layout,
-                label_layout,
-                snooze_layout,
-                volume_layout,
-                view_five
-            )
             viewVisibilityGone(save_alarm)
             view_five.visibility = View.GONE
             viewVisibilityIsVisible(expandableRepeatLayout)
@@ -204,32 +184,12 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             view_seven.visibility = View.VISIBLE
             expandableSnoozeLayout.collapse()
             isExpandable = false
-            QuirkyAlarmUtils.setAlphaValueForSnooze(
-                isExpandable,
-                alarm_time_layout,
-                animation_layout,
-                difficulty_layout,
-                label_layout,
-                repeat_layout,
-                volume_layout,
-                view_seven
-            )
             viewVisibilityIsVisible(save_alarm)
             viewVisibilityIsVisible(bottom_view)
         } else {
             viewVisibilityGone(save_alarm)
             viewVisibilityGone(bottom_view)
             isExpandable = true
-            QuirkyAlarmUtils.setAlphaValueForSnooze(
-                isExpandable,
-                alarm_time_layout,
-                animation_layout,
-                difficulty_layout,
-                label_layout,
-                repeat_layout,
-                volume_layout,
-                view_seven
-            )
             viewVisibilityIsVisible(expandableSnoozeLayout)
             view_seven.visibility = View.GONE
             expandableSnoozeLayout.expand()
@@ -258,16 +218,6 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             view_four.visibility = View.VISIBLE
             expandableVolumeLayout.collapse()
             isExpandable = false
-            QuirkyAlarmUtils.setAlphaValueForVolume(
-                isExpandable,
-                alarm_time_layout,
-                animation_layout,
-                difficulty_layout,
-                label_layout,
-                repeat_layout,
-                snooze_layout,
-                view_four
-            )
             viewVisibilityIsVisible(save_alarm)
             viewVisibilityIsVisible(bottom_view)
         } else {
@@ -277,16 +227,6 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             viewVisibilityGone(save_alarm)
             viewVisibilityGone(bottom_view)
             isExpandable = true
-            QuirkyAlarmUtils.setAlphaValueForVolume(
-                isExpandable,
-                alarm_time_layout,
-                animation_layout,
-                difficulty_layout,
-                label_layout,
-                repeat_layout,
-                snooze_layout,
-                view_four
-            )
             viewVisibilityIsVisible(expandableVolumeLayout)
             view_four.visibility = View.GONE
             expandableVolumeLayout.expand()
@@ -308,37 +248,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             }
         }
         isExpandable = false
-        QuirkyAlarmUtils.setAlphaValueForRepeat(
-            isExpandable,
-            alarm_time_layout,
-            animation_layout,
-            difficulty_layout,
-            label_layout,
-            snooze_layout,
-            volume_layout,
-            view_five
-        )
-        QuirkyAlarmUtils.setAlphaValueForSnooze(
-            isExpandable,
-            alarm_time_layout,
-            animation_layout,
-            difficulty_layout,
-            label_layout,
-            snooze_layout,
-            volume_layout,
-            view_seven
-        )
         setButtonVisibility()
-        QuirkyAlarmUtils.setAlphaValueForVolume(
-            isExpandable,
-            alarm_time_layout,
-            animation_layout,
-            difficulty_layout,
-            label_layout,
-            snooze_layout,
-            volume_layout,
-            view_four
-        )
         initVolume()
         if (isVolumeInit) {
             // TODO Need to handle
