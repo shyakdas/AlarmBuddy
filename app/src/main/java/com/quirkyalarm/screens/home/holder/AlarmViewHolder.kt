@@ -1,9 +1,11 @@
 package com.quirkyalarm.screens.home.holder
 
 import android.content.Context
+import android.text.format.DateFormat
 import android.view.View
 import android.widget.CompoundButton
 import androidx.recyclerview.widget.RecyclerView
+import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmData
@@ -31,8 +33,30 @@ class AlarmViewHolder(
 
     fun bind(alarmModel: AlarmData) {
         alarmData = alarmModel
-        mAlarmTime.text =
-            alarmModel.alarmTime.hour.toString().plus(":").plus(alarmModel.alarmTime.minute)
+        if (DateFormat.is24HourFormat(context)) {
+            mAlarmTime.text = context.resources.getString(
+                R.string.time_24hour,
+                alarmData.alarmTime.hour,
+                alarmData.alarmTime.minute
+            )
+        } else {
+            val amPm = if (alarmData.alarmTime.hour < 12) "AM" else "PM"
+            val alarmHour: Int = if (alarmData.alarmTime.hour > 0 && alarmData.alarmTime
+                    .hour <= 12
+            ) {
+                alarmData.alarmTime.hour
+            } else if (alarmData.alarmTime.hour > 12 && alarmData.alarmTime
+                    .hour <= 23
+            ) {
+                alarmData.alarmTime.hour - 12
+            } else {
+                alarmData.alarmTime.hour + 12
+            }
+            mAlarmTime.text = context.resources.getString(
+                R.string.time_12hour, alarmHour,
+                alarmData.alarmTime.minute, amPm
+            )
+        }
         mAlarmSwitch.isChecked = alarmModel.isSwitchedOn
         mAlarmLabel.text = alarmModel.alarmMessage
         if (alarmModel.isRepeatOn) {
