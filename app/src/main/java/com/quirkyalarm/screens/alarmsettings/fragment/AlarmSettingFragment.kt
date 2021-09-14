@@ -76,6 +76,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         initRepeatList()
         initSnoozeList()
         initVolume()
+        initSnoozeTime()
     }
 
     override fun onAttach(context: Context) {
@@ -328,7 +329,11 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         }
         // Setting the snooze data
         alarmSettingViewModel.setSnoozeIntervalInMins(snoozeIntervalInMins = snoozeModel.snoozeTime)
-        snooze_name.text = snoozeModel.snoozeTime.toString().plus(" min")
+        initSnoozeTime()
+    }
+
+    private fun initSnoozeTime() {
+        snooze_name.text = alarmSettingViewModel.getSnoozeIntervalInMins().toString().plus(" min")
     }
 
     private fun initSetAlarmRepeatDaysText() {

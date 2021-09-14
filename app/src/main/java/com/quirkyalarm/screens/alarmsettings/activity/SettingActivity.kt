@@ -77,9 +77,10 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         alarmSettingViewModel.setSnoozeFreq(3)
         // By default alarm volume time is 50
         alarmSettingViewModel.setAlarmVolume(50)
+        // By default alarm repeat is OFF
+        alarmSettingViewModel.setIsRepeatOn(false)
         // TODO Need to fix
         alarmSettingViewModel.setAlarmType(ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY)
-        alarmSettingViewModel.setIsRepeatOn(false)
         alarmSettingViewModel.setRepeatDays(null)
         alarmSettingViewModel.setAlarmToneUri(Settings.System.DEFAULT_ALARM_ALERT_URI)
         alarmSettingViewModel.setMode(MODE_NEW_ALARM)
