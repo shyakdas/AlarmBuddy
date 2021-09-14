@@ -317,7 +317,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         })
     }
 
-    private fun initVolume(){
+    private fun initVolume() {
         volumeRateView.text = volumePercentage
     }
 
@@ -326,6 +326,8 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             if (snoozeModel != mSnoozeList[position])
                 snoozeModel = mSnoozeList[position]
         }
+        // Setting the snooze data
+        alarmSettingViewModel.setSnoozeIntervalInMins(snoozeIntervalInMins = snoozeModel.snoozeTime)
         snooze_name.text = snoozeModel.snoozeTime.toString().plus(" min")
     }
 

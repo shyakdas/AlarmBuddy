@@ -2,7 +2,6 @@ package com.quirkyalarm.screens.alarmsettings.activity
 
 import android.app.Activity
 import android.content.Intent
-import android.media.AudioManager
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
@@ -70,14 +69,17 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         fragmentManager = supportFragmentManager
         initAlarmSettingFragment()
         alarmSettingViewModel.setAlarmDateTime(LocalDateTime.now())
+        // By default snooze should ON.
+        alarmSettingViewModel.setIsSnoozeOn(true)
+        // By default value of snooze
+        alarmSettingViewModel.setSnoozeIntervalInMins(5)
+        // By default snooze freq is 3
+        alarmSettingViewModel.setSnoozeFreq(3)
+        // By default alarm volume time is 50
+        alarmSettingViewModel.setAlarmVolume(50)
         // TODO Need to fix
         alarmSettingViewModel.setAlarmType(ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY)
-        alarmSettingViewModel.setIsSnoozeOn(false)
         alarmSettingViewModel.setIsRepeatOn(false)
-        val audioManager = getSystemService(AUDIO_SERVICE) as AudioManager
-        alarmSettingViewModel.setAlarmVolume(audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM))
-        alarmSettingViewModel.setSnoozeIntervalInMins(5)
-        alarmSettingViewModel.setSnoozeFreq(3)
         alarmSettingViewModel.setRepeatDays(null)
         alarmSettingViewModel.setAlarmToneUri(Settings.System.DEFAULT_ALARM_ALERT_URI)
         alarmSettingViewModel.setMode(MODE_NEW_ALARM)
