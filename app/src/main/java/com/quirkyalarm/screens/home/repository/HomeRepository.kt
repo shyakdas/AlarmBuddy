@@ -61,4 +61,11 @@ interface HomeRepository {
      * We will store repeat data
      */
     suspend fun insertRepeatData(repeatEntity: RepeatEntity)
+
+    /**
+     * To get alarm details we need pass
+     * @param hour hour
+     * @param mins mins
+     */
+    suspend fun getAlarmDetails(hour: Int, mins: Int): List<AlarmModel>
 }

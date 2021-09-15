@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.content.Intent
 import android.os.Bundle
 import android.text.format.DateFormat
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -33,7 +34,6 @@ import kotlin.collections.ArrayList
 
 open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClickListener,
     ItemClickListener, AlarmListener {
-    open var isPopUpVisible = false
     open lateinit var alarmList: ArrayList<AlarmModel>
     val homeViewModel by viewModels<HomeViewModel> { defaultViewModelProviderFactory }
     lateinit var alarmAdapter: AlarmAdapter
@@ -267,10 +267,36 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
     }
 
     override fun onItemClick(position: Int) {
-
+        // TODO Need to implement
     }
 
     override fun onAlarmToggle(alarmModel: AlarmData, alarmStatus: Boolean) {
+        ConstantsAndStatics.killServices(
+            this,
+            homeViewModel.getAlarmId(
+                alarmModel.alarmDateTime!!.hour,
+                alarmModel.alarmDateTime!!.minute
+            )
+        )
 
+        if (alarmStatus) {
+            addOrActivateAlarm(
+                MODE_ACTIVATE_EXISTING_ALARM,
+                homeViewModel.getAlarmEntity(
+                    alarmModel.alarmDateTime!!.hour,
+                    alarmModel.alarmDateTime!!.minute
+                ),
+                homeViewModel.getRepeatDays(
+                    alarmModel.alarmDateTime!!.hour,
+                    alarmModel.alarmDateTime!!.minute
+                )
+            )
+        } else {
+            deleteOrDeactivateAlarm(
+                MODE_DEACTIVATE_ONLY,
+                alarmModel.alarmDateTime!!.hour,
+                alarmModel.alarmDateTime!!.minute
+            )
+        }
     }
 }

@@ -15,6 +15,7 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.util.*
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 
 @HiltViewModel
@@ -308,5 +309,39 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
         if (alarmsCount.value != null && alarmsCount.value!! > 0) {
             with(alarmsCount) { setValue(value!! - 1) }
         }
+    }
+
+    /**
+     * Get the repeat days corresponding to a certain alarm.
+     * @param hour          The alarm hour.
+     * @param mins          The alarm minute.
+     * @return An [ArrayList] containing the days in which the alarm is set to repeat. Will return an empty [ArrayList] if repeat is OFF.
+     */
+    fun getRepeatDays(hour: Int, mins: Int): ArrayList<Int> {
+        val repeatDays = AtomicReference(ArrayList<Int>())
+        viewModelScope.launch(Dispatchers.IO) {
+            val repeatList = homeRepository.getAlarmRepeatDays(getAlarmId(hour, mins))
+            withContext(Dispatchers.Main) {
+                repeatDays.set(repeatList as ArrayList<Int>?)
+            }
+        }
+        return repeatDays.get()
+    }
+
+    /**
+     * Get the [AlarmModel] object for a certain alarm.
+     * @param hour          The alarm hour.
+     * @param mins          The alarm minute.
+     * @return The [AlarmModel] object for the alarm specified by `hour` and `mins`.
+     */
+    fun getAlarmEntity(hour: Int, mins: Int): AlarmModel {
+        val alarmEntity: AtomicReference<AlarmModel> = AtomicReference<AlarmModel>()
+        viewModelScope.launch(Dispatchers.IO) {
+            val list = homeRepository.getAlarmDetails(hour, mins)
+            withContext(Dispatchers.Main) {
+                alarmEntity.set(list[0])
+            }
+        }
+        return alarmEntity.get()
     }
 }

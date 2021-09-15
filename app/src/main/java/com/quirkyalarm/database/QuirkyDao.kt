@@ -104,6 +104,16 @@ interface QuirkyDao {
     @Insert(entity = RepeatEntity::class, onConflict = OnConflictStrategy.REPLACE)
     fun insertRepeatData(repeatEntity: RepeatEntity)
 
+    /**
+     * Returns the alarm details.
+     *
+     * @param hour The hour of the alarm.
+     * @param mins The minute of the alarm.
+     * @return An [AlarmEntity] object containing the details of the alarm.
+     */
+    @Query("SELECT * FROM quirky_alarm WHERE alarmHour = :hour AND alarmMinutes = :mins")
+    fun getAlarmDetails(hour: Int, mins: Int): List<AlarmModel>
+
     ///// This are the old alarm model --  /////model
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

@@ -54,4 +54,8 @@ class HomeRepositoryImpl @Inject constructor(private val dao: QuirkyDao) : BaseR
     override suspend fun insertRepeatData(repeatEntity: RepeatEntity) {
         return dao.insertRepeatData(repeatEntity)
     }
+
+    override suspend fun getAlarmDetails(hour: Int, mins: Int): List<AlarmModel> {
+        return dao.getAlarmDetails(hour, mins)
+    }
 }
