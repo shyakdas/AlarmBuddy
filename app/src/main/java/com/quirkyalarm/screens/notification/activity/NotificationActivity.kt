@@ -1,44 +1,41 @@
 package com.quirkyalarm.screens.notification.activity
 
-import android.content.BroadcastReceiver
-import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
+import android.content.*
 import android.hardware.display.DisplayManager
-import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
-import android.os.Vibrator
-import android.util.Log
+import android.text.format.DateFormat
 import android.view.Display
-import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import androidx.activity.viewModels
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentTransaction
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
-import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.screens.difficulty.viewmodel.DifficultyViewModel
 import com.quirkyalarm.screens.notification.adapter.NotificationAdapter
+import com.quirkyalarm.screens.notification.fragment.NotificationOptionFragment
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_notification.*
+import java.time.LocalTime
 
 @AndroidEntryPoint
-class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemClickListener,
-    View.OnClickListener {
+class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemClickListener {
+
     private val difficultyViewModel by viewModels<DifficultyViewModel> { defaultViewModelProviderFactory }
     private lateinit var mMasterList: ArrayList<ThemeItemModel>
-    private var isAlarmOff: Boolean = false
-    private var isSnoozeOff: Boolean = false
     private var isCorrectSelection = false
-    private var alarmModel: AlarmModel? = null
+    private var sharedPreferences: SharedPreferences? = null
+    private var difficultyId: Int = QuirkyAlarmConstant.DIFFICULTY_LABEL_LOW
+    private var themeId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
 
     private val broadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -48,95 +45,76 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
                 val displayManager = context.getSystemService(DISPLAY_SERVICE) as DisplayManager
                 for (display in displayManager.displays) {
                     if (display.state == Display.STATE_OFF) {
-                        //   onPowerButtonPressed()
+                        onPowerButtonPressed()
                     }
                 }
             }
         }
     }
 
-    companion object {
-        val TAG = NotificationActivity::class.java.name
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        sharedPreferences =
+            getSharedPreferences(ConstantsAndStatics.SHARED_PREF_FILE_NAME, MODE_PRIVATE)
+        setAlarmTime()
         val win: Window = window
         win.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD)
         win.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
-        stopBackgroundService()
         initView()
-        initData()
-        initAlarmOffViewModel()
-        initSnoozeViewModel()
-        initTimeData()
-        initThemeData()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        // TODO Need to delete later
-        snoozeButton.setOnClickListener(this)
-        cancelButton.setOnClickListener(this)
 
-        val message = intent.extras!!.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE, "")
-        Log.d("TAG", "NotificationMessage==$message")
-        val theme = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_THEME, -1)
-        Log.d("TAG", "NotificationTHEME==$theme")
+        themeId = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_THEME, -1)
 
-        val difficulty = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL, -1)
-        Log.d("TAG", "NotificationDifficulty==$difficulty")
+        difficultyId = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL, -1)
 
-        val vibration = intent.extras!!.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS, false)
-        Log.d("TAG", "NotificationVIBRATIOIN==$vibration")
+        val vibration =
+            intent.extras!!.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS, false)
 
         val volume = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME, -1)
-        Log.d("TAG", "NotificationVOLUME==$volume")
-
 
         val intentFilter = IntentFilter()
         intentFilter.addAction(ConstantsAndStatics.ACTION_DESTROY_RING_ALARM_ACTIVITY)
         intentFilter.addAction(Intent.ACTION_SCREEN_OFF)
         intentFilter.addAction(Intent.ACTION_SCREEN_ON)
         registerReceiver(broadcastReceiver, intentFilter)
+
+        initThemeData()
     }
 
-    private fun setAlarmVolume(volume: Int) {
-        val audioManager: AudioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        audioManager.setStreamVolume(
-            AudioManager.STREAM_MUSIC,
-            volume / 5,
-            0
-        )
-    }
-
-    private fun stopBackgroundService() {
-        // TODO Need to Handle
-    }
-
-    override fun onResume() {
-        super.onResume()
-//        if (isCorrectSelection) {
-//            // TODO Need to handle
-//        } else {
-//            stopBackgroundService()
-//            setUpMusic(alarmModel?.themeId as Int)
-//        }
+    private fun setAlarmTime() {
+        val localTime = LocalTime.now()
+        if (DateFormat.is24HourFormat(this)) {
+            alarm_time.text = resources.getString(
+                R.string.time_24hour,
+                localTime.hour, localTime.minute
+            )
+        } else {
+            val amPm = if (localTime.hour < 12) "AM" else "PM"
+            when (localTime.hour) {
+                in 1..12 -> {
+                    alarm_time.text = resources.getString(
+                        R.string.time_12hour,
+                        localTime.hour, localTime.minute, amPm
+                    )
+                }
+                in 13..23 -> {
+                    alarm_time.text = resources.getString(
+                        R.string.time_12hour,
+                        localTime.hour - 12, localTime.minute, amPm
+                    )
+                }
+                else -> {
+                    alarm_time.text = resources.getString(
+                        R.string.time_12hour,
+                        localTime.hour + 12, localTime.minute, amPm
+                    )
+                }
+            }
+        }
     }
 
     override fun initView() {
         mMasterList = ArrayList()
-    }
-
-    private fun initData() {
-        if (intent != null) {
-//            val intentData: String? = intent?.getStringExtra(QuirkyAlarmConstant.ALARM_KEY)
-//            alarmModel = Gson().fromJson(intentData, AlarmModel::class.java)
-//            setAlarmVolume(alarmModel!!.volume)
-//            enableOrDisableVibration(alarmModel!!.vibrationStatus)
-        }
-    }
-
-    private fun enableOrDisableVibration(isVibration: Boolean) {
-        val pattern = longArrayOf(2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000)
-        val vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
     }
 
     override fun onBackPressed() {
@@ -144,44 +122,44 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     }
 
     private fun getLayoutManager(): RecyclerView.LayoutManager {
-//        when (alarmModel?.difficultyId) {
-//            QuirkyAlarmConstant.LABEL_LOW ->
-//                return GridLayoutManager(this, 3)
-//            QuirkyAlarmConstant.LABEL_MEDIUM ->
-//                return GridLayoutManager(this, 4)
-//            QuirkyAlarmConstant.LABEL_HIGH ->
-//                return GridLayoutManager(this, 4)
-//        }
+        when (difficultyId) {
+            QuirkyAlarmConstant.LABEL_LOW ->
+                return GridLayoutManager(this, 3)
+            QuirkyAlarmConstant.LABEL_MEDIUM ->
+                return GridLayoutManager(this, 4)
+            QuirkyAlarmConstant.LABEL_HIGH ->
+                return GridLayoutManager(this, 4)
+        }
         return GridLayoutManager(this, 3)
     }
 
     private fun initThemeData() {
-//        difficultyViewModel.getDifficultyData(alarmModel?.themeId as Int)
-//            .observe(this, { theme ->
-//                if (theme != null) {
-//                    mMasterList.clear()
-//                    when (alarmModel?.difficultyId) {
-//                        QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
-//                            val activateTheme = (0..8).random()
-//                            mMasterList.addAll(theme.subList(0, 9))
-//                            mMasterList[activateTheme].isActiveTheme = true
-//                            updateList(3, 3)
-//                        }
-//                        QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
-//                            val activateTheme = (0..15).random()
-//                            mMasterList.addAll(theme.subList(0, 16))
-//                            mMasterList[activateTheme].isActiveTheme = true
-//                            updateList(4, 4)
-//                        }
-//                        else -> {
-//                            val activateTheme = (0..18).random()
-//                            mMasterList.addAll(theme)
-//                            mMasterList[activateTheme].isActiveTheme = true
-//                            updateList(5, 4)
-//                        }
-//                    }
-//                }
-//            })
+        difficultyViewModel.getDifficultyData(themeId)
+            .observe(this, { theme ->
+                if (theme != null) {
+                    mMasterList.clear()
+                    when (difficultyId) {
+                        QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
+                            val activateTheme = (0..8).random()
+                            mMasterList.addAll(theme.subList(0, 9))
+                            mMasterList[activateTheme].isActiveTheme = true
+                            updateList(3, 3)
+                        }
+                        QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
+                            val activateTheme = (0..15).random()
+                            mMasterList.addAll(theme.subList(0, 16))
+                            mMasterList[activateTheme].isActiveTheme = true
+                            updateList(4, 4)
+                        }
+                        else -> {
+                            val activateTheme = (0..18).random()
+                            mMasterList.addAll(theme)
+                            mMasterList[activateTheme].isActiveTheme = true
+                            updateList(5, 4)
+                        }
+                    }
+                }
+            })
     }
 
     private fun updateList(horizontal: Int, vertical: Int) {
@@ -213,7 +191,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         if (position >= 0) {
             if (mMasterList[position].isActiveTheme) {
                 isCorrectSelection = true
-                enableOrDisableVibration(false)
                 QuirkyCustomToast.cancelAllToast()
                 navigateToNotificationOptionFragment()
             } else {
@@ -224,61 +201,19 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     }
 
     private fun navigateToNotificationOptionFragment() {
-//        val manager: FragmentManager = supportFragmentManager
-//        val transaction: FragmentTransaction = manager.beginTransaction()
-//
-//        val notificationOptionFragment = NotificationOptionFragment()
-//        val bundle = Bundle()
-//        bundle.putParcelable(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
-//        notificationOptionFragment.arguments = bundle
-//        transaction.add(
-//            R.id.notification,
-//            notificationOptionFragment,
-//            QuirkyAlarmConstant.NOTIFICATION_OPTION
-//        )
-//        transaction.addToBackStack(null)
-//        transaction.commit()
-    }
+        val manager: FragmentManager = supportFragmentManager
+        val transaction: FragmentTransaction = manager.beginTransaction()
 
-    override fun onPause() {
-        super.onPause()
-        if (isAlarmOff || isSnoozeOff) {
-            finish()
-            // clear notification
-        } else {
-            startBackgroundServiceForAlarmSound()
-        }
-    }
-
-    private fun startBackgroundServiceForAlarmSound() {
-        // Todo Need to handle
-    }
-
-    private fun initAlarmOffViewModel() {
-        // TODO Need to fix this logic
-//        themeViewModel.mutableIsAlarmOff.observe(this, Observer { alarmOff ->
-//            run {
-//                if (!alarmOff) {
-//                    isAlarmOff = false
-//                } else if (alarmOff) {
-//                    isAlarmOff = true
-//                }
-//            }
-//        })
-    }
-
-    private fun initSnoozeViewModel() {
-        // TODO Need to fix this logic
-
-//        themeViewModel.mutableSnoozeAlarm.observe(this, Observer { snoozeOff ->
-//            run {
-//                if (!snoozeOff) {
-//                    isSnoozeOff = false
-//                } else if (snoozeOff) {
-//                    isSnoozeOff = true
-//                }
-//            }
-//        })
+        val notificationOptionFragment = NotificationOptionFragment()
+        val bundle = Bundle()
+        notificationOptionFragment.arguments = bundle
+        transaction.add(
+            R.id.notification,
+            notificationOptionFragment,
+            QuirkyAlarmConstant.NOTIFICATION_OPTION
+        )
+        transaction.addToBackStack(null)
+        transaction.commit()
     }
 
     private fun setUpMusic(position: Int) {
@@ -300,21 +235,20 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         unregisterReceiver(broadcastReceiver)
     }
 
-    private fun initTimeData() {
-//        alarm_time.text = alarmModel?.mAlarmTime
-    }
-
-    override fun onClick(v: View?) {
-        when (v?.id) {
-            R.id.snoozeButton -> {
-
-            }
-
-            R.id.cancelButton -> {
-                val intent1 = Intent(ConstantsAndStatics.ACTION_CANCEL_ALARM)
-                sendBroadcast(intent1)
-                finish()
-            }
+    private fun onPowerButtonPressed() {
+        val intent: Intent
+        val powerBtnAction: Int = sharedPreferences!!.getInt(
+            ConstantsAndStatics.SHARED_PREF_KEY_DEFAULT_POWER_BTN_OPERATION,
+            ConstantsAndStatics.DISMISS
+        )
+        if (powerBtnAction == ConstantsAndStatics.DISMISS) {
+            intent = Intent(ConstantsAndStatics.ACTION_CANCEL_ALARM)
+            sendBroadcast(intent)
+            finish()
+        } else if (powerBtnAction == ConstantsAndStatics.SNOOZE) {
+            intent = Intent(ConstantsAndStatics.ACTION_SNOOZE_ALARM)
+            sendBroadcast(intent)
+            finish()
         }
     }
 }

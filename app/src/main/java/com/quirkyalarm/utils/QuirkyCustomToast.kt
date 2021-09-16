@@ -1,6 +1,7 @@
 package com.quirkyalarm.utils
 
 import android.app.Activity
+import android.content.Context
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.widget.Toast
@@ -8,33 +9,32 @@ import com.quirkyalarm.R
 import kotlinx.android.synthetic.main.custom_toast_layout.view.*
 
 class QuirkyCustomToast {
-    companion object {
-        const val GRAVITY_BOTTOM = 80
-        private lateinit var layoutInflater: LayoutInflater
-        private lateinit var context: Activity
-        private lateinit var toast: Toast
 
-        fun initToast(activity: Activity) {
-            context = activity
-            toast = Toast(context)
+    companion object {
+        private const val GRAVITY_BOTTOM = 80
+        private var layoutInflater: LayoutInflater? = null
+        private var toast: Toast? = null
+
+        fun initToast(activity: Context) {
+            toast = Toast(activity)
         }
 
         fun infoToast(context: Activity, message: String) {
             layoutInflater = LayoutInflater.from(context)
-            val layout = layoutInflater.inflate(
+            val layout = layoutInflater?.inflate(
                 R.layout.custom_toast_layout,
                 (context).findViewById(R.id.custom_toast_layout)
             )
-            layout.custom_toast_message.setTextColor(Color.WHITE)
-            layout.custom_toast_message.text = message
-            toast.duration = Toast.LENGTH_SHORT
-            toast.setGravity(GRAVITY_BOTTOM, 0, 20)
-            toast.view = layout
-            toast.show()
+            layout?.custom_toast_message?.setTextColor(Color.WHITE)
+            layout?.custom_toast_message?.text = message
+            toast?.duration = Toast.LENGTH_SHORT
+            toast?.setGravity(GRAVITY_BOTTOM, 0, 20)
+            toast?.view = layout
+            toast?.show()
         }
 
         fun cancelAllToast() {
-            toast.let {
+            toast?.let {
                 it.cancel()
             }
         }

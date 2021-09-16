@@ -17,8 +17,6 @@ import kotlinx.android.synthetic.main.fragment_alarm_status.*
 class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) {
     private var isAlarmOff = false
     private var isSnoozeOn = false
-    private var alarmModel: AlarmModel? = null
-    private val converterUtils = ConverterUtils()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,33 +26,14 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
     private fun initData() {
         isAlarmOff = intent.getBooleanExtra(QuirkyAlarmConstant.IS_ALARM_OFF, false)
         isSnoozeOn = intent.getBooleanExtra(QuirkyAlarmConstant.IS_SNOOZE_ON, false)
-    //    alarmModel = intent.getParcelableExtra(QuirkyAlarmConstant.ALARM_KEY)
         if (isAlarmOff) {
-            setAlarmOff()
+            alarm_status.text = getString(R.string.alarm_off)
+            reset_timer.visibility = View.GONE
+            alarm_status_icon.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_alarm))
+            finishActivity()
         } else {
-            initTimer()
-            sendNotificationAfterSnooze()
             setSnoozeText()
         }
-    }
-
-    private fun setAlarmOff() {
-//        val selectedRepeatDays = ArrayList<Int>()
-//        val repeatDays: ArrayList<RepeatModel> =
-//            converterUtils.jsonToRepeatItemList(alarmModel?.mAlarmRepeatDays as String) as ArrayList<RepeatModel>
-//        repeatDays.forEach {
-//            if (it.isSelected) {
-//                selectedRepeatDays.add(1)
-//            }
-//        }
-//
-//        if (selectedRepeatDays.isEmpty()) {
-//            //QuirkyAlarmManager.getInstance().cancelAlarmManager(this, alarmModel as AlarmModel)
-//        }
-//        alarm_status.text = getString(R.string.alarm_off)
-//        reset_timer.visibility = View.GONE
-//        alarm_status_icon.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_alarm))
-//        finishActivity()
     }
 
     private fun setSnoozeText() {
@@ -63,7 +42,6 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
         alarm_status_icon.setImageDrawable(
             ContextCompat.getDrawable(this, R.drawable.ic_snooze)
         )
-        sendSnoozeNotification()
         finishActivity()
     }
 
@@ -73,32 +51,5 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
                 finishAndRemoveTask()
             }
         }, QuirkyAlarmConstant.SNOOZE_CONSTANT)
-    }
-
-    private fun initTimer() {
-//        object : CountDownTimer(alarmModel?.snoozeTime!!.toLong() * 60 * 1000, 1000) {
-//
-//            override fun onTick(millisUntilFinished: Long) {
-//                val min = (millisUntilFinished / 1000) / 60
-//                val seconds = ((millisUntilFinished / 1000) % 60)
-//                reset_timer?.text = "Resets in: $min:$seconds"
-//            }
-//
-//            override fun onFinish() {
-//                // No need to do any thing
-//            }
-//        }.start()
-    }
-
-    private fun sendNotificationAfterSnooze() {
-//        val intent = Intent(this, AlarmReceiver::class.java)
-//        intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, Gson().toJson(alarmModel))
-//        pendingIntent =
-//            PendingIntent.getBroadcast(this, 0, intent, 0)
-//        QuirkyAlarmManager.getInstance().setAlarmManagerForSnooze(this, alarmModel)
-    }
-
-    private fun sendSnoozeNotification() {
-        // Todo Need to handle
     }
 }

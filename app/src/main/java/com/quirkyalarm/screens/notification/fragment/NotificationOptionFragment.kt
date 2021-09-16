@@ -2,21 +2,20 @@ package com.quirkyalarm.screens.notification.fragment
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.format.DateFormat
 import android.view.View
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
-import com.quirkyalarm.model.AlarmModel
-import com.quirkyalarm.screens.home.viewmodel.HomeViewModel
 import com.quirkyalarm.screens.notification.activity.NotificationStatusActivity
-import com.quirkyalarm.utils.ConverterUtils
+import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import kotlinx.android.synthetic.main.activity_notification.*
 import kotlinx.android.synthetic.main.fragment_notification_option.*
+import kotlinx.android.synthetic.main.fragment_notification_option.alarm_time
+import java.time.LocalTime
 
 class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_option),
     View.OnClickListener {
-    private var alarmModel: AlarmModel? = null
-    private val converterUtils = ConverterUtils()
-    private lateinit var homeViewModel: HomeViewModel
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -28,7 +27,35 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
     }
 
     private fun initSetTime() {
-        //    alarm_time.text = alarmModel?.mAlarmTime
+        val localTime = LocalTime.now()
+        if (DateFormat.is24HourFormat(requireContext())) {
+            alarm_time.text = resources.getString(
+                R.string.time_24hour,
+                localTime.hour, localTime.minute
+            )
+        } else {
+            val amPm = if (localTime.hour < 12) "AM" else "PM"
+            when (localTime.hour) {
+                in 1..12 -> {
+                    alarm_time.text = resources.getString(
+                        R.string.time_12hour,
+                        localTime.hour, localTime.minute, amPm
+                    )
+                }
+                in 13..23 -> {
+                    alarm_time.text = resources.getString(
+                        R.string.time_12hour,
+                        localTime.hour - 12, localTime.minute, amPm
+                    )
+                }
+                else -> {
+                    alarm_time.text = resources.getString(
+                        R.string.time_12hour,
+                        localTime.hour + 12, localTime.minute, amPm
+                    )
+                }
+            }
+        }
     }
 
     override fun initView() {
@@ -37,32 +64,11 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
     }
 
     private fun navigateToOffAlarm() {
-        updateAlarm()
-        // TODO need to move in notification viewModel
-        // themeViewModel.setTurnOffAlarm(true)
         val intent = getNotificationStatusActivity()
         intent.putExtra(QuirkyAlarmConstant.IS_ALARM_OFF, true)
-        //    intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
         activity?.startActivity(intent)
         activity?.finish()
         activity?.finishAffinity()
-    }
-
-    private fun updateAlarm() {
-//        val alarmRepeatDaysArrayList =
-//            converterUtils.jsonToRepeatItemList(alarmModel!!.mAlarmRepeatDays)
-//        val selectedRepeatList = ArrayList<RepeatModel>()
-//        alarmRepeatDaysArrayList?.forEach {
-//            if (it.isSelected) {
-//                selectedRepeatList.add(it)
-//            }
-//        }
-//
-//        if (selectedRepeatList.isNullOrEmpty()) {
-//            homeViewModel.updateAlarmStatus(alarmModel!!.alarm_time_millis, false)
-//        } else {
-//            // TODO Set alarm
-//        }
     }
 
     private fun getNotificationStatusActivity(): Intent {
@@ -70,12 +76,8 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
     }
 
     private fun navigateToSnoozeAlarm() {
-        updateAlarm()
-        // TODO need to move in notification viewModel
-        //  themeViewModel.setSnoozeAlarm(true)
         val intent = getNotificationStatusActivity()
         intent.putExtra(QuirkyAlarmConstant.IS_SNOOZE_ON, true)
-        //       intent.putExtra(QuirkyAlarmConstant.ALARM_KEY, alarmModel)
         startActivity(intent)
         activity?.finish()
         activity?.finishAffinity()
@@ -83,9 +85,17 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
 
     override fun onClick(p0: View?) {
         when (p0?.id) {
-            R.id.turn_off_layout -> navigateToOffAlarm()
+            R.id.turn_off_layout -> {
+                val intent1 = Intent(ConstantsAndStatics.ACTION_CANCEL_ALARM)
+                requireActivity().sendBroadcast(intent1)
+                navigateToOffAlarm()
+            }
 
-            R.id.snooze_layout -> navigateToSnoozeAlarm()
+            R.id.snooze_layout -> {
+                val intent = Intent(ConstantsAndStatics.ACTION_SNOOZE_ALARM)
+                requireActivity().sendBroadcast(intent)
+                navigateToSnoozeAlarm()
+            }
         }
     }
 }
