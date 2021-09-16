@@ -92,7 +92,6 @@ class ActivityIntentManager : AppCompatActivity() {
         finish()
     }
 
-    //-------------------------------------------------------------------------------------------------------------
     private fun setAlarm() {
         val sharedPreferences =
             getSharedPreferences(ConstantsAndStatics.SHARED_PREF_FILE_NAME, MODE_PRIVATE)
@@ -197,7 +196,7 @@ class ActivityIntentManager : AppCompatActivity() {
                     3
                 ),
                 volume, isRepeatOn, alarmType, alarmDateTime.dayOfMonth, alarmDateTime.monthValue,
-                alarmDateTime.year, alarmMessage, false, 0
+                alarmDateTime.year, alarmMessage, false, 0, true, 101, 101
             )
 
             val alarmID = AtomicInteger()

@@ -156,6 +156,11 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      */
     private var oldAlarmMinute: MutableLiveData<Int>? = null
 
+    /**
+     * This field will contain the vibration status
+     */
+    private var vibration = true
+
     fun repeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
         demoList.add(RepeatModel(days = SUNDAY, isSelected = false))
@@ -217,6 +222,13 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     }
 
     /**
+     * Returning back to activated theme ID
+     */
+    fun getActivatedThemeId(): Int {
+        return activatedThemeDataId
+    }
+
+    /**
      * This method will return difficultyModel with respect to difficulty id
      * By default it will pass Low Level difficulty
      */
@@ -236,6 +248,13 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      */
     fun setActivatedDifficultyLevelId(diffLevelId: Int) {
         activatedDifficultyId = diffLevelId
+    }
+
+    /**
+     * This method will return the activated difficulty level
+     */
+    fun getActivatedDifficultyLevelId(): Int {
+        return activatedDifficultyId
     }
 
     fun getAlarmDateTime(): LocalDateTime? {
@@ -575,5 +594,13 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
             this.oldAlarmMinute = MutableLiveData()
         }
         this.oldAlarmMinute?.value = oldAlarmMinute
+    }
+
+    fun setAlarmVibration(isVibrationOn: Boolean) {
+        vibration = isVibrationOn
+    }
+
+    fun getAlarmVibrationStatus(): Boolean {
+        return vibration
     }
 }

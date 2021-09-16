@@ -9,6 +9,7 @@ import android.media.AudioManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Vibrator
+import android.util.Log
 import android.view.Display
 import android.view.View
 import android.view.Window
@@ -47,12 +48,13 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
                 val displayManager = context.getSystemService(DISPLAY_SERVICE) as DisplayManager
                 for (display in displayManager.displays) {
                     if (display.state == Display.STATE_OFF) {
-                     //   onPowerButtonPressed()
+                        //   onPowerButtonPressed()
                     }
                 }
             }
         }
     }
+
     companion object {
         val TAG = NotificationActivity::class.java.name
     }
@@ -73,6 +75,20 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         // TODO Need to delete later
         snoozeButton.setOnClickListener(this)
         cancelButton.setOnClickListener(this)
+
+        val message = intent.extras!!.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE, "")
+        Log.d("TAG", "NotificationMessage==$message")
+        val theme = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_THEME, -1)
+        Log.d("TAG", "NotificationTHEME==$theme")
+
+        val difficulty = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL, -1)
+        Log.d("TAG", "NotificationDifficulty==$difficulty")
+
+        val vibration = intent.extras!!.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS, false)
+        Log.d("TAG", "NotificationVIBRATIOIN==$vibration")
+
+        val volume = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME, -1)
+        Log.d("TAG", "NotificationVOLUME==$volume")
 
 
         val intentFilter = IntentFilter()

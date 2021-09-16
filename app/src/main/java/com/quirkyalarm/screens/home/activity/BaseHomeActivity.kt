@@ -7,7 +7,6 @@ import android.app.PendingIntent
 import android.content.Intent
 import android.os.Bundle
 import android.text.format.DateFormat
-import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -134,7 +133,10 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
             data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
             data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE)!!,
             data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE),
-            0
+            0,
+            data.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS),
+            data.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL),
+            data.getInt(ConstantsAndStatics.BUNDLE_THEME)
         )
         addOrActivateAlarm(
             MODE_ADD_NEW_ALARM,

@@ -130,6 +130,24 @@ internal object ConstantsAndStatics {
     const val BUNDLE_KEY_HAS_USER_CHOSEN_DATE = "com.quirkyalarm.HAS_USER_CHOSEN_DATE"
 
     /**
+     * Bundle key: Indicated the vibration status
+     */
+
+    const val BUNDLE_VIBRATION_STATUS = "com.quirkyalarm.HAS_VIBRATION_STATUS"
+
+    /**
+     * Bundle key: Indicated the theme
+     */
+
+    const val BUNDLE_THEME = "com.quirkyalarm.BUNDLE_THEME"
+
+    /**
+     * Bundle key: Indicated the difficulty
+     */
+
+    const val BUNDLE_DIFFICULTY_LEVEL = "com.quirkyalarm.DIFFICULTY_LEVEL"
+
+    /**
      * Intent action delivered to [android.content.BroadcastReceiver] in [ServiceRingAlarm] instructing it to snooze the alarm.
      */
     const val ACTION_SNOOZE_ALARM = "com.quirkyalarm.SNOOZE_ALARM"

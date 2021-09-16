@@ -14,6 +14,7 @@ import android.media.AudioManager
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.*
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.quirkyalarm.R
@@ -66,10 +67,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
     }
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
-        alarmDetails = Objects.requireNonNull(
-            Objects.requireNonNull(intent.extras)!!
-                .getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
-        )
+        alarmDetails = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(
                 NOTIFICATION_ID,
@@ -99,12 +97,14 @@ class ServiceRingAlarm : Service(), SensorEventListener,
             ConstantsAndStatics.SNOOZE
         ) != ConstantsAndStatics.DO_NOTHING
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
-
+        Log.d("TAG", "QUIRKYALARM=ALARMID$alarmID")
         // Kill Service_SnoozeAlarm if it is running for a different alarm.
         if (ServiceSnoozeAlarm.isThisServiceRunning && ServiceSnoozeAlarm.alarmID != alarmID) {
             stopService(Intent(this, ServiceSnoozeAlarm::class.java))
         }
-        alarmToneUri = Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
+        //alarmToneUri = Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
+        // TODO REMOVE THIS
+        alarmToneUri = Uri.parse("")
         numberOfTimesTheAlarmHasBeenSnoozed = intent.extras!!
             .getInt(EXTRA_NO_OF_TIMES_SNOOZED, 0)
         ringTimer = object : CountDownTimer(60000, 1000) {
@@ -244,6 +244,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         )
         val alarmMessage =
             alarmDetails!!.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE, null)
+        Log.d("TAG", "QUIRKYALARM=MESSAGE$alarmMessage")
         val builder = NotificationCompat.Builder(this, NOTIFICATION_ID.toString())
             .setContentTitle(resources.getString(R.string.app_name))
             .setContentText("Initialising alarm...")

@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
+import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentManager
@@ -21,10 +23,12 @@ import com.quirkyalarm.screens.theme.activity.ThemeActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.android.synthetic.main.header_layout.*
 import java.time.LocalDateTime
 
 @AndroidEntryPoint
-class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingListener {
+class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingListener,
+    View.OnClickListener {
 
     private var fragmentManager: FragmentManager? = null
     private val alarmSettingViewModel by viewModels<AlarmSettingViewModel> { defaultViewModelProviderFactory }
@@ -67,23 +71,33 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         fragmentManager = supportFragmentManager
+        initListener()
+        if (intent.action == ConstantsAndStatics.ACTION_NEW_ALARM) {
+            delete.visibility = View.GONE
+            alarmSettingViewModel.setAlarmDateTime(LocalDateTime.now())
+            // By default snooze should ON.
+            alarmSettingViewModel.setIsSnoozeOn(false)
+            // By default value of snooze
+            alarmSettingViewModel.setSnoozeIntervalInMins(5)
+            // By default snooze freq is 3
+            alarmSettingViewModel.setSnoozeFreq(0)
+            // By default alarm volume time is 50
+            alarmSettingViewModel.setAlarmVolume(50)
+            // By default alarm repeat is OFF
+            alarmSettingViewModel.setIsRepeatOn(false)
+            // By default vibration will be ON
+            alarmSettingViewModel.setAlarmVibration(true)
+            // TODO Need to fix
+            alarmSettingViewModel.setAlarmType(ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY)
+            alarmSettingViewModel.setAlarmToneUri(Settings.System.DEFAULT_ALARM_ALERT_URI)
+            alarmSettingViewModel.setMode(MODE_NEW_ALARM)
+        }
+
         initAlarmSettingFragment()
-        alarmSettingViewModel.setAlarmDateTime(LocalDateTime.now())
-        // By default snooze should ON.
-        alarmSettingViewModel.setIsSnoozeOn(true)
-        // By default value of snooze
-        alarmSettingViewModel.setSnoozeIntervalInMins(5)
-        // By default snooze freq is 3
-        alarmSettingViewModel.setSnoozeFreq(3)
-        // By default alarm volume time is 50
-        alarmSettingViewModel.setAlarmVolume(50)
-        // By default alarm repeat is OFF
-        alarmSettingViewModel.setIsRepeatOn(false)
-        // TODO Need to fix
-        alarmSettingViewModel.setAlarmType(ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY)
-        alarmSettingViewModel.setRepeatDays(null)
-        alarmSettingViewModel.setAlarmToneUri(Settings.System.DEFAULT_ALARM_ALERT_URI)
-        alarmSettingViewModel.setMode(MODE_NEW_ALARM)
+    }
+
+    private fun initListener() {
+        back_button.setOnClickListener(this)
     }
 
     override fun onResume() {
@@ -153,7 +167,19 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE,
             alarmSettingViewModel.getNoteForAlarm()
         )
+        data.putBoolean(
+            ConstantsAndStatics.BUNDLE_VIBRATION_STATUS,
+            alarmSettingViewModel.getAlarmVibrationStatus()
+        )
+        data.putInt(
+            ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL,
+            alarmSettingViewModel.getActivatedDifficultyLevelId()
+        )
 
+        data.putInt(
+            ConstantsAndStatics.BUNDLE_THEME,
+            alarmSettingViewModel.getActivatedThemeId()
+        )
         if (alarmSettingViewModel.getIsRepeatOn()) {
             data.putBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE, false)
         } else {
@@ -207,5 +233,13 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         val alarmTimePicker = QuirkyAlarmTimePickerDialog()
         alarmTimePicker.newInstance()
         alarmTimePicker.show(fragmentManager!!, getString(R.string.alarm_time_dialog))
+    }
+
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.back_button -> {
+                finish()
+            }
+        }
     }
 }

@@ -213,6 +213,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 vibrationImage.setImageResource(R.drawable.ic_vibration_white)
                 vibrationImage.setBackgroundResource(R.drawable.background_circle_blue)
             }
+            alarmSettingViewModel.setAlarmVibration(isVibrationOn)
         }
     }
 
@@ -425,6 +426,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                     isVolumeInit = true
                 }
                 setAudioManagerVolume(progress)
+                alarmSettingViewModel.setAlarmVolume(progress)
                 volumeValue = progress
                 volumePercentage = progress.toString().plus(" % ")
                 volumeLevelText.text = volumePercentage
