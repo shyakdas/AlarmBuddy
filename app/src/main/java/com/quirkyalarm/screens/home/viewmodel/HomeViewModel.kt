@@ -1,5 +1,6 @@
 package com.quirkyalarm.screens.home.viewmodel
 
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.quirkyalarm.base.BaseViewModel
@@ -343,5 +344,16 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
             }
         }
         return alarmEntity.get()
+    }
+
+    fun getTotalNumberOfAlarm(): LiveData<Int> {
+        val totalAlarm = MutableLiveData<Int>()
+        viewModelScope.launch(Dispatchers.IO) {
+            val data = homeRepository.getAlarmCount()
+            withContext(Dispatchers.Main) {
+                totalAlarm.value = data
+            }
+        }
+        return totalAlarm
     }
 }

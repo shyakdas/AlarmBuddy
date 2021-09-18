@@ -60,11 +60,17 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         // Initialise the view model:
         homeViewModel.init()
         initialiseRecyclerView()
-        initEmptyView()
+        initAlarmCount()
     }
 
-    override fun onResume() {
-        super.onResume()
+    private fun initAlarmCount() {
+        homeViewModel.getTotalNumberOfAlarm().observe(this, {
+            run {
+                it?.let {
+                    initEmptyView(it)
+                }
+            }
+        })
     }
 
     override fun initView() {
@@ -77,11 +83,11 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         alarmList = ArrayList()
     }
 
-    private fun initEmptyView() {
-        if (homeViewModel.getAlarmDataArrayList().isNullOrEmpty()) {
-            alarm_empty_state.visibility = View.VISIBLE
-        } else {
+    private fun initEmptyView(alarmCount: Int) {
+        if (alarmCount > 0) {
             alarm_empty_state.visibility = View.GONE
+        } else {
+            alarm_empty_state.visibility = View.VISIBLE
         }
     }
 
@@ -217,6 +223,7 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
             ), Toast.LENGTH_LONG
         ).show()
         ConstantsAndStatics.schedulePeriodicWork(this)
+        initAlarmCount()
     }
 
     /**

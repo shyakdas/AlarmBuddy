@@ -58,4 +58,8 @@ class HomeRepositoryImpl @Inject constructor(private val dao: QuirkyDao) : BaseR
     override suspend fun getAlarmDetails(hour: Int, mins: Int): List<AlarmModel> {
         return dao.getAlarmDetails(hour, mins)
     }
+
+    override suspend fun getAlarmCount(): Int? {
+        return dao.getNumberOfAlarms()
+    }
 }

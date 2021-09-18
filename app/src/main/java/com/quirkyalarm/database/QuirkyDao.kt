@@ -114,10 +114,12 @@ interface QuirkyDao {
     @Query("SELECT * FROM quirky_alarm WHERE alarmHour = :hour AND alarmMinutes = :mins")
     fun getAlarmDetails(hour: Int, mins: Int): List<AlarmModel>
 
-    ///// This are the old alarm model --  /////model
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertAlarm(vararg alarmItem: AlarmModel)
+    /**
+     * Get the number of alarms in the database.
+     * @return Number of alarms in the database.
+     */
+    @Query("SELECT COUNT(*) FROM quirky_alarm")
+    fun getNumberOfAlarms(): Int?
 
     @Delete
     fun deleteAlarm(item: AlarmModel)

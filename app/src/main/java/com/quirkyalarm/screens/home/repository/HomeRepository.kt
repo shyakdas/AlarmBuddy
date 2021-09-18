@@ -68,4 +68,9 @@ interface HomeRepository {
      * @param mins mins
      */
     suspend fun getAlarmDetails(hour: Int, mins: Int): List<AlarmModel>
+
+    /**
+     * This will return back total number of alarm
+     */
+    suspend fun getAlarmCount(): Int?
 }
