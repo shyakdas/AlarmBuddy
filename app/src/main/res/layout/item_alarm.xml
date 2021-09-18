@@ -38,7 +38,6 @@
         android:layout_marginStart="@dimen/dp_2"
         android:layout_marginTop="@dimen/dp_10"
         android:fontFamily="@font/open_sans_semi_bold"
-        android:text="@string/mo_tu_we_th_fri_sa"
         android:textColor="@color/text_color"
         android:textSize="@dimen/sp_14"
         app:layout_constraintStart_toStartOf="@id/alarm_time"

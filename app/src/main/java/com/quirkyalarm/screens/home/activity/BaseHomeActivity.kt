@@ -60,11 +60,11 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
         // Initialise the view model:
         homeViewModel.init()
         initialiseRecyclerView()
+        initEmptyView()
     }
 
     override fun onResume() {
         super.onResume()
-        initEmptyView()
     }
 
     override fun initView() {
@@ -79,9 +79,9 @@ open class BaseHomeActivity : BaseActivity(R.layout.activity_home), View.OnClick
 
     private fun initEmptyView() {
         if (homeViewModel.getAlarmDataArrayList().isNullOrEmpty()) {
-            alarm_empty_state.visibility = View.GONE
-        } else {
             alarm_empty_state.visibility = View.VISIBLE
+        } else {
+            alarm_empty_state.visibility = View.GONE
         }
     }
 

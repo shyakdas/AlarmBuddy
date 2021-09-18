@@ -28,8 +28,6 @@ import kotlinx.android.synthetic.main.include_repeat.*
 import kotlinx.android.synthetic.main.include_snooze.*
 import kotlinx.android.synthetic.main.include_volume.*
 import net.cachapa.expandablelayout.ExpandableLayout
-import java.util.*
-import kotlin.collections.ArrayList
 
 
 @AndroidEntryPoint
@@ -364,6 +362,9 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         if (position >= 0 && position <= mRepeatList.size) {
             mRepeatList[position].isSelected = !mRepeatList[position].isSelected
             if (mRepeatList[position].isSelected) {
+                if (alarmSettingViewModel.getRepeatDays() == null) {
+                    alarmSettingViewModel.setRepeatDays(ArrayList())
+                }
                 alarmSettingViewModel.getRepeatDays()?.add(position + 1)
                 Log.d("TAG", "checking==" + alarmSettingViewModel.getRepeatDays())
             } else {
