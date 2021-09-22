@@ -12,7 +12,6 @@ import androidx.core.app.NotificationCompat
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.receiver.AlarmBroadcastReceiver
-import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
 import java.time.*
 import java.time.format.DateTimeFormatter
@@ -20,6 +19,7 @@ import java.time.temporal.TemporalAdjusters
 import java.util.*
 import java.util.concurrent.atomic.AtomicReference
 import com.quirkyalarm.R
+import com.quirkyalarm.screens.home.activity.HomeActivity
 
 class ServiceUpdateAlarm : Service() {
     private var alarmDatabase: QuirkyAlarmDatabase? = null

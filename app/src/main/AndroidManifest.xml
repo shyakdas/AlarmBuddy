@@ -120,17 +120,12 @@
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name="com.quirkyalarm.screens.alarmsettings.activity.AlarmSettingActivity"
+            android:name="com.quirkyalarm.screens.alarmsettings.activity.SettingActivity"
             android:enabled="true"
             android:exported="false"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
-        <activity
-            android:name=".screens.alarmsettings.activity.SettingActivity"
-            android:enabled="true"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity" />
+
         <activity
             android:name="com.quirkyalarm.screens.theme.activity.ThemeActivity"
             android:enabled="true"
@@ -164,17 +159,11 @@
             android:screenOrientation="portrait"
             android:showOnLockScreen="true"
             tools:ignore="LockedOrientationActivity">
+        <intent-filter>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+            <category android:name="android.intent.category.DEFAULT" />
 
-            <intent-filter>
-                <action android:name="android.intent.action.SHOW_ALARMS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
+        </intent-filter>
         </activity>
-
-        <activity
-            android:name="com.quirkyalarm.screens.home.activity.BaseHomeActivity"
-            android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity" />
-
     </application>
 </manifest>

@@ -101,7 +101,7 @@ class ActivityIntentManager : AppCompatActivity() {
         //////////////////////////////////////////////
         val intent = intent
         val alarmTime = LocalTime.of(
-            Objects.requireNonNull(intent.extras)!!.getInt(AlarmClock.EXTRA_HOUR),
+            intent.extras!!.getInt(AlarmClock.EXTRA_HOUR),
             intent.extras!!.getInt(AlarmClock.EXTRA_MINUTES)
         )
         var repeatDays: ArrayList<Int>?
