@@ -9,9 +9,7 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.model.RepeatEntity
 import com.quirkyalarm.screens.home.repository.HomeRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.*
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.util.*
@@ -337,15 +335,20 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
      */
     fun getAlarmEntity(hour: Int, mins: Int): AlarmModel {
         val alarmEntity: AtomicReference<AlarmModel> = AtomicReference<AlarmModel>()
-        viewModelScope.launch(Dispatchers.IO) {
-            val list = homeRepository.getAlarmDetails(hour, mins)
-            withContext(Dispatchers.Main) {
+        runBlocking {
+            async(Dispatchers.IO) {
+                val list = homeRepository.getAlarmDetails(hour, mins)
                 alarmEntity.set(list[0])
+
             }
         }
         return alarmEntity.get()
     }
 
+    /**
+     * This funtion will return back the number of alarm,
+     * based on this number we will decide to set the empty view or not
+     */
     fun getTotalNumberOfAlarm(): LiveData<Int> {
         val totalAlarm = MutableLiveData<Int>()
         viewModelScope.launch(Dispatchers.IO) {
