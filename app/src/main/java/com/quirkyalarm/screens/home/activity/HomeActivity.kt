@@ -67,6 +67,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             if (result.resultCode == Activity.RESULT_OK) {
                 val intent: Intent? = result.data
                 intent?.let {
+                    initUpdateAlarmData(intent)
                 }
             }
         }
@@ -152,8 +153,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
     }
 
     private fun initAlarmData(intent: Intent) {
-        val data = Objects.requireNonNull(intent.extras)!!
-            .getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)!!
+        val data = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)!!
         val alarmID: Int = homeViewModel.getAlarmId(
             data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
             data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
@@ -192,6 +192,42 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         )
     }
 
+    private fun initUpdateAlarmData(intent: Intent) {
+        val data = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)!!
+
+        deleteOrDeactivateAlarm(
+            MODE_DELETE_ALARM,
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_OLD_ALARM_HOUR),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_OLD_ALARM_MINUTE)
+        )
+
+        val alarmEntity = AlarmModel(
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE),
+            true,
+            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
+            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
+            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
+            data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE)!!,
+            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE), 0,
+            data.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS),
+            data.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL),
+            data.getInt(ConstantsAndStatics.BUNDLE_THEME)
+        )
+
+        addOrActivateAlarm(
+            MODE_ADD_NEW_ALARM, alarmEntity,
+            data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+        )
+
+    }
+
     /**
      * Activates an alarm.
      * Adds the alarm to the database, depending on the `mode`, updates the `alarmAdapter`, and finally activates the alarm via [ ].
@@ -225,7 +261,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             val result: IntArray = homeViewModel.addAlarm(alarmEntity, repeatDays)
             alarmID = result[0]
             alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
-            recycler_view.swapAdapter(alarmAdapter, false)
+            recycler_view.adapter = alarmAdapter
             recycler_view.scrollToPosition(result[1])
         } else {
             homeViewModel.toggleAlarmState(
@@ -234,7 +270,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                 1
             )
             alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
-            recycler_view.swapAdapter(alarmAdapter, false)
+            recycler_view.adapter = alarmAdapter
             alarmID = alarmEntity.alarmID
         }
         val intent = Intent(applicationContext, AlarmBroadcastReceiver::class.java)
@@ -299,7 +335,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         if (mode == MODE_DELETE_ALARM) {
             homeViewModel.removeAlarm(hour, mins)
             alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
-            recycler_view.swapAdapter(alarmAdapter, false)
+            recycler_view.adapter = alarmAdapter
             Toast.makeText(
                 this,
                 getString(R.string.toast_alarmDeleted, alarmTime.format(formatter)),

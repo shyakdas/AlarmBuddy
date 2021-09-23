@@ -6,7 +6,6 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
-import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmData
 import com.quirkyalarm.screens.home.holder.AlarmViewHolder
 
