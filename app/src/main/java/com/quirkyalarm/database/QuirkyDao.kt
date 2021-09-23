@@ -121,9 +121,6 @@ interface QuirkyDao {
     @Query("SELECT COUNT(*) FROM quirky_alarm")
     fun getNumberOfAlarms(): Int?
 
-    @Delete
-    fun deleteAlarm(item: AlarmModel)
-
     @Query("SELECT * FROM theme")
     fun getThemeList(): List<ThemeModel>
 

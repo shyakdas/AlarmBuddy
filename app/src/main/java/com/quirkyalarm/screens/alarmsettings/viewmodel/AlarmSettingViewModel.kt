@@ -603,4 +603,13 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     fun getAlarmVibrationStatus(): Boolean {
         return vibration
     }
+
+    fun deleteAlarm() {
+        viewModelScope.launch(Dispatchers.IO) {
+            alarmSettingRepository.deleteAlarm(
+                getAlarmDateTime()!!.hour,
+                getAlarmDateTime()!!.minute
+            )
+        }
+    }
 }

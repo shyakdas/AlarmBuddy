@@ -4,11 +4,11 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
-import android.util.Log
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentManager
+import androidx.lifecycle.lifecycleScope
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.DifficultyModel
@@ -19,12 +19,17 @@ import com.quirkyalarm.screens.alarmsettings.fragment.AlarmSettingFragment
 import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
+import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.header_layout.*
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.util.*
 
 @AndroidEntryPoint
@@ -94,13 +99,32 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             alarmSettingViewModel.setMode(MODE_NEW_ALARM)
         } else if (intent.action == ConstantsAndStatics.ACTION_EXISTING_ALARM) {
             val data = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
-
+            delete.visibility = View.VISIBLE
+            assert(data != null)
+            setVariablesInViewModel(
+                MODE_EXISTING_ALARM,
+                data!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
+                data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON),
+                data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
+                data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS),
+                data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE),
+                data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE)
+            )
         }
         initAlarmSettingFragment()
     }
 
     private fun initListener() {
         back_button.setOnClickListener(this)
+        delete.setOnClickListener(this)
     }
 
     override fun onResume() {
@@ -243,6 +267,79 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             R.id.back_button -> {
                 finish()
             }
+            R.id.delete -> {
+                alarmSettingViewModel.deleteAlarm()
+                val intent = Intent(this, HomeActivity::class.java)
+                startActivity(intent)
+                finish()
+            }
+        }
+    }
+
+    private fun setVariablesInViewModel(
+        mode: Int,
+        alarmHour: Int,
+        alarmMinute: Int,
+        dayOfMonth: Int,
+        month: Int,
+        year: Int,
+        isSnoozeOn: Boolean,
+        isRepeatOn: Boolean,
+        snoozeFreq: Int,
+        snoozeIntervalInMins: Int,
+        alarmType: Int,
+        alarmVolume: Int,
+        repeatDays: ArrayList<Int>?,
+        alarmMessage: String?,
+        hasUserChosenDate: Boolean
+    ) {
+        alarmSettingViewModel.setMode(mode)
+        alarmSettingViewModel.setAlarmDateTime(
+            LocalDateTime.of(
+                year,
+                month,
+                dayOfMonth,
+                alarmHour,
+                alarmMinute
+            )
+        )
+        alarmSettingViewModel.setIsSnoozeOn(isSnoozeOn)
+        alarmSettingViewModel.setIsRepeatOn(isRepeatOn)
+        alarmSettingViewModel.setAlarmType(alarmType)
+        alarmSettingViewModel.setAlarmVolume(alarmVolume)
+        if (isSnoozeOn) {
+            alarmSettingViewModel.setSnoozeFreq(snoozeFreq)
+            alarmSettingViewModel.setSnoozeIntervalInMins(snoozeIntervalInMins)
+        } else {
+            alarmSettingViewModel.setSnoozeFreq(3)
+            alarmSettingViewModel.setSnoozeIntervalInMins(5)
+        }
+        if (isRepeatOn && repeatDays != null) {
+            alarmSettingViewModel.setRepeatDays(repeatDays)
+        } else {
+            alarmSettingViewModel.setRepeatDays(null)
+        }
+        alarmSettingViewModel.setIsChosenDateToday(
+            alarmSettingViewModel.getAlarmDateTime()?.toLocalDate()!!.equals(LocalDate.now())
+        )
+        if (alarmSettingViewModel.getIsChosenDateToday()) {
+            alarmSettingViewModel.setMinDate(
+                alarmSettingViewModel.getAlarmDateTime()!!.toLocalDate()
+            )
+        } else {
+            if (!alarmSettingViewModel.getAlarmDateTime()?.toLocalTime()!!
+                    .isAfter(LocalTime.now())
+            ) {
+                alarmSettingViewModel.setMinDate(LocalDate.now().plusDays(1))
+            } else {
+                alarmSettingViewModel.setMinDate(LocalDate.now())
+            }
+        }
+        alarmSettingViewModel.setNoteInAlarm(alarmMessage!!)
+        alarmSettingViewModel.setHasUserChosenDate(hasUserChosenDate)
+        if (mode == MODE_EXISTING_ALARM) {
+            alarmSettingViewModel.setOldAlarmHour(alarmHour)
+            alarmSettingViewModel.setOldAlarmMinute(alarmMinute)
         }
     }
 }

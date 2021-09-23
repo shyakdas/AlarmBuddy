@@ -1,6 +1,9 @@
 package com.quirkyalarm.screens.alarmsettings.repository
 
-import com.quirkyalarm.model.*
+import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.RepeatModel
+import com.quirkyalarm.model.SnoozeModel
+import com.quirkyalarm.model.ThemeModel
 
 /**
  * This is the alarm setting repository
@@ -10,8 +13,11 @@ interface AlarmSettingRepository {
 
     /**
      * This method will delete the alarm
+     * @param hour
+     * @param mins
+     * Alarm will delete based on the params
      */
-    suspend fun deleteAlarm(alarmModel: AlarmModel)
+    suspend fun deleteAlarm(hour: Int, mins: Int)
 
     /**
      * This method will return the list of snooze data

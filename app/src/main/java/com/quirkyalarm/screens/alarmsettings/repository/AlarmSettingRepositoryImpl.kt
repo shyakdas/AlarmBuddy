@@ -8,8 +8,8 @@ import javax.inject.Inject
 class AlarmSettingRepositoryImpl @Inject constructor(private val dao: QuirkyDao) : BaseRepository(),
     AlarmSettingRepository {
 
-    override suspend fun deleteAlarm(alarmModel: AlarmModel) {
-        dao.deleteAlarm(alarmModel)
+    override suspend fun deleteAlarm(hour: Int, mins: Int) {
+        dao.deleteAlarm(hour,mins)
     }
 
     override suspend fun getSnoozeData(): List<SnoozeModel> {

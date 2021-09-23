@@ -49,7 +49,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         const val MODE_ACTIVATE_EXISTING_ALARM = 604
         const val MODE_DELETE_ALARM = 504
         const val MODE_DEACTIVATE_ONLY = 509
-        const val EXISTING_ALARM_REQUEST_CODE = 3178
         const val KEY_START_ACTIVITY = "startTheActivity"
     }
 
@@ -68,7 +67,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             if (result.resultCode == Activity.RESULT_OK) {
                 val intent: Intent? = result.data
                 intent?.let {
-
                 }
             }
         }
@@ -365,7 +363,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                     val intent = Intent(this@HomeActivity, SettingActivity::class.java)
                         .setAction(ConstantsAndStatics.ACTION_EXISTING_ALARM)
                         .putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, bundle)
-                    launcher.launch(intent)
+                    alarmItemClickLauncher.launch(intent)
                 }
             }
         }
