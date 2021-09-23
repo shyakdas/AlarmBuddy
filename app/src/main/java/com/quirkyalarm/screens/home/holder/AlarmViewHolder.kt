@@ -13,10 +13,8 @@ import kotlinx.android.synthetic.main.item_alarm.view.*
 import java.text.DateFormatSymbols
 
 class AlarmViewHolder(
-    view: View, var context: Context, var itemClickListener: ItemClickListener,
-    private var alarmListener: AlarmListener
-) : RecyclerView.ViewHolder(view),
-    CompoundButton.OnCheckedChangeListener {
+    view: View, var context: Context, private var alarmListener: AlarmListener
+) : RecyclerView.ViewHolder(view), CompoundButton.OnCheckedChangeListener {
 
     private val mAlarmTime = view.alarm_time
     private val mAlarmRepeat = view.alarm_repeat
@@ -26,7 +24,11 @@ class AlarmViewHolder(
 
     init {
         itemView.setOnClickListener {
-            itemClickListener.onItemClick(adapterPosition)
+            alarmListener.onAlarmItemClick(
+                adapterPosition,
+                alarmData.alarmTime.hour,
+                alarmData.alarmTime.minute
+            )
         }
         mAlarmSwitch.setOnCheckedChangeListener(this)
     }

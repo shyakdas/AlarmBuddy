@@ -13,7 +13,6 @@ import com.quirkyalarm.screens.home.holder.AlarmViewHolder
 class AlarmAdapter(
     private val mAlarmList: ArrayList<AlarmData>,
     private val context: Context,
-    var itemClickListener: ItemClickListener,
     var alarmListener: AlarmListener
 ) :
     RecyclerView.Adapter<AlarmViewHolder>() {
@@ -24,7 +23,7 @@ class AlarmAdapter(
                 R.layout.item_alarm,
                 parent,
                 false
-            ), context, itemClickListener, alarmListener
+            ), context, alarmListener
         )
     }
 

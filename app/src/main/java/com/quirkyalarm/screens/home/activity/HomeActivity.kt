@@ -17,7 +17,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.AlarmListener
-import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmData
 import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.receiver.AlarmBroadcastReceiver
@@ -37,7 +36,7 @@ import kotlin.collections.ArrayList
 
 @AndroidEntryPoint
 open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickListener,
-    ItemClickListener, AlarmListener {
+    AlarmListener {
     open lateinit var alarmList: ArrayList<AlarmModel>
     val homeViewModel by viewModels<HomeViewModel> { defaultViewModelProviderFactory }
     lateinit var alarmAdapter: AlarmAdapter
@@ -135,7 +134,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
     }
 
     private fun initialiseRecyclerView() {
-        alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this, this)
+        alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
         recycler_view.adapter = alarmAdapter
     }
 
@@ -212,7 +211,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         if (mode == MODE_ADD_NEW_ALARM) {
             val result: IntArray = homeViewModel.addAlarm(alarmEntity, repeatDays)
             alarmID = result[0]
-            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this, this)
+            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
             recycler_view.swapAdapter(alarmAdapter, false)
             recycler_view.scrollToPosition(result[1])
         } else {
@@ -221,7 +220,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                 alarmEntity.alarmMinutes,
                 1
             )
-            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this, this)
+            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
             recycler_view.swapAdapter(alarmAdapter, false)
             alarmID = alarmEntity.alarmID
         }
@@ -286,7 +285,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         val alarmTime = LocalTime.of(hour, mins)
         if (mode == MODE_DELETE_ALARM) {
             homeViewModel.removeAlarm(hour, mins)
-            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this, this)
+            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
             recycler_view.swapAdapter(alarmAdapter, false)
             Toast.makeText(
                 this,
@@ -304,10 +303,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         ConstantsAndStatics.schedulePeriodicWork(this)
     }
 
-    override fun onItemClick(position: Int) {
-        // TODO Need to implement
-    }
-
     override fun onAlarmToggle(alarmModel: AlarmData, alarmStatus: Boolean) {
         ConstantsAndStatics.killServices(
             this,
@@ -316,7 +311,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                 alarmModel.alarmDateTime!!.minute
             )
         )
-
         if (alarmStatus) {
             addOrActivateAlarm(
                 MODE_ACTIVATE_EXISTING_ALARM,
@@ -336,6 +330,10 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                 alarmModel.alarmDateTime!!.minute
             )
         }
+    }
+
+    override fun onAlarmItemClick(position: Int, hour: Int, mins: Int) {
+
     }
 
     override fun onBackPressed() {
