@@ -17,11 +17,13 @@ import com.quirkyalarm.screens.alarmsettings.activity.SettingActivity
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.GifViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAlarmPlayer
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.android.synthetic.main.item_theme_tab.*
 import kotlinx.android.synthetic.main.item_theme_tab.view.*
+
 
 @AndroidEntryPoint
 open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickListener,
@@ -38,7 +40,6 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         screen_name.text = getString(R.string.animation)
-        initView()
         viewVisibilityGone(delete)
         initThemeData()
     }
@@ -50,13 +51,22 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
         )
         when (activateThemeId) {
             QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
-                // TODO need to handle
+                QuirkyAlarmPlayer.initializePlayer(
+                    this,
+                    R.raw.kittyparty
+                )
             }
             QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
-                // TODO need to handle
+                QuirkyAlarmPlayer.initializePlayer(
+                    this,
+                    R.raw.hamster
+                )
             }
             QuirkyAlarmConstant.PENGU_THEME_KEY -> {
-                // TODO need to handle
+                QuirkyAlarmPlayer.initializePlayer(
+                    this,
+                    R.raw.penguine
+                )
             }
         }
     }
@@ -162,21 +172,32 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     private fun setUpMusic(position: Int) {
         when (position) {
             QuirkyAlarmConstant.ZERO_POSITION -> {
-                // TODO need to handle
+                QuirkyAlarmPlayer.initializePlayer(
+                    this,
+                    R.raw.kittyparty
+                )
             }
             QuirkyAlarmConstant.ONE_POSITION -> {
-                // TODO need to handle
+                QuirkyAlarmPlayer.initializePlayer(
+                    this,
+                    R.raw.hamster
+                )
             }
             QuirkyAlarmConstant.TWO_POSITION -> {
-                // TODO need to handle
+                QuirkyAlarmPlayer.initializePlayer(
+                    this,
+                    R.raw.penguine
+                )
             }
         }
     }
 
     override fun onClick(v: View?) {
         when (v?.id) {
-            R.id.back_button ->
+            R.id.back_button -> {
                 onBackPressed()
+                QuirkyAlarmPlayer.releasePlayer()
+            }
             R.id.mute_tone -> onToggleMute()
             R.id.activate -> {
                 activateTheme()
@@ -184,9 +205,24 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
         }
     }
 
+    override fun onBackPressed() {
+        super.onBackPressed()
+        QuirkyAlarmPlayer.releasePlayer()
+    }
+
     override fun onStart() {
         super.onStart()
         initData()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        QuirkyAlarmPlayer.resumePlayer()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        QuirkyAlarmPlayer.pausePlayer()
     }
 
     private fun onToggleMute() {

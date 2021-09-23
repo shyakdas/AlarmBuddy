@@ -23,6 +23,7 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.receiver.AlarmBroadcastReceiver
 import com.quirkyalarm.screens.notification.activity.NotificationActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
+import com.quirkyalarm.utils.QuirkyAlarmConstant
 import java.io.IOException
 import java.time.*
 import java.time.temporal.TemporalAdjusters
@@ -97,14 +98,27 @@ class ServiceRingAlarm : Service(), SensorEventListener,
             ConstantsAndStatics.SNOOZE
         ) != ConstantsAndStatics.DO_NOTHING
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
+        themeId = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_THEME)
         Log.d("TAG", "QUIRKYALARM=ALARMID$alarmID")
         // Kill Service_SnoozeAlarm if it is running for a different alarm.
         if (ServiceSnoozeAlarm.isThisServiceRunning && ServiceSnoozeAlarm.alarmID != alarmID) {
             stopService(Intent(this, ServiceSnoozeAlarm::class.java))
         }
-        //alarmToneUri = Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
-        // TODO REMOVE THIS
-        alarmToneUri = Uri.parse("")
+        alarmToneUri = when (themeId) {
+            101 -> {
+                Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
+            }
+            102 -> {
+                Uri.parse("android.resource://com.quirkyalarm/raw/hamster")
+            }
+            103 -> {
+                Uri.parse("android.resource://com.quirkyalarm/raw/penguine")
+            }
+            else -> {
+                Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
+            }
+        }
+
         numberOfTimesTheAlarmHasBeenSnoozed = intent.extras!!
             .getInt(EXTRA_NO_OF_TIMES_SNOOZED, 0)
         ringTimer = object : CountDownTimer(60000, 1000) {
@@ -202,7 +216,11 @@ class ServiceRingAlarm : Service(), SensorEventListener,
     private fun initialiseShakeSensor() {
         if (isShakeActive) {
             val accelerometer = snsMgr!!.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-            snsMgr!!.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI, Handler())
+            snsMgr!!.registerListener(
+                this, accelerometer, SensorManager.SENSOR_DELAY_UI, Handler(
+                    Looper.getMainLooper()
+                )
+            )
             lastShakeTime = System.currentTimeMillis()
         }
     }
@@ -211,17 +229,15 @@ class ServiceRingAlarm : Service(), SensorEventListener,
      * Creates the notification channel.
      */
     private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val importance = NotificationManager.IMPORTANCE_HIGH
-            val channel = NotificationChannel(
-                Integer.toString(NOTIFICATION_ID), "com.quirkyalarm Notifications",
-                importance
-            )
-            val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-            channel.setSound(null, null)
-            assert(true)
-            notificationManager.createNotificationChannel(channel)
-        }
+        val importance = NotificationManager.IMPORTANCE_HIGH
+        val channel = NotificationChannel(
+            NOTIFICATION_ID.toString(), "com.quirkyalarm Notifications",
+            importance
+        )
+        val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        channel.setSound(null, null)
+        assert(true)
+        notificationManager.createNotificationChannel(channel)
     }
 
     /**
@@ -303,18 +319,14 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         val vibrationAmplitudes = intArrayOf(0, 255, 0, 255, 0, 255, 0, 255)
         // -1 : Play exactly once
         if (vibrator!!.hasVibrator()) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                if (vibrator!!.hasAmplitudeControl()) {
-                    vibrator!!.vibrate(
-                        VibrationEffect.createWaveform(
-                            vibrationPattern,
-                            vibrationAmplitudes,
-                            0
-                        )
+            if (vibrator!!.hasAmplitudeControl()) {
+                vibrator!!.vibrate(
+                    VibrationEffect.createWaveform(
+                        vibrationPattern,
+                        vibrationAmplitudes,
+                        0
                     )
-                }
-            } else {
-                vibrator!!.vibrate(vibrationPattern, 0)
+                )
             }
         }
     }
@@ -526,16 +538,12 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         if (vibrator!!.hasVibrator()) {
             vibrator!!.cancel()
             SystemClock.sleep(100)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                vibrator!!.vibrate(
-                    VibrationEffect.createOneShot(
-                        200,
-                        VibrationEffect.DEFAULT_AMPLITUDE
-                    )
+            vibrator!!.vibrate(
+                VibrationEffect.createOneShot(
+                    200,
+                    VibrationEffect.DEFAULT_AMPLITUDE
                 )
-            } else {
-                vibrator!!.vibrate(200)
-            }
+            )
             SystemClock.sleep(200)
         }
     }
@@ -579,5 +587,10 @@ class ServiceRingAlarm : Service(), SensorEventListener,
          * Intent extra: Number of times this alarm has been snoozed.
          */
         const val EXTRA_NO_OF_TIMES_SNOOZED = "com.quirkyalarm.NO_OF_TIMES_SNOOZED"
+
+        /**
+         * This the theme id, based on this theme id the sound will play
+         */
+        var themeId = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
     }
 }
