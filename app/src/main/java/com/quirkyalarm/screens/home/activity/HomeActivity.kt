@@ -10,6 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Message
 import android.text.format.DateFormat
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -42,7 +43,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
     AlarmListener {
     private lateinit var alarmList: ArrayList<AlarmModel>
     private val homeViewModel by viewModels<HomeViewModel> { defaultViewModelProviderFactory }
-    private lateinit var alarmAdapter: AlarmAdapter
 
     companion object {
         const val MODE_ADD_NEW_ALARM = 103
@@ -148,8 +148,8 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
     }
 
     private fun initialiseRecyclerView() {
-        alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
-        recycler_view.adapter = alarmAdapter
+        recycler_view.adapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
+        Log.d("TAG", "Step1==" + homeViewModel.getAlarmDataArrayList()!!.size)
     }
 
     private fun initAlarmData(intent: Intent) {
@@ -260,17 +260,18 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         if (mode == MODE_ADD_NEW_ALARM) {
             val result: IntArray = homeViewModel.addAlarm(alarmEntity, repeatDays)
             alarmID = result[0]
-            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
-            recycler_view.adapter = alarmAdapter
-            recycler_view.scrollToPosition(result[1])
+            Log.d("TAG", "Step2==" + homeViewModel.getAlarmDataArrayList()!!.size)
+            recycler_view.adapter =
+                AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
         } else {
             homeViewModel.toggleAlarmState(
                 alarmEntity.alarmHour,
                 alarmEntity.alarmMinutes,
                 1
             )
-            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
-            recycler_view.adapter = alarmAdapter
+            Log.d("TAG", "Step3==" + homeViewModel.getAlarmDataArrayList()!!.size)
+            recycler_view.adapter =
+                AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
             alarmID = alarmEntity.alarmID
         }
         val intent = Intent(applicationContext, AlarmBroadcastReceiver::class.java)
@@ -334,8 +335,9 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         val alarmTime = LocalTime.of(hour, mins)
         if (mode == MODE_DELETE_ALARM) {
             homeViewModel.removeAlarm(hour, mins)
-            alarmAdapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
-            recycler_view.adapter = alarmAdapter
+            Log.d("TAG", "Step4==" + homeViewModel.getAlarmDataArrayList()!!.size)
+            recycler_view.adapter =
+                AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
             Toast.makeText(
                 this,
                 getString(R.string.toast_alarmDeleted, alarmTime.format(formatter)),

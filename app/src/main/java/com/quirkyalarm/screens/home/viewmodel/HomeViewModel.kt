@@ -42,9 +42,23 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
     }
 
     fun removeAlarm(hour: Int, mins: Int) {
-        viewModelScope.launch(Dispatchers.IO) {
-            homeRepository.deleteAlarm(hour = hour, mins = mins)
+        val alarmId = AtomicInteger()
+
+        runBlocking {
+            async(Dispatchers.IO) {
+                alarmId.set(homeRepository.getAlarmId(hour, mins))
+            }
         }
+
+        for (i in alarmDataArrayList.value!!.indices) {
+            val alarmData = alarmDataArrayList.value!![i]
+            if (alarmData.alarmTime == LocalTime.of(hour, mins)) {
+                alarmDataArrayList.value!!.removeAt(i)
+                break
+            }
+        }
+
+        decrementAlarmsCount()
     }
 
     /**
@@ -149,9 +163,7 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
                                 if (entity.isRepeatOn) ArrayList<Int>(
                                     homeRepository.getAlarmRepeatDays(entity.alarmID)
                                 ) else null
-                            Objects.requireNonNull(
-                                alarmDataArrayList.value
-                            )?.add(
+                            alarmDataArrayList.value!!.add(
                                 getAlarmDataObject(
                                     entity,
                                     alarmDateTime,
@@ -251,7 +263,7 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
         val newAlarmData = getAlarmDataObject(alarmEntity, alarmDateTime, repeatDays, 0)
         if (alarmDataArrayList.value == null || alarmDataArrayList.value!!.size == 0) {
             alarmDataArrayList = MutableLiveData(ArrayList<AlarmData>())
-            Objects.requireNonNull(alarmDataArrayList.value)?.add(newAlarmData)
+            alarmDataArrayList.value!!.add(newAlarmData)
         } else {
 
             // Check if the array list already has an alarm with same time, and remove it:
