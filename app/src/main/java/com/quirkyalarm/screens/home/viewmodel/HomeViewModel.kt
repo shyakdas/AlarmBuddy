@@ -47,6 +47,7 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
         runBlocking {
             async(Dispatchers.IO) {
                 alarmId.set(homeRepository.getAlarmId(hour, mins))
+                homeRepository.deleteAlarm(hour, mins)
             }
         }
 
@@ -57,7 +58,6 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
                 break
             }
         }
-
         decrementAlarmsCount()
     }
 

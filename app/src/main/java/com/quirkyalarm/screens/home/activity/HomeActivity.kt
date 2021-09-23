@@ -225,7 +225,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             MODE_ADD_NEW_ALARM, alarmEntity,
             data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
         )
-
     }
 
     /**
