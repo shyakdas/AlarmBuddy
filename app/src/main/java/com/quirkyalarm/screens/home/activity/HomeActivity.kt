@@ -6,6 +6,9 @@ import android.app.AlarmManager.AlarmClockInfo
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.Message
 import android.text.format.DateFormat
 import android.view.Menu
 import android.view.MenuItem
@@ -37,15 +40,17 @@ import kotlin.collections.ArrayList
 @AndroidEntryPoint
 open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickListener,
     AlarmListener {
-    open lateinit var alarmList: ArrayList<AlarmModel>
-    val homeViewModel by viewModels<HomeViewModel> { defaultViewModelProviderFactory }
-    lateinit var alarmAdapter: AlarmAdapter
+    private lateinit var alarmList: ArrayList<AlarmModel>
+    private val homeViewModel by viewModels<HomeViewModel> { defaultViewModelProviderFactory }
+    private lateinit var alarmAdapter: AlarmAdapter
 
     companion object {
         const val MODE_ADD_NEW_ALARM = 103
         const val MODE_ACTIVATE_EXISTING_ALARM = 604
         const val MODE_DELETE_ALARM = 504
         const val MODE_DEACTIVATE_ONLY = 509
+        const val EXISTING_ALARM_REQUEST_CODE = 3178
+        const val KEY_START_ACTIVITY = "startTheActivity"
     }
 
     private val launcher =
@@ -54,6 +59,16 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                 val intent: Intent? = result.data
                 intent?.let {
                     initAlarmData(intent)
+                }
+            }
+        }
+
+    private val alarmItemClickLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                val intent: Intent? = result.data
+                intent?.let {
+
                 }
             }
         }
@@ -332,12 +347,50 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         }
     }
 
-    override fun onAlarmItemClick(position: Int, hour: Int, mins: Int) {
-
-    }
-
     override fun onBackPressed() {
         super.onBackPressed()
         finishAffinity()
+    }
+
+    override fun onAlarmItemClick(position: Int, hour: Int, mins: Int) {
+        val handler: Handler = object : Handler(Looper.getMainLooper()) {
+            override fun handleMessage(msg: Message) {
+                val data = msg.data
+                if (data.getBoolean(KEY_START_ACTIVITY)) {
+                    val bundle = data.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)!!
+                    bundle.putIntegerArrayList(
+                        ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS,
+                        data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+                    )
+                    val intent = Intent(this@HomeActivity, SettingActivity::class.java)
+                        .setAction(ConstantsAndStatics.ACTION_EXISTING_ALARM)
+                        .putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, bundle)
+                    launcher.launch(intent)
+                }
+            }
+        }
+
+        val thread = Thread {
+            Looper.prepare()
+            val bundle = Bundle()
+            val list: List<AlarmModel> = homeViewModel.getListOfAlarmEntity(hour, mins)
+            for (entity in list) {
+                bundle.putBundle(
+                    ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS,
+                    entity.alarmDetailsInABundle
+                )
+                bundle.putIntegerArrayList(
+                    ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS,
+                    ArrayList<Int?>(
+                        homeViewModel.getAlarmRepeatDays(entity.alarmID)
+                    )
+                )
+            }
+            bundle.putBoolean(KEY_START_ACTIVITY, true)
+            val message = Message.obtain()
+            message.data = bundle
+            handler.sendMessageAtFrontOfQueue(message)
+        }
+        thread.start()
     }
 }

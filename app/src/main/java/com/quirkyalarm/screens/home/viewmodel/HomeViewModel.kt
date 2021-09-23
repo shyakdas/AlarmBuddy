@@ -359,4 +359,38 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
         }
         return totalAlarm
     }
+
+    /**
+     * Get the List of [AlarmModel] object for a certain alarm.
+     * @param hour          The alarm hour.
+     * @param mins          The alarm minute.
+     * @return The [AlarmModel] object for the alarm specified by `hour` and `mins`.
+     */
+    fun getListOfAlarmEntity(hour: Int, mins: Int): List<AlarmModel> {
+        val alarmEntity: AtomicReference<List<AlarmModel>> = AtomicReference<List<AlarmModel>>()
+        runBlocking {
+            async(Dispatchers.IO) {
+                val list = homeRepository.getAlarmDetails(hour, mins)
+                alarmEntity.set(list)
+
+            }
+        }
+        return alarmEntity.get()
+    }
+
+    /**
+     * This method will return the list of repeat days,
+     * by alarm id
+     * @param alarmId will return back the repeat days
+     */
+    fun getAlarmRepeatDays(alarmId: Int): List<Int> {
+        val repeatDays = AtomicReference(ArrayList<Int>())
+        runBlocking {
+            async(Dispatchers.IO) {
+                val repeatList = homeRepository.getAlarmRepeatDays(alarmId)
+                repeatDays.set(repeatList as ArrayList<Int>)
+            }
+        }
+        return repeatDays.get()
+    }
 }

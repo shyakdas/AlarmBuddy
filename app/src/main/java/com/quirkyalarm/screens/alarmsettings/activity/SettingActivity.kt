@@ -25,6 +25,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.header_layout.*
 import java.time.LocalDateTime
+import java.util.*
 
 @AndroidEntryPoint
 class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingListener,
@@ -91,8 +92,10 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             alarmSettingViewModel.setAlarmType(ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY)
             alarmSettingViewModel.setAlarmToneUri(Settings.System.DEFAULT_ALARM_ALERT_URI)
             alarmSettingViewModel.setMode(MODE_NEW_ALARM)
-        }
+        } else if (intent.action == ConstantsAndStatics.ACTION_EXISTING_ALARM) {
+            val data = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
 
+        }
         initAlarmSettingFragment()
     }
 
