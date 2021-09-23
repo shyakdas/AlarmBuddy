@@ -8,7 +8,6 @@ import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentManager
-import androidx.lifecycle.lifecycleScope
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.DifficultyModel
@@ -25,8 +24,6 @@ import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.header_layout.*
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -121,7 +118,8 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                 data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE),
                 data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE),
                 data.getInt(ConstantsAndStatics.BUNDLE_THEME),
-                data.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL)
+                data.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL),
+                data.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS)
             )
         }
         initAlarmSettingFragment()
@@ -301,7 +299,8 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         alarmMessage: String?,
         hasUserChosenDate: Boolean,
         activatedTheme: Int,
-        activatedDifficultyLevel: Int
+        activatedDifficultyLevel: Int,
+        vibrationStatus: Boolean
     ) {
         alarmSettingViewModel.setMode(mode)
         alarmSettingViewModel.setAlarmDateTime(
@@ -353,5 +352,6 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         }
         alarmSettingViewModel.setActivatedThemeId(activatedTheme)
         alarmSettingViewModel.setActivatedDifficultyLevelId(activatedDifficultyLevel)
+        alarmSettingViewModel.setAlarmVibration(vibrationStatus)
     }
 }

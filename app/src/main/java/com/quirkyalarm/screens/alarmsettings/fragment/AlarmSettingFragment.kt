@@ -48,12 +48,8 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     private lateinit var mSnoozeList: ArrayList<SnoozeModel>
     private lateinit var snoozeModel: SnoozeModel
     private var isExpandable: Boolean = false
-    private var volumePercentage = "50 %"
-    private var volumeValue = 50
     private lateinit var audioManager: AudioManager
     private var isVolumeInit = false
-    private var isVibrationOn = true
-
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -63,7 +59,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         initListener()
         audioManager = requireActivity().getSystemService(Context.AUDIO_SERVICE) as AudioManager
         initLayoutManager()
-        setAudioManagerVolume(volumeValue)
+        setAudioManagerVolume(alarmSettingViewModel.getAlarmVolume())
     }
 
     override fun onResume() {
@@ -200,18 +196,18 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
 
     private fun setVibration() {
         if (expandableVolumeLayout.isExpanded) {
-            if (isVibrationOn) {
+            if (alarmSettingViewModel.getAlarmVibrationStatus()) {
                 // Off the Vibration
-                isVibrationOn = false
+                alarmSettingViewModel.setAlarmVibration(false)
                 vibrationImage.setImageResource(R.drawable.ic_vibration_black)
                 vibrationImage.setBackgroundResource(R.drawable.background_circle_white)
             } else {
                 //  Vibration ON
-                isVibrationOn = true
+                alarmSettingViewModel.setAlarmVibration(true)
                 vibrationImage.setImageResource(R.drawable.ic_vibration_white)
                 vibrationImage.setBackgroundResource(R.drawable.background_circle_blue)
             }
-            alarmSettingViewModel.setAlarmVibration(isVibrationOn)
+            alarmSettingViewModel.setAlarmVibration(alarmSettingViewModel.getAlarmVibrationStatus())
         }
     }
 
@@ -224,8 +220,8 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             viewVisibilityIsVisible(bottom_view)
         } else {
             vibrationImage.setOnClickListener(this)
-            volumeSeekBar.progress = volumeValue
-            volumeLevelText.text = volumePercentage
+            volumeSeekBar.progress = alarmSettingViewModel.getAlarmVolume()
+            volumeLevelText.text = alarmSettingViewModel.getAlarmVolume().toString().plus(" % ")
             viewVisibilityGone(save_alarm)
             viewVisibilityGone(bottom_view)
             isExpandable = true
@@ -320,7 +316,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     }
 
     private fun initVolume() {
-        volumeRateView.text = volumePercentage
+        volumeRateView.text = alarmSettingViewModel.getAlarmVolume().toString().plus(" % ")
     }
 
     override fun onSnoozeClick(position: Int) {
@@ -428,9 +424,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 }
                 setAudioManagerVolume(progress)
                 alarmSettingViewModel.setAlarmVolume(progress)
-                volumeValue = progress
-                volumePercentage = progress.toString().plus(" % ")
-                volumeLevelText.text = volumePercentage
+                volumeLevelText.text = alarmSettingViewModel.getAlarmVolume().toString().plus(" % ")
             }
         })
     }
