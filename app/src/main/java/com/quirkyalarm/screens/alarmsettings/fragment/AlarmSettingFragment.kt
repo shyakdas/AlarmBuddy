@@ -23,11 +23,12 @@ import com.quirkyalarm.screens.repeat.RepeatAdapter
 import com.quirkyalarm.screens.snooze.SnoozeAdapter
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.activity_alarm_setting.*
+import kotlinx.android.synthetic.main.fragment_alarm_setting.*
 import kotlinx.android.synthetic.main.include_repeat.*
 import kotlinx.android.synthetic.main.include_snooze.*
 import kotlinx.android.synthetic.main.include_volume.*
 import net.cachapa.expandablelayout.ExpandableLayout
+import java.text.DateFormatSymbols
 
 
 @AndroidEntryPoint
@@ -303,7 +304,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     private fun initRepeatList() {
         alarmSettingViewModel.repeatList().observe(this, { mRepeatData ->
             mRepeatList = mRepeatData
-            initSetAlarmRepeatDaysText()
+            displayRepeatOptions()
         })
     }
 
@@ -341,11 +342,26 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         }
     }
 
+    override fun onItemClick(position: Int) {
+        if (position >= 0 && position <= mRepeatList.size) {
+            mRepeatList[position].isSelected = !mRepeatList[position].isSelected
+            if (mRepeatList[position].isSelected) {
+                if (alarmSettingViewModel.getRepeatDays() == null) {
+                    alarmSettingViewModel.setRepeatDays(ArrayList())
+                }
+                alarmSettingViewModel.getRepeatDays()?.add(position + 1)
+            } else {
+                alarmSettingViewModel.getRepeatDays()?.remove(position + 1)
+            }
+        }
+        initSetAlarmRepeatDaysText()
+    }
+
     private fun initSetAlarmRepeatDaysText() {
         val selectedRepeatList = ArrayList<String>()
         mRepeatList.forEach {
             if (it.isSelected) {
-                selectedRepeatList.add(it.days.substring(0, 1))
+                selectedRepeatList.add(it.days.substring(0, 2))
             }
         }
         if (selectedRepeatList.isNotEmpty()) {
@@ -360,21 +376,6 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             repeat_name.text = android.text.TextUtils.join(" , ", selectedRepeatList)
         }
         selectedRepeatList.clear()
-    }
-
-    override fun onItemClick(position: Int) {
-        if (position >= 0 && position <= mRepeatList.size) {
-            mRepeatList[position].isSelected = !mRepeatList[position].isSelected
-            if (mRepeatList[position].isSelected) {
-                if (alarmSettingViewModel.getRepeatDays() == null) {
-                    alarmSettingViewModel.setRepeatDays(ArrayList())
-                }
-                alarmSettingViewModel.getRepeatDays()?.add(position + 1)
-            } else {
-                alarmSettingViewModel.getRepeatDays()?.remove(position + 1)
-            }
-        }
-        initSetAlarmRepeatDaysText()
     }
 
     private fun setAudioManagerVolume(progress: Int) {
@@ -432,5 +433,37 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 volumeLevelText.text = alarmSettingViewModel.getAlarmVolume().toString().plus(" % ")
             }
         })
+    }
+
+    private fun displayRepeatOptions() {
+        if (alarmSettingViewModel.getIsRepeatOn()) {
+            alarmSettingViewModel.setIsRepeatOn(true)
+            val str = StringBuilder()
+            mRepeatList.forEach {
+                it.isSelected = false
+            }
+            for (i in 0 until alarmSettingViewModel.getRepeatDays()!!.size) {
+                val day =
+                    if (alarmSettingViewModel.getRepeatDays()!![i] + 1 > 7) 1 else alarmSettingViewModel.getRepeatDays()!![i] + 1
+
+                val indexOf =
+                    mRepeatList.indexOf(
+                        RepeatModel(
+                            DateFormatSymbols().shortWeekdays[day].substring(0, 2), false
+                        )
+                    )
+                if (indexOf > 0) {
+                    mRepeatList[indexOf].isSelected = true
+                }
+                str.append(DateFormatSymbols().shortWeekdays[day].substring(0, 2))
+                if (i < alarmSettingViewModel.getRepeatDays()!!.size - 1) {
+                    str.append(", ")
+                }
+            }
+            repeat_name.text = str.toString()
+        } else {
+            alarmSettingViewModel.setIsRepeatOn(false)
+            repeat_name.text = ""
+        }
     }
 }

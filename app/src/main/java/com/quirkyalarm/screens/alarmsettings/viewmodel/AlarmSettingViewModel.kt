@@ -484,7 +484,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      * Get the days on which the alarm should repeat.
      * @return An ArrayList specifying the days on which the alarm should repeat. Follows [java.time.DayOfWeek] enum.
      */
-    fun getRepeatDays(): java.util.ArrayList<Int>? {
+    fun getRepeatDays(): ArrayList<Int>? {
         if (repeatDays?.value.isNullOrEmpty()) {
             repeatDays?.value = arrayListOf()
         }
