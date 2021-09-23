@@ -331,6 +331,14 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
 
     private fun initSnoozeTime() {
         snooze_name.text = alarmSettingViewModel.getSnoozeIntervalInMins().toString().plus(" min")
+        val indexOf =
+            mSnoozeList.indexOf(SnoozeModel(alarmSettingViewModel.getSnoozeIntervalInMins(), false))
+        if (indexOf > 0) {
+            mSnoozeList.forEach {
+                it.isSelected = false
+            }
+            mSnoozeList[indexOf].isSelected = true
+        }
     }
 
     private fun initSetAlarmRepeatDaysText() {
@@ -362,17 +370,14 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                     alarmSettingViewModel.setRepeatDays(ArrayList())
                 }
                 alarmSettingViewModel.getRepeatDays()?.add(position + 1)
-                Log.d("TAG", "checking==" + alarmSettingViewModel.getRepeatDays())
             } else {
                 alarmSettingViewModel.getRepeatDays()?.remove(position + 1)
-                Log.d("TAG", "checkingfuncking==" + alarmSettingViewModel.getRepeatDays())
             }
         }
         initSetAlarmRepeatDaysText()
     }
 
     private fun setAudioManagerVolume(progress: Int) {
-        Log.e("TAG", "progress $progress")
         audioManager.setStreamVolume(
             AudioManager.STREAM_MUSIC,
             progress / 5,

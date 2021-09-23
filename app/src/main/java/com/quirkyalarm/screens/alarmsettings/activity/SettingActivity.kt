@@ -82,7 +82,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             // By default snooze should ON.
             alarmSettingViewModel.setIsSnoozeOn(true)
             // By default value of snooze
-            alarmSettingViewModel.setSnoozeIntervalInMins(1)
+            alarmSettingViewModel.setSnoozeIntervalInMins(5)
             // By default snooze freq is 3
             alarmSettingViewModel.setSnoozeFreq(3)
             // By default alarm volume time is 50
