@@ -8,5 +8,4 @@ import javax.inject.Inject
 @HiltViewModel
 open class BaseViewModel @Inject constructor() : ViewModel() {
     protected var baseConverter: ConverterUtils = ConverterUtils()
-
 }

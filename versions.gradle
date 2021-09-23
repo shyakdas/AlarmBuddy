@@ -55,6 +55,7 @@ versions.versionCode = 10
 versions.apkName = "QuirkyAlarm"
 versions.versionName = "1.0.1.8"
 versions.javaVersion = 1.8
+versions.exoPlayer = "2.15.1"
 ext.versions = versions
 
 def build_versions = [:]
@@ -101,6 +102,12 @@ def coroutines = [:]
 coroutines.android = "org.jetbrains.kotlinx:kotlinx-coroutines-android:$versions.coroutines"
 coroutines.test = "org.jetbrains.kotlinx:kotlinx-coroutines-test:$versions.coroutines"
 deps.coroutines = coroutines
+
+def exoplayer = [:]
+exoplayer.core = "com.google.android.exoplayer:exoplayer-core:$versions.exoPlayer"
+exoplayer.dash = "com.google.android.exoplayer:exoplayer-dash:$versions.exoPlayer"
+exoplayer.ui = "com.google.android.exoplayer:exoplayer-ui:$versions.exoPlayer"
+deps.exoplayer = exoplayer
 
 def dagger = [:]
 dagger.runtime = "com.google.dagger:dagger:$versions.dagger"

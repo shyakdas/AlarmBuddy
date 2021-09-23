@@ -111,11 +111,6 @@ dependencies {
     androidTestImplementation deps.arch_core.testing
     implementation deps.room.ktx
 
-    // Rx Java
-    implementation deps.rxjava2
-    implementation deps.rx_android
-    implementation deps.room.rxjava2
-
     // Model
     implementation deps.gson
 
@@ -139,8 +134,8 @@ dependencies {
     // This is open source library, Before playing sound we should must request for audio focus
     implementation deps.audioFocus
 
-    implementation "com.google.android.exoplayer:exoplayer:2.15.1"
-    implementation "com.google.android.exoplayer:exoplayer-core:2.15.1"
-    implementation "com.google.android.exoplayer:exoplayer-dash:2.15.1"
-    implementation "com.google.android.exoplayer:exoplayer-ui:2.15.1"
+    // Exoplayer
+    implementation deps.exoplayer.core
+    implementation deps.exoplayer.dash
+    implementation deps.exoplayer.ui
 }
