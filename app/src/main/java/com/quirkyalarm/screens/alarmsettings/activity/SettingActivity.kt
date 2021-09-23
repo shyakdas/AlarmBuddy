@@ -44,18 +44,17 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         const val MODE_EXISTING_ALARM = 1
     }
 
-    // Initializing the values
-    private var activateThemeId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
-    private var activateDiffId: Int = QuirkyAlarmConstant.LABEL_LOW
 
     private val themeResultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 val intent: Intent? = result.data
                 intent?.let {
-                    activateThemeId = it.getIntExtra(
-                        QuirkyAlarmConstant.ACTIVATE_THEME,
-                        QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+                    alarmSettingViewModel.setActivatedThemeId(
+                        it.getIntExtra(
+                            QuirkyAlarmConstant.ACTIVATE_THEME,
+                            QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+                        )
                     )
                 }
             }
@@ -66,9 +65,11 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             if (result.resultCode == Activity.RESULT_OK) {
                 val intent: Intent? = result.data
                 intent?.let {
-                    activateDiffId = it.getIntExtra(
-                        QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
-                        QuirkyAlarmConstant.LABEL_LOW
+                    alarmSettingViewModel.setActivatedDifficultyLevelId(
+                        it.getIntExtra(
+                            QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
+                            QuirkyAlarmConstant.LABEL_LOW
+                        )
                     )
                 }
             }
@@ -93,6 +94,8 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             alarmSettingViewModel.setIsRepeatOn(false)
             // By default vibration will be ON
             alarmSettingViewModel.setAlarmVibration(true)
+            // By Default theme
+            alarmSettingViewModel.setActivatedThemeId(QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY)
             // TODO Need to fix
             alarmSettingViewModel.setAlarmType(ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY)
             alarmSettingViewModel.setAlarmToneUri(Settings.System.DEFAULT_ALARM_ALERT_URI)
@@ -116,7 +119,9 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                 data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
                 data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS),
                 data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE),
-                data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE)
+                data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE),
+                data.getInt(ConstantsAndStatics.BUNDLE_THEME),
+                data.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL)
             )
         }
         initAlarmSettingFragment()
@@ -129,8 +134,8 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
 
     override fun onResume() {
         super.onResume()
-        alarmSettingViewModel.setActivatedThemeId(activateThemeId)
-        alarmSettingViewModel.setActivatedDifficultyLevelId(activateDiffId)
+        alarmSettingViewModel.setActivatedThemeId(alarmSettingViewModel.getActivatedThemeId())
+        alarmSettingViewModel.setActivatedDifficultyLevelId(alarmSettingViewModel.getActivatedDifficultyLevelId())
     }
 
     private fun initAlarmSettingFragment() {
@@ -233,7 +238,10 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
 
     override fun onRequestAlarmTheme() {
         val intent = Intent(this, ThemeActivity::class.java)
-        intent.putExtra(QuirkyAlarmConstant.ACTIVATE_THEME, activateThemeId)
+        intent.putExtra(
+            QuirkyAlarmConstant.ACTIVATE_THEME,
+            alarmSettingViewModel.getActivatedThemeId()
+        )
         themeResultLauncher.launch(intent)
     }
 
@@ -291,7 +299,9 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         alarmVolume: Int,
         repeatDays: ArrayList<Int>?,
         alarmMessage: String?,
-        hasUserChosenDate: Boolean
+        hasUserChosenDate: Boolean,
+        activatedTheme: Int,
+        activatedDifficultyLevel: Int
     ) {
         alarmSettingViewModel.setMode(mode)
         alarmSettingViewModel.setAlarmDateTime(
@@ -341,5 +351,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             alarmSettingViewModel.setOldAlarmHour(alarmHour)
             alarmSettingViewModel.setOldAlarmMinute(alarmMinute)
         }
+        alarmSettingViewModel.setActivatedThemeId(activatedTheme)
+        alarmSettingViewModel.setActivatedDifficultyLevelId(activatedDifficultyLevel)
     }
 }
