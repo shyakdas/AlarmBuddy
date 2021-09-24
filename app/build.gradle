@@ -3,6 +3,8 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'dagger.hilt.android.plugin'
+apply plugin: 'com.google.gms.google-services'
+apply plugin: 'com.google.firebase.crashlytics'
 
 def keystorePropertiesFile = rootProject.file("quirkyalarm.keystore")
 def keystoreProperties = new Properties()
@@ -116,6 +118,10 @@ dependencies {
 
     // Firebase
     implementation deps.remoteConfig
+    implementation platform(deps.firebaseBom)
+    implementation deps.analytics
+    implementation deps.crashlytics
+    implementation deps.analyticsKtx
 
     // Play Core
     implementation deps.playCore

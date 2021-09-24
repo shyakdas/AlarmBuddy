@@ -46,6 +46,7 @@ versions.transition = "1.3.0"
 versions.truth = "1.0.1"
 versions.work = "2.2.0"
 versions.firebase = "21.0.1"
+versions.firebaseCrashlytics = "2.7.1"
 versions.playCore = "1.10.0"
 versions.compileSdkVersion = 30
 versions.minSdkVersion = 26
@@ -229,9 +230,16 @@ deps.truth = "com.google.truth:truth:$versions.truth"
 
 def firebase = [:]
 deps.remoteConfig = "com.google.firebase:firebase-config:$versions.firebase"
+deps.analytics = "com.google.firebase:firebase-analytics"
+deps.crashlytics = "com.google.firebase:firebase-crashlytics-ktx"
+deps.analyticsKtx = "com.google.firebase:firebase-analytics-ktx"
+deps.firebaseCrashlytcis = "com.google.firebase:firebase-crashlytics-gradle:$versions.firebaseCrashlytics"
+deps.firebaseBom = "com.google.firebase:firebase-bom:28.4.1"
 deps.firebase = firebase
 
 deps.playCore = "com.google.android.play:core:$versions.playCore"
+
+deps.googleService = "com.google.gms:google-services:4.3.10"
 
 def work = [:]
 work.runtime = "androidx.work:work-runtime:$versions.work"

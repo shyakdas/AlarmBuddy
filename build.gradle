@@ -1,5 +1,8 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
+    repositories {
+        google()
+    }
     apply from: 'versions.gradle'
     addRepos(repositories)
     dependencies {
@@ -8,12 +11,18 @@ buildscript {
         classpath deps.kotlin.allopen
         classpath deps.navigation.safe_args_plugin
         classpath deps.dagger_hilt.dagger_hilt_plugin
+        classpath deps.googleService
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
+        // Add the Crashlytics Gradle plugin
+        classpath deps.firebaseCrashlytcis
     }
 }
 
 allprojects {
+    repositories {
+        google()  // Google's Maven repository
+    }
     addRepos(repositories)
 }
 

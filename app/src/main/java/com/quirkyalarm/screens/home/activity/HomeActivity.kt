@@ -33,6 +33,9 @@ import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_home.*
+import kotlinx.android.synthetic.main.activity_notification.view.*
+import kotlinx.android.synthetic.main.include_add_layout.*
+import java.lang.NullPointerException
 import java.time.*
 import java.time.format.DateTimeFormatter
 import java.util.*
@@ -149,7 +152,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
 
     private fun initialiseRecyclerView() {
         recycler_view.adapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
-        Log.d("TAG", "Step1==" + homeViewModel.getAlarmDataArrayList()!!.size)
     }
 
     private fun initAlarmData(intent: Intent) {
@@ -259,7 +261,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         if (mode == MODE_ADD_NEW_ALARM) {
             val result: IntArray = homeViewModel.addAlarm(alarmEntity, repeatDays)
             alarmID = result[0]
-            Log.d("TAG", "Step2==" + homeViewModel.getAlarmDataArrayList()!!.size)
             recycler_view.adapter =
                 AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
         } else {
@@ -268,7 +269,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                 alarmEntity.alarmMinutes,
                 1
             )
-            Log.d("TAG", "Step3==" + homeViewModel.getAlarmDataArrayList()!!.size)
             recycler_view.adapter =
                 AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
             alarmID = alarmEntity.alarmID
