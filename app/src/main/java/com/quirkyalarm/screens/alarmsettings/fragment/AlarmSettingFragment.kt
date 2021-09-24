@@ -449,7 +449,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 val indexOf =
                     mRepeatList.indexOf(
                         RepeatModel(
-                            DateFormatSymbols().shortWeekdays[day].substring(0, 2), false
+                            DateFormatSymbols().shortWeekdays[day].substring(0, 3), false
                         )
                     )
                 if (indexOf > 0) {
