@@ -1,9 +1,7 @@
 package com.quirkyalarm.utils
 
 class QuirkyAlarmConstant {
-
     companion object {
-        // Intent Code
         const val SNOOZE_CONSTANT: Long = 800
         const val KITTY_PARTY_THEME_KEY: Int = 101
         const val HAMSTER_THEME_KEY: Int = 102
@@ -14,18 +12,12 @@ class QuirkyAlarmConstant {
         const val LABEL_LOW: Int = 101
         const val LABEL_MEDIUM: Int = 102
         const val LABEL_HIGH: Int = 103
-        const val REQUEST_CODE_FOR_THEME = 1001
-        const val REQUEST_CODE_FOR_DIFFICULTY_LEVEL = 1002
         const val ZERO_POSITION = 0
         const val ONE_POSITION = 1
         const val TWO_POSITION = 2
-        const val SHOW_POP_UP_COUNT = 5
         const val FIVE_MIN = 5
         const val TEN_MIN = 10
         const val FIFTEEN = 15
-        const val APP_UPDATE_REQUEST_CODE = 1991
-        const val ALARM_SAVED = 1500
-
         const val FRAGMENT_POSITION: String = "fragment_position"
         const val GIF_KEY: String = "gif_key"
         const val THEME_KEY: String = "theme_key"
