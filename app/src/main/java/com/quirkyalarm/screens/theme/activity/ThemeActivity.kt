@@ -42,6 +42,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
         screen_name.text = getString(R.string.animation)
         viewVisibilityGone(delete)
         initThemeData()
+        initData()
     }
 
     private fun initData() {
@@ -172,18 +173,21 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     private fun setUpMusic(position: Int) {
         when (position) {
             QuirkyAlarmConstant.ZERO_POSITION -> {
+                QuirkyAlarmPlayer.releasePlayer()
                 QuirkyAlarmPlayer.initializePlayer(
                     this,
                     R.raw.kittyparty
                 )
             }
             QuirkyAlarmConstant.ONE_POSITION -> {
+                QuirkyAlarmPlayer.releasePlayer()
                 QuirkyAlarmPlayer.initializePlayer(
                     this,
                     R.raw.hamster
                 )
             }
             QuirkyAlarmConstant.TWO_POSITION -> {
+                QuirkyAlarmPlayer.releasePlayer()
                 QuirkyAlarmPlayer.initializePlayer(
                     this,
                     R.raw.penguine
@@ -208,11 +212,6 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     override fun onBackPressed() {
         super.onBackPressed()
         QuirkyAlarmPlayer.releasePlayer()
-    }
-
-    override fun onStart() {
-        super.onStart()
-        initData()
     }
 
     override fun onResume() {
