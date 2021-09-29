@@ -7,14 +7,15 @@ import com.quirkyalarm.screens.difficulty.fragment.DifficultyFragment
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 
+/**
+ * This is DifficultyLevelAdapter
+ */
 class DifficultyLabelPagerAdapter(
     fm: FragmentManager,
     private var mNumOfTabs: Int,
     private var list: ArrayList<DifficultyModel>,
     private var themeModel: ThemeModel
-) :
-
-    FragmentStatePagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
+) : FragmentStatePagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
 
 
     override fun getItem(position: Int): Fragment {

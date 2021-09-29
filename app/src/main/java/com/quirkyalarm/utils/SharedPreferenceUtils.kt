@@ -7,7 +7,8 @@ import android.content.SharedPreferences
 open class SharedPreferenceUtils private constructor(context: Context) {
     private val mSharedPreferences: SharedPreferences =
         context.getSharedPreferences("ClipJoyPreference", Context.MODE_PRIVATE)
-    private val mSharedPreferencesEditor: SharedPreferences.Editor?
+    private val mSharedPreferencesEditor: SharedPreferences.Editor? = mSharedPreferences.edit()
+
     /**
      * Stores String value in preference
      *
@@ -100,7 +101,4 @@ open class SharedPreferenceUtils private constructor(context: Context) {
         }
     }
 
-    init {
-        mSharedPreferencesEditor = mSharedPreferences.edit()
-    }
 }

@@ -8,6 +8,10 @@ import android.widget.Toast
 import com.quirkyalarm.R
 import kotlinx.android.synthetic.main.custom_toast_layout.view.*
 
+/**
+ * This is the QuirkyCustom Toast,
+ * This is being using in NotificationActivity
+ */
 class QuirkyCustomToast {
 
     companion object {

@@ -25,7 +25,7 @@ class AlarmViewHolder(
     init {
         itemView.setOnClickListener {
             alarmListener.onAlarmItemClick(
-                adapterPosition,
+                absoluteAdapterPosition,
                 alarmData.alarmTime.hour,
                 alarmData.alarmTime.minute
             )

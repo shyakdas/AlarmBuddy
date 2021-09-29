@@ -6,7 +6,10 @@ import androidx.fragment.app.FragmentStatePagerAdapter
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.theme.fragment.ThemeFragment
 
-class GifViewPagerAdapter(
+/**
+ * This Adapter we are using in ThemeActivity to display the theme
+ */
+class QuirkyViewPagerAdapter(
     fm: FragmentManager,
     private var mNumOfTabs: Int,
     private var list: ArrayList<ThemeModel>

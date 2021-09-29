@@ -15,7 +15,7 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.alarmsettings.activity.SettingActivity
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
-import com.quirkyalarm.utils.GifViewPagerAdapter
+import com.quirkyalarm.utils.QuirkyViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmPlayer
 import dagger.hilt.android.AndroidEntryPoint
@@ -120,7 +120,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
 
     private fun setUpAdapter() {
         val adapter =
-            GifViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, themeList)
+            QuirkyViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, themeList)
         pager.adapter = adapter
         pager.offscreenPageLimit = themeList.size
     }

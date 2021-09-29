@@ -7,10 +7,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.view.View
+import com.quirkyalarm.R
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.USER_RATED
 import java.text.NumberFormat
 import java.time.Duration
-import com.quirkyalarm.R
 
 class QuirkyAlarmUtils {
 

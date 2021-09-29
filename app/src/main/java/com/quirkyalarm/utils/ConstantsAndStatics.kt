@@ -332,6 +332,11 @@ internal object ConstantsAndStatics {
     const val WORK_NAME_ACTIVATE_ALARMS = "com.quirkyalarm.WORK_ACTIVATE_ALARMS"
 
     /**
+     * First time user selection
+     */
+    const val FIRST_TIME_USER = "FIRST_TIME_USER"
+
+    /**
      * Creates a [PeriodicWorkRequest] and enqueues a unique work using [WorkManager.enqueueUniquePeriodicWork].
      *
      * @param context The [Context] that is scheduling the work.

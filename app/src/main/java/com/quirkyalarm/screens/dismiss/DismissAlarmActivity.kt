@@ -3,12 +3,16 @@ package com.quirkyalarm.screens.dismiss
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Bundle
-import android.os.Handler
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
-
+@AndroidEntryPoint
 class DismissAlarmActivity : BaseActivity(R.layout.activity_dismiss_alarm) {
     private lateinit var manager: NotificationManager
 
@@ -23,10 +27,9 @@ class DismissAlarmActivity : BaseActivity(R.layout.activity_dismiss_alarm) {
     }
 
     private fun finishActivity() {
-        Handler().postDelayed({
-            run {
-                finishAndRemoveTask()
-            }
-        }, QuirkyAlarmConstant.SNOOZE_CONSTANT)
+        CoroutineScope(Dispatchers.Main).launch {
+            delay(QuirkyAlarmConstant.SNOOZE_CONSTANT)
+            finishAndRemoveTask()
+        }
     }
 }

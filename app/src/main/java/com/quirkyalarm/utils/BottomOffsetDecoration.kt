@@ -4,7 +4,10 @@ import android.graphics.Rect
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 
-
+/**
+ * This is the BottomOffsetDecoration
+ * @param mBottomOffset pass in Integer value
+ */
 internal class BottomOffsetDecoration(private val mBottomOffset: Int) :
     RecyclerView.ItemDecoration() {
 

@@ -2,33 +2,32 @@ package com.quirkyalarm.utils
 
 import androidx.room.TypeConverter
 import com.google.gson.Gson
-import com.quirkyalarm.model.RepeatModel
 import com.quirkyalarm.model.ThemeItemModel
 
+/**
+ * This class is using to covert all strings to Gson,
+ * TODO may be we need to remove this later
+ */
 class ConverterUtils {
 
+    /**
+     * This method will return string
+     * @param value, passing the list of values of ThemeModel
+     */
     @TypeConverter
     fun themeItemListToJson(value: List<ThemeItemModel>?): String {
         return Gson().toJson(value)
     }
 
+    /**
+     * This method will return list of ThemeModel
+     * @param value pass the string
+     */
     @TypeConverter
-    fun jsonToThemeItemList(value: String): List<ThemeItemModel>? {
+    fun jsonToThemeItemList(value: String): List<ThemeItemModel> {
 
         val objects =
             Gson().fromJson(value, Array<ThemeItemModel>::class.java) as Array<ThemeItemModel>
-        return objects.toList()
-    }
-
-    @TypeConverter
-    fun repeatItemListToJson(value: List<RepeatModel>?): String {
-        return Gson().toJson(value)
-    }
-
-    @TypeConverter
-    fun jsonToRepeatItemList(value: String): List<RepeatModel>? {
-        val objects =
-            Gson().fromJson(value, Array<RepeatModel>::class.java) as Array<RepeatModel>
         return objects.toList()
     }
 }

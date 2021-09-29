@@ -3,11 +3,16 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="../../../../../layout/custom_preview.xml" value="0.24537037037037038" />
         <entry key="app/src/main/res/layout/activity_alarm_setting.xml" value="0.20462962962962963" />
+        <entry key="app/src/main/res/layout/activity_difficulty.xml" value="0.20462962962962963" />
         <entry key="app/src/main/res/layout/activity_home.xml" value="0.20462962962962963" />
+        <entry key="app/src/main/res/layout/activity_notification.xml" value="0.20462962962962963" />
         <entry key="app/src/main/res/layout/activity_theme.xml" value="0.20462962962962963" />
         <entry key="app/src/main/res/layout/fragment_alarm_setting.xml" value="0.20462962962962963" />
+        <entry key="app/src/main/res/layout/fragment_theme.xml" value="0.2520833333333333" />
         <entry key="app/src/main/res/layout/header_layout.xml" value="0.20462962962962963" />
+        <entry key="app/src/main/res/layout/include_add_layout.xml" value="0.20462962962962963" />
       </map>
     </option>
   </component>
