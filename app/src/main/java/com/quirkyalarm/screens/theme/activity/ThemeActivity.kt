@@ -18,6 +18,7 @@ import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmPlayer
+import com.quirkyalarm.widget.imageutil.QAImageUtil
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*

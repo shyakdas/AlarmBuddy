@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <ImageView
+    <com.quirkyalarm.widget.QAImageView
         android:id="@+id/theme_image"
         android:layout_width="72dp"
         android:layout_height="72dp"
@@ -15,7 +15,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <ImageView
+    <com.quirkyalarm.widget.QAImageView
         android:id="@+id/active_selection"
         android:layout_width="@dimen/dp_40"
         android:layout_height="@dimen/dp_40"

@@ -2,12 +2,12 @@ package com.quirkyalarm.screens.intro.fragment
 
 import android.content.Intent
 import android.view.View
-import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.SharedPreferenceUtils
+import com.quirkyalarm.widget.imageutil.QAImageUtil
 import kotlinx.android.synthetic.main.fragment_intro_difficulty.*
 
 class IntroDifficultyFragment : BaseFragment(R.layout.fragment_intro_difficulty),
@@ -15,8 +15,7 @@ class IntroDifficultyFragment : BaseFragment(R.layout.fragment_intro_difficulty)
 
     override fun initData() {
         letStart.setOnClickListener(this)
-        Glide.with(this).asGif().load(R.drawable.slide3)
-            .into(slideImageView)
+        QAImageUtil.loadGif(slideImageView, R.drawable.slide3, null)
     }
 
     override fun onClick(p0: View?) {

@@ -45,7 +45,7 @@
             app:layout_constraintEnd_toStartOf="@id/vibrationImage"
             app:layout_constraintTop_toBottomOf="@+id/volume_message" />
 
-        <ImageView
+        <com.quirkyalarm.widget.QAImageView
             android:id="@+id/vibrationImage"
             android:layout_width="@dimen/dp_50"
             android:layout_height="@dimen/dp_50"

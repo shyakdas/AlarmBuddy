@@ -1,14 +1,13 @@
 package com.quirkyalarm.screens.intro.fragment
 
-import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
+import com.quirkyalarm.widget.imageutil.QAImageUtil
 import kotlinx.android.synthetic.main.fragment_intro_animaition.*
 
-class IntroAnimationFragment : BaseFragment(R.layout.fragment_intro_animaition){
+class IntroAnimationFragment : BaseFragment(R.layout.fragment_intro_animaition) {
 
     override fun initData() {
-        Glide.with(this).asGif().load(R.drawable.slide2)
-            .into(slideImageView)
+        QAImageUtil.loadGif(slideImageView, R.drawable.slide1, null)
     }
 }

@@ -3,13 +3,12 @@ package com.quirkyalarm.screens.alarmsettings.alarmutils
 import android.app.TimePickerDialog
 import android.content.Context
 import android.content.DialogInterface
-import android.os.Build
 import android.widget.Button
-import android.widget.ImageView
 import androidx.core.content.ContextCompat
-import com.bumptech.glide.Glide
 import com.quirkyalarm.R
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.widget.QAImageView
+import com.quirkyalarm.widget.imageutil.QAImageUtil
 
 class AlarmViewUtils {
 
@@ -22,13 +21,11 @@ class AlarmViewUtils {
             val mPositiveButton: Button =
                 timePickerDialog.getButton(DialogInterface.BUTTON_POSITIVE)
             mPositiveButton.setTextColor(ContextCompat.getColor(context, R.color.colorAccent))
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                mPositiveButton.typeface = context.resources.getFont(R.font.proza_libre_semi_bold)
-                mNegativeButton.typeface = context.resources.getFont(R.font.proza_libre_semi_bold)
-            }
+            mPositiveButton.typeface = context.resources.getFont(R.font.proza_libre_semi_bold)
+            mNegativeButton.typeface = context.resources.getFont(R.font.proza_libre_semi_bold)
         }
 
-        fun setActivatedThemeImage(activateThemeId: Int, context: Context, view: ImageView) {
+        fun setActivatedThemeImage(activateThemeId: Int, context: Context, view: QAImageView) {
             when (activateThemeId) {
                 QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> setActivatedThemeGif(
                     R.drawable.cat01,
@@ -49,8 +46,8 @@ class AlarmViewUtils {
             }
         }
 
-        private fun setActivatedThemeGif(theme: Int, context: Context, view: ImageView) {
-            Glide.with(context).asGif().load(theme).into(view)
+        private fun setActivatedThemeGif(theme: Int, context: Context, view: QAImageView) {
+            QAImageUtil.loadGif(view, theme, null)
         }
     }
 }

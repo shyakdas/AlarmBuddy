@@ -6,13 +6,38 @@
         <entry key="../../../../../layout/custom_preview.xml" value="0.24537037037037038" />
         <entry key="app/src/main/res/layout/activity_alarm_setting.xml" value="0.20462962962962963" />
         <entry key="app/src/main/res/layout/activity_difficulty.xml" value="0.20462962962962963" />
+        <entry key="app/src/main/res/layout/activity_dismiss_alarm.xml" value="0.1935185185185185" />
         <entry key="app/src/main/res/layout/activity_home.xml" value="0.20462962962962963" />
+        <entry key="app/src/main/res/layout/activity_introduction.xml" value="0.1935185185185185" />
         <entry key="app/src/main/res/layout/activity_notification.xml" value="0.20462962962962963" />
+        <entry key="app/src/main/res/layout/activity_privacy.xml" value="0.24820512820512822" />
+        <entry key="app/src/main/res/layout/activity_setting.xml" value="0.1935185185185185" />
         <entry key="app/src/main/res/layout/activity_theme.xml" value="0.20462962962962963" />
+        <entry key="app/src/main/res/layout/activity_update_alarm_setting.xml" value="0.24820512820512822" />
+        <entry key="app/src/main/res/layout/alarm_empty_state.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/custom_toast_layout.xml" value="0.24820512820512822" />
+        <entry key="app/src/main/res/layout/dialog_add_label.xml" value="0.24820512820512822" />
+        <entry key="app/src/main/res/layout/dialog_rate_us.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/dialog_time_picker.xml" value="0.1935185185185185" />
         <entry key="app/src/main/res/layout/fragment_alarm_setting.xml" value="0.20462962962962963" />
+        <entry key="app/src/main/res/layout/fragment_alarm_status.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/fragment_difficulty_label.xml" value="0.24820512820512822" />
+        <entry key="app/src/main/res/layout/fragment_intro_animaition.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/fragment_intro_difficulty.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/fragment_intro_puzzle.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/fragment_notification_option.xml" value="0.1935185185185185" />
         <entry key="app/src/main/res/layout/fragment_theme.xml" value="0.2520833333333333" />
         <entry key="app/src/main/res/layout/header_layout.xml" value="0.20462962962962963" />
         <entry key="app/src/main/res/layout/include_add_layout.xml" value="0.20462962962962963" />
+        <entry key="app/src/main/res/layout/include_repeat.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/include_snooze.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/include_volume.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/item_alarm.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/item_label_tab.xml" value="0.24820512820512822" />
+        <entry key="app/src/main/res/layout/item_repeat_days.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/item_smooze.xml" value="0.24820512820512822" />
+        <entry key="app/src/main/res/layout/item_theme.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/item_theme_tab.xml" value="0.24820512820512822" />
       </map>
     </option>
   </component>

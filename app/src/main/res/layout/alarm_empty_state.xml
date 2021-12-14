@@ -19,7 +19,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <ImageView
+    <com.quirkyalarm.widget.QAImageView
         android:id="@+id/empty_image"
         android:layout_width="200dp"
         android:layout_height="150dp"

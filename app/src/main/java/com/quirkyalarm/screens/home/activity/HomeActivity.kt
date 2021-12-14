@@ -31,9 +31,11 @@ import com.quirkyalarm.screens.privacy.PrivacyActivity
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmUtils
+import com.quirkyalarm.widget.imageutil.QAImageUtil
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_home.*
 import kotlinx.android.synthetic.main.activity_notification.view.*
+import kotlinx.android.synthetic.main.alarm_empty_state.*
 import kotlinx.android.synthetic.main.include_add_layout.*
 import java.lang.NullPointerException
 import java.time.*
@@ -132,6 +134,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         if (alarmCount > 0) {
             alarm_empty_state.visibility = View.GONE
         } else {
+            QAImageUtil.loadGif(empty_image, R.drawable.empty_state, null)
             alarm_empty_state.visibility = View.VISIBLE
         }
     }

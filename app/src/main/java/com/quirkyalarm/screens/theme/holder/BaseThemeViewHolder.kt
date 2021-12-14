@@ -2,12 +2,12 @@ package com.quirkyalarm.screens.theme.holder
 
 import android.content.Context
 import android.view.View
-import android.widget.ImageView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.widget.QAImageView
+import com.quirkyalarm.widget.imageutil.QAImageUtil
 import kotlinx.android.synthetic.main.item_theme.view.*
 
 open class BaseThemeViewHolder(
@@ -17,7 +17,7 @@ open class BaseThemeViewHolder(
     itemWidth: Int
 ) :
     RecyclerView.ViewHolder(view) {
-    open val mThemeImage: ImageView = view.theme_image
+    open val mThemeImage: QAImageView = view.theme_image
     open lateinit var themeModel: ThemeItemModel
     open lateinit var context: Context
     var item: ConstraintLayout = view.item
@@ -33,7 +33,6 @@ open class BaseThemeViewHolder(
     fun bind(themeItemModel: ThemeItemModel, mContext: Context) {
         context = mContext
         themeModel = themeItemModel
-        Glide.with(mContext).asGif().load(themeItemModel.themeResourceID)
-            .into(mThemeImage)
+        QAImageUtil.loadGif(mThemeImage, themeItemModel.themeResourceID, null)
     }
 }

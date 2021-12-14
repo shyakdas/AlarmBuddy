@@ -6,7 +6,7 @@
     android:background="@color/colorPrimary"
     android:clickable="false">
 
-    <ImageView
+    <com.quirkyalarm.widget.QAImageView
         android:id="@+id/alarm_status_icon"
         android:layout_width="80dp"
         android:layout_height="80dp"

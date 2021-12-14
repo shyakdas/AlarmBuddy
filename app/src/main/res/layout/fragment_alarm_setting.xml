@@ -48,7 +48,7 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <ImageView
+                    <com.quirkyalarm.widget.QAImageView
                         android:id="@+id/alarm_time_image"
                         android:layout_width="@dimen/dp_88"
                         android:layout_height="@dimen/dp_88"
@@ -100,7 +100,7 @@
                         app:layout_constraintStart_toStartOf="@+id/animation"
                         app:layout_constraintTop_toBottomOf="@id/animation" />
 
-                    <ImageView
+                    <com.quirkyalarm.widget.QAImageView
                         android:id="@+id/animation_image"
                         android:layout_width="@dimen/dp_88"
                         android:layout_height="@dimen/dp_88"
@@ -152,7 +152,7 @@
                         app:layout_constraintStart_toStartOf="@+id/difficulty"
                         app:layout_constraintTop_toBottomOf="@id/difficulty" />
 
-                    <ImageView
+                    <com.quirkyalarm.widget.QAImageView
                         android:id="@+id/difficulty_image"
                         android:layout_width="@dimen/dp_88"
                         android:layout_height="@dimen/dp_88"
@@ -204,7 +204,7 @@
                         app:layout_constraintStart_toStartOf="@+id/volume"
                         app:layout_constraintTop_toBottomOf="@id/volume" />
 
-                    <ImageView
+                    <com.quirkyalarm.widget.QAImageView
                         android:id="@+id/volume_image"
                         android:layout_width="@dimen/dp_88"
                         android:layout_height="@dimen/dp_88"
@@ -271,7 +271,7 @@
                         app:layout_constraintStart_toStartOf="@+id/repeat"
                         app:layout_constraintTop_toBottomOf="@id/repeat" />
 
-                    <ImageView
+                    <com.quirkyalarm.widget.QAImageView
                         android:id="@+id/repeat_image"
                         android:layout_width="@dimen/dp_88"
                         android:layout_height="@dimen/dp_88"
@@ -342,7 +342,7 @@
                         app:layout_constraintStart_toStartOf="@+id/label"
                         app:layout_constraintTop_toBottomOf="@id/label" />
 
-                    <ImageView
+                    <com.quirkyalarm.widget.QAImageView
                         android:id="@+id/label_image"
                         android:layout_width="@dimen/dp_88"
                         android:layout_height="@dimen/dp_88"
@@ -395,7 +395,7 @@
                         app:layout_constraintStart_toStartOf="@+id/snooze"
                         app:layout_constraintTop_toBottomOf="@id/snooze" />
 
-                    <ImageView
+                    <com.quirkyalarm.widget.QAImageView
                         android:id="@+id/snooze_image"
                         android:layout_width="@dimen/dp_88"
                         android:layout_height="@dimen/dp_88"

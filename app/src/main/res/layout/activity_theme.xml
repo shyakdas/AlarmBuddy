@@ -35,7 +35,7 @@
         app:tabSelectedTextColor="@android:color/black"
         app:tabTextColor="@android:color/black" />
 
-    <ImageView
+    <com.quirkyalarm.widget.QAImageView
         android:id="@+id/mute_tone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

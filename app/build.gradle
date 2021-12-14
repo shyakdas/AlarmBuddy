@@ -96,6 +96,7 @@ dependencies {
     // Glide
     implementation deps.glide.runtime
     implementation deps.glide.compiler
+    implementation deps.glide.recyclerView
 
     // Life cycle
     implementation deps.lifecycle.viewmodel_ktx
