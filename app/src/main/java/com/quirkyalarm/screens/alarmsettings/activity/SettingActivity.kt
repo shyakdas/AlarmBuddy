@@ -41,7 +41,6 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         const val MODE_EXISTING_ALARM = 1
     }
 
-
     private val themeResultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
@@ -102,24 +101,24 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             delete.visibility = View.VISIBLE
             assert(data != null)
             setVariablesInViewModel(
-                MODE_EXISTING_ALARM,
-                data!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
-                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE),
-                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
-                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
-                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
-                data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON),
-                data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON),
-                data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY),
-                data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS),
-                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE),
-                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
-                data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS),
-                data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE),
-                data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE),
-                data.getInt(ConstantsAndStatics.BUNDLE_THEME),
-                data.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL),
-                data.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS)
+                mode = MODE_EXISTING_ALARM,
+                alarmHour = data!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
+                alarmMinute = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE),
+                dayOfMonth = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
+                month = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
+                year = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
+                isSnoozeOn = data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON),
+                isRepeatOn = data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON),
+                snoozeFreq = data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY),
+                snoozeIntervalInMins = data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS),
+                alarmType = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE),
+                alarmVolume = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
+                repeatDays = data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS),
+                alarmMessage = data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE),
+                hasUserChosenDate = data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE),
+                activatedTheme = data.getInt(ConstantsAndStatics.BUNDLE_THEME),
+                activatedDifficultyLevel = data.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL),
+                vibrationStatus = data.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS)
             )
         }
         initAlarmSettingFragment()
