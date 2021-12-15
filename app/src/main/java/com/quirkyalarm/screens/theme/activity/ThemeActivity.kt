@@ -15,10 +15,9 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.alarmsettings.activity.SettingActivity
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
-import com.quirkyalarm.utils.QuirkyViewPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmPlayer
-import com.quirkyalarm.widget.imageutil.QAImageUtil
+import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
+import com.quirkyalarm.utils.QuirkyViewPagerAdapter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_theme.*
 import kotlinx.android.synthetic.main.header_layout.*
@@ -53,19 +52,19 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
         )
         when (activateThemeId) {
             QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
-                QuirkyAlarmPlayer.initializePlayer(
+                QuirkyAlarmExoPlayer.initializePlayer(
                     this,
                     R.raw.kittyparty
                 )
             }
             QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
-                QuirkyAlarmPlayer.initializePlayer(
+                QuirkyAlarmExoPlayer.initializePlayer(
                     this,
                     R.raw.hamster
                 )
             }
             QuirkyAlarmConstant.PENGU_THEME_KEY -> {
-                QuirkyAlarmPlayer.initializePlayer(
+                QuirkyAlarmExoPlayer.initializePlayer(
                     this,
                     R.raw.penguine
                 )
@@ -174,26 +173,35 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     private fun setUpMusic(position: Int) {
         when (position) {
             QuirkyAlarmConstant.ZERO_POSITION -> {
-                QuirkyAlarmPlayer.releasePlayer()
-                QuirkyAlarmPlayer.initializePlayer(
+                QuirkyAlarmExoPlayer.releasePlayer()
+                QuirkyAlarmExoPlayer.initializePlayer(
                     this,
                     R.raw.kittyparty
                 )
             }
             QuirkyAlarmConstant.ONE_POSITION -> {
-                QuirkyAlarmPlayer.releasePlayer()
-                QuirkyAlarmPlayer.initializePlayer(
+                QuirkyAlarmExoPlayer.releasePlayer()
+                QuirkyAlarmExoPlayer.initializePlayer(
                     this,
                     R.raw.hamster
                 )
             }
             QuirkyAlarmConstant.TWO_POSITION -> {
-                QuirkyAlarmPlayer.releasePlayer()
-                QuirkyAlarmPlayer.initializePlayer(
+                QuirkyAlarmExoPlayer.releasePlayer()
+                QuirkyAlarmExoPlayer.initializePlayer(
                     this,
                     R.raw.penguine
                 )
             }
+        }
+        setAudioVolume()
+    }
+
+    private fun setAudioVolume() {
+        if (isMute) {
+            QuirkyAlarmExoPlayer.mutePlayer()
+        } else {
+            QuirkyAlarmExoPlayer.unMutePlayer()
         }
     }
 
@@ -201,7 +209,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
         when (v?.id) {
             R.id.back_button -> {
                 onBackPressed()
-                QuirkyAlarmPlayer.releasePlayer()
+                QuirkyAlarmExoPlayer.releasePlayer()
             }
             R.id.mute_tone -> onToggleMute()
             R.id.activate -> {
@@ -212,17 +220,17 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
 
     override fun onBackPressed() {
         super.onBackPressed()
-        QuirkyAlarmPlayer.releasePlayer()
+        QuirkyAlarmExoPlayer.releasePlayer()
     }
 
     override fun onResume() {
         super.onResume()
-        QuirkyAlarmPlayer.resumePlayer()
+        QuirkyAlarmExoPlayer.resumePlayer()
     }
 
     override fun onPause() {
         super.onPause()
-        QuirkyAlarmPlayer.pausePlayer()
+        QuirkyAlarmExoPlayer.pausePlayer()
     }
 
     private fun onToggleMute() {
@@ -231,19 +239,19 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             mThemeTone.setImageDrawable(this.let {
                 ContextCompat.getDrawable(
                     it,
-                    R.drawable.ic_unmute
+                    R.drawable.ic_mute
                 )
             })
-            // TODO Need to set Volume
+            QuirkyAlarmExoPlayer.unMutePlayer()
         } else {
             isMute = true
             mThemeTone.setImageDrawable(this.let {
                 ContextCompat.getDrawable(
                     it,
-                    R.drawable.ic_mute
+                    R.drawable.ic_unmute
                 )
             })
-            // TODO Need to set Volume
+            QuirkyAlarmExoPlayer.mutePlayer()
         }
     }
 

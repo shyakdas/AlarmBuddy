@@ -18,8 +18,6 @@ open class ThemeViewModel @Inject constructor(private val themeRepository: Theme
     BaseViewModel() {
 
     private var mutableThemeItemData = MutableLiveData<ArrayList<ThemeItemModel>>()
-    var mutableIsAlarmOff = MutableLiveData<Boolean>()
-    var mutableSnoozeAlarm = MutableLiveData<Boolean>()
     private var mutableThemeList = MutableLiveData<List<ThemeModel>>()
 
     fun getThemeItemData(themeId: Int): LiveData<ArrayList<ThemeItemModel>> {
@@ -42,13 +40,5 @@ open class ThemeViewModel @Inject constructor(private val themeRepository: Theme
             }
         }
         return mutableThemeList
-    }
-
-    fun setTurnOffAlarm(isTurnOff: Boolean) {
-        mutableIsAlarmOff.value = isTurnOff
-    }
-
-    fun setSnoozeAlarm(isSnoozeOff: Boolean) {
-        mutableSnoozeAlarm.value = isSnoozeOff
     }
 }

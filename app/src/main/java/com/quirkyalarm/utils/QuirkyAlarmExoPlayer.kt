@@ -9,7 +9,7 @@ import com.google.android.exoplayer2.upstream.RawResourceDataSource
  * This is player code of Quirky Alarm
  * This class is a singleton class
  */
-object QuirkyAlarmPlayer {
+object QuirkyAlarmExoPlayer {
 
     /**
      * Player instance
@@ -21,9 +21,9 @@ object QuirkyAlarmPlayer {
      */
     fun initializePlayer(context: Context, media: Int) {
         // Before initializing the player we need to check the instance
-        if (player != null) {
-            player?.play()
-            player?.playWhenReady = true
+        player?.let {
+            it.play()
+            it.playWhenReady = true
         }
         player = SimpleExoPlayer.Builder(context).build().also {
             val uri = RawResourceDataSource.buildRawResourceUri(media)
@@ -50,7 +50,7 @@ object QuirkyAlarmPlayer {
     fun pausePlayer() {
         player?.let {
             it.pause()
-            it.playWhenReady = false;
+            it.playWhenReady = false
         }
     }
 
@@ -60,6 +60,24 @@ object QuirkyAlarmPlayer {
     fun resumePlayer() {
         player?.let {
             it.playWhenReady = true
+        }
+    }
+
+    /**
+     * This method is responsible to mute player
+     */
+    fun mutePlayer() {
+        player?.let {
+            it.volume = 0f
+        }
+    }
+
+    /**
+     * This method is responsible to un-mute player
+     */
+    fun unMutePlayer() {
+        player?.let {
+            it.volume = 90f
         }
     }
 }
