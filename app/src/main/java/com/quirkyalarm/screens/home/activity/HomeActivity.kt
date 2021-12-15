@@ -360,27 +360,27 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         ConstantsAndStatics.killServices(
             this,
             homeViewModel.getAlarmId(
-                alarmModel.alarmDateTime!!.hour,
-                alarmModel.alarmDateTime!!.minute
+                alarmModel.alarmTime.hour,
+                alarmModel.alarmTime.minute
             )
         )
         if (alarmStatus) {
             addOrActivateAlarm(
                 MODE_ACTIVATE_EXISTING_ALARM,
                 homeViewModel.getAlarmEntity(
-                    alarmModel.alarmDateTime!!.hour,
-                    alarmModel.alarmDateTime!!.minute
+                    alarmModel.alarmTime.hour,
+                    alarmModel.alarmTime.minute
                 ),
                 homeViewModel.getRepeatDays(
-                    alarmModel.alarmDateTime!!.hour,
-                    alarmModel.alarmDateTime!!.minute
+                    alarmModel.alarmTime.hour,
+                    alarmModel.alarmTime.minute
                 )
             )
         } else {
             deleteOrDeactivateAlarm(
                 MODE_DEACTIVATE_ONLY,
-                alarmModel.alarmDateTime!!.hour,
-                alarmModel.alarmDateTime!!.minute
+                alarmModel.alarmTime.hour,
+                alarmModel.alarmTime.minute
             )
         }
     }
