@@ -145,4 +145,7 @@ dependencies {
     implementation deps.exoplayer.core
     implementation deps.exoplayer.dash
     implementation deps.exoplayer.ui
+
+    // Play Core
+    implementation deps.playCore
 }

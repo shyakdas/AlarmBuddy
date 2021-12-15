@@ -337,6 +337,11 @@ internal object ConstantsAndStatics {
     const val FIRST_TIME_USER = "FIRST_TIME_USER"
 
     /**
+     * Play store review for user
+     */
+    const val PLAY_STORE_REVIEW = "PLAY_STORE_REVIEW"
+
+    /**
      * Creates a [PeriodicWorkRequest] and enqueues a unique work using [WorkManager.enqueueUniquePeriodicWork].
      *
      * @param context The [Context] that is scheduling the work.
