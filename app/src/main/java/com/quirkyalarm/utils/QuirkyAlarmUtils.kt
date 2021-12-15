@@ -198,17 +198,17 @@ class QuirkyAlarmUtils {
             }
         }
 
-        fun initMusicForVolume(isVolumeInit: Boolean, activateThemeId: Int) {
+        fun initMusicForVolume(isVolumeInit: Boolean, activateThemeId: Int, context: Context) {
             if (!isVolumeInit) {
                 when (activateThemeId) {
                     QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
-                        // TODO Need to handle
+                        QuirkyAlarmExoPlayer.initializePlayer(context,R.raw.kittyparty)
                     }
                     QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
-                        // TODO Need to handle
+                        QuirkyAlarmExoPlayer.initializePlayer(context,R.raw.hamster)
                     }
                     QuirkyAlarmConstant.PENGU_THEME_KEY -> {
-                        // TODO Need to handle
+                        QuirkyAlarmExoPlayer.initializePlayer(context,R.raw.penguine)
                     }
                 }
             }

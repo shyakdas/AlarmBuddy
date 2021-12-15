@@ -21,6 +21,7 @@ import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import com.quirkyalarm.screens.repeat.RepeatAdapter
 import com.quirkyalarm.screens.snooze.SnoozeAdapter
+import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_alarm_setting.*
@@ -250,7 +251,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         setButtonVisibility()
         initVolume()
         if (isVolumeInit) {
-            // TODO Need to handle
+            QuirkyAlarmExoPlayer.releasePlayer()
         }
         isVolumeInit = false
     }
@@ -282,6 +283,11 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             if (note.isEmpty()) label_name.text = getText(R.string.no_label)
             else label_name.text = note
         })
+    }
+
+    override fun onStop() {
+        super.onStop()
+        QuirkyAlarmExoPlayer.releasePlayer()
     }
 
     private fun initAlarmTime() {
@@ -424,7 +430,8 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 if (!isVolumeInit) {
                     QuirkyAlarmUtils.initMusicForVolume(
                         isVolumeInit,
-                        alarmSettingViewModel.activatedThemeDataId
+                        alarmSettingViewModel.activatedThemeDataId,
+                        context!!
                     )
                     isVolumeInit = true
                 }
