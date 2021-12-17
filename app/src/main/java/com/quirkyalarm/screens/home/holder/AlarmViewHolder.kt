@@ -7,7 +7,6 @@ import android.widget.CompoundButton
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
-import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.AlarmData
 import kotlinx.android.synthetic.main.item_alarm.view.*
 import java.text.DateFormatSymbols
@@ -20,6 +19,7 @@ class AlarmViewHolder(
     private val mAlarmRepeat = view.alarm_repeat
     private val mAlarmLabel = view.alarm_label
     private val mAlarmSwitch = view.alarm_switch
+    private val mAlarmCount = view.alarm_count
     private lateinit var alarmData: AlarmData
 
     init {
@@ -35,6 +35,8 @@ class AlarmViewHolder(
 
     fun bind(alarmModel: AlarmData) {
         alarmData = alarmModel
+        // Below line code is only for testing purpose
+        mAlarmCount.text = context.getText(R.string.alarm_count).toString().plus(" ").plus(alarmModel.alarmCount)
         if (DateFormat.is24HourFormat(context)) {
             mAlarmTime.text = context.resources.getString(
                 R.string.time_24hour,

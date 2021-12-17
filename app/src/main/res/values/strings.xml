@@ -107,7 +107,7 @@
     </plurals>
     <string name="and">\u0020and\u0020</string>
 
-    <string name="alarm_count">Alarm Count :</string>
+    <string name="alarm_count">Alarm Count: </string>
     <string name="time_24hour">%02d:%02d</string>
     <string name="time_12hour">%d:%02d\u0020%s</string>
     <string name="date">%s,\u0020%02d\u0020%s</string>
