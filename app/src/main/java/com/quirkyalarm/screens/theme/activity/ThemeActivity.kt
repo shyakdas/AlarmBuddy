@@ -148,22 +148,22 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     override fun onTabUnselected(tab: TabLayout.Tab?) {
         tab?.position?.let { setUpMusic(it) }
         val view = tab?.customView
-        view!!.theme_image.background =
+        view?.theme_image?.background =
             ContextCompat.getDrawable(this, R.drawable.background_circle_white)
-        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.grey))
+        view?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.grey))
         if (isAlreadySelected)
-            view.active_selection.visibility = View.GONE
+            view?.active_selection?.visibility = View.GONE
     }
 
     override fun onTabSelected(tab: TabLayout.Tab?) {
         tab?.position?.let { setUpMusic(it) }
         val view = tab?.customView
-        view!!.theme_image.background =
+        view?.theme_image?.background =
             ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
-        view.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
-        pager.currentItem = tab.position
+        view?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.black))
+        pager.currentItem = tab!!.position
         if (isAlreadySelected)
-            view.active_selection.visibility = View.VISIBLE
+            view?.active_selection?.visibility = View.VISIBLE
         isAlreadySelected = false
         position = tab.position
         initButton(themeList[position])
@@ -171,23 +171,21 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     }
 
     private fun setUpMusic(position: Int) {
+        QuirkyAlarmExoPlayer.releasePlayer()
         when (position) {
             QuirkyAlarmConstant.ZERO_POSITION -> {
-                QuirkyAlarmExoPlayer.releasePlayer()
                 QuirkyAlarmExoPlayer.initializePlayer(
                     this,
                     R.raw.kittyparty
                 )
             }
             QuirkyAlarmConstant.ONE_POSITION -> {
-                QuirkyAlarmExoPlayer.releasePlayer()
                 QuirkyAlarmExoPlayer.initializePlayer(
                     this,
                     R.raw.hamster
                 )
             }
             QuirkyAlarmConstant.TWO_POSITION -> {
-                QuirkyAlarmExoPlayer.releasePlayer()
                 QuirkyAlarmExoPlayer.initializePlayer(
                     this,
                     R.raw.penguine

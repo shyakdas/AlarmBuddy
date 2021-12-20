@@ -38,10 +38,10 @@ object QuirkyAlarmExoPlayer {
      */
     fun releasePlayer() {
         player?.run {
+            player = null
             playWhenReady = this.playWhenReady
             release()
         }
-        player = null
     }
 
     /**
