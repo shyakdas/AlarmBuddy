@@ -285,11 +285,6 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         })
     }
 
-    override fun onStop() {
-        super.onStop()
-        QuirkyAlarmExoPlayer.releasePlayer()
-    }
-
     private fun initAlarmTime() {
         alarmSettingViewModel.alarmDateTime?.observe(this, { dateTime ->
             Log.d("TAG", "alarmABCTimeDataChangeHour" + dateTime.hour)
