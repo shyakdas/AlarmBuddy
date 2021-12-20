@@ -23,7 +23,6 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
     }
 
     override fun initData() {
-        //  alarmModel = arguments?.getParcelable(QuirkyAlarmConstant.ALARM_KEY)
     }
 
     private fun initSetTime() {

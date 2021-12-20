@@ -40,7 +40,6 @@ class QuirkyAlarmTimePickerDialog : DialogFragment(), OnTimeChangedListener {
         timePicker.hour = alarmSettingViewModel.getAlarmDateTime()!!.hour
         timePicker.minute = alarmSettingViewModel.getAlarmDateTime()!!.minute
         timePicker.setOnTimeChangedListener(this)
-
     }
 
     fun newInstance(): AddLabelDialog {
