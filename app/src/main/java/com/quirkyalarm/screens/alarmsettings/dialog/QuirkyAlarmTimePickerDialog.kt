@@ -13,11 +13,12 @@ import androidx.fragment.app.activityViewModels
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.addlabel.AddLabelDialog
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
+import kotlinx.android.synthetic.main.dialog_time_picker.*
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
-class QuirkyAlarmTimePickerDialog : DialogFragment(), OnTimeChangedListener {
+class QuirkyAlarmTimePickerDialog : DialogFragment(), OnTimeChangedListener, View.OnClickListener {
 
     private val alarmSettingViewModel: AlarmSettingViewModel by activityViewModels()
 
@@ -32,6 +33,7 @@ class QuirkyAlarmTimePickerDialog : DialogFragment(), OnTimeChangedListener {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initView(view)
+        initListener()
     }
 
     private fun initView(view: View) {
@@ -40,6 +42,11 @@ class QuirkyAlarmTimePickerDialog : DialogFragment(), OnTimeChangedListener {
         timePicker.hour = alarmSettingViewModel.getAlarmDateTime()!!.hour
         timePicker.minute = alarmSettingViewModel.getAlarmDateTime()!!.minute
         timePicker.setOnTimeChangedListener(this)
+    }
+
+    private fun initListener() {
+        ok_button.setOnClickListener(this)
+        cancel_view.setOnClickListener(this)
     }
 
     fun newInstance(): AddLabelDialog {
@@ -120,5 +127,16 @@ class QuirkyAlarmTimePickerDialog : DialogFragment(), OnTimeChangedListener {
     override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
         alarmSettingViewModel.setAlarmTimePickerDialogDismiss()
+    }
+
+    override fun onClick(v: View?) {
+        when (v?.id) {
+            R.id.ok_button -> {
+                dismiss()
+            }
+            R.id.cancel_view -> {
+                dismiss()
+            }
+        }
     }
 }

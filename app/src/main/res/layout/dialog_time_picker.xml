@@ -4,6 +4,45 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Below two text view are the custom view as Time Picker
+     does not have ok and cancel button-->
+
+    <TextView
+        android:id="@+id/ok_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/dp_30"
+        android:layout_marginBottom="@dimen/dp_5"
+        android:fontFamily="@font/pro_libre_semi_bol"
+        android:text="@string/ok"
+        android:padding="@dimen/dp_10"
+        android:textColor="@color/colorAccent"
+        android:textSize="@dimen/sp_13"
+        app:layout_constraintBottom_toTopOf="@+id/view"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/cancel_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/dp_30"
+        android:fontFamily="@font/pro_libre_semi_bol"
+        android:text="@string/cancel"
+        android:textColor="@color/black"
+        android:padding="@dimen/dp_10"
+        android:textSize="@dimen/sp_13"
+        app:layout_constraintBottom_toBottomOf="@id/ok_button"
+        app:layout_constraintEnd_toStartOf="@id/ok_button"
+        app:layout_constraintTop_toTopOf="@id/ok_button" />
+
+    <androidx.viewpager.widget.ViewPager
+        android:id="@+id/view"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/addAlarmTimePicker" />
+
     <TimePicker
         android:id="@+id/addAlarmTimePicker"
         android:layout_width="0dp"
