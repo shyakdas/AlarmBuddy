@@ -70,8 +70,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         val vibration =
             intent.extras!!.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS, false)
 
-        val volume = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME, -1)
-
         val intentFilter = IntentFilter()
         intentFilter.addAction(ConstantsAndStatics.ACTION_DESTROY_RING_ALARM_ACTIVITY)
         intentFilter.addAction(Intent.ACTION_SCREEN_OFF)
@@ -214,20 +212,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         )
         transaction.addToBackStack(null)
         transaction.commit()
-    }
-
-    private fun setUpMusic(position: Int) {
-        when (position) {
-            QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
-                // TODO Need to handle
-            }
-            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
-                // TODO Need to handle
-            }
-            QuirkyAlarmConstant.PENGU_THEME_KEY -> {
-                // TODO Need to handle
-            }
-        }
     }
 
     override fun onDestroy() {
