@@ -3,6 +3,7 @@ package com.quirkyalarm.screens.alarmsettings.fragment
 import android.content.Context
 import android.media.AudioManager
 import android.os.Bundle
+import android.text.format.DateFormat
 import android.util.Log
 import android.view.View
 import android.widget.SeekBar
@@ -30,6 +31,8 @@ import kotlinx.android.synthetic.main.include_snooze.*
 import kotlinx.android.synthetic.main.include_volume.*
 import net.cachapa.expandablelayout.ExpandableLayout
 import java.text.DateFormatSymbols
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
 
 @AndroidEntryPoint
@@ -287,9 +290,14 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
 
     private fun initAlarmTime() {
         alarmSettingViewModel.alarmDateTime?.observe(this, { dateTime ->
-            Log.d("TAG", "alarmABCTimeDataChangeHour" + dateTime.hour)
-            val alarmTime = dateTime.hour.toString().plus(":").plus(dateTime.minute)
-            alarm_time.text = alarmTime
+            val inFormatter = DateTimeFormatter.ofPattern("hh:mm a")
+            val outFormatter = DateTimeFormatter.ofPattern("HH:mm");
+
+            if (DateFormat.is24HourFormat(requireContext())) {
+                alarm_time.text = outFormatter.format(dateTime)
+            } else {
+                alarm_time.text = inFormatter.format(dateTime)
+            }
         })
     }
 
