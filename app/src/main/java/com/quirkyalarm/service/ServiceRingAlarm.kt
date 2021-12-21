@@ -291,17 +291,18 @@ class ServiceRingAlarm : Service(), SensorEventListener,
                 .setUsage(AudioAttributes.USAGE_ALARM)
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                 .build()
-            audioManager!!.setStreamVolume(
+            audioManager?.setStreamVolume(
                 AudioManager.STREAM_ALARM,
                 alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
                 0
             )
             try {
-                mediaPlayer!!.setDataSource(this, alarmToneUri!!)
-                mediaPlayer!!.setAudioAttributes(attributes)
-                mediaPlayer!!.isLooping = true
-                mediaPlayer!!.prepare()
+                mediaPlayer?.setDataSource(this, alarmToneUri!!)
+                mediaPlayer?.setAudioAttributes(attributes)
+                mediaPlayer?.isLooping = true
+                mediaPlayer?.prepare()
             } catch (ignored: IOException) {
+                Log.d("TAG", "Alarm Service exception caught" + ignored.localizedMessage)
             }
             alarmVibration()
             mediaPlayer!!.start()

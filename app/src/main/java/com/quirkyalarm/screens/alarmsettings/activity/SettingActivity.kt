@@ -22,6 +22,7 @@ import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAlarmUtils
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.header_layout.*
 import java.time.LocalDate
@@ -85,7 +86,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             // By default snooze freq is 3
             alarmSettingViewModel.setSnoozeFreq(3)
             // By default alarm volume time is 50
-            alarmSettingViewModel.setAlarmVolume(50)
+            alarmSettingViewModel.setAlarmVolume(QuirkyAlarmUtils.getSystemCurrentVolume(this))
             // By default alarm repeat is OFF
             alarmSettingViewModel.setIsRepeatOn(false)
             // By default vibration will be ON

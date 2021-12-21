@@ -3,8 +3,10 @@ package com.quirkyalarm.utils
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Context.AUDIO_SERVICE
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.net.Uri
 import android.view.View
 import com.quirkyalarm.R
@@ -202,16 +204,21 @@ class QuirkyAlarmUtils {
             if (!isVolumeInit) {
                 when (activateThemeId) {
                     QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
-                        QuirkyAlarmExoPlayer.initializePlayer(context,R.raw.kittyparty)
+                        QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.kittyparty)
                     }
                     QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
-                        QuirkyAlarmExoPlayer.initializePlayer(context,R.raw.hamster)
+                        QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.hamster)
                     }
                     QuirkyAlarmConstant.PENGU_THEME_KEY -> {
-                        QuirkyAlarmExoPlayer.initializePlayer(context,R.raw.penguine)
+                        QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.penguine)
                     }
                 }
             }
+        }
+
+        fun getSystemCurrentVolume(context: Context): Int {
+            val mAudioManager = context.getSystemService(AUDIO_SERVICE) as AudioManager
+            return mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
         }
     }
 }
