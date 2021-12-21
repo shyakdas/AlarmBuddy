@@ -90,7 +90,6 @@
     <string name="updateAlarm_notifMessage">Activating alarms. This may take a while…</string>
     <string name="updateAlarm_alarmMissedTitle">Alarm missed!</string>
     <string name="updateAlarm_alarmMissedText">The alarm at %s did not ring.</string>
-    <string name="toast_alarmDeleted">The alarm at %s was deleted successfully.</string>
     <string name="toast_alarmSwitchedOff">The alarm at %s was switched off.</string>
     <string name="toast_alarmSwitchedOn">Alarm set for %s from now.</string>
     <plurals name="day">

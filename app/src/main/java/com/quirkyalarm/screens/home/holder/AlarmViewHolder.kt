@@ -36,7 +36,7 @@ class AlarmViewHolder(
     fun bind(alarmModel: AlarmData) {
         alarmData = alarmModel
         // Below line code is only for testing purpose
-        mAlarmCount.text = context.getText(R.string.alarm_count).toString().plus(" ").plus(alarmModel.alarmCount)
+       // mAlarmCount.text = context.getText(R.string.alarm_count).toString().plus(" ").plus(alarmModel.alarmCount)
         if (DateFormat.is24HourFormat(context)) {
             mAlarmTime.text = context.resources.getString(
                 R.string.time_24hour,

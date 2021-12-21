@@ -20,7 +20,9 @@ class QuirkyCustomToast {
         private var toast: Toast? = null
 
         fun initToast(activity: Context) {
-            toast = Toast(activity)
+            if (toast == null) {
+                toast = Toast(activity)
+            }
         }
 
         fun infoToast(context: Activity, message: String) {
@@ -38,9 +40,8 @@ class QuirkyCustomToast {
         }
 
         fun cancelAllToast() {
-            toast?.let {
-                it.cancel()
-            }
+            toast?.cancel()
+            toast = null
         }
     }
 }

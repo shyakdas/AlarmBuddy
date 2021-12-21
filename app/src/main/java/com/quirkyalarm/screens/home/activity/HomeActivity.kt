@@ -343,11 +343,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             Log.d("TAG", "Step4==" + homeViewModel.getAlarmDataArrayList()!!.size)
             recycler_view.adapter =
                 AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
-            Toast.makeText(
-                this,
-                getString(R.string.toast_alarmDeleted, alarmTime.format(formatter)),
-                Toast.LENGTH_LONG
-            ).show()
         } else {
             homeViewModel.toggleAlarmState(hour, mins, 0)
             Toast.makeText(

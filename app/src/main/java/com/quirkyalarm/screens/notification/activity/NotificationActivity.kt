@@ -8,6 +8,7 @@ import android.text.format.DateFormat
 import android.view.Display
 import android.view.Window
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
@@ -192,8 +193,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
                 QuirkyCustomToast.cancelAllToast()
                 navigateToNotificationOptionFragment()
             } else {
-                QuirkyCustomToast.initToast(this)
-                QuirkyCustomToast.infoToast(this, getString(R.string.try_again))
+                Toast.makeText(this, getString(R.string.try_again), Toast.LENGTH_SHORT).show()
             }
         }
     }
