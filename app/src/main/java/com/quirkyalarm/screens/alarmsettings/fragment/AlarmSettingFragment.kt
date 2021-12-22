@@ -31,7 +31,6 @@ import kotlinx.android.synthetic.main.include_snooze.*
 import kotlinx.android.synthetic.main.include_volume.*
 import net.cachapa.expandablelayout.ExpandableLayout
 import java.text.DateFormatSymbols
-import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 
@@ -218,11 +217,11 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
 
     private fun navigateToVolumeLayout() {
         if (expandableVolumeLayout.isExpanded) {
-            view_four.visibility = View.VISIBLE
             expandableVolumeLayout.collapse()
             isExpandable = false
             viewVisibilityIsVisible(save_alarm)
             viewVisibilityIsVisible(bottom_view)
+            view_four.visibility = View.VISIBLE
         } else {
             vibrationImage.setOnClickListener(this)
             volumeSeekBar.progress = alarmSettingViewModel.getAlarmVolume()
@@ -241,13 +240,13 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     private fun collapseExpandableView() {
         when {
             expandableRepeatLayout.isExpanded -> {
-                expandableRepeatLayout.collapse()
+                navigateToAlarmRepeat()
             }
             expandableSnoozeLayout.isExpanded -> {
-                expandableSnoozeLayout.collapse()
+                navigateToSnooze()
             }
             expandableVolumeLayout.isExpanded -> {
-                expandableVolumeLayout.collapse()
+                navigateToVolumeLayout()
             }
         }
         isExpandable = false
@@ -291,7 +290,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     private fun initAlarmTime() {
         alarmSettingViewModel.alarmDateTime?.observe(this, { dateTime ->
             val inFormatter = DateTimeFormatter.ofPattern("hh:mm a")
-            val outFormatter = DateTimeFormatter.ofPattern("HH:mm");
+            val outFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
             if (DateFormat.is24HourFormat(requireContext())) {
                 alarm_time.text = outFormatter.format(dateTime)
