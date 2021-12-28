@@ -37,12 +37,14 @@ import kotlinx.android.synthetic.main.activity_home.*
 import kotlinx.android.synthetic.main.activity_notification.view.*
 import kotlinx.android.synthetic.main.alarm_empty_state.*
 import kotlinx.android.synthetic.main.include_add_layout.*
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import java.lang.NullPointerException
 import java.time.*
 import java.time.format.DateTimeFormatter
 import java.util.*
 import kotlin.collections.ArrayList
 
+@ExperimentalCoroutinesApi
 @AndroidEntryPoint
 open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickListener,
     AlarmListener {

@@ -17,6 +17,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 
+@ExperimentalCoroutinesApi
 @HiltViewModel
 class HomeViewModel @Inject constructor(private val homeRepository: HomeRepository) :
     BaseViewModel() {
@@ -31,22 +32,19 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
      * @return The unique alarm ID if the alarm is present in the database, otherwise 0 (zero).
      */
     fun getAlarmId(hour: Int, mins: Int): Int {
-        val alarmId = AtomicInteger(0)
-        viewModelScope.launch(Dispatchers.IO) {
-            val id = homeRepository.getAlarmId(hour = hour, mins = mins)
-            withContext(Dispatchers.Main) {
-                alarmId.set(id)
+        val alarmId = runBlocking {
+            async(Dispatchers.IO) {
+                homeRepository.getAlarmId(hour = hour, mins = mins)
             }
         }
-        return alarmId.get()
+        return alarmId.getCompleted()
     }
 
     fun removeAlarm(hour: Int, mins: Int) {
         val alarmId = AtomicInteger()
-
         runBlocking {
             async(Dispatchers.IO) {
-                alarmId.set(homeRepository.getAlarmId(hour, mins))
+                alarmId.set(getAlarmId(hour, mins))
                 homeRepository.deleteAlarm(hour, mins)
             }
         }
@@ -70,7 +68,7 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
     fun toggleAlarmState(hour: Int, mins: Int, newAlarmState: Int): Int {
         val alarmId = AtomicInteger()
         viewModelScope.launch(Dispatchers.IO) {
-            alarmId.set(homeRepository.getAlarmId(hour, mins))
+            alarmId.set(getAlarmId(hour, mins))
             homeRepository.toggleAlarm(alarmId.get(), newAlarmState)
             withContext(Dispatchers.Main) {
 
@@ -244,7 +242,7 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
             // First, add the alarm to the database.
             homeRepository.addAlarm(alarmEntity)
             alarmID.set(
-                homeRepository.getAlarmId(alarmEntity.alarmHour, alarmEntity.alarmMinutes)
+                getAlarmId(alarmEntity.alarmHour, alarmEntity.alarmMinutes)
             )
             if (alarmEntity.isRepeatOn && repeatDays != null) {
                 repeatDays.sort()
@@ -328,6 +326,7 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
      * @param mins          The alarm minute.
      * @return An [ArrayList] containing the days in which the alarm is set to repeat. Will return an empty [ArrayList] if repeat is OFF.
      */
+    @ExperimentalCoroutinesApi
     fun getRepeatDays(hour: Int, mins: Int): ArrayList<Int> {
         val repeatDays = AtomicReference(ArrayList<Int>())
         viewModelScope.launch(Dispatchers.IO) {
@@ -346,15 +345,12 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
      * @return The [AlarmModel] object for the alarm specified by `hour` and `mins`.
      */
     fun getAlarmEntity(hour: Int, mins: Int): AlarmModel {
-        val alarmEntity: AtomicReference<AlarmModel> = AtomicReference<AlarmModel>()
-        runBlocking {
+        val alarmEntity = runBlocking {
             async(Dispatchers.IO) {
-                val list = homeRepository.getAlarmDetails(hour, mins)
-                alarmEntity.set(list[0])
-
+                homeRepository.getAlarmDetails(hour, mins)
             }
         }
-        return alarmEntity.get()
+        return alarmEntity.getCompleted()[0]
     }
 
     /**
