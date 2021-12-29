@@ -80,6 +80,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             delete.visibility = View.GONE
             alarmSettingViewModel.setAlarmDateTime(LocalDateTime.now())
             // By default snooze should ON.
+            // TODO Need to handle this case
             alarmSettingViewModel.setIsSnoozeOn(false)
             // By default value of snooze
             alarmSettingViewModel.setSnoozeIntervalInMins(5)
@@ -93,7 +94,6 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             alarmSettingViewModel.setAlarmVibration(true)
             // By Default theme
             alarmSettingViewModel.setActivatedThemeId(QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY)
-            // TODO Need to fix
             alarmSettingViewModel.setAlarmType(ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY)
             alarmSettingViewModel.setAlarmToneUri(Settings.System.DEFAULT_ALARM_ALERT_URI)
             alarmSettingViewModel.setMode(MODE_NEW_ALARM)
