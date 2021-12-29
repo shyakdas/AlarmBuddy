@@ -371,11 +371,9 @@ internal object ConstantsAndStatics {
      */
     fun cancelScheduledPeriodicWork(context: Context?) {
         try {
-            WorkManager.initialize(
-                context!!,
-                Configuration.Builder().setMinimumLoggingLevel(Log.DEBUG).build()
-            )
+            WorkManager.initialize(context!!, Configuration.Builder().setMinimumLoggingLevel(Log.DEBUG).build())
         } catch (ignored: Exception) {
+            Log.d("TAG", "EXCEPTION==" + ignored.localizedMessage)
         }
         WorkManager.getInstance(context!!).cancelUniqueWork(WORK_NAME_ACTIVATE_ALARMS)
     }

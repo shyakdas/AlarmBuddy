@@ -8,7 +8,6 @@ import androidx.core.content.ContextCompat
 import com.quirkyalarm.service.ServiceRingAlarm
 import com.quirkyalarm.service.ServiceUpdateAlarm
 import com.quirkyalarm.utils.ConstantsAndStatics
-import java.util.*
 
 class AlarmBroadcastReceiver : BroadcastReceiver() {
 
@@ -23,8 +22,7 @@ class AlarmBroadcastReceiver : BroadcastReceiver() {
             val intent1 = Intent(context, ServiceRingAlarm::class.java)
                 .putExtra(
                     ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS,
-                    Objects.requireNonNull(intent.extras)!!
-                        .getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
+                    intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
                 )
             ContextCompat.startForegroundService(context, intent1)
         } else if (intent.action == Intent.ACTION_BOOT_COMPLETED) {

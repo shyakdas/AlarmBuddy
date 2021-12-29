@@ -319,32 +319,39 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
      */
     private fun deleteOrDeactivateAlarm(mode: Int, hour: Int, mins: Int) {
         ConstantsAndStatics.cancelScheduledPeriodicWork(this)
+
         val alarmManager = getSystemService(ALARM_SERVICE) as AlarmManager
+
         val intent = Intent(applicationContext, AlarmBroadcastReceiver::class.java)
             .setAction(ConstantsAndStatics.ACTION_DELIVER_ALARM)
             .setFlags(Intent.FLAG_RECEIVER_FOREGROUND)
+
         val alarmID: Int = homeViewModel.getAlarmId(hour, mins)
+
         val pendingIntent = PendingIntent.getBroadcast(
             applicationContext,
             alarmID,
             intent,
             PendingIntent.FLAG_NO_CREATE
         )
+
         if (pendingIntent != null) {
             alarmManager.cancel(pendingIntent)
         }
+
         ConstantsAndStatics.killServices(this, alarmID)
+
         val formatter: DateTimeFormatter = if (DateFormat.is24HourFormat(this)) {
             DateTimeFormatter.ofPattern("HH:mm")
         } else {
             DateTimeFormatter.ofPattern("hh:mm a")
         }
         val alarmTime = LocalTime.of(hour, mins)
+
         if (mode == MODE_DELETE_ALARM) {
             homeViewModel.removeAlarm(hour, mins)
             Log.d("TAG", "Step4==" + homeViewModel.getAlarmDataArrayList()!!.size)
-            recycler_view.adapter =
-                AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
+            recycler_view.adapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
         } else {
             homeViewModel.toggleAlarmState(hour, mins, 0)
             Toast.makeText(

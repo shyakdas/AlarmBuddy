@@ -58,16 +58,15 @@ class ServiceUpdateAlarm : Service() {
      * @param NOTIFICATION_ID The ID of the notification channel.
      */
     private fun createNotificationChannel(NOTIFICATION_ID: Int) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val importance = NotificationManager.IMPORTANCE_HIGH
-            val channel = NotificationChannel(
-                NOTIFICATION_ID.toString(),
-                "com.quirkyalarm Notification", importance
-            )
-            val notificationManager =
-                (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
-            notificationManager.createNotificationChannel(channel)
-        }
+        val importance = NotificationManager.IMPORTANCE_HIGH
+        val channel = NotificationChannel(
+            NOTIFICATION_ID.toString(),
+            "com.quirkyalarm Notification", importance
+        )
+        channel.description= "Update Alarm"
+        val notificationManager =
+            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
+        notificationManager.createNotificationChannel(channel)
     }
 
     /**

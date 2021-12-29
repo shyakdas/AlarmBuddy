@@ -99,7 +99,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         ) != ConstantsAndStatics.DO_NOTHING
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
         themeId = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_THEME)
-        Log.d("TAG", "QUIRKYALARM=ALARMID$alarmID")
+        Log.d("TAG", "QUIRKYALARM=ALARMID==$alarmID")
         // Kill Service_SnoozeAlarm if it is running for a different alarm.
         if (ServiceSnoozeAlarm.isThisServiceRunning && ServiceSnoozeAlarm.alarmID != alarmID) {
             stopService(Intent(this, ServiceSnoozeAlarm::class.java))
