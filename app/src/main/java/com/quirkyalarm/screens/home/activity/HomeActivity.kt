@@ -368,6 +368,9 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         ConstantsAndStatics.schedulePeriodicWork(this)
     }
 
+    /**
+     * This is written to enable disable broadcast receiver
+     */
     private fun enableOrDisableBroadCastReceiver(isToEnable:Boolean) {
         val pm: PackageManager = applicationContext.packageManager
         val componentName = ComponentName(applicationContext, AlarmBroadcastReceiver::class.java)
