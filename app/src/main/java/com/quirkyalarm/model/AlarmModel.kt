@@ -21,7 +21,10 @@ class AlarmModel(
      * The minutes of the alarm.
      */
     var alarmMinutes: Int,
-    isAlarmOn: Boolean,
+    /**
+     * A boolean value representing whether the alarm is ON or OFF.
+     */
+    var isAlarmOn: Boolean,
     isSnoozeOn: Boolean,
     snoozeTimeInMinutes: Int,
     snoozeFrequency: Int,
@@ -44,11 +47,6 @@ class AlarmModel(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo
     var alarmID = 0
-
-    /**
-     * A boolean value representing whether the alarm is ON or OFF.
-     */
-    var isAlarmOn: Boolean
 
     /**
      * The date on which the alarm should ring.
@@ -145,7 +143,6 @@ class AlarmModel(
         }
 
     init {
-        this.isAlarmOn = isAlarmOn
         this.isSnoozeOn = isSnoozeOn
         this.snoozeTimeInMinutes = snoozeTimeInMinutes
         this.snoozeFrequency = snoozeFrequency

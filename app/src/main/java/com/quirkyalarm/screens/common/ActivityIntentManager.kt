@@ -18,6 +18,7 @@ import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.service.ServiceRingAlarm
 import com.quirkyalarm.service.ServiceSnoozeAlarm
 import com.quirkyalarm.utils.ConstantsAndStatics
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import java.time.*
 import java.util.*
 import java.util.concurrent.atomic.AtomicInteger
@@ -31,6 +32,7 @@ import java.util.concurrent.atomic.AtomicInteger
  *  * [android.provider.AlarmClock.ACTION_SNOOZE_ALARM]
  */
 
+@ExperimentalCoroutinesApi
 class ActivityIntentManager : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

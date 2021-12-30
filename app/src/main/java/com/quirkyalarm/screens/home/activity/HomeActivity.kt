@@ -38,11 +38,14 @@ import kotlinx.android.synthetic.main.activity_notification.view.*
 import kotlinx.android.synthetic.main.alarm_empty_state.*
 import kotlinx.android.synthetic.main.include_add_layout.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import java.lang.NullPointerException
 import java.time.*
 import java.time.format.DateTimeFormatter
 import java.util.*
 import kotlin.collections.ArrayList
+import android.content.pm.PackageManager
+
+import android.content.ComponentName
+
 
 @ExperimentalCoroutinesApi
 @AndroidEntryPoint
@@ -297,6 +300,8 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                 pendingIntent
             ), pendingIntent
         )
+        enableOrDisableBroadCastReceiver(isToEnable = true)
+        ConstantsAndStatics.schedulePeriodicWork(this)
         Toast.makeText(
             this, getString(
                 R.string.toast_alarmSwitchedOn,
@@ -307,7 +312,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                 )
             ), Toast.LENGTH_LONG
         ).show()
-        ConstantsAndStatics.schedulePeriodicWork(this)
         initAlarmCount()
     }
 
@@ -338,9 +342,9 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         if (pendingIntent != null) {
             alarmManager.cancel(pendingIntent)
         }
+        enableOrDisableBroadCastReceiver(isToEnable = false)
 
         ConstantsAndStatics.killServices(this, alarmID)
-
         val formatter: DateTimeFormatter = if (DateFormat.is24HourFormat(this)) {
             DateTimeFormatter.ofPattern("HH:mm")
         } else {
@@ -351,7 +355,8 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         if (mode == MODE_DELETE_ALARM) {
             homeViewModel.removeAlarm(hour, mins)
             Log.d("TAG", "Step4==" + homeViewModel.getAlarmDataArrayList()!!.size)
-            recycler_view.adapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
+            recycler_view.adapter =
+                AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
         } else {
             homeViewModel.toggleAlarmState(hour, mins, 0)
             Toast.makeText(
@@ -361,6 +366,22 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             ).show()
         }
         ConstantsAndStatics.schedulePeriodicWork(this)
+    }
+
+    private fun enableOrDisableBroadCastReceiver(isToEnable:Boolean) {
+        val pm: PackageManager = applicationContext.packageManager
+        val componentName = ComponentName(applicationContext, AlarmBroadcastReceiver::class.java)
+        if (isToEnable){
+            pm.setComponentEnabledSetting(
+                componentName, PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                PackageManager.DONT_KILL_APP
+            )
+        }else{
+            pm.setComponentEnabledSetting(
+                componentName, PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP
+            )
+        }
     }
 
     override fun onAlarmToggle(alarmModel: AlarmData, alarmStatus: Boolean) {
