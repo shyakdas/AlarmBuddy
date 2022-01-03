@@ -67,17 +67,7 @@
             tools:ignore="LockedOrientationActivity" />
 
         <receiver
-            android:name=".receiver.AlarmBroadcastReceiver"
-            android:enabled="true"
-            android:exported="true"
-            tools:ignore="ExportedReceiver">
-            <intent-filter>
-                <action android:name="com.quirkyalarm.DELIVER_ALARM" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
+            android:name=".receiver.AlarmBroadcastReceiver"/>
 
         <activity
             android:name=".screens.common.ActivityIntentManager"

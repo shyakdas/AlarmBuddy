@@ -24,6 +24,7 @@
         android:id="@+id/alarm_count"
         android:layout_width="wrap_content"
         android:textSize="@dimen/sp_12"
+        android:visibility="gone"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
