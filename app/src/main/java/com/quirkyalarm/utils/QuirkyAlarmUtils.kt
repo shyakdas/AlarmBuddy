@@ -218,7 +218,9 @@ class QuirkyAlarmUtils {
 
         fun getSystemCurrentVolume(context: Context): Int {
             val mAudioManager = context.getSystemService(AUDIO_SERVICE) as AudioManager
-            return mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+            val currentVolume: Int = mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+            val maxVolume: Int = mAudioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+            return 100 * currentVolume/maxVolume;
         }
     }
 }

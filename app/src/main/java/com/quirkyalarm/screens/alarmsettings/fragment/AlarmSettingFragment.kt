@@ -63,7 +63,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         initListener()
         audioManager = requireActivity().getSystemService(Context.AUDIO_SERVICE) as AudioManager
         initLayoutManager()
-        setAudioManagerVolume(alarmSettingViewModel.getAlarmVolume())
+        setVolumeLevelText()
     }
 
     override fun onResume() {
@@ -225,7 +225,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         } else {
             vibrationImage.setOnClickListener(this)
             volumeSeekBar.progress = alarmSettingViewModel.getAlarmVolume()
-            volumeLevelText.text = alarmSettingViewModel.getAlarmVolume().toString().plus(" % ")
+            setVolumeLevelText()
             viewVisibilityGone(save_alarm)
             viewVisibilityGone(bottom_view)
             isExpandable = true
@@ -235,6 +235,10 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             adjustAlarmVolume()
         }
         setButtonVisibility()
+    }
+
+    private fun setVolumeLevelText() {
+        volumeLevelText.text = alarmSettingViewModel.getAlarmVolume().toString().plus(" % ")
     }
 
     private fun collapseExpandableView() {
@@ -389,7 +393,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     private fun setAudioManagerVolume(progress: Int) {
         audioManager.setStreamVolume(
             AudioManager.STREAM_MUSIC,
-            progress / 5,
+            progress,
             0
         )
     }

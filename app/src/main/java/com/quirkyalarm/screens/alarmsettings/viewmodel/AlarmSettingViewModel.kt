@@ -419,10 +419,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      * @return Same as in description.
      */
     fun getAlarmVolume(): Int {
-        if (alarmVolume == null) {
-            alarmVolume = MutableLiveData(3)
-        }
-        return if (alarmVolume?.value == null) 3 else alarmVolume?.value!!
+        return alarmVolume?.value!!
     }
 
     /**

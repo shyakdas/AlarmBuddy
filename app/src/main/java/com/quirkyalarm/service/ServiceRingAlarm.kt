@@ -23,7 +23,6 @@ import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.receiver.AlarmBroadcastReceiver
 import com.quirkyalarm.screens.notification.activity.NotificationActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
-import com.quirkyalarm.utils.QuirkyAlarmConstant
 import java.io.IOException
 import java.time.*
 import java.time.temporal.TemporalAdjusters
@@ -99,7 +98,8 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         ) != ConstantsAndStatics.DO_NOTHING
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
         themeId = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_THEME)
-        Log.d("TAG", "QUIRKYALARM=ALARMID==$alarmID")
+        Log.d(TAG, "Alarm Id $alarmID")
+        Log.d(TAG, "Theme Id $themeId")
         // Kill Service_SnoozeAlarm if it is running for a different alarm.
         if (ServiceSnoozeAlarm.isThisServiceRunning && ServiceSnoozeAlarm.alarmID != alarmID) {
             stopService(Intent(this, ServiceSnoozeAlarm::class.java))
@@ -118,7 +118,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
                 Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
             }
         }
-
+        Log.d(TAG, "Alarm Tone Id $alarmToneUri")
         numberOfTimesTheAlarmHasBeenSnoozed = intent.extras!!
             .getInt(EXTRA_NO_OF_TIMES_SNOOZED, 0)
         ringTimer = object : CountDownTimer(60000, 1000) {
@@ -296,16 +296,20 @@ class ServiceRingAlarm : Service(), SensorEventListener,
                 alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
                 0
             )
+            Log.d(
+                TAG,
+                "Volume level ${alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME)}"
+            )
             try {
                 mediaPlayer?.setDataSource(this, alarmToneUri!!)
                 mediaPlayer?.setAudioAttributes(attributes)
                 mediaPlayer?.isLooping = true
                 mediaPlayer?.prepare()
             } catch (ignored: IOException) {
-                Log.d("TAG", "Alarm Service exception caught" + ignored.localizedMessage)
+                Log.d(TAG, "Alarm Service exception caught" + ignored.localizedMessage)
             }
             alarmVibration()
-//            mediaPlayer!!.start()
+            mediaPlayer!!.start()
         } else {
             alarmVibration()
         }
@@ -571,6 +575,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
     }
 
     companion object {
+        private val TAG = ServiceRingAlarm::class.simpleName
         private const val NOTIFICATION_ID = 20153
         private const val MINIMUM_MILLIS_BETWEEN_SHAKES = 600
 
@@ -592,6 +597,6 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         /**
          * This the theme id, based on this theme id the sound will play
          */
-        var themeId = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+        var themeId = -1
     }
 }
