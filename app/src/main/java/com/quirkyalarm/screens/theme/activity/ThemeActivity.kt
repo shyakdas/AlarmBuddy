@@ -28,7 +28,6 @@ import kotlinx.android.synthetic.main.item_theme_tab.view.*
 @AndroidEntryPoint
 open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickListener,
     TabLayout.OnTabSelectedListener {
-
     private val themeViewModel by viewModels<ThemeViewModel> { defaultViewModelProviderFactory }
     private lateinit var mThemeTone: ImageView
     private var activateThemeId = 101

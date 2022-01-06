@@ -25,6 +25,15 @@ interface QuirkyDao {
     fun toggleAlarm(alarmId: Int, newAlarmState: Int)
 
     /**
+     * Updating the alarm snooze status in the data base
+     *
+     * @param alarmId the unique id of the alarm
+     * @param snoozeStatus the snooze state. {@code true} means snooze ON and {code 1} means OFF
+     */
+    @Query("UPDATE quirky_alarm SET isSnoozeOn =:snoozeStatus WHERE alarmID= :alarmId")
+    fun updateSnoozeState(alarmId: Int, snoozeStatus: Boolean)
+
+    /**
      * Get the days in which the alarm is to be repeated.
      * @param alarmId The unique ID of the alarm.
      * @return The days in which the alarm is to be repeated. If repeat is off, this may return null.

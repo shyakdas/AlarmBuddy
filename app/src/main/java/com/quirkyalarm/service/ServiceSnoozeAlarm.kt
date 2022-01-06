@@ -21,18 +21,13 @@ import kotlin.math.abs
 import com.quirkyalarm.R
 
 class ServiceSnoozeAlarm : Service() {
+
     private var alarmDetails: Bundle? = null
     private var numberOfTimesTheAlarmhasBeenSnoozed = 0
-
     private var notificationManager: NotificationManager? = null
-
     private var snoozeTimer: CountDownTimer? = null
-
-
     private var preMatureDeath = false
-
     private var repeatDays: ArrayList<Int>? = null
-
     private var wakeLock: WakeLock? = null
 
     companion object {
@@ -50,7 +45,7 @@ class ServiceSnoozeAlarm : Service() {
     }
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
-        alarmDetails =intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
+        alarmDetails = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
         notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager?
         assert(notificationManager != null)
         startSelfForeground()
@@ -62,7 +57,8 @@ class ServiceSnoozeAlarm : Service() {
         )
         ConstantsAndStatics.cancelScheduledPeriodicWork(this)
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
-        numberOfTimesTheAlarmhasBeenSnoozed = intent.extras!!.getInt(ServiceRingAlarm.EXTRA_NO_OF_TIMES_SNOOZED)
+        numberOfTimesTheAlarmhasBeenSnoozed =
+            intent.extras!!.getInt(ServiceRingAlarm.EXTRA_NO_OF_TIMES_SNOOZED)
         val intentFilter = IntentFilter()
         intentFilter.addAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
         registerReceiver(broadcastReceiver, intentFilter)

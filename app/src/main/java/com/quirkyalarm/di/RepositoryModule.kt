@@ -8,6 +8,8 @@ import com.quirkyalarm.screens.home.repository.HomeRepository
 import com.quirkyalarm.screens.home.repository.HomeRepositoryImpl
 import com.quirkyalarm.screens.intro.repository.IntroductionRepository
 import com.quirkyalarm.screens.intro.repository.IntroductionRepositoryImpl
+import com.quirkyalarm.screens.notification.repository.NotificationRepository
+import com.quirkyalarm.screens.notification.repository.NotificationRepositoryImpl
 import com.quirkyalarm.screens.theme.repository.ThemeRepository
 import com.quirkyalarm.screens.theme.repository.ThemeRepositoryImpl
 import dagger.Binds
@@ -33,4 +35,7 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun provideHomeRepository(homeRepositoryImpl: HomeRepositoryImpl): HomeRepository
+
+    @Binds
+    abstract fun provideNotificationRepository(notificationRepositoryImpl: NotificationRepositoryImpl):NotificationRepository
 }

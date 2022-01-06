@@ -309,7 +309,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
                 Log.d(TAG, "Alarm Service exception caught" + ignored.localizedMessage)
             }
             alarmVibration()
-            mediaPlayer!!.start()
+//            mediaPlayer!!.start()
         } else {
             alarmVibration()
         }
@@ -341,7 +341,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
      */
     private fun snoozeAlarm() {
         stopRinging()
-        if (alarmDetails!!.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON)) {
+        if (!alarmDetails!!.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON)) {
             if (numberOfTimesTheAlarmHasBeenSnoozed < alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY)) {
                 numberOfTimesTheAlarmHasBeenSnoozed++
                 val intent = Intent(this, ServiceSnoozeAlarm::class.java)
@@ -363,6 +363,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
      * Dismisses the current alarm, and sets the next alarm if repeat is enabled.
      */
     private fun dismissAlarm() {
+        Log.d(TAG, "AlarmId ${alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)}")
         stopRinging()
         cancelPendingIntent()
         val threadToggleAlarm = Thread {

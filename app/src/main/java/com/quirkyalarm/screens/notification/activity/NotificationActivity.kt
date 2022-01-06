@@ -5,6 +5,7 @@ import android.hardware.display.DisplayManager
 import android.os.Bundle
 import android.os.Handler
 import android.text.format.DateFormat
+import android.util.Log
 import android.view.Display
 import android.view.Window
 import android.view.WindowManager
@@ -21,6 +22,7 @@ import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.screens.difficulty.viewmodel.DifficultyViewModel
 import com.quirkyalarm.screens.notification.adapter.NotificationAdapter
 import com.quirkyalarm.screens.notification.fragment.NotificationOptionFragment
+import com.quirkyalarm.screens.notification.viewmodel.NotificationViewModel
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyCustomToast
@@ -30,13 +32,18 @@ import java.time.LocalTime
 
 @AndroidEntryPoint
 class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemClickListener {
-
     private val difficultyViewModel by viewModels<DifficultyViewModel> { defaultViewModelProviderFactory }
+    private val notificationViewModel by viewModels<NotificationViewModel> { defaultViewModelProviderFactory }
     private lateinit var mMasterList: ArrayList<ThemeItemModel>
     private var isCorrectSelection = false
     private var sharedPreferences: SharedPreferences? = null
-    private var difficultyId: Int = QuirkyAlarmConstant.DIFFICULTY_LABEL_LOW
-    private var themeId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+    private var difficultyId: Int = -1
+    private var themeId: Int = -1
+    private var alarmId: Int = -1
+
+    companion object {
+        private val TAG = NotificationActivity::class.simpleName
+    }
 
     private val broadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -67,6 +74,9 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         themeId = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_THEME, -1)
 
         difficultyId = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL, -1)
+
+        alarmId = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID, -1)
+        Log.d(TAG, "AlarmId $alarmId")
 
         val vibration =
             intent.extras!!.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS, false)
@@ -199,12 +209,10 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     }
 
     private fun navigateToNotificationOptionFragment() {
+        notificationViewModel.setAlarmId(alarmId)
         val manager: FragmentManager = supportFragmentManager
         val transaction: FragmentTransaction = manager.beginTransaction()
-
         val notificationOptionFragment = NotificationOptionFragment()
-        val bundle = Bundle()
-        notificationOptionFragment.arguments = bundle
         transaction.add(
             R.id.notification,
             notificationOptionFragment,

@@ -83,7 +83,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             // TODO Need to handle this case
             alarmSettingViewModel.setIsSnoozeOn(false)
             // By default value of snooze
-            alarmSettingViewModel.setSnoozeIntervalInMins(5)
+            alarmSettingViewModel.setSnoozeIntervalInMins(1)
             // By default snooze freq is 3
             alarmSettingViewModel.setSnoozeFreq(3)
             // By default alarm volume time is 50
@@ -179,7 +179,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         )
         data.putInt(
             ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS,
-            alarmSettingViewModel.getSnoozeIntervalInMins()
+            1
         )
         data.putInt(
             ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY,

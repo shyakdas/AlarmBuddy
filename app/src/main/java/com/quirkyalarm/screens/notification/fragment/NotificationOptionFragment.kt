@@ -3,23 +3,39 @@ package com.quirkyalarm.screens.notification.fragment
 import android.content.Intent
 import android.os.Bundle
 import android.text.format.DateFormat
+import android.util.Log
 import android.view.View
+import androidx.fragment.app.activityViewModels
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.screens.notification.activity.NotificationStatusActivity
+import com.quirkyalarm.screens.notification.viewmodel.NotificationViewModel
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import kotlinx.android.synthetic.main.activity_notification.*
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_notification_option.*
-import kotlinx.android.synthetic.main.fragment_notification_option.alarm_time
 import java.time.LocalTime
 
+@AndroidEntryPoint
 class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_option),
     View.OnClickListener {
 
+    private val notificationViewModel: NotificationViewModel by activityViewModels()
+    private var alarmId: Int? = -1
+
+    companion object {
+        private val TAG = NotificationOptionFragment::class.simpleName
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initAlarmData()
         initSetTime()
+    }
+
+    private fun initAlarmData() {
+        alarmId = notificationViewModel.getAlarmId()
+        Log.d(TAG, "AlarmId $alarmId")
     }
 
     override fun initData() {
@@ -75,11 +91,20 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
     }
 
     private fun navigateToSnoozeAlarm() {
+        updateSnoozeState()
+        val intent1 = Intent(ConstantsAndStatics.ACTION_SNOOZE_ALARM)
+        activity?.sendBroadcast(intent1)
         val intent = getNotificationStatusActivity()
         intent.putExtra(QuirkyAlarmConstant.IS_SNOOZE_ON, true)
         startActivity(intent)
         activity?.finish()
         activity?.finishAffinity()
+    }
+
+    private fun updateSnoozeState() {
+        alarmId?.let {
+            notificationViewModel.updateSnoozeStatus(it, true)
+        }
     }
 
     override fun onClick(p0: View?) {
