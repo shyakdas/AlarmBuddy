@@ -341,7 +341,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
      */
     private fun snoozeAlarm() {
         stopRinging()
-        if (!alarmDetails!!.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON)) {
+        if (alarmDetails!!.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON)) {
             if (numberOfTimesTheAlarmHasBeenSnoozed < alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY)) {
                 numberOfTimesTheAlarmHasBeenSnoozed++
                 val intent = Intent(this, ServiceSnoozeAlarm::class.java)

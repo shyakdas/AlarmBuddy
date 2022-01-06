@@ -9,7 +9,6 @@ import android.util.Log
 import android.view.Display
 import android.view.Window
 import android.view.WindowManager
-import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
@@ -200,10 +199,9 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         if (position >= 0) {
             if (mMasterList[position].isActiveTheme) {
                 isCorrectSelection = true
-                QuirkyCustomToast.cancelAllToast()
                 navigateToNotificationOptionFragment()
             } else {
-                Toast.makeText(this, getString(R.string.try_again), Toast.LENGTH_SHORT).show()
+                QuirkyCustomToast.showText(this, R.string.try_again)
             }
         }
     }

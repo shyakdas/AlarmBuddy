@@ -80,7 +80,6 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             delete.visibility = View.GONE
             alarmSettingViewModel.setAlarmDateTime(LocalDateTime.now())
             // By default snooze should ON.
-            // TODO Need to handle this case
             alarmSettingViewModel.setIsSnoozeOn(false)
             // By default value of snooze
             alarmSettingViewModel.setSnoozeIntervalInMins(5)
