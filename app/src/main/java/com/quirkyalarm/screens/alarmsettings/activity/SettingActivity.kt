@@ -318,13 +318,8 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         alarmSettingViewModel.setIsRepeatOn(isRepeatOn)
         alarmSettingViewModel.setAlarmType(alarmType)
         alarmSettingViewModel.setAlarmVolume(alarmVolume)
-        if (isSnoozeOn) {
-            alarmSettingViewModel.setSnoozeFreq(snoozeFreq)
-            alarmSettingViewModel.setSnoozeIntervalInMins(snoozeIntervalInMins)
-        } else {
-            alarmSettingViewModel.setSnoozeFreq(3)
-            alarmSettingViewModel.setSnoozeIntervalInMins(5)
-        }
+        alarmSettingViewModel.setSnoozeFreq(snoozeFreq)
+        alarmSettingViewModel.setSnoozeIntervalInMins(snoozeIntervalInMins)
         if (isRepeatOn && repeatDays != null) {
             alarmSettingViewModel.setRepeatDays(repeatDays)
         } else {
