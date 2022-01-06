@@ -309,7 +309,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
                 Log.d(TAG, "Alarm Service exception caught" + ignored.localizedMessage)
             }
             alarmVibration()
-//            mediaPlayer!!.start()
+            mediaPlayer!!.start()
         } else {
             alarmVibration()
         }
