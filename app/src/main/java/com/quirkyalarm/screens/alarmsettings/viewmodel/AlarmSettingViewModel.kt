@@ -3,6 +3,7 @@ package com.quirkyalarm.screens.alarmsettings.viewmodel
 import android.media.RingtoneManager
 import android.net.Uri
 import android.provider.Settings
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
@@ -29,6 +30,7 @@ import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.LocalDateTime
 import javax.inject.Inject
+import kotlin.math.absoluteValue
 
 @HiltViewModel
 class AlarmSettingViewModel @Inject constructor(private val alarmSettingRepository: AlarmSettingRepository) :
@@ -161,20 +163,26 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      */
     private var vibration = true
 
-    fun repeatList(): LiveData<ArrayList<RepeatModel>> {
+    fun getRepeatList(): LiveData<ArrayList<RepeatModel>> {
         val demoList: ArrayList<RepeatModel> = ArrayList()
-        demoList.add(RepeatModel(days = SUNDAY, isSelected = false))
         demoList.add(RepeatModel(days = MONDAY, isSelected = false))
         demoList.add(RepeatModel(days = TUESDAY, isSelected = false))
         demoList.add(RepeatModel(days = WEDNESDAY, isSelected = false))
         demoList.add(RepeatModel(days = THURSDAY, isSelected = false))
         demoList.add(RepeatModel(days = FRIDAY, isSelected = false))
         demoList.add(RepeatModel(days = SATURDAY, isSelected = false))
+        demoList.add(RepeatModel(days = SUNDAY, isSelected = false))
+        if (!repeatDays?.value.isNullOrEmpty()) {
+            repeatDays?.value?.iterator()?.forEachRemaining {
+                demoList[it.absoluteValue - 1].isSelected = true
+            }
+        }
+
         mutableRepeatItem.value = demoList
         return mutableRepeatItem
     }
 
-    fun snoozeList(): LiveData<ArrayList<SnoozeModel>> {
+    fun getSnoozeList(): LiveData<ArrayList<SnoozeModel>> {
         val demoList: ArrayList<SnoozeModel> = ArrayList()
         demoList.add(SnoozeModel(snoozeTime = FIVE_MIN, isSelected = true))
         demoList.add(SnoozeModel(snoozeTime = TEN_MIN, isSelected = false))
@@ -492,7 +500,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      * Set the days on which the alarm should repeat.
      * @param repeatDays An ArrayList specifying the days on which the alarm should repeat. Must follow [java.time.DayOfWeek] enum.
      */
-    fun setRepeatDays(repeatDays: java.util.ArrayList<Int>?) {
+    fun setRepeatDays(repeatDays: ArrayList<Int>?) {
         if (this.repeatDays == null) {
             this.repeatDays = MutableLiveData()
         }

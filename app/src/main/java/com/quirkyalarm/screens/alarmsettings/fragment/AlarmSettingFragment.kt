@@ -314,14 +314,14 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     }
 
     private fun initRepeatList() {
-        alarmSettingViewModel.repeatList().observe(this, { mRepeatData ->
+        alarmSettingViewModel.getRepeatList().observe(this, { mRepeatData ->
             mRepeatList = mRepeatData
             displayRepeatOptions()
         })
     }
 
     private fun initSnoozeList() {
-        alarmSettingViewModel.snoozeList().observe(this, { mSnoozeData ->
+        alarmSettingViewModel.getSnoozeList().observe(this, { mSnoozeData ->
             mSnoozeList = mSnoozeData
             snoozeModel = mSnoozeList[0]
             snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeList, this)
@@ -452,9 +452,6 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         if (alarmSettingViewModel.getIsRepeatOn()) {
             alarmSettingViewModel.setIsRepeatOn(true)
             val str = StringBuilder()
-            mRepeatList.forEach {
-                it.isSelected = false
-            }
             for (i in 0 until alarmSettingViewModel.getRepeatDays()!!.size) {
                 val day =
                     if (alarmSettingViewModel.getRepeatDays()!![i] + 1 > 7) 1 else alarmSettingViewModel.getRepeatDays()!![i] + 1
