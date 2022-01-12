@@ -2,13 +2,16 @@ package com.quirkyalarm.screens.alarmsettings.viewmodel
 
 import android.media.RingtoneManager
 import android.net.Uri
+import android.os.Bundle
 import android.provider.Settings
-import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.quirkyalarm.base.BaseViewModel
-import com.quirkyalarm.model.*
+import com.quirkyalarm.model.DifficultyModel
+import com.quirkyalarm.model.RepeatModel
+import com.quirkyalarm.model.SnoozeModel
+import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.alarmsettings.activity.SettingActivity
 import com.quirkyalarm.screens.alarmsettings.repository.AlarmSettingRepository
 import com.quirkyalarm.utils.ConstantsAndStatics
@@ -31,6 +34,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import javax.inject.Inject
 import kotlin.math.absoluteValue
+
 
 @HiltViewModel
 class AlarmSettingViewModel @Inject constructor(private val alarmSettingRepository: AlarmSettingRepository) :
@@ -616,5 +620,37 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
                 getAlarmDateTime()!!.minute
             )
         }
+    }
+
+    fun equalBundles(updateBundle: Bundle, currentBundle: Bundle): Boolean {
+        val updateAlarmHour = updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
+        val updateAlarmMin = updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
+        val updateTheme = updateBundle.getInt(ConstantsAndStatics.BUNDLE_THEME)
+        val updateDifficulty = updateBundle.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL)
+        val updateMessage = updateBundle.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE)
+        val updateRepeatData = updateBundle.getString(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+        val updateSnoozeData =
+            updateBundle.getString(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)
+
+        val currentAlarmHour = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
+        val currentAlarmMin = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
+        val currentTheme = currentBundle.getInt(ConstantsAndStatics.BUNDLE_THEME)
+        val currentDifficulty = currentBundle.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL)
+        val currentMessage = currentBundle.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE)
+        val currentRepeatData = currentBundle.getString(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+        val currentSnoozeData =
+            currentBundle.getString(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)
+
+        if (updateAlarmHour == currentAlarmHour &&
+            updateAlarmMin == currentAlarmMin &&
+            updateTheme == currentTheme &&
+            updateDifficulty == currentDifficulty &&
+            updateMessage.equals(currentMessage) &&
+            updateRepeatData.equals(currentRepeatData) &&
+            updateSnoozeData.equals(currentSnoozeData)
+        ) {
+            return true
+        }
+        return false
     }
 }

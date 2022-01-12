@@ -13,7 +13,9 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.addlabel.AddLabelDialog
+import com.quirkyalarm.screens.alarmsettings.dialog.AlarmDeleteDialog
 import com.quirkyalarm.screens.alarmsettings.dialog.QuirkyAlarmTimePickerDialog
+import com.quirkyalarm.screens.alarmsettings.dialog.UpdateAlarmDialog
 import com.quirkyalarm.screens.alarmsettings.fragment.AlarmSettingFragment
 import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
@@ -25,17 +27,21 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.header_layout.*
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.util.*
 
+@ExperimentalCoroutinesApi
 @AndroidEntryPoint
 class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingListener,
     View.OnClickListener {
 
     private var fragmentManager: FragmentManager? = null
     private val alarmSettingViewModel by viewModels<AlarmSettingViewModel> { defaultViewModelProviderFactory }
+    private var isUpdateAlarm: Boolean = false
+    private var updateBundleData: Bundle? = null
 
     companion object {
         const val MODE_NEW_ALARM = 0
@@ -77,6 +83,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         fragmentManager = supportFragmentManager
         initListener()
         if (intent.action == ConstantsAndStatics.ACTION_NEW_ALARM) {
+            isUpdateAlarm = false
             delete.visibility = View.GONE
             alarmSettingViewModel.setAlarmDateTime(LocalDateTime.now())
             // By default snooze should ON.
@@ -97,29 +104,33 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             alarmSettingViewModel.setAlarmToneUri(Settings.System.DEFAULT_ALARM_ALERT_URI)
             alarmSettingViewModel.setMode(MODE_NEW_ALARM)
         } else if (intent.action == ConstantsAndStatics.ACTION_EXISTING_ALARM) {
-            val data = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
+            updateBundleData =
+                intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
             delete.visibility = View.VISIBLE
-            assert(data != null)
-            setVariablesInViewModel(
-                mode = MODE_EXISTING_ALARM,
-                alarmHour = data!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
-                alarmMinute = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE),
-                dayOfMonth = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
-                month = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
-                year = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
-                isSnoozeOn = data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON),
-                isRepeatOn = data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON),
-                snoozeFreq = data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY),
-                snoozeIntervalInMins = data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS),
-                alarmType = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE),
-                alarmVolume = data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
-                repeatDays = data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS),
-                alarmMessage = data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE),
-                hasUserChosenDate = data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE),
-                activatedTheme = data.getInt(ConstantsAndStatics.BUNDLE_THEME),
-                activatedDifficultyLevel = data.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL),
-                vibrationStatus = data.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS)
-            )
+            isUpdateAlarm = true
+            assert(updateBundleData != null)
+            updateBundleData?.let {
+                setVariablesInViewModel(
+                    mode = MODE_EXISTING_ALARM,
+                    alarmHour = it.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
+                    alarmMinute = it.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE),
+                    dayOfMonth = it.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
+                    month = it.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
+                    year = it.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
+                    isSnoozeOn = it.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON),
+                    isRepeatOn = it.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON),
+                    snoozeFreq = it.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY),
+                    snoozeIntervalInMins = it.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS),
+                    alarmType = it.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE),
+                    alarmVolume = it.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
+                    repeatDays = it.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS),
+                    alarmMessage = it.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE),
+                    hasUserChosenDate = it.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE),
+                    activatedTheme = it.getInt(ConstantsAndStatics.BUNDLE_THEME),
+                    activatedDifficultyLevel = it.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL),
+                    vibrationStatus = it.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS)
+                )
+            }
         }
         initAlarmSettingFragment()
     }
@@ -191,10 +202,6 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS,
             alarmSettingViewModel.getRepeatDays()
         )
-        data.putParcelable(
-            ConstantsAndStatics.BUNDLE_KEY_ALARM_TONE_URI,
-            alarmSettingViewModel.getAlarmToneUri()
-        )
         data.putString(
             ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE,
             alarmSettingViewModel.getNoteForAlarm()
@@ -230,6 +237,15 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                 ConstantsAndStatics.BUNDLE_KEY_OLD_ALARM_MINUTE,
                 alarmSettingViewModel.getOldAlarmMinute()
             )
+        }
+
+        if (isUpdateAlarm) {
+            if (alarmSettingViewModel.equalBundles(updateBundleData!!, data)) {
+                confirmDialog(getString(R.string.update_alarm))
+                val updateAlarm = UpdateAlarmDialog()
+                updateAlarm.newInstance()
+                updateAlarm.show(fragmentManager!!, getString(R.string.update_alarm))
+            }
         }
         val intent = Intent().putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, data)
         setResult(RESULT_OK, intent)
@@ -276,10 +292,9 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                 finish()
             }
             R.id.delete -> {
-                alarmSettingViewModel.deleteAlarm()
-                val intent = Intent(this, HomeActivity::class.java)
-                startActivity(intent)
-                finish()
+                val alarmTimePicker = AlarmDeleteDialog()
+                alarmTimePicker.newInstance()
+                alarmTimePicker.show(fragmentManager!!, getString(R.string.alarm_time_dialog))
             }
         }
     }
