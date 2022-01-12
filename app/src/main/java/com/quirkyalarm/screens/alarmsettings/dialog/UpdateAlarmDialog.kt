@@ -1,21 +1,16 @@
 package com.quirkyalarm.screens.alarmsettings.dialog
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.DialogFragment
-import androidx.fragment.app.activityViewModels
 import com.quirkyalarm.R
-import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
-import com.quirkyalarm.screens.home.activity.HomeActivity
 import kotlinx.android.synthetic.main.dialog_update_alarm.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
-class UpdateAlarmDialog : DialogFragment(), View.OnClickListener {
-
-    private val alarmSettingViewModel: AlarmSettingViewModel by activityViewModels()
+class UpdateAlarmDialog(val listener: DialogListener) : DialogFragment(),
+    View.OnClickListener {
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -43,7 +38,8 @@ class UpdateAlarmDialog : DialogFragment(), View.OnClickListener {
             }
 
             R.id.save_button -> {
-
+                listener.onUpdateDialogSaveButtonClicked()
+                dismiss()
             }
         }
     }

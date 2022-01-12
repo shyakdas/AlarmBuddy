@@ -10,7 +10,8 @@
         android:layout_margin="@dimen/dp_20"
         android:background="@android:color/white"
         android:orientation="vertical"
-        android:padding="@dimen/dp_30"
+        android:paddingTop="@dimen/dp_20"
+        android:paddingBottom="@dimen/dp_20"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -31,7 +32,6 @@
             android:id="@+id/discard_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_20"
             android:background="@android:color/white"
             android:fontFamily="@font/proza_libre_semi_bold"
             android:paddingStart="@dimen/dp_20"
@@ -41,24 +41,15 @@
             android:text="@string/discard"
             android:textColor="@color/grey"
             android:textSize="@dimen/sp_18"
-            app:layout_constraintEnd_toEndOf="@id/dummy_view"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/update_title" />
-
-        <TextView
-            android:id="@+id/dummy_view"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_20"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="parent" />
+            app:layout_constraintBottom_toBottomOf="@id/save_button"
+            app:layout_constraintEnd_toStartOf="@id/save_button"
+            app:layout_constraintTop_toTopOf="@id/save_button" />
 
         <TextView
             android:id="@+id/save_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_20"
+            android:layout_marginTop="@dimen/dp_40"
             android:background="@android:color/white"
             android:fontFamily="@font/proza_libre_semi_bold"
             android:paddingStart="@dimen/dp_20"
@@ -69,7 +60,6 @@
             android:textColor="@color/colorAccent"
             android:textSize="@dimen/sp_18"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/dummy_view"
             app:layout_constraintTop_toBottomOf="@+id/update_title" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

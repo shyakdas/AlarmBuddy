@@ -14,6 +14,7 @@ import com.quirkyalarm.model.DifficultyModel
 import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.addlabel.AddLabelDialog
 import com.quirkyalarm.screens.alarmsettings.dialog.AlarmDeleteDialog
+import com.quirkyalarm.screens.alarmsettings.dialog.DialogListener
 import com.quirkyalarm.screens.alarmsettings.dialog.QuirkyAlarmTimePickerDialog
 import com.quirkyalarm.screens.alarmsettings.dialog.UpdateAlarmDialog
 import com.quirkyalarm.screens.alarmsettings.fragment.AlarmSettingFragment
@@ -36,7 +37,7 @@ import java.util.*
 @ExperimentalCoroutinesApi
 @AndroidEntryPoint
 class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingListener,
-    View.OnClickListener {
+    View.OnClickListener, DialogListener {
 
     private var fragmentManager: FragmentManager? = null
     private val alarmSettingViewModel by viewModels<AlarmSettingViewModel> { defaultViewModelProviderFactory }
@@ -240,13 +241,20 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         }
 
         if (isUpdateAlarm) {
-            if (alarmSettingViewModel.equalBundles(updateBundleData!!, data)) {
+            if (!alarmSettingViewModel.equalBundles(updateBundleData!!, data)) {
                 confirmDialog(getString(R.string.update_alarm))
-                val updateAlarm = UpdateAlarmDialog()
+                val updateAlarm = UpdateAlarmDialog(this)
                 updateAlarm.newInstance()
                 updateAlarm.show(fragmentManager!!, getString(R.string.update_alarm))
+            } else {
+                navigateToHomeActivity(data)
             }
+        } else {
+            navigateToHomeActivity(data)
         }
+    }
+
+    private fun navigateToHomeActivity(data: Bundle) {
         val intent = Intent().putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, data)
         setResult(RESULT_OK, intent)
         finish()
@@ -365,5 +373,10 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         alarmSettingViewModel.setActivatedThemeId(activatedTheme)
         alarmSettingViewModel.setActivatedDifficultyLevelId(activatedDifficultyLevel)
         alarmSettingViewModel.setAlarmVibration(vibrationStatus)
+    }
+
+    override fun onUpdateDialogSaveButtonClicked() {
+        isUpdateAlarm = false
+        onSaveButtonClick()
     }
 }
