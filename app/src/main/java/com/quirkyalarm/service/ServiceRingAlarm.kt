@@ -39,12 +39,9 @@ class ServiceRingAlarm : Service(), SensorEventListener,
     private var ringTimer: CountDownTimer? = null
     private var snsMgr: SensorManager? = null
     private var vibrator: Vibrator? = null
-
-    //    private var audioManager: AudioManager? = null
+    private var audioManager: AudioManager? = null
     private var notificationManager: NotificationManager? = null
     private var lastShakeTime: Long = 0
-
-    //    private var initialAlarmStreamVolume = 0
     private var numberOfTimesTheAlarmHasBeenSnoozed = 0
     private var alarmToneUri: Uri? = null
     private var sharedPreferences: SharedPreferences? = null
@@ -132,14 +129,13 @@ class ServiceRingAlarm : Service(), SensorEventListener,
             }
             snsMgr = getSystemService(SENSOR_SERVICE) as SensorManager
             vibrator = getSystemService(VIBRATOR_SERVICE) as Vibrator
-//        audioManager = getSystemService(AUDIO_SERVICE) as AudioManager
+            audioManager = getSystemService(AUDIO_SERVICE) as AudioManager
             notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
             assert(snsMgr != null)
             assert(vibrator != null)
-//        assert(audioManager != null)
+            assert(audioManager != null)
             assert(notificationManager != null)
             alarmDatabase = QuirkyAlarmDatabase.getAppDatabase(this)
-//        initialAlarmStreamVolume = audioManager!!.getStreamVolume(AudioManager.STREAM_ALARM)
             val intentFilter = IntentFilter()
             intentFilter.addAction(ConstantsAndStatics.ACTION_SNOOZE_ALARM)
             intentFilter.addAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
@@ -167,7 +163,6 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         if (isShakeActive) {
             snsMgr!!.unregisterListener(this)
         }
-//        audioManager!!.setStreamVolume(AudioManager.STREAM_ALARM, initialAlarmStreamVolume, 0)
         unregisterReceiver(broadcastReceiver)
         isThisServiceRunning = false
         alarmID = -1
@@ -291,22 +286,14 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         initialiseShakeSensor()
         if (alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE) != ConstantsAndStatics.ALARM_TYPE_VIBRATE_ONLY) {
             mediaPlayer = MediaPlayer()
-            val attributes = AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_ALARM)
-                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                .build()
-//            audioManager?.setStreamVolume(
-//                AudioManager.STREAM_ALARM,
-//                alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
-//                0
-//            )
-            Log.d(
-                TAG,
-                "Volume level ${alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME)}"
+            val alarmVolume = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME)
+            audioManager?.setStreamVolume(
+                AudioManager.STREAM_ALARM,
+                alarmVolume,
+                AudioManager.FLAG_PLAY_SOUND
             )
             try {
                 mediaPlayer?.setDataSource(this, alarmToneUri!!)
-                mediaPlayer?.setAudioAttributes(attributes)
                 mediaPlayer?.isLooping = true
                 mediaPlayer?.prepare()
             } catch (ignored: IOException) {
