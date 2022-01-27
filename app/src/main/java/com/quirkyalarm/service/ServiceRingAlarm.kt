@@ -39,10 +39,12 @@ class ServiceRingAlarm : Service(), SensorEventListener,
     private var ringTimer: CountDownTimer? = null
     private var snsMgr: SensorManager? = null
     private var vibrator: Vibrator? = null
-    private var audioManager: AudioManager? = null
+
+    //    private var audioManager: AudioManager? = null
     private var notificationManager: NotificationManager? = null
     private var lastShakeTime: Long = 0
-    private var initialAlarmStreamVolume = 0
+
+    //    private var initialAlarmStreamVolume = 0
     private var numberOfTimesTheAlarmHasBeenSnoozed = 0
     private var alarmToneUri: Uri? = null
     private var sharedPreferences: SharedPreferences? = null
@@ -68,81 +70,83 @@ class ServiceRingAlarm : Service(), SensorEventListener,
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         alarmDetails = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(
-                NOTIFICATION_ID,
-                buildRingNotification(),
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE
-            )
-        } else {
-            startForeground(NOTIFICATION_ID, buildRingNotification())
-        }
-        isThisServiceRunning = true
-        preMatureDeath = true
-        alarmRingingStarted = false
-        ConstantsAndStatics.cancelScheduledPeriodicWork(this)
-        sharedPreferences =
-            getSharedPreferences(ConstantsAndStatics.SHARED_PREF_FILE_NAME, MODE_PRIVATE)
-        audioFocusController = AudioFocusController.Builder(this)
-            .setAcceptsDelayedFocus(true)
-            .setAudioFocusChangeListener(this)
-            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-            .setUsage(AudioAttributes.USAGE_ALARM)
-            .setPauseWhenAudioIsNoisy(false)
-            .setStream(AudioManager.STREAM_ALARM)
-            .setDurationHint(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE)
-            .build()
-        isShakeActive = sharedPreferences?.getInt(
-            ConstantsAndStatics.SHARED_PREF_KEY_DEFAULT_SHAKE_OPERATION,
-            ConstantsAndStatics.SNOOZE
-        ) != ConstantsAndStatics.DO_NOTHING
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
-        themeId = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_THEME)
-        Log.d(TAG, "Alarm Id $alarmID")
-        Log.d(TAG, "Theme Id $themeId")
-        // Kill Service_SnoozeAlarm if it is running for a different alarm.
-        if (ServiceSnoozeAlarm.isThisServiceRunning && ServiceSnoozeAlarm.alarmID != alarmID) {
-            stopService(Intent(this, ServiceSnoozeAlarm::class.java))
+        if (alarmID > 0) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(
+                    NOTIFICATION_ID,
+                    buildRingNotification(),
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE
+                )
+            } else {
+                startForeground(NOTIFICATION_ID, buildRingNotification())
+            }
+            isThisServiceRunning = true
+            preMatureDeath = true
+            alarmRingingStarted = false
+            ConstantsAndStatics.cancelScheduledPeriodicWork(this)
+            sharedPreferences =
+                getSharedPreferences(ConstantsAndStatics.SHARED_PREF_FILE_NAME, MODE_PRIVATE)
+            audioFocusController = AudioFocusController.Builder(this)
+                .setAcceptsDelayedFocus(true)
+                .setAudioFocusChangeListener(this)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .setUsage(AudioAttributes.USAGE_ALARM)
+                .setPauseWhenAudioIsNoisy(false)
+                .setStream(AudioManager.STREAM_ALARM)
+                .setDurationHint(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE)
+                .build()
+            isShakeActive = sharedPreferences?.getInt(
+                ConstantsAndStatics.SHARED_PREF_KEY_DEFAULT_SHAKE_OPERATION,
+                ConstantsAndStatics.SNOOZE
+            ) != ConstantsAndStatics.DO_NOTHING
+            themeId = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_THEME)
+            Log.d(TAG, "Alarm Id $alarmID")
+            Log.d(TAG, "Theme Id $themeId")
+            // Kill Service_SnoozeAlarm if it is running for a different alarm.
+            if (ServiceSnoozeAlarm.isThisServiceRunning && ServiceSnoozeAlarm.alarmID != alarmID) {
+                stopService(Intent(this, ServiceSnoozeAlarm::class.java))
+            }
+            alarmToneUri = when (themeId) {
+                101 -> {
+                    Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
+                }
+                102 -> {
+                    Uri.parse("android.resource://com.quirkyalarm/raw/hamster")
+                }
+                103 -> {
+                    Uri.parse("android.resource://com.quirkyalarm/raw/penguine")
+                }
+                else -> {
+                    Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
+                }
+            }
+            Log.d(TAG, "Alarm Tone Id $alarmToneUri")
+            numberOfTimesTheAlarmHasBeenSnoozed = intent.extras!!
+                .getInt(EXTRA_NO_OF_TIMES_SNOOZED, 0)
+            ringTimer = object : CountDownTimer(60000, 1000) {
+                override fun onTick(millisUntilFinished: Long) {}
+                override fun onFinish() {
+                    snoozeAlarm()
+                }
+            }
+            snsMgr = getSystemService(SENSOR_SERVICE) as SensorManager
+            vibrator = getSystemService(VIBRATOR_SERVICE) as Vibrator
+//        audioManager = getSystemService(AUDIO_SERVICE) as AudioManager
+            notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+            assert(snsMgr != null)
+            assert(vibrator != null)
+//        assert(audioManager != null)
+            assert(notificationManager != null)
+            alarmDatabase = QuirkyAlarmDatabase.getAppDatabase(this)
+//        initialAlarmStreamVolume = audioManager!!.getStreamVolume(AudioManager.STREAM_ALARM)
+            val intentFilter = IntentFilter()
+            intentFilter.addAction(ConstantsAndStatics.ACTION_SNOOZE_ALARM)
+            intentFilter.addAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
+            registerReceiver(broadcastReceiver, intentFilter)
+            audioFocusController?.requestFocus()
+            loadRepeatDays()
         }
-        alarmToneUri = when (themeId) {
-            101 -> {
-                Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
-            }
-            102 -> {
-                Uri.parse("android.resource://com.quirkyalarm/raw/hamster")
-            }
-            103 -> {
-                Uri.parse("android.resource://com.quirkyalarm/raw/penguine")
-            }
-            else -> {
-                Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
-            }
-        }
-        Log.d(TAG, "Alarm Tone Id $alarmToneUri")
-        numberOfTimesTheAlarmHasBeenSnoozed = intent.extras!!
-            .getInt(EXTRA_NO_OF_TIMES_SNOOZED, 0)
-        ringTimer = object : CountDownTimer(60000, 1000) {
-            override fun onTick(millisUntilFinished: Long) {}
-            override fun onFinish() {
-                snoozeAlarm()
-            }
-        }
-        snsMgr = getSystemService(SENSOR_SERVICE) as SensorManager
-        vibrator = getSystemService(VIBRATOR_SERVICE) as Vibrator
-        audioManager = getSystemService(AUDIO_SERVICE) as AudioManager
-        notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        assert(snsMgr != null)
-        assert(vibrator != null)
-        assert(audioManager != null)
-        assert(notificationManager != null)
-        alarmDatabase = QuirkyAlarmDatabase.getAppDatabase(this)
-        initialAlarmStreamVolume = audioManager!!.getStreamVolume(AudioManager.STREAM_ALARM)
-        val intentFilter = IntentFilter()
-        intentFilter.addAction(ConstantsAndStatics.ACTION_SNOOZE_ALARM)
-        intentFilter.addAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
-        registerReceiver(broadcastReceiver, intentFilter)
-        audioFocusController?.requestFocus()
-        loadRepeatDays()
         return START_NOT_STICKY
     }
 
@@ -163,7 +167,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         if (isShakeActive) {
             snsMgr!!.unregisterListener(this)
         }
-        audioManager!!.setStreamVolume(AudioManager.STREAM_ALARM, initialAlarmStreamVolume, 0)
+//        audioManager!!.setStreamVolume(AudioManager.STREAM_ALARM, initialAlarmStreamVolume, 0)
         unregisterReceiver(broadcastReceiver)
         isThisServiceRunning = false
         alarmID = -1
@@ -291,11 +295,11 @@ class ServiceRingAlarm : Service(), SensorEventListener,
                 .setUsage(AudioAttributes.USAGE_ALARM)
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                 .build()
-            audioManager?.setStreamVolume(
-                AudioManager.STREAM_ALARM,
-                alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
-                0
-            )
+//            audioManager?.setStreamVolume(
+//                AudioManager.STREAM_ALARM,
+//                alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
+//                0
+//            )
             Log.d(
                 TAG,
                 "Volume level ${alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME)}"
