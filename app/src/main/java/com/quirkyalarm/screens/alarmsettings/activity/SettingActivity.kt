@@ -23,10 +23,8 @@ import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
 import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
+import com.quirkyalarm.utils.*
 import com.quirkyalarm.utils.ConstantsAndStatics
-import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
-import com.quirkyalarm.utils.QuirkyAlarmUtils
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi

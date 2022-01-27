@@ -77,9 +77,6 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         alarmId = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID, -1)
         Log.d(TAG, "AlarmId $alarmId")
 
-        val vibration =
-            intent.extras!!.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS, false)
-
         val intentFilter = IntentFilter()
         intentFilter.addAction(ConstantsAndStatics.ACTION_DESTROY_RING_ALARM_ACTIVITY)
         intentFilter.addAction(Intent.ACTION_SCREEN_OFF)
