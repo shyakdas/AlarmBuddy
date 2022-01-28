@@ -102,6 +102,7 @@ dependencies {
     implementation deps.lifecycle.viewmodel_ktx
     implementation deps.lifecycle.livedata_ktx
     implementation deps.lifecycle.java8
+    implementation deps.lifecycle.lifecycle_extention
 
     // Expandable layout
     // TODO Need to remove this

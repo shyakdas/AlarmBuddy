@@ -53,7 +53,6 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     private lateinit var snoozeModel: SnoozeModel
     private var isExpandable: Boolean = false
     private lateinit var audioManager: AudioManager
-    private var isVolumeInit = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -256,10 +255,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         isExpandable = false
         setButtonVisibility()
         initVolume()
-        if (isVolumeInit) {
-            QuirkyAlarmExoPlayer.releasePlayer()
-        }
-        isVolumeInit = false
+        QuirkyAlarmExoPlayer.releasePlayer()
     }
 
     private fun initTheme() {
@@ -433,14 +429,11 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 progress: Int,
                 fromUser: Boolean
             ) {
-                if (!isVolumeInit) {
-                    QuirkyAlarmUtils.initMusicForVolume(
-                        isVolumeInit,
-                        alarmSettingViewModel.activatedThemeDataId,
-                        context!!
-                    )
-                    isVolumeInit = true
-                }
+                QuirkyAlarmExoPlayer.releasePlayer()
+                QuirkyAlarmUtils.initMusicForVolume(
+                    alarmSettingViewModel.activatedThemeDataId,
+                    context!!
+                )
                 setAudioManagerVolume(progress)
                 alarmSettingViewModel.setAlarmVolume(progress)
                 volumeLevelText.text = alarmSettingViewModel.getAlarmVolume().toString().plus(" % ")

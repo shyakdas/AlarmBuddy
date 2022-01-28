@@ -200,18 +200,16 @@ class QuirkyAlarmUtils {
             }
         }
 
-        fun initMusicForVolume(isVolumeInit: Boolean, activateThemeId: Int, context: Context) {
-            if (!isVolumeInit) {
-                when (activateThemeId) {
-                    QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
-                        QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.kittyparty)
-                    }
-                    QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
-                        QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.hamster)
-                    }
-                    QuirkyAlarmConstant.PENGU_THEME_KEY -> {
-                        QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.penguine)
-                    }
+        fun initMusicForVolume(activateThemeId: Int, context: Context) {
+            when (activateThemeId) {
+                QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
+                    QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.kittyparty)
+                }
+                QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
+                    QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.hamster)
+                }
+                QuirkyAlarmConstant.PENGU_THEME_KEY -> {
+                    QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.penguine)
                 }
             }
         }
@@ -220,7 +218,7 @@ class QuirkyAlarmUtils {
             val mAudioManager = context.getSystemService(AUDIO_SERVICE) as AudioManager
             val currentVolume: Int = mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
             val maxVolume: Int = mAudioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-            return 100 * currentVolume/maxVolume;
+            return 100 * currentVolume / maxVolume;
         }
     }
 }
