@@ -18,13 +18,15 @@ import com.quirkyalarm.screens.alarmsettings.dialog.DialogListener
 import com.quirkyalarm.screens.alarmsettings.dialog.QuirkyAlarmTimePickerDialog
 import com.quirkyalarm.screens.alarmsettings.dialog.UpdateAlarmDialog
 import com.quirkyalarm.screens.alarmsettings.fragment.AlarmSettingFragment
+import com.quirkyalarm.screens.alarmsettings.listener.AlarmDeleteListener
 import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
-import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
-import com.quirkyalarm.utils.*
 import com.quirkyalarm.utils.ConstantsAndStatics
+import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
+import com.quirkyalarm.utils.QuirkyAlarmUtils
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -36,7 +38,7 @@ import java.util.*
 @ExperimentalCoroutinesApi
 @AndroidEntryPoint
 class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingListener,
-    View.OnClickListener, DialogListener {
+    View.OnClickListener, DialogListener, AlarmDeleteListener {
 
     private var fragmentManager: FragmentManager? = null
     private val alarmSettingViewModel by viewModels<AlarmSettingViewModel> { defaultViewModelProviderFactory }
@@ -214,7 +216,6 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL,
             alarmSettingViewModel.getActivatedDifficultyLevelId()
         )
-
         data.putInt(
             ConstantsAndStatics.BUNDLE_THEME,
             alarmSettingViewModel.getActivatedThemeId()
@@ -243,7 +244,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             if (!alarmSettingViewModel.equalBundles(updateBundleData!!, data)) {
                 confirmDialog(getString(R.string.update_alarm))
                 val updateAlarm = UpdateAlarmDialog(this)
-                updateAlarm.newInstance()
+                updateAlarm.newInstance(this)
                 updateAlarm.show(fragmentManager!!, getString(R.string.update_alarm))
             } else {
                 navigateToHomeActivity(data)
@@ -299,8 +300,8 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                 finish()
             }
             R.id.delete -> {
-                val alarmTimePicker = AlarmDeleteDialog()
-                alarmTimePicker.newInstance()
+                val alarmTimePicker = AlarmDeleteDialog(this)
+                alarmTimePicker.newInstance(this)
                 alarmTimePicker.show(fragmentManager!!, getString(R.string.alarm_time_dialog))
             }
         }
@@ -382,5 +383,26 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
     override fun onDestroy() {
         super.onDestroy()
         QuirkyAlarmExoPlayer.releasePlayer()
+    }
+
+    override fun onAlarmItemDelete() {
+        alarmSettingViewModel.deleteAlarm().observe(this, {
+            if (it) {
+                val bundle = Bundle()
+                bundle.putInt(
+                    ConstantsAndStatics.BUNDLE_KEY_OLD_ALARM_HOUR,
+                    alarmSettingViewModel.getOldAlarmHour()
+                )
+                bundle.putInt(
+                    ConstantsAndStatics.BUNDLE_KEY_OLD_ALARM_MINUTE,
+                    alarmSettingViewModel.getOldAlarmMinute()
+                )
+                bundle.putBoolean(ConstantsAndStatics.BUNDLE_KEY_ALARM_DELETE, true)
+                val intent = Intent()
+                intent.putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, bundle)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+        })
     }
 }

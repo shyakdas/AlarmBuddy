@@ -210,6 +210,12 @@ internal object ConstantsAndStatics {
     const val BUNDLE_KEY_ALARM_ID = "com.quirkyalarm.OLD_ALARM_ID"
 
     /**
+     * Bundle key for the Bundle that is passed with intent containing the data set by the
+     * user.
+     */
+    const val BUNDLE_KEY_ALARM_DELETE = "com.quirkyalarm.ALARM_DELETE_BUNDLE"
+
+    /**
      * Broadcast action: should now be destroyed.
      */
     const val ACTION_DESTROY_RING_ALARM_ACTIVITY =

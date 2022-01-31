@@ -44,8 +44,8 @@ class UpdateAlarmDialog(val listener: DialogListener) : DialogFragment(),
         }
     }
 
-    fun newInstance(): AlarmDeleteDialog {
-        return AlarmDeleteDialog()
+    fun newInstance(listener: DialogListener): UpdateAlarmDialog {
+        return UpdateAlarmDialog(listener)
     }
 
     override fun onResume() {

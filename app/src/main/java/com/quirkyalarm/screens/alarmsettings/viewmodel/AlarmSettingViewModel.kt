@@ -27,9 +27,7 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.THURSDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.TUESDAY
 import com.quirkyalarm.utils.QuirkyAlarmConstant.Companion.WEDNESDAY
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.*
 import java.time.LocalDate
 import java.time.LocalDateTime
 import javax.inject.Inject
@@ -613,13 +611,18 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
         return vibration
     }
 
-    fun deleteAlarm() {
-        viewModelScope.launch(Dispatchers.IO) {
-            alarmSettingRepository.deleteAlarm(
-                getAlarmDateTime()!!.hour,
-                getAlarmDateTime()!!.minute
-            )
+    fun deleteAlarm(): LiveData<Boolean> {
+        val deletionComplete = MutableLiveData<Boolean>()
+        val data = runBlocking {
+            async(Dispatchers.IO) {
+                alarmSettingRepository.deleteAlarm(
+                    getAlarmDateTime()!!.hour,
+                    getAlarmDateTime()!!.minute
+                )
+            }
         }
+        deletionComplete.value = data.isCompleted
+        return deletionComplete
     }
 
     fun equalBundles(updateBundle: Bundle, currentBundle: Bundle): Boolean {

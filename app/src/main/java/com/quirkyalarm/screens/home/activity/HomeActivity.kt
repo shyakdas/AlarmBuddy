@@ -4,7 +4,9 @@ import android.app.Activity
 import android.app.AlarmManager
 import android.app.AlarmManager.AlarmClockInfo
 import android.app.PendingIntent
+import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -42,9 +44,6 @@ import java.time.*
 import java.time.format.DateTimeFormatter
 import java.util.*
 import kotlin.collections.ArrayList
-import android.content.pm.PackageManager
-
-import android.content.ComponentName
 
 
 @ExperimentalCoroutinesApi
@@ -213,31 +212,33 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             data.getInt(ConstantsAndStatics.BUNDLE_KEY_OLD_ALARM_HOUR),
             data.getInt(ConstantsAndStatics.BUNDLE_KEY_OLD_ALARM_MINUTE)
         )
-
-        val alarmEntity = AlarmModel(
-            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
-            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE),
-            true,
-            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON),
-            data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS),
-            data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY),
-            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
-            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON),
-            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE),
-            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
-            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
-            data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
-            data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE)!!,
-            data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE), 0,
-            data.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS),
-            data.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL),
-            data.getInt(ConstantsAndStatics.BUNDLE_THEME)
-        )
-
-        addOrActivateAlarm(
-            MODE_ADD_NEW_ALARM, alarmEntity,
-            data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
-        )
+        if (data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_ALARM_DELETE)) {
+            initAlarmCount()
+        } else {
+            val alarmEntity = AlarmModel(
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE),
+                true,
+                data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME),
+                data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
+                data.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
+                data.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE)!!,
+                data.getBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE), 0,
+                data.getBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS),
+                data.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL),
+                data.getInt(ConstantsAndStatics.BUNDLE_THEME)
+            )
+            addOrActivateAlarm(
+                MODE_ADD_NEW_ALARM, alarmEntity,
+                data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+            )
+        }
     }
 
     /**
@@ -371,15 +372,15 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
     /**
      * This is written to enable disable broadcast receiver
      */
-    private fun enableOrDisableBroadCastReceiver(isToEnable:Boolean) {
+    private fun enableOrDisableBroadCastReceiver(isToEnable: Boolean) {
         val pm: PackageManager = applicationContext.packageManager
         val componentName = ComponentName(applicationContext, AlarmBroadcastReceiver::class.java)
-        if (isToEnable){
+        if (isToEnable) {
             pm.setComponentEnabledSetting(
                 componentName, PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
                 PackageManager.DONT_KILL_APP
             )
-        }else{
+        } else {
             pm.setComponentEnabledSetting(
                 componentName, PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                 PackageManager.DONT_KILL_APP

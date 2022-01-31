@@ -1,6 +1,5 @@
 package com.quirkyalarm.screens.alarmsettings.dialog
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,12 +7,13 @@ import android.view.ViewGroup
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.activityViewModels
 import com.quirkyalarm.R
+import com.quirkyalarm.screens.alarmsettings.listener.AlarmDeleteListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
-import com.quirkyalarm.screens.home.activity.HomeActivity
 import kotlinx.android.synthetic.main.dialog_delete_alarm.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
-class AlarmDeleteDialog : DialogFragment(), View.OnClickListener {
+class AlarmDeleteDialog(val alarmDeleteListener: AlarmDeleteListener) : DialogFragment(),
+    View.OnClickListener {
 
     private val alarmSettingViewModel: AlarmSettingViewModel by activityViewModels()
 
@@ -43,16 +43,13 @@ class AlarmDeleteDialog : DialogFragment(), View.OnClickListener {
             }
 
             R.id.delete_button -> {
-                alarmSettingViewModel.deleteAlarm()
-                val intent = Intent(activity, HomeActivity::class.java)
-                startActivity(intent)
-                activity?.finish()
+                alarmDeleteListener.onAlarmItemDelete()
             }
         }
     }
 
-    fun newInstance(): AlarmDeleteDialog {
-        return AlarmDeleteDialog()
+    fun newInstance(listener: AlarmDeleteListener): AlarmDeleteDialog {
+        return AlarmDeleteDialog(listener)
     }
 
     override fun onResume() {
