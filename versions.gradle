@@ -57,6 +57,7 @@ versions.apkName = "QuirkyAlarm"
 versions.versionName = "1.0.1.8"
 versions.javaVersion = 1.8
 versions.exoPlayer = "2.15.1"
+versions.leakCanaryVer = "2.8.1"
 ext.versions = versions
 
 def build_versions = [:]
@@ -241,6 +242,8 @@ deps.firebaseBom = "com.google.firebase:firebase-bom:28.4.1"
 deps.firebase = firebase
 
 deps.playCore = "com.google.android.play:core:$versions.playCore"
+deps.leakCanaryLib = "com.squareup.leakcanary:leakcanary-android:$versions.leakCanaryVer"
+
 
 deps.googleService = "com.google.gms:google-services:4.3.10"
 

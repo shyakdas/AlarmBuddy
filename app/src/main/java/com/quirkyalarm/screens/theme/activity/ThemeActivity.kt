@@ -287,4 +287,9 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
         setResult(Activity.RESULT_OK, intent)
         finish()
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        QuirkyAlarmExoPlayer.releasePlayer()
+    }
 }

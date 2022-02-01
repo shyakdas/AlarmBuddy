@@ -149,4 +149,7 @@ dependencies {
 
     // Play Core
     implementation deps.playCore
+
+    // Leak canary
+    debugImplementation deps.leakCanaryLib
 }

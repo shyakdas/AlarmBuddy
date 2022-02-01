@@ -21,15 +21,16 @@ object QuirkyAlarmExoPlayer {
      */
     fun initializePlayer(context: Context, media: Int) {
         // Before initializing the player we need to check the instance
-        player?.let {
-            it.play()
-            it.playWhenReady = true
-        }
-        player = SimpleExoPlayer.Builder(context).build().also {
-            val uri = RawResourceDataSource.buildRawResourceUri(media)
-            it.setMediaItem(MediaItem.fromUri(uri))
-            it.prepare()
-            it.playWhenReady = true
+        if (player != null) {
+            player?.play()
+            player?.playWhenReady = true
+        } else {
+            player = SimpleExoPlayer.Builder(context).build().also {
+                val uri = RawResourceDataSource.buildRawResourceUri(media)
+                it.setMediaItem(MediaItem.fromUri(uri))
+                it.prepare()
+                it.playWhenReady = true
+            }
         }
     }
 
