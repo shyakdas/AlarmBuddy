@@ -239,6 +239,7 @@ deps.analyticsKtx = "com.google.firebase:firebase-analytics-ktx"
 deps.firebaseCrashlytcis = "com.google.firebase:firebase-crashlytics-gradle:$versions.firebaseCrashlytics"
 deps.firebaseBom = "com.google.firebase:firebase-bom:28.4.1"
 deps.firebasePref = "com.google.firebase:perf-plugin:1.3.1"
+deps.firebasePerformancePlugin = "com.google.firebase:firebase-perf:20.0.5"
 deps.firebase = firebase
 
 deps.playCore = "com.google.android.play:core:$versions.playCore"

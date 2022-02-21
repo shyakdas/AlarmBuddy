@@ -88,7 +88,7 @@ dependencies {
     implementation deps.activity.activity_ktx
     implementation deps.fragment.runtime_ktx
     implementation deps.constraint_layout
-    implementation 'com.google.firebase:firebase-perf:19.0.5'
+    implementation deps.firebasePerformancePlugin
     testImplementation deps.junit
     implementation deps.cardview
     implementation deps.recyclerview
