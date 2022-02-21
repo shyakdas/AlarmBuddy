@@ -5,6 +5,7 @@ apply plugin: 'kotlin-kapt'
 apply plugin: 'dagger.hilt.android.plugin'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
+apply plugin: 'com.google.firebase.firebase-perf'
 
 def keystorePropertiesFile = rootProject.file("quirkyalarm.keystore")
 def keystoreProperties = new Properties()
@@ -87,6 +88,7 @@ dependencies {
     implementation deps.activity.activity_ktx
     implementation deps.fragment.runtime_ktx
     implementation deps.constraint_layout
+    implementation 'com.google.firebase:firebase-perf:19.0.5'
     testImplementation deps.junit
     implementation deps.cardview
     implementation deps.recyclerview
