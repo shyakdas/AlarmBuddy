@@ -115,7 +115,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
     }
 
     private fun initAlarmCount() {
-        homeViewModel.getTotalNumberOfAlarm().observe(this, {
+        homeViewModel.getTotalNumberOfAlarm().observe(this) {
             run {
                 // Once the count of the alarm is 5 or greater than 5,
                 // Displaying the rate popup
@@ -124,7 +124,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                     initEmptyView(it)
                 }
             }
-        })
+        }
     }
 
     override fun initView() {

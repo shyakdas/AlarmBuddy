@@ -234,7 +234,6 @@ deps.truth = "com.google.truth:truth:$versions.truth"
 
 def firebase = [:]
 deps.remoteConfig = "com.google.firebase:firebase-config:$versions.firebase"
-deps.analytics = "com.google.firebase:firebase-analytics"
 deps.crashlytics = "com.google.firebase:firebase-crashlytics-ktx"
 deps.analyticsKtx = "com.google.firebase:firebase-analytics-ktx"
 deps.firebaseCrashlytcis = "com.google.firebase:firebase-crashlytics-gradle:$versions.firebaseCrashlytics"

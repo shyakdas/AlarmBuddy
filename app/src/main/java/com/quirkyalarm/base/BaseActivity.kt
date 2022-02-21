@@ -1,14 +1,17 @@
 package com.quirkyalarm.base
 
 import android.os.Bundle
+import android.text.TextUtils
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentTransaction
+import com.google.android.play.core.review.ReviewInfo
 import com.google.android.play.core.review.ReviewManager
 import com.google.android.play.core.review.ReviewManagerFactory
-import com.google.android.play.core.review.ReviewInfo
 import com.google.android.play.core.tasks.Task
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.quirkyalarm.utils.ConstantsAndStatics
+import com.quirkyalarm.utils.QuirkyAlarmUtils
 import com.quirkyalarm.utils.SharedPreferenceUtils
 
 /**
@@ -24,6 +27,30 @@ abstract class BaseActivity(int: Int) : AppCompatActivity(int) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initView()
+        initCheckForUpdate()
+    }
+
+    /**
+     * This function will help to fetch the latest version of the app by remote config
+     * In case of force update we can handle it by remote config
+     * Remote config has two values
+     * 1. min_version_of_app
+     * 2. max_version_of_app
+     *
+     * To force update the user, change the min version of the app from firebase
+     * We have added remote_config_defaults to set the default values
+     */
+    private fun initCheckForUpdate() {
+        val appVersion: String = QuirkyAlarmUtils.getAppVersion(this)
+        val remoteConfig = FirebaseRemoteConfig.getInstance()
+        val minVersion = remoteConfig.getString("latest_version_of_app")
+        if (!TextUtils.isEmpty(minVersion) && !TextUtils.isEmpty(appVersion) && QuirkyAlarmUtils.checkMandateVersionApplicable(
+                QuirkyAlarmUtils.getAppVersionWithoutAlphaNumeric(minVersion),
+                QuirkyAlarmUtils.getAppVersionWithoutAlphaNumeric(appVersion)
+            )
+        ) {
+            QuirkyAlarmUtils.onUpdateNeeded(this)
+        }
     }
 
     /**

@@ -121,7 +121,6 @@ dependencies {
     // Firebase
     implementation deps.remoteConfig
     implementation platform(deps.firebaseBom)
-    implementation deps.analytics
     implementation deps.crashlytics
     implementation deps.analyticsKtx
 

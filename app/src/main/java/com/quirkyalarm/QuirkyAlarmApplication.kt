@@ -1,15 +1,16 @@
 package com.quirkyalarm
 
 import android.app.Application
-import androidx.lifecycle.Lifecycle
+import android.util.Log
 import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.OnLifecycleEvent
 import androidx.lifecycle.ProcessLifecycleOwner
+import com.google.firebase.FirebaseApp
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.ktx.Firebase
-import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
@@ -18,15 +19,34 @@ class QuirkyAlarmApplication : Application(), LifecycleObserver {
     override fun onCreate() {
         super.onCreate()
         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(isFirebaseEnabled())
+        initFirebaseRemoteConfig()
         if (isFirebaseEnabled()) {
             firebaseAnalytics = Firebase.analytics
         }
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
     }
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
-    private fun onAppBackgrounded() {
-        QuirkyAlarmExoPlayer.releasePlayer()
+    private fun initFirebaseRemoteConfig() {
+        FirebaseApp.initializeApp(this)
+        FirebaseRemoteConfig.getInstance().apply {
+            //set this during development
+            val configSettings = FirebaseRemoteConfigSettings.Builder()
+                .setMinimumFetchIntervalInSeconds(0)
+                .build()
+            setConfigSettingsAsync(configSettings)
+            //set this during development
+
+            setDefaultsAsync(R.xml.remote_config_defaults)
+            fetchAndActivate().addOnCompleteListener { task ->
+                val updated = task.result
+                if (task.isSuccessful) {
+                    val updated = task.result
+                    Log.d("QuirkyAlarmApplication", "Config params updated: $updated")
+                } else {
+                    Log.d("QuirkyAlarmApplication", "Config params updated: $updated")
+                }
+            }
+        }
     }
 
     companion object {

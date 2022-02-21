@@ -58,7 +58,7 @@
     <string name="currently_using_this">Currently Using This</string>
     <string name="rate_us">Rate Us</string>
     <string name="privacy_policy">Privacy Policy</string>
-    <string name="app_version">Quirky Alarm 1.0.1.8</string>
+    <string name="app_version">Quirky Alarm 1.0.1</string>
     <string name="rate_us_title">Like using Quirky Alarm?</string>
     <string name="rate_us_message">Recommend us to others by \n&#160;&#160;&#160;&#160;&#160;rating us on Play Store</string>
     <string name="turn_off">Turn Off</string>
@@ -111,4 +111,7 @@
     <string name="time_12hour">%d:%02d\u0020%s</string>
     <string name="date">%s,\u0020%02d\u0020%s</string>
 
+    <string name="update_app">Quirky Alarm needs update</string>
+    <string name="dialog_update_available_message">You are on older app version. You can use the app only if you update it</string>
+    <string name="update_now">Update now</string>
 </resources>
