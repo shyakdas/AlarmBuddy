@@ -1,6 +1,6 @@
 package com.quirkyalarm.screens.home.activity
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.app.AlarmManager
 import android.app.AlarmManager.AlarmClockInfo
 import android.app.PendingIntent
@@ -36,13 +36,10 @@ import com.quirkyalarm.utils.QuirkyAlarmUtils
 import com.quirkyalarm.widget.imageutil.QAImageUtil
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_home.*
-import kotlinx.android.synthetic.main.activity_notification.view.*
 import kotlinx.android.synthetic.main.alarm_empty_state.*
-import kotlinx.android.synthetic.main.include_add_layout.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import java.time.*
 import java.time.format.DateTimeFormatter
-import java.util.*
 import kotlin.collections.ArrayList
 
 
@@ -63,7 +60,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
 
     private val launcher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == Activity.RESULT_OK) {
+            if (result.resultCode == AppCompatActivity.RESULT_OK) {
                 val intent: Intent? = result.data
                 intent?.let {
                     initAlarmData(intent)
@@ -73,7 +70,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
 
     private val alarmItemClickLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == Activity.RESULT_OK) {
+            if (result.resultCode == AppCompatActivity.RESULT_OK) {
                 val intent: Intent? = result.data
                 intent?.let {
                     initUpdateAlarmData(intent)

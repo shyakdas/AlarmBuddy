@@ -1,6 +1,6 @@
 package com.quirkyalarm.screens.alarmsettings.activity
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
@@ -52,7 +52,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
 
     private val themeResultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == Activity.RESULT_OK) {
+            if (result.resultCode == AppCompatActivity.RESULT_OK) {
                 val intent: Intent? = result.data
                 intent?.let {
                     alarmSettingViewModel.setActivatedThemeId(
@@ -67,7 +67,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
 
     private var difficultyResultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == Activity.RESULT_OK) {
+            if (result.resultCode == AppCompatActivity.RESULT_OK) {
                 val intent: Intent? = result.data
                 intent?.let {
                     alarmSettingViewModel.setActivatedDifficultyLevelId(
