@@ -1,6 +1,5 @@
 package com.quirkyalarm.screens.home.activity
 
-import androidx.appcompat.app.AppCompatActivity
 import android.app.AlarmManager
 import android.app.AlarmManager.AlarmClockInfo
 import android.app.PendingIntent
@@ -19,6 +18,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
@@ -33,14 +33,11 @@ import com.quirkyalarm.screens.privacy.PrivacyActivity
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmUtils
-import com.quirkyalarm.widget.imageutil.QAImageUtil
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_home.*
-import kotlinx.android.synthetic.main.alarm_empty_state.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import java.time.*
 import java.time.format.DateTimeFormatter
-import kotlin.collections.ArrayList
 
 
 @ExperimentalCoroutinesApi
@@ -138,7 +135,6 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         if (alarmCount > 0) {
             alarm_empty_state.visibility = View.GONE
         } else {
-            QAImageUtil.loadGif(empty_image, R.drawable.empty_state, null)
             alarm_empty_state.visibility = View.VISIBLE
         }
     }

@@ -11,6 +11,7 @@ import com.quirkyalarm.widget.imageutil.QAImageUtil
 import kotlinx.android.synthetic.main.fragment_intro_difficulty.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
+@ExperimentalCoroutinesApi
 class IntroDifficultyFragment : BaseFragment(R.layout.fragment_intro_difficulty),
     View.OnClickListener {
 
@@ -19,7 +20,6 @@ class IntroDifficultyFragment : BaseFragment(R.layout.fragment_intro_difficulty)
         QAImageUtil.loadGif(slideImageView, R.drawable.slide3, null)
     }
 
-    @ExperimentalCoroutinesApi
     override fun onClick(p0: View?) {
         when (p0?.id) {
             R.id.letStart -> navigateToHomeActivity()
