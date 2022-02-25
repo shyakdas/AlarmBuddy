@@ -33,9 +33,11 @@
         <item>@color/white</item>
         <item>@color/white</item>
         <item>@color/white</item>
+        <item>@color/white</item>
     </array>
 
     <array name="array_dot_inactive">
+        <item>@color/indicator_in_active_color</item>
         <item>@color/indicator_in_active_color</item>
         <item>@color/indicator_in_active_color</item>
         <item>@color/indicator_in_active_color</item>

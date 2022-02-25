@@ -15,11 +15,15 @@ import com.quirkyalarm.screens.intro.adapter.IntroductionViewPagerAdapter
 import com.quirkyalarm.screens.intro.viewmodel.IntroductionViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_introduction.*
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 
+@ExperimentalCoroutinesApi
 @AndroidEntryPoint
 class IntroductionActivity : BaseActivity(R.layout.activity_introduction) {
 
     private val introductionViewModel by viewModels<IntroductionViewModel> { defaultViewModelProviderFactory }
+
+    @ExperimentalCoroutinesApi
     private lateinit var pagerAdapter: IntroductionViewPagerAdapter
     private lateinit var dots: Array<TextView?>
 
@@ -63,7 +67,7 @@ class IntroductionActivity : BaseActivity(R.layout.activity_introduction) {
     }
 
     private fun addBottomDots(currentPage: Int) {
-        dots = arrayOfNulls(3)
+        dots = arrayOfNulls(4)
         val colorsActive = resources.getIntArray(R.array.array_dot_active)
         val colorsInactive = resources.getIntArray(R.array.array_dot_inactive)
         indicatorContainer.removeAllViews()

@@ -20,8 +20,6 @@
         android:id="@+id/introductionViewPager"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="@dimen/dp_20"
-        android:layout_marginBottom="@dimen/dp_20"
         android:overScrollMode="never"
         app:layout_constraintBottom_toBottomOf="@id/indicatorContainer"
         app:layout_constraintEnd_toEndOf="parent"

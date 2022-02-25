@@ -75,15 +75,6 @@
     <string name="auto_start_permission_message">Quirky Alarm needs the following permission to function properly:- \nAuto Start. </string>
     <string name="display_pop_up_window_message">Quirky Alarm needs the following permission to function properly:- \nDisplay popup window while running in background and Display popup window</string>
     <string name="setting">Settings</string>
-    <!-- Introduction screen -->
-    <string name="fun_puzzle_game">A Fun Puzzle Game</string>
-    <string name="intro_puzzle_sub_header">Find the right ONE to turn off alarm</string>
-    <string name="cute_animation">Cute Animations</string>
-    <string name="intro_animation_sub_header">Pick your favourite animation</string>
-    <string name="intro_difficulty_levels">3 Difficulty Levels</string>
-    <string name="intro_difficulty_sub_header">Challenge yourself with more characters.</string>
-    <string name="let_start">Let\'s Start</string>
-
     <string name="notifContent_ring">Alarm ringing. Tap to launch alarm screen.</string>
     <string name="notifContent_snooze">Alarm snoozed. Tap to dismiss it.</string>
     <string name="updateAlarm_notifMessage">Activating alarms. This may take a while…</string>

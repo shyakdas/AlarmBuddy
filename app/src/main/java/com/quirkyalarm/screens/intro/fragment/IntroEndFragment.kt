@@ -7,23 +7,17 @@ import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.SharedPreferenceUtils
-import com.quirkyalarm.widget.imageutil.QAImageUtil
-import kotlinx.android.synthetic.main.fragment_intro_difficulty.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 @ExperimentalCoroutinesApi
-class IntroDifficultyFragment : BaseFragment(R.layout.fragment_intro_difficulty),
+class IntroEndFragment : BaseFragment(R.layout.fragment_intro_end),
     View.OnClickListener {
 
     override fun initData() {
-        letStart.setOnClickListener(this)
-        QAImageUtil.loadGif(slideImageView, R.drawable.slide3, null)
     }
 
     override fun onClick(p0: View?) {
-        when (p0?.id) {
-            R.id.letStart -> navigateToHomeActivity()
-        }
+
     }
 
     @ExperimentalCoroutinesApi
