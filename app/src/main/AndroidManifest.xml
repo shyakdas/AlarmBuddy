@@ -66,8 +66,7 @@
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen"
             tools:ignore="LockedOrientationActivity" />
 
-        <receiver
-            android:name=".receiver.AlarmBroadcastReceiver"/>
+        <receiver android:name=".receiver.AlarmBroadcastReceiver" />
 
         <activity
             android:name=".screens.common.ActivityIntentManager"
@@ -142,6 +141,7 @@
             android:enabled="true"
             android:exported="false"
             android:screenOrientation="portrait"
+            android:theme="@style/IntroductionTheme"
             tools:ignore="LockedOrientationActivity" />
 
         <activity
@@ -149,11 +149,11 @@
             android:screenOrientation="portrait"
             android:showOnLockScreen="true"
             tools:ignore="LockedOrientationActivity">
-        <intent-filter>
-            <action android:name="android.intent.action.SHOW_ALARMS" />
-            <category android:name="android.intent.category.DEFAULT" />
+            <intent-filter>
+                <action android:name="android.intent.action.SHOW_ALARMS" />
+                <category android:name="android.intent.category.DEFAULT" />
 
-        </intent-filter>
+            </intent-filter>
         </activity>
     </application>
 </manifest>

@@ -3,6 +3,7 @@ package com.quirkyalarm.base
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentTransaction
 
 abstract class BaseFragment(int: Int) : Fragment(int) {
 

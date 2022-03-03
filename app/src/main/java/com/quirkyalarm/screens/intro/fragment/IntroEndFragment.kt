@@ -1,23 +1,24 @@
 package com.quirkyalarm.screens.intro.fragment
 
 import android.content.Intent
-import android.view.View
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.SharedPreferenceUtils
+import kotlinx.android.synthetic.main.fragment_intro_end.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
-@ExperimentalCoroutinesApi
-class IntroEndFragment : BaseFragment(R.layout.fragment_intro_end),
-    View.OnClickListener {
+class IntroEndFragment : BaseFragment(R.layout.fragment_intro_end) {
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     override fun initData() {
-    }
-
-    override fun onClick(p0: View?) {
-
+        endPrevButton.setOnClickListener {
+            requireActivity().onBackPressed()
+        }
+        endNextButton.setOnClickListener {
+            navigateToHomeActivity()
+        }
     }
 
     @ExperimentalCoroutinesApi

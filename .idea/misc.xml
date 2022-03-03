@@ -7,7 +7,7 @@
         <entry key="app/src/main/res/layout/activity_alarm_setting.xml" value="0.20462962962962963" />
         <entry key="app/src/main/res/layout/activity_difficulty.xml" value="0.20462962962962963" />
         <entry key="app/src/main/res/layout/activity_dismiss_alarm.xml" value="0.1935185185185185" />
-        <entry key="app/src/main/res/layout/activity_home.xml" value="0.20462962962962963" />
+        <entry key="app/src/main/res/layout/activity_home.xml" value="0.1927710843373494" />
         <entry key="app/src/main/res/layout/activity_introduction.xml" value="0.1935185185185185" />
         <entry key="app/src/main/res/layout/activity_notification.xml" value="0.20462962962962963" />
         <entry key="app/src/main/res/layout/activity_privacy.xml" value="0.24820512820512822" />
@@ -26,7 +26,11 @@
         <entry key="app/src/main/res/layout/fragment_difficulty_label.xml" value="0.24820512820512822" />
         <entry key="app/src/main/res/layout/fragment_intro_animaition.xml" value="0.1935185185185185" />
         <entry key="app/src/main/res/layout/fragment_intro_difficulty.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/fragment_intro_end.xml" value="0.22407407407407406" />
+        <entry key="app/src/main/res/layout/fragment_intro_find_culprit.xml" value="0.22407407407407406" />
+        <entry key="app/src/main/res/layout/fragment_intro_how_work.xml" value="0.22407407407407406" />
         <entry key="app/src/main/res/layout/fragment_intro_puzzle.xml" value="0.1935185185185185" />
+        <entry key="app/src/main/res/layout/fragment_intro_welcome.xml" value="0.165" />
         <entry key="app/src/main/res/layout/fragment_notification_option.xml" value="0.1935185185185185" />
         <entry key="app/src/main/res/layout/fragment_theme.xml" value="0.2520833333333333" />
         <entry key="app/src/main/res/layout/header_layout.xml" value="0.20462962962962963" />

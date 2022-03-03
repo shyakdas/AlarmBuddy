@@ -11,6 +11,16 @@
         <item name="android:textColorSecondary">@color/black</item>
     </style>
 
+    <style name="IntroductionTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/introduction_theme_color</item>
+        <item name="colorPrimaryDark">@color/introduction_theme_color</item>
+        <item name="colorAccent">@color/introduction_theme_color</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:textColorSecondary">@color/black</item>
+    </style>
+
     <style name="SplashTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>

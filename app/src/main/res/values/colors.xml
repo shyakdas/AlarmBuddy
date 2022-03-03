@@ -29,6 +29,7 @@
     <color name="intro_background">#735ffa</color>
     <color name="intro_header_text_color">#9013fe</color>
     <color name="indicator_in_active_color">#392f7c</color>
+    <color name="introduction_theme_color">#735FFA</color>
     <array name="array_dot_active">
         <item>@color/white</item>
         <item>@color/white</item>
