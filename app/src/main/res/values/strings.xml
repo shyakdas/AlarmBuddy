@@ -104,4 +104,6 @@
     <string name="update_app">Quirky Alarm needs update</string>
     <string name="dialog_update_available_message">You are on older app version. You can use the app only if you update it</string>
     <string name="update_now">Update now</string>
+    <string name="update_text">An update has just been downloaded</string>
+    <string name="restart">RESTART</string>
 </resources>

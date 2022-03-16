@@ -28,8 +28,6 @@ class QuirkyAlarmConstant {
         const val IS_SNOOZE_ON = "is_snooze_on"
         const val NOTIFICATION_OPTION = "notification_option"
         const val USER_RATED = "USER_RATED"
-        const val AM: String = "AM"
-        const val PM: String = "PM"
         const val ACTIVATE_THEME: String = "activate_theme"
         const val ACTIVATE_DIFFICULTY: String = "activate_difficulty_level"
         const val SUNDAY = "Su"

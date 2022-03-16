@@ -19,6 +19,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
@@ -474,5 +475,17 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             handler.sendMessageAtFrontOfQueue(message)
         }
         thread.start()
+    }
+
+    override fun popupSnackBarForCompleteUpdate() {
+        Snackbar.make(
+            findViewById(R.id.activity_home),
+            R.string.update_text,
+            Snackbar.LENGTH_INDEFINITE
+        ).apply {
+            setAction(R.string.restart) { appUpdateManager.completeUpdate() }
+            setActionTextColor(resources.getColor(R.color.colorAccent))
+            show()
+        }
     }
 }

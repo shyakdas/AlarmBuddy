@@ -1,10 +1,19 @@
 package com.quirkyalarm.base
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.TextUtils
+import android.util.Log
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentTransaction
+import com.google.android.play.core.appupdate.AppUpdateManager
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.install.InstallState
+import com.google.android.play.core.install.InstallStateUpdatedListener
+import com.google.android.play.core.install.model.AppUpdateType
+import com.google.android.play.core.install.model.InstallStatus
+import com.google.android.play.core.install.model.UpdateAvailability
 import com.google.android.play.core.review.ReviewInfo
 import com.google.android.play.core.review.ReviewManager
 import com.google.android.play.core.review.ReviewManagerFactory
@@ -24,11 +33,77 @@ abstract class BaseActivity(int: Int) : AppCompatActivity(int) {
 
     private val fragmentTransaction: FragmentTransaction = supportFragmentManager.beginTransaction()
     private var reviewManager: ReviewManager? = null
+    lateinit var appUpdateManager: AppUpdateManager
+    private var installStateUpdatedListener: InstallStateUpdatedListener =
+        object : InstallStateUpdatedListener {
+            override fun onStateUpdate(state: InstallState) {
+                when {
+                    state.installStatus() == InstallStatus.DOWNLOADED -> {
+                        //CHECK THIS if AppUpdateType.FLEXIBLE, otherwise you can skip
+                        popupSnackBarForCompleteUpdate()
+                    }
+                    state.installStatus() == InstallStatus.INSTALLED -> {
+                        appUpdateManager.unregisterListener(this)
+                    }
+                    else -> {
+                        Log.i("TAG", "InstallStateUpdatedListener: state: " + state.installStatus())
+                    }
+                }
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initView()
         initCheckForUpdate()
+        initInAppUpdate()
+    }
+
+    /**
+     * This method will responsible to update the app
+     * Here we are using Flexible update,
+     * In Flexible update, play store will not restart the app automatically
+     */
+    private fun initInAppUpdate() {
+        appUpdateManager = AppUpdateManagerFactory.create(this)
+        appUpdateManager.registerListener(installStateUpdatedListener)
+        appUpdateManager.appUpdateInfo.addOnSuccessListener { appUpdateInfo ->
+            if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
+                && appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)
+            ) {
+                // Request the update.
+                appUpdateManager.startUpdateFlowForResult(
+                    // Pass the intent that is returned by 'getAppUpdateInfo()'.
+                    appUpdateInfo,
+                    // Or 'AppUpdateType.FLEXIBLE' for flexible updates.
+                    AppUpdateType.FLEXIBLE,
+                    // The current activity making the update request.
+                    this,
+                    // Include a request code to later monitor this update request.
+                    1001
+                )
+            }
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 1001) {
+            if (requestCode != RESULT_OK) {
+                Log.e("TAG", "Update flow failed! Result code: $resultCode")
+                // If the update is cancelled or fails,
+                // you can request to start the update again.
+            }
+        }
+    }
+
+    open fun popupSnackBarForCompleteUpdate() {
+        // Child class will implement this method
+    }
+
+    override fun onStop() {
+        super.onStop()
+        appUpdateManager.unregisterListener(installStateUpdatedListener);
     }
 
     /**
@@ -112,9 +187,5 @@ abstract class BaseActivity(int: Int) : AppCompatActivity(int) {
 
     fun trackClickEventWithData(eventType: String, eventValue: String) {
         QuirkyAmplitudeAnalytics.trackDataClickEvent(application, eventType, eventValue)
-    }
-
-    fun trackEventWithData(eventType: String, eventValue: String) {
-        QuirkyAmplitudeAnalytics.trackDataEvent(application, eventType, eventValue)
     }
 }
