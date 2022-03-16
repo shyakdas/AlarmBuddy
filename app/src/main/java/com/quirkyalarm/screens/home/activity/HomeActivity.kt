@@ -18,8 +18,8 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.AlarmListener
@@ -33,6 +33,7 @@ import com.quirkyalarm.screens.privacy.PrivacyActivity
 import com.quirkyalarm.utils.BottomOffsetDecoration
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmUtils
+import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_home.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -57,7 +58,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
 
     private val launcher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == AppCompatActivity.RESULT_OK) {
+            if (result.resultCode == RESULT_OK) {
                 val intent: Intent? = result.data
                 intent?.let {
                     initAlarmData(intent)
@@ -67,7 +68,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
 
     private val alarmItemClickLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == AppCompatActivity.RESULT_OK) {
+            if (result.resultCode == RESULT_OK) {
                 val intent: Intent? = result.data
                 intent?.let {
                     initUpdateAlarmData(intent)
@@ -92,10 +93,12 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.rate_us -> {
+                trackClickEvent(QuirkyAnalyticsEventsKey.RATE_US)
                 QuirkyAlarmUtils.navigateToPlayStore(this)
                 return true
             }
             R.id.privacy_policy -> {
+                trackClickEvent(QuirkyAnalyticsEventsKey.PRIVACY_POLICY)
                 navigateToPrivacy()
                 return true
             }
@@ -148,6 +151,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
     }
 
     private fun navigateToAlarmSetting() {
+        trackClickEvent(QuirkyAnalyticsEventsKey.ADD_ALARM)
         val intent = Intent(this, SettingActivity::class.java)
         intent.action = ConstantsAndStatics.ACTION_NEW_ALARM
         launcher.launch(intent)
@@ -408,6 +412,16 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                 alarmModel.alarmTime.minute
             )
         }
+        // Track events
+        trackClickEventWithData(
+            QuirkyAnalyticsEventsKey.ALARM_TOGGLE_STATUS,
+            Gson().toJson(
+                homeViewModel.getAlarmEntity(
+                    alarmModel.alarmTime.hour,
+                    alarmModel.alarmTime.minute
+                )
+            )
+        )
     }
 
     override fun onBackPressed() {
@@ -424,6 +438,11 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
                     bundle.putIntegerArrayList(
                         ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS,
                         data.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+                    )
+                    // Track events
+                    trackClickEventWithData(
+                        QuirkyAnalyticsEventsKey.ALARM_ITEM_SELECTION,
+                        bundle.toString()
                     )
                     val intent = Intent(this@HomeActivity, SettingActivity::class.java)
                         .setAction(ConstantsAndStatics.ACTION_EXISTING_ALARM)

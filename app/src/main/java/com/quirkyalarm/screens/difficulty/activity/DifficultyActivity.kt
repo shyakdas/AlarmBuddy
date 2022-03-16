@@ -16,6 +16,7 @@ import com.quirkyalarm.screens.alarmsettings.activity.SettingActivity
 import com.quirkyalarm.screens.difficulty.viewmodel.DifficultyViewModel
 import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_difficulty.*
 import kotlinx.android.synthetic.main.activity_theme.pager
@@ -53,7 +54,7 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
     }
 
     private fun initThemeData() {
-        difficultyViewModel.getDifficultyStateList().observe(this, { mList ->
+        difficultyViewModel.getDifficultyStateList().observe(this) { mList ->
             difficultyLabelList = mList as ArrayList<DifficultyModel>
             if (difficultyModel != null) {
                 difficultyLabelList.forEach {
@@ -61,7 +62,7 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
                 }
             }
             initLabelTab()
-        })
+        }
     }
 
     private fun initLabelTab() {
@@ -143,11 +144,21 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
                     QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
                     QuirkyAlarmConstant.LABEL_LOW
                 )
+                // Track Event
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.ACTIVATED_DIFFICULTY_TYPE,
+                    "Low level"
+                )
             }
             QuirkyAlarmConstant.ONE_POSITION -> {
                 intent.putExtra(
                     QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
                     QuirkyAlarmConstant.LABEL_MEDIUM
+                )
+                // Track Event
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.ACTIVATED_DIFFICULTY_TYPE,
+                    "Medium level"
                 )
             }
             QuirkyAlarmConstant.TWO_POSITION -> {
@@ -155,9 +166,14 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
                     QuirkyAlarmConstant.ACTIVATE_DIFFICULTY,
                     QuirkyAlarmConstant.LABEL_HIGH
                 )
+                // Track Event
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.ACTIVATED_DIFFICULTY_TYPE,
+                    "High level"
+                )
             }
         }
-        setResult(AppCompatActivity.RESULT_OK, intent)
+        setResult(RESULT_OK, intent)
         finish()
     }
 
@@ -195,5 +211,10 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
         pager.currentItem = tab?.position as Int
         position = tab.position
         initButton(difficultyLabelList[position])
+        // Track Event
+        trackClickEventWithData(
+            QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_DIFFICULTY,
+            position.toString()
+        )
     }
 }

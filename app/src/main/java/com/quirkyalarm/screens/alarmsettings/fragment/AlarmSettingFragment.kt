@@ -24,6 +24,7 @@ import com.quirkyalarm.screens.repeat.RepeatAdapter
 import com.quirkyalarm.screens.snooze.SnoozeAdapter
 import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
 import com.quirkyalarm.utils.QuirkyAlarmUtils
+import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_alarm_setting.*
 import kotlinx.android.synthetic.main.include_repeat.*
@@ -103,32 +104,40 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         if (!isExpandable) {
             when (v?.id) {
                 R.id.alarm_time_layout -> {
+                    trackClickEvent(QuirkyAnalyticsEventsKey.ALARM_CLOCK)
                     listener.onRequestAlarmTime()
                 }
                 R.id.animation_layout -> {
+                    trackClickEvent(QuirkyAnalyticsEventsKey.ALARM_BUDDY)
                     listener.onRequestAlarmTheme()
                 }
                 R.id.difficulty_layout -> {
+                    trackClickEvent(QuirkyAnalyticsEventsKey.ALARM_DIFFICULTY)
                     listener.onRequestDifficultyLevel(themeModel, difficultyModel)
                 }
 
                 R.id.label_layout -> {
+                    trackClickEvent(QuirkyAnalyticsEventsKey.ALARM_LABEL)
                     listener.onRequestAlarmNotes(alarmNote = alarmNotes)
                 }
 
                 R.id.save_alarm -> {
+                    trackClickEvent(QuirkyAnalyticsEventsKey.SAVE_ALARM)
                     listener.onSaveButtonClick()
                 }
 
                 R.id.repeat_layout -> {
+                    trackClickEvent(QuirkyAnalyticsEventsKey.ALARM_REPEAT)
                     navigateToAlarmRepeat()
                 }
 
                 R.id.snooze_layout -> {
+                    trackClickEvent(QuirkyAnalyticsEventsKey.ALARM_SNOOZE)
                     navigateToSnooze()
                 }
 
                 R.id.volume_layout -> {
+                    trackClickEvent(QuirkyAnalyticsEventsKey.ALARM_VOLUME)
                     navigateToVolumeLayout()
                 }
 
@@ -145,6 +154,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             }
         } else {
             if (v?.id == R.id.vibrationImage) {
+                trackClickEvent(QuirkyAnalyticsEventsKey.VIBRATION_ALARM)
                 setVibration()
             } else {
                 collapseExpandableView()
@@ -361,6 +371,11 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             } else {
                 alarmSettingViewModel.getRepeatDays()?.remove(position + 1)
             }
+            // track event
+            trackClickEventWithData(
+                QuirkyAnalyticsEventsKey.ON_REPEAT_DAY_SELECTED,
+                mRepeatList[position].toString()
+            )
         }
         initSetAlarmRepeatDaysText()
     }

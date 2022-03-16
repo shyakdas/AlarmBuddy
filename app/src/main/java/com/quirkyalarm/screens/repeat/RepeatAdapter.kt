@@ -48,8 +48,8 @@ class RepeatAdapter(
             view.repeatLayout.repeat_days.layoutParams.height = itemWidth
 
             itemView.setOnClickListener {
-                listener.onItemClick(adapterPosition)
-                if (mRepeatList[adapterPosition].isSelected) {
+                listener.onItemClick(absoluteAdapterPosition)
+                if (mRepeatList[absoluteAdapterPosition].isSelected) {
                     onSelected()
                 } else {
                     onDeSelected()

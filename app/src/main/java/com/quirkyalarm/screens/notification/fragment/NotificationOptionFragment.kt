@@ -12,6 +12,7 @@ import com.quirkyalarm.screens.notification.activity.NotificationStatusActivity
 import com.quirkyalarm.screens.notification.viewmodel.NotificationViewModel
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_notification_option.*
 import java.time.LocalTime
@@ -113,12 +114,22 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
                 val intent1 = Intent(ConstantsAndStatics.ACTION_CANCEL_ALARM)
                 requireActivity().sendBroadcast(intent1)
                 navigateToOffAlarm()
+                // Track Event
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.ALARM_OFF,
+                    alarmId.toString()
+                )
             }
 
             R.id.snooze_layout -> {
                 val intent = Intent(ConstantsAndStatics.ACTION_SNOOZE_ALARM)
                 requireActivity().sendBroadcast(intent)
                 navigateToSnoozeAlarm()
+                // Track Event
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.SNOOZE_NOTIFICATION_ALARM,
+                    alarmId.toString()
+                )
             }
         }
     }

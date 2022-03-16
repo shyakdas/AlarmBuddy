@@ -13,7 +13,6 @@ import com.quirkyalarm.R
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import kotlinx.android.synthetic.main.dialog_add_label.*
 
-
 open class AddLabelDialog : DialogFragment(), View.OnClickListener {
 
     private val alarmSettingViewModel: AlarmSettingViewModel by activityViewModels()

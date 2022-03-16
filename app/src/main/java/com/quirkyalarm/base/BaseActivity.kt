@@ -12,6 +12,7 @@ import com.google.android.play.core.tasks.Task
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmUtils
+import com.quirkyalarm.utils.QuirkyAmplitudeAnalytics
 import com.quirkyalarm.utils.SharedPreferenceUtils
 
 /**
@@ -103,5 +104,17 @@ abstract class BaseActivity(int: Int) : AppCompatActivity(int) {
         val prefDialog = supportFragmentManager.findFragmentByTag(fragmentByTag)
         if (prefDialog != null) fragmentTransaction.remove(prefDialog)
         fragmentTransaction.addToBackStack(null)
+    }
+
+    fun trackClickEvent(eventType: String) {
+        QuirkyAmplitudeAnalytics.trackOnClickEvent(application, eventType)
+    }
+
+    fun trackClickEventWithData(eventType: String, eventValue: String) {
+        QuirkyAmplitudeAnalytics.trackDataClickEvent(application, eventType, eventValue)
+    }
+
+    fun trackEventWithData(eventType: String, eventValue: String) {
+        QuirkyAmplitudeAnalytics.trackDataEvent(application, eventType, eventValue)
     }
 }

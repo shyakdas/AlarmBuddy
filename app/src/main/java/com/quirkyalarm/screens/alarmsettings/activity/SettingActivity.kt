@@ -23,10 +23,8 @@ import com.quirkyalarm.screens.alarmsettings.listener.AlarmSettingListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
+import com.quirkyalarm.utils.*
 import com.quirkyalarm.utils.ConstantsAndStatics
-import com.quirkyalarm.utils.QuirkyAlarmConstant
-import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
-import com.quirkyalarm.utils.QuirkyAlarmUtils
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -252,6 +250,9 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         } else {
             navigateToHomeActivity(data)
         }
+
+        // Track event
+        trackClickEventWithData(QuirkyAnalyticsEventsKey.SAVE_ALARM, data.toString())
     }
 
     private fun navigateToHomeActivity(data: Bundle) {
@@ -386,7 +387,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
     }
 
     override fun onAlarmItemDelete() {
-        alarmSettingViewModel.deleteAlarm().observe(this, {
+        alarmSettingViewModel.deleteAlarm().observe(this) {
             if (it) {
                 val bundle = Bundle()
                 bundle.putInt(
@@ -402,7 +403,9 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                 intent.putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, bundle)
                 setResult(RESULT_OK, intent)
                 finish()
+                // Track event
+                trackClickEventWithData(QuirkyAnalyticsEventsKey.DELETE_ALARM, bundle.toString())
             }
-        })
+        }
     }
 }

@@ -244,7 +244,8 @@ deps.firebase = firebase
 
 deps.playCore = "com.google.android.play:core:$versions.playCore"
 deps.leakCanaryLib = "com.squareup.leakcanary:leakcanary-android:$versions.leakCanaryVer"
-
+deps.amplitude = "com.amplitude:android-sdk:2.36.1"
+deps.squareup = "com.squareup.okhttp3:okhttp:4.2.2"
 
 deps.googleService = "com.google.gms:google-services:4.3.10"
 

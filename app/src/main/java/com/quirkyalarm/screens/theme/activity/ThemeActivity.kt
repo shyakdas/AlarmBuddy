@@ -1,12 +1,12 @@
 package com.quirkyalarm.screens.theme.activity
 
-import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
 import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.google.android.material.tabs.TabLayout
@@ -17,6 +17,7 @@ import com.quirkyalarm.screens.alarmsettings.activity.SettingActivity
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
+import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import com.quirkyalarm.utils.QuirkyViewPagerAdapter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_theme.*
@@ -80,13 +81,13 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
 
     // Initialize the view model data
     open fun initThemeData() {
-        themeViewModel.getThemeListItem().observe(this, { mList ->
+        themeViewModel.getThemeListItem().observe(this) { mList ->
             themeList = mList as ArrayList<ThemeModel>
             mList.forEach {
                 it.isActiveTheme = activateThemeId == it.themeId
             }
             initTab()
-        })
+        }
     }
 
     // Init Tab { This is a dynamic viewpager}
@@ -155,6 +156,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     }
 
     override fun onTabSelected(tab: TabLayout.Tab?) {
+        trackClickEvent(QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_ALARM_BUDDY)
         tab?.position?.let { setUpMusic(it) }
         val view = tab?.customView
         view?.theme_image?.background =
@@ -177,17 +179,33 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                     this,
                     R.raw.kittyparty
                 )
+                // Track Event
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_ALARM_BUDDY,
+                    "Kitty Party"
+                )
             }
+
             QuirkyAlarmConstant.ONE_POSITION -> {
                 QuirkyAlarmExoPlayer.initializePlayer(
                     this,
                     R.raw.hamster
+                )
+                // Track Event
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_ALARM_BUDDY,
+                    "Hamster"
                 )
             }
             QuirkyAlarmConstant.TWO_POSITION -> {
                 QuirkyAlarmExoPlayer.initializePlayer(
                     this,
                     R.raw.penguine
+                )
+                // Track Event
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_ALARM_BUDDY,
+                    "Penguin"
                 )
             }
         }
@@ -208,7 +226,10 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                 onBackPressed()
                 QuirkyAlarmExoPlayer.releasePlayer()
             }
-            R.id.mute_tone -> onToggleMute()
+            R.id.mute_tone -> {
+                trackClickEvent(QuirkyAnalyticsEventsKey.MUTE_BUTTON_CLICKED)
+                onToggleMute()
+            }
             R.id.activate -> {
                 activateTheme()
             }
@@ -240,7 +261,11 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                 )
             })
             QuirkyAlarmExoPlayer.unMutePlayer()
+            // Track Event
+            trackClickEventWithData(QuirkyAnalyticsEventsKey.MUTE_BUTTON_CLICKED, "false")
         } else {
+            // Track Event
+            trackClickEventWithData(QuirkyAnalyticsEventsKey.MUTE_BUTTON_CLICKED, "true")
             isMute = true
             mThemeTone.setImageDrawable(this.let {
                 ContextCompat.getDrawable(
@@ -270,11 +295,21 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                     QuirkyAlarmConstant.ACTIVATE_THEME,
                     QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
                 )
+                // Track Event
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.ACTIVATED_ALARM_BUDDY,
+                    "Kitty Party Theme"
+                )
             }
             QuirkyAlarmConstant.ONE_POSITION -> {
                 intent.putExtra(
                     QuirkyAlarmConstant.ACTIVATE_THEME,
                     QuirkyAlarmConstant.HAMSTER_THEME_KEY
+                )
+                // Track Event
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.ACTIVATED_ALARM_BUDDY,
+                    "Hamster theme"
                 )
             }
             QuirkyAlarmConstant.TWO_POSITION -> {
@@ -282,9 +317,14 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                     QuirkyAlarmConstant.ACTIVATE_THEME,
                     QuirkyAlarmConstant.PENGU_THEME_KEY
                 )
+                // Track Event
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.ACTIVATED_ALARM_BUDDY,
+                    "Penguin Theme"
+                )
             }
         }
-        setResult(AppCompatActivity.RESULT_OK, intent)
+        setResult(RESULT_OK, intent)
         finish()
     }
 

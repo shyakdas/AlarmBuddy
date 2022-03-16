@@ -24,6 +24,7 @@ import com.quirkyalarm.screens.notification.fragment.NotificationOptionFragment
 import com.quirkyalarm.screens.notification.viewmodel.NotificationViewModel
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmConstant
+import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import com.quirkyalarm.utils.QuirkyCustomToast
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.activity_notification.*
@@ -140,7 +141,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
 
     private fun initThemeData() {
         difficultyViewModel.getDifficultyData(themeId)
-            .observe(this, { theme ->
+            .observe(this) { theme ->
                 if (theme != null) {
                     mMasterList.clear()
                     when (difficultyId) {
@@ -164,7 +165,7 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
                         }
                     }
                 }
-            })
+            }
     }
 
     private fun updateList(horizontal: Int, vertical: Int) {
@@ -197,7 +198,13 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
             if (mMasterList[position].isActiveTheme) {
                 isCorrectSelection = true
                 navigateToNotificationOptionFragment()
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.CORRECT_TAP_IN_NOTIFICATION,
+                    alarmId.toString()
+                )
             } else {
+                // Track event
+                trackClickEvent(QuirkyAnalyticsEventsKey.WRONG_TAP_IN_NOTIFICATION)
                 QuirkyCustomToast.showText(this, R.string.try_again)
             }
         }

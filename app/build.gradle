@@ -153,4 +153,11 @@ dependencies {
 
     // Leak canary
     debugImplementation deps.leakCanaryLib
+
+    // Amplitude
+    implementation deps.amplitude
+    implementation deps.squareup
+
+    // Gson
+    implementation deps.gson
 }
