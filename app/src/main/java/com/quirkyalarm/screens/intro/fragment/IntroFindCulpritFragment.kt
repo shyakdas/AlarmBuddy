@@ -9,6 +9,12 @@ class IntroFindCulpritFragment : BaseFragment(R.layout.fragment_intro_find_culpr
     override fun initView() {
         culpritNextButton.setOnClickListener {
             requireActivity().supportFragmentManager.beginTransaction()
+                .setCustomAnimations(
+                    R.anim.enter_from_right,
+                    R.anim.exit_to_left,
+                    R.anim.enter_from_left,
+                    R.anim.exit_to_right
+                )
                 .replace(R.id.introEndFragment, IntroEndFragment())
                 .addToBackStack(null)
                 .commit()

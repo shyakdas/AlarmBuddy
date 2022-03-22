@@ -5,7 +5,7 @@
     android:layout_height="@dimen/dp_56"
     android:background="@drawable/background_text_rectangle_blue"
     android:elevation="@dimen/dp_10"
-    android:foreground="?attr/selectableItemBackground"
+    android:foreground="?attr/selectableItemBackgroundBorderless"
     android:orientation="vertical">
 
     <com.quirkyalarm.widget.QAImageView
@@ -23,13 +23,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/dp_10"
-        android:text="@string/add"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         android:fontFamily="@font/proza_libre_semi_bold"
+        android:text="@string/add"
         android:textColor="@android:color/white"
         android:textSize="@dimen/sp_16"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

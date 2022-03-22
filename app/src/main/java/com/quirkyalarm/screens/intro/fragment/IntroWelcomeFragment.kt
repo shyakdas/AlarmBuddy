@@ -9,6 +9,12 @@ class IntroWelcomeFragment : BaseFragment(R.layout.fragment_intro_welcome) {
     override fun initView() {
         welcomeNextButton.setOnClickListener {
             requireActivity().supportFragmentManager.beginTransaction()
+                .setCustomAnimations(
+                    R.anim.enter_from_right,
+                    R.anim.exit_to_left,
+                    R.anim.enter_from_left,
+                    R.anim.exit_to_right
+                )
                 .replace(R.id.welcomeFragment, IntroHowWorkFragment()).addToBackStack(null)
                 .commitAllowingStateLoss()
             requireActivity().supportFragmentManager.executePendingTransactions()
