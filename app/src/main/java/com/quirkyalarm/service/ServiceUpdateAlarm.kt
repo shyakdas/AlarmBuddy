@@ -165,7 +165,7 @@ class ServiceUpdateAlarm : Service() {
     }
 
     /**
-     * Activates the alarms that are switched on, if possibe.
+     * Activates the alarms that are switched on, if possible.
      *
      *
      * If repeat is ON for an alarm, then the alarm is set as usual. If, however, repeat is OFF, then it is first checked whether the time is reachable or not.

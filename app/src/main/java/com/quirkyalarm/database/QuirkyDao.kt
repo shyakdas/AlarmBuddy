@@ -28,7 +28,7 @@ interface QuirkyDao {
      * Updating the alarm snooze status in the data base
      *
      * @param alarmId the unique id of the alarm
-     * @param snoozeStatus the snooze state. {@code true} means snooze ON and {code 1} means OFF
+     * @param snoozeStatus the snooze state. {@code 0} means snooze OFF and {code 1} means ON
      */
     @Query("UPDATE quirky_alarm SET isSnoozeOn =:snoozeStatus WHERE alarmID= :alarmId")
     fun updateSnoozeState(alarmId: Int, snoozeStatus: Boolean)

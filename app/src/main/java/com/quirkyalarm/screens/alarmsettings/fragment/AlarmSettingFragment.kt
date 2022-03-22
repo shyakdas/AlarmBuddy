@@ -24,7 +24,6 @@ import com.quirkyalarm.screens.repeat.RepeatAdapter
 import com.quirkyalarm.screens.snooze.SnoozeAdapter
 import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
 import com.quirkyalarm.utils.QuirkyAlarmUtils
-import com.quirkyalarm.utils.QuirkyAlarmUtils.Companion.getSystemCurrentVolume
 import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_alarm_setting.*
@@ -78,7 +77,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         initOnTimePickerDialogDismiss()
         initRepeatList()
         initSnoozeList()
-        initVolume()
+        setAlarmSettingVolume()
         initSnoozeTime()
     }
 
@@ -244,6 +243,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             expandableVolumeLayout.expand()
             adjustAlarmVolume()
         }
+        setAlarmSettingVolume()
         setButtonVisibility()
     }
 
@@ -265,7 +265,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         }
         isExpandable = false
         setButtonVisibility()
-        initVolume()
+        setAlarmSettingVolume()
         QuirkyAlarmExoPlayer.releasePlayer()
     }
 
@@ -335,7 +335,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         }
     }
 
-    private fun initVolume() {
+    private fun setAlarmSettingVolume() {
         volumeRateView.text = alarmSettingViewModel.getAlarmVolume().toString().plus(" % ")
     }
 
@@ -452,7 +452,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 )
                 setAudioManagerVolume(progress)
                 alarmSettingViewModel.setAlarmVolume(progress)
-                volumeLevelText.text = getSystemCurrentVolume(requireContext()).toString().plus(" % ")
+                setVolumeLevelText()
             }
         })
     }

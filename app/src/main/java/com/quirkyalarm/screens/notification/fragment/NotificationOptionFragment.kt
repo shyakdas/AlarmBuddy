@@ -122,8 +122,6 @@ class NotificationOptionFragment : BaseFragment(R.layout.fragment_notification_o
             }
 
             R.id.snooze_layout -> {
-                val intent = Intent(ConstantsAndStatics.ACTION_SNOOZE_ALARM)
-                requireActivity().sendBroadcast(intent)
                 navigateToSnoozeAlarm()
                 // Track Event
                 trackClickEventWithData(

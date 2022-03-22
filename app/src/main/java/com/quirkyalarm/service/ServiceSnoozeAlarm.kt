@@ -9,6 +9,7 @@ import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.*
 import android.os.PowerManager.WakeLock
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.quirkyalarm.database.QuirkyAlarmDatabase
@@ -63,29 +64,17 @@ class ServiceSnoozeAlarm : Service() {
         intentFilter.addAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
         registerReceiver(broadcastReceiver, intentFilter)
         val myInstance: ServiceSnoozeAlarm = this
-        val alarmDateTime = ZonedDateTime.of(
-            LocalDateTime.of(
-                alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR),
-                alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH),
-                alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY),
-                alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR),
-                alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE), 0, 0
-            ),
-            ZoneId.systemDefault()
-        )
-        val newAlarmDateTime = alarmDateTime.plusMinutes(
-            (numberOfTimesTheAlarmhasBeenSnoozed *
-                    alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)).toLong()
-        )
-        val millisInFuture =
-            abs(Duration.between(ZonedDateTime.now(), newAlarmDateTime).toMillis())
-        wakeLock?.acquire(millisInFuture + 5000)
-        snoozeTimer = object : CountDownTimer(millisInFuture, 60000) {
+        val snoozeTime = ((numberOfTimesTheAlarmhasBeenSnoozed *
+                alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)) * 60000).toLong()
+        wakeLock?.acquire(snoozeTime + 15000)
+        snoozeTimer = object : CountDownTimer(snoozeTime, 60000) {
             override fun onTick(millisUntilFinished: Long) {
+                Log.e("TAG", "SnoozeMillisUntilFinished==$millisUntilFinished")
                 myInstance.startSelfForeground()
             }
 
             override fun onFinish() {
+                Log.e("TAG","SnoozeOnFinish")
                 val intent1: Intent = Intent(myInstance, ServiceRingAlarm::class.java)
                     .putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, alarmDetails)
                     .putExtra(

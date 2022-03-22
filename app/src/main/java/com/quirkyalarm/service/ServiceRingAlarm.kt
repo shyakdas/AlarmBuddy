@@ -17,16 +17,15 @@ import android.os.*
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.quirkyalarm.R
 import com.quirkyalarm.database.QuirkyAlarmDatabase
-import com.quirkyalarm.model.AlarmModel
 import com.quirkyalarm.receiver.AlarmBroadcastReceiver
 import com.quirkyalarm.screens.notification.activity.NotificationActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
 import java.io.IOException
 import java.time.*
 import java.time.temporal.TemporalAdjusters
-import java.util.*
 import kotlin.math.abs
 import kotlin.math.sqrt
 
@@ -69,6 +68,8 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         alarmDetails = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
         if (alarmID > 0) {
+            alarmDetails = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
+            alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 startForeground(
                     NOTIFICATION_ID,
@@ -163,7 +164,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         if (isShakeActive) {
             snsMgr!!.unregisterListener(this)
         }
-        unregisterReceiver(broadcastReceiver)
+        LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver)
         isThisServiceRunning = false
         alarmID = -1
     }
@@ -182,29 +183,13 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         if (alarmDetails!!.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON)) {
             val alarmDatabase: QuirkyAlarmDatabase? = QuirkyAlarmDatabase.getAppDatabase(this)
             val thread = Thread {
-                repeatDays = ArrayList<Int>(
+                repeatDays = ArrayList(
                     alarmDatabase?.quirkyDao()
                         ?.getAlarmRepeatDays(alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID))
                 )
-                val alarmEntity: AlarmModel? = alarmDatabase?.quirkyDao()?.getAlarmModel(alarmID)
-                alarmEntity?.let {
-                    alarmDatabase.quirkyDao().updateCountAlarm(
-                        alarmID,
-                        it.alarmCount + 1
-                    )
-                }
             }
             thread.start()
         } else {
-            println("Hello World Else")
-            // This is for checking
-            val thread = Thread {
-                val alarmEntity: AlarmModel? = alarmDatabase?.quirkyDao()?.getAlarmModel(alarmID)
-                alarmEntity?.let {
-                    alarmDatabase?.quirkyDao()?.updateCountAlarm(alarmID, it.alarmCount + 1)
-                }
-            }
-            thread.start()
             repeatDays = null
         }
     }
@@ -332,19 +317,15 @@ class ServiceRingAlarm : Service(), SensorEventListener,
      */
     private fun snoozeAlarm() {
         stopRinging()
-        if (alarmDetails!!.getBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON)) {
-            if (numberOfTimesTheAlarmHasBeenSnoozed < alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY)) {
-                numberOfTimesTheAlarmHasBeenSnoozed++
-                val intent = Intent(this, ServiceSnoozeAlarm::class.java)
-                    .putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, alarmDetails)
-                    .putExtra(EXTRA_NO_OF_TIMES_SNOOZED, numberOfTimesTheAlarmHasBeenSnoozed)
-                ContextCompat.startForegroundService(this, intent)
-                preMatureDeath = false
-                stopForeground(true)
-                stopSelf()
-            } else {
-                dismissAlarm()
-            }
+        if (numberOfTimesTheAlarmHasBeenSnoozed < alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY)) {
+            numberOfTimesTheAlarmHasBeenSnoozed++
+            val intent = Intent(this, ServiceSnoozeAlarm::class.java)
+                .putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, alarmDetails)
+                .putExtra(EXTRA_NO_OF_TIMES_SNOOZED, numberOfTimesTheAlarmHasBeenSnoozed)
+            ContextCompat.startForegroundService(this, intent)
+            preMatureDeath = false
+            stopForeground(true)
+            stopSelf()
         } else {
             dismissAlarm()
         }
@@ -354,7 +335,6 @@ class ServiceRingAlarm : Service(), SensorEventListener,
      * Dismisses the current alarm, and sets the next alarm if repeat is enabled.
      */
     private fun dismissAlarm() {
-        Log.d(TAG, "AlarmId ${alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)}")
         stopRinging()
         cancelPendingIntent()
         val threadToggleAlarm = Thread {
