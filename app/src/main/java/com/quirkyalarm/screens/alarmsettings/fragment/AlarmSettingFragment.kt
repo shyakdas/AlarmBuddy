@@ -77,7 +77,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         initOnTimePickerDialogDismiss()
         initRepeatList()
         initSnoozeList()
-        setAlarmSettingVolume()
+        initVolume()
         initSnoozeTime()
     }
 
@@ -243,12 +243,14 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             expandableVolumeLayout.expand()
             adjustAlarmVolume()
         }
-        setAlarmSettingVolume()
+        initVolume()
         setButtonVisibility()
     }
 
     private fun setVolumeLevelText() {
-        volumeLevelText.text = alarmSettingViewModel.getAlarmVolume().toString().plus(" % ")
+        volumeLevelText.text =
+            QuirkyAlarmUtils.getSystemCurrentVolume(requireContext()).toString().plus(" % ")
+        initVolume()
     }
 
     private fun collapseExpandableView() {
@@ -265,7 +267,6 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         }
         isExpandable = false
         setButtonVisibility()
-        setAlarmSettingVolume()
         QuirkyAlarmExoPlayer.releasePlayer()
     }
 
@@ -335,8 +336,9 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         }
     }
 
-    private fun setAlarmSettingVolume() {
-        volumeRateView.text = alarmSettingViewModel.getAlarmVolume().toString().plus(" % ")
+    private fun initVolume() {
+        volumeRateView.text =
+            QuirkyAlarmUtils.getSystemCurrentVolume(requireContext()).toString().plus(" % ")
     }
 
     override fun onSnoozeClick(position: Int) {
