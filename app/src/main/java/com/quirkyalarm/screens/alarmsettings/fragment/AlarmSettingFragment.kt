@@ -24,6 +24,7 @@ import com.quirkyalarm.screens.repeat.RepeatAdapter
 import com.quirkyalarm.screens.snooze.SnoozeAdapter
 import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
 import com.quirkyalarm.utils.QuirkyAlarmUtils
+import com.quirkyalarm.utils.QuirkyAlarmUtils.Companion.getSystemCurrentVolume
 import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.fragment_alarm_setting.*
@@ -62,6 +63,8 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         expandableVolumeLayout = view.findViewById(R.id.expandable_volume_layout)
         initListener()
         audioManager = requireActivity().getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        volumeSeekBar.max = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+        volumeSeekBar.progress = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
         initLayoutManager()
         setVolumeLevelText()
     }
@@ -233,8 +236,6 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             view_four.visibility = View.VISIBLE
         } else {
             vibrationImage.setOnClickListener(this)
-            volumeSeekBar.progress = alarmSettingViewModel.getAlarmVolume()
-            setVolumeLevelText()
             viewVisibilityGone(save_alarm)
             viewVisibilityGone(bottom_view)
             isExpandable = true
@@ -269,7 +270,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     }
 
     private fun initTheme() {
-        alarmSettingViewModel.getThemeDataById().observe(this, { themeData ->
+        alarmSettingViewModel.getThemeDataById().observe(this) { themeData ->
             run {
                 themeModel = themeData
                 animation_name.text = themeModel.themeName
@@ -277,28 +278,28 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                     AlarmViewUtils.setActivatedThemeImage(themeModel.themeId, it, animation_image)
                 }
             }
-        })
+        }
     }
 
     private fun initDifficultyLevel() {
-        alarmSettingViewModel.getDifficultyForUpdate().observe(this, { diffData ->
+        alarmSettingViewModel.getDifficultyForUpdate().observe(this) { diffData ->
             run {
                 difficultyModel = diffData
                 difficulty_name.text = difficultyModel.label
             }
-        })
+        }
     }
 
     private fun initAlarmNote() {
-        alarmSettingViewModel.mutableNote.observe(this, { note ->
+        alarmSettingViewModel.mutableNote.observe(this) { note ->
             alarmNotes = note
             if (note.isEmpty()) label_name.text = getText(R.string.no_label)
             else label_name.text = note
-        })
+        }
     }
 
     private fun initAlarmTime() {
-        alarmSettingViewModel.alarmDateTime?.observe(this, { dateTime ->
+        alarmSettingViewModel.alarmDateTime?.observe(this) { dateTime ->
             val inFormatter = DateTimeFormatter.ofPattern("hh:mm a")
             val outFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
@@ -307,31 +308,31 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             } else {
                 alarm_time.text = inFormatter.format(dateTime)
             }
-        })
+        }
     }
 
     private fun initOnTimePickerDialogDismiss() {
-        alarmSettingViewModel.onTimePickerDialogDismiss.observe(this, { onDismiss ->
+        alarmSettingViewModel.onTimePickerDialogDismiss.observe(this) { onDismiss ->
             run {
                 Log.d("TAG", "alarmABConDismiss")
                 if (onDismiss) initAlarmTime()
             }
-        })
+        }
     }
 
     private fun initRepeatList() {
-        alarmSettingViewModel.getRepeatList().observe(this, { mRepeatData ->
+        alarmSettingViewModel.getRepeatList().observe(this) { mRepeatData ->
             mRepeatList = mRepeatData
             displayRepeatOptions()
-        })
+        }
     }
 
     private fun initSnoozeList() {
-        alarmSettingViewModel.getSnoozeList().observe(this, { mSnoozeData ->
+        alarmSettingViewModel.getSnoozeList().observe(this) { mSnoozeData ->
             mSnoozeList = mSnoozeData
             snoozeModel = mSnoozeList[0]
             snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeList, this)
-        })
+        }
     }
 
     private fun initVolume() {
@@ -451,7 +452,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 )
                 setAudioManagerVolume(progress)
                 alarmSettingViewModel.setAlarmVolume(progress)
-                volumeLevelText.text = alarmSettingViewModel.getAlarmVolume().toString().plus(" % ")
+                volumeLevelText.text = getSystemCurrentVolume(requireContext()).toString().plus(" % ")
             }
         })
     }
