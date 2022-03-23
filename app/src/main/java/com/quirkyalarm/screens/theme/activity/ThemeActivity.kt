@@ -182,7 +182,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                 // Track Event
                 trackClickEventWithData(
                     QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_ALARM_BUDDY,
-                    "Kitty Party"
+                    "Quirky Party"
                 )
             }
 
@@ -298,7 +298,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
                 // Track Event
                 trackClickEventWithData(
                     QuirkyAnalyticsEventsKey.ACTIVATED_ALARM_BUDDY,
-                    "Kitty Party Theme"
+                    "Quirky Party Theme"
                 )
             }
             QuirkyAlarmConstant.ONE_POSITION -> {

@@ -212,7 +212,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
 
     /**
      * This method will return themeModel with respect to theme id
-     * By default it will pass Kitty party theme
+     * By default it will pass Quirky party theme
      */
     fun getThemeDataById(): LiveData<ThemeModel> {
         viewModelScope.launch(Dispatchers.IO) {

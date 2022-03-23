@@ -21,7 +21,7 @@ class QuirkyAlarmConstant {
         const val FRAGMENT_POSITION: String = "fragment_position"
         const val GIF_KEY: String = "gif_key"
         const val THEME_KEY: String = "theme_key"
-        const val KITTY_PARTY_THEME: String = "Kitty Party"
+        const val KITTY_PARTY_THEME: String = "Quirky Party"
         const val WORKOUT_HAM_THEME: String = "Workout Ham"
         const val HAPPY_PENGU_THEME: String = "Happy Pengu"
         const val IS_ALARM_OFF = "is_alarm_off"
