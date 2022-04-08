@@ -19,8 +19,8 @@ class QuirkyAlarmApplication : Application(), LifecycleObserver {
     override fun onCreate() {
         super.onCreate()
         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(isFirebaseEnabled())
-        initFirebaseRemoteConfig()
         if (isFirebaseEnabled()) {
+            initFirebaseRemoteConfig()
             firebaseAnalytics = Firebase.analytics
         }
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
@@ -45,6 +45,8 @@ class QuirkyAlarmApplication : Application(), LifecycleObserver {
                 } else {
                     Log.d("QuirkyAlarmApplication", "Config params updated: $updated")
                 }
+            }.addOnFailureListener {
+                Log.d("QuirkyAlarmApplication", "Failed to fetch")
             }
         }
     }
