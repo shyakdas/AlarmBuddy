@@ -4,6 +4,7 @@ import android.content.Context
 import android.text.format.DateFormat
 import android.view.View
 import android.widget.CompoundButton
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
@@ -36,7 +37,7 @@ class AlarmViewHolder(
     fun bind(alarmModel: AlarmData) {
         alarmData = alarmModel
         // Below line code is only for testing purpose
-       // mAlarmCount.text = context.getText(R.string.alarm_count).toString().plus(" ").plus(alarmModel.alarmCount)
+        // mAlarmCount.text = context.getText(R.string.alarm_count).toString().plus(" ").plus(alarmModel.alarmCount)
         if (DateFormat.is24HourFormat(context)) {
             mAlarmTime.text = context.resources.getString(
                 R.string.time_24hour,
@@ -65,16 +66,22 @@ class AlarmViewHolder(
         mAlarmLabel.text = alarmModel.alarmMessage
         if (alarmModel.isRepeatOn) {
             val str = StringBuilder()
-            for (i in 0 until
-                    alarmData.repeatDays!!.size) {
-                val day =
-                    if (alarmData.repeatDays!![i] + 1 > 7) 1 else alarmData.repeatDays!![i] + 1
-                str.append(DateFormatSymbols().shortWeekdays[day].substring(0, 2))
-                if (i < alarmData.repeatDays!!.size - 1) {
-                    str.append(" ")
+            alarmData.repeatDays?.let { repeatList ->
+                // If all the days are selected, then display EveryDay
+                if (repeatList.size == 7) {
+                    str.append("Everyday")
+                } else {
+                    for (i in 0 until repeatList.size) {
+                        val day =
+                            if (alarmData.repeatDays!![i] + 1 > 7) 1 else alarmData.repeatDays!![i] + 1
+                        str.append(DateFormatSymbols().shortWeekdays[day].substring(0, 2))
+                        if (i < alarmData.repeatDays!!.size - 1) {
+                            str.append(" ")
+                        }
+                    }
                 }
+                mAlarmRepeat.text = str.toString()
             }
-            mAlarmRepeat.text = str.toString()
         }
     }
 
