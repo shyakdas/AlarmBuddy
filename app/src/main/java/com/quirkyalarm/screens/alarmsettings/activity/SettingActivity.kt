@@ -1,12 +1,12 @@
 package com.quirkyalarm.screens.alarmsettings.activity
 
-import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentManager
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
@@ -24,14 +24,12 @@ import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
 import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
 import com.quirkyalarm.utils.*
-import com.quirkyalarm.utils.ConstantsAndStatics
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
-import java.util.*
 
 @ExperimentalCoroutinesApi
 @AndroidEntryPoint
@@ -153,6 +151,37 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
     }
 
     override fun onSaveButtonClick() {
+        val data = getCurrentAlarmData()
+
+        if (alarmSettingViewModel.getMode() == MODE_EXISTING_ALARM) {
+            data.putInt(
+                ConstantsAndStatics.BUNDLE_KEY_OLD_ALARM_HOUR,
+                alarmSettingViewModel.getOldAlarmHour()
+            )
+            data.putInt(
+                ConstantsAndStatics.BUNDLE_KEY_OLD_ALARM_MINUTE,
+                alarmSettingViewModel.getOldAlarmMinute()
+            )
+        }
+
+        if (isUpdateAlarm) {
+            if (!alarmSettingViewModel.equalBundles(updateBundleData!!, data)) {
+                confirmDialog(getString(R.string.update_alarm))
+                val updateAlarm = UpdateAlarmDialog(this)
+                updateAlarm.newInstance(this)
+                updateAlarm.show(fragmentManager!!, getString(R.string.update_alarm))
+            } else {
+                navigateToHomeActivity(data)
+            }
+        } else {
+            navigateToHomeActivity(data)
+        }
+
+        // Track event
+        trackClickEventWithData(QuirkyAnalyticsEventsKey.SAVE_ALARM, data.toString())
+    }
+
+    private fun getCurrentAlarmData(): Bundle {
         val data = Bundle()
         data.putInt(
             ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR,
@@ -237,22 +266,22 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                 alarmSettingViewModel.getOldAlarmMinute()
             )
         }
+        return data
+    }
 
+    override fun onBackPressed() {
         if (isUpdateAlarm) {
-            if (!alarmSettingViewModel.equalBundles(updateBundleData!!, data)) {
+            if (alarmSettingViewModel.equalBundles(updateBundleData!!, getCurrentAlarmData())) {
                 confirmDialog(getString(R.string.update_alarm))
-                val updateAlarm = UpdateAlarmDialog(this)
+                val updateAlarm = UpdateAlarmDialog(this, true)
                 updateAlarm.newInstance(this)
                 updateAlarm.show(fragmentManager!!, getString(R.string.update_alarm))
             } else {
-                navigateToHomeActivity(data)
+                super.onBackPressed()
             }
         } else {
-            navigateToHomeActivity(data)
+            super.onBackPressed()
         }
-
-        // Track event
-        trackClickEventWithData(QuirkyAnalyticsEventsKey.SAVE_ALARM, data.toString())
     }
 
     private fun navigateToHomeActivity(data: Bundle) {
@@ -381,6 +410,10 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         onSaveButtonClick()
     }
 
+    override fun onDiscardClick() {
+        finish()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         QuirkyAlarmExoPlayer.releasePlayer()
@@ -404,7 +437,10 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                 setResult(RESULT_OK, intent)
                 finish()
                 // Track event
-                trackClickEventWithData(QuirkyAnalyticsEventsKey.DELETE_ALARM, bundle.toString())
+                trackClickEventWithData(
+                    QuirkyAnalyticsEventsKey.DELETE_ALARM,
+                    bundle.toString()
+                )
             }
         }
     }

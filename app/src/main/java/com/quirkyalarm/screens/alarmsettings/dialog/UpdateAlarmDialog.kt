@@ -9,7 +9,8 @@ import com.quirkyalarm.R
 import kotlinx.android.synthetic.main.dialog_update_alarm.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
-class UpdateAlarmDialog(val listener: DialogListener) : DialogFragment(),
+class UpdateAlarmDialog(val listener: DialogListener, val isBackPressed: Boolean = false) :
+    DialogFragment(),
     View.OnClickListener {
 
     override fun onCreateView(
@@ -34,7 +35,11 @@ class UpdateAlarmDialog(val listener: DialogListener) : DialogFragment(),
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.discard_button -> {
-                dismiss()
+                if (isBackPressed) {
+                    listener.onDiscardClick()
+                } else {
+                    dismiss()
+                }
             }
 
             R.id.save_button -> {
@@ -44,7 +49,7 @@ class UpdateAlarmDialog(val listener: DialogListener) : DialogFragment(),
         }
     }
 
-    fun newInstance(listener: DialogListener): UpdateAlarmDialog {
+    fun newInstance(listener: DialogListener, isBackPressed: Boolean = false): UpdateAlarmDialog {
         return UpdateAlarmDialog(listener)
     }
 
