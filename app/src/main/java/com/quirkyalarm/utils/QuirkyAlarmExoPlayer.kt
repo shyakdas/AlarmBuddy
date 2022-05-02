@@ -6,7 +6,7 @@ import com.google.android.exoplayer2.SimpleExoPlayer
 import com.google.android.exoplayer2.upstream.RawResourceDataSource
 
 /**
- * This is player code of Quirky Alarm
+ * This is player code of Alarm Buddy
  * This class is a singleton class
  */
 object QuirkyAlarmExoPlayer {

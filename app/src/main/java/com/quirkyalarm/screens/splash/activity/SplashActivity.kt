@@ -9,6 +9,7 @@ import com.quirkyalarm.screens.intro.activity.IntroductionActivity
 import com.quirkyalarm.screens.splash.SplashEnum
 import com.quirkyalarm.screens.splash.viewmodel.SplashViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 @AndroidEntryPoint
 class SplashActivity : AppCompatActivity() {
@@ -24,19 +25,20 @@ class SplashActivity : AppCompatActivity() {
      * Observing the data to navigate
      */
     private fun initSplash() {
-        splashViewModel.splashData.observe(this, { splashEnum ->
+        splashViewModel.splashData.observe(this) { splashEnum ->
             splashEnum?.let {
                 when (it) {
                     SplashEnum.INTRODUCTION -> navigateToIntroduction()
                     SplashEnum.HOME -> navigateToHome()
                 }
             }
-        })
+        }
     }
 
     /**
      * Navigate to Introduction Activity
      */
+    @OptIn(ExperimentalCoroutinesApi::class)
     private fun navigateToIntroduction() {
         val intent = Intent(this, IntroductionActivity::class.java)
         startActivity(intent)
@@ -46,6 +48,7 @@ class SplashActivity : AppCompatActivity() {
     /**
      * Navigate to Home Activity
      */
+    @OptIn(ExperimentalCoroutinesApi::class)
     private fun navigateToHome() {
         val homeIntent = Intent(this, HomeActivity::class.java)
         startActivity(homeIntent)
