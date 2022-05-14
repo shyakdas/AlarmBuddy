@@ -48,6 +48,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
     private var preMatureDeath = false
     private var repeatDays: ArrayList<Int>? = null
     private var audioFocusController: AudioFocusController? = null
+    private var isSnoozeAlarm: Boolean = false
 
     /**
      * Indicates whether alarm ringing has already started, and prevents `ringAlarm()` to be called more than once by [ ][AudioFocusController.OnAudioFocusChangeListener.resume].
@@ -242,25 +243,39 @@ class ServiceRingAlarm : Service(), SensorEventListener,
             fullScreenIntent,
             PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val alarmMessage =
-            alarmDetails!!.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE, null)
+        val alarmMessage = alarmDetails!!.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE, null)
         Log.d("TAG", "QUIRKYALARM=MESSAGE$alarmMessage")
         val builder = NotificationCompat.Builder(this, NOTIFICATION_ID.toString())
-            .setContentTitle(resources.getString(R.string.app_name))
-            .setContentText("Initialising alarm...")
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setSmallIcon(R.mipmap.ic_app_logo)
             .setContentIntent(fullScreenPendingIntent)
             .setFullScreenIntent(fullScreenPendingIntent, true)
-        if (alarmMessage != null) {
-            builder.setContentTitle(getString(R.string.app_name))
-                .setContentText(alarmMessage)
-                .setStyle(NotificationCompat.BigTextStyle().bigText(alarmMessage))
+        if (alarmMessage.isEmpty() or alarmMessage.isNullOrBlank()) {
+            builder.setContentTitle(getThemeName())
+                .setContentText(getString(R.string.notifContent_ring))
+                .setStyle(
+                    NotificationCompat.BigTextStyle()
+                        .bigText(getString(R.string.notifContent_ring))
+                )
         } else {
-            builder.setContentText(getString(R.string.notifContent_ring))
+            builder.setContentTitle(alarmMessage)
+                .setContentText(getString(R.string.notifContent_ring))
+                .setStyle(
+                    NotificationCompat.BigTextStyle()
+                        .bigText(getString(R.string.notifContent_ring))
+                )
         }
         return builder.build()
+    }
+
+    private fun getThemeName(): String {
+        return when (themeId) {
+            101 -> "Quirky Party"
+            102 -> "Workout Ham"
+            103 -> "Happy Pengue"
+            else -> "Quirky Party"
+        }
     }
 
     /**
@@ -316,6 +331,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
      * Snoozes the alarm. If snooze is off, or the snooze frequency has been reached, the alarm will be cancelled by calling [.dismissAlarm].
      */
     private fun snoozeAlarm() {
+        isSnoozeAlarm = true
         stopRinging()
         if (numberOfTimesTheAlarmHasBeenSnoozed < alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY)) {
             numberOfTimesTheAlarmHasBeenSnoozed++

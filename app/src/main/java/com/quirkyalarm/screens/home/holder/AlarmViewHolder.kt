@@ -20,7 +20,6 @@ class AlarmViewHolder(
     private val mAlarmRepeat = view.alarm_repeat
     private val mAlarmLabel = view.alarm_label
     private val mAlarmSwitch = view.alarm_switch
-    private val mAlarmCount = view.alarm_count
     private lateinit var alarmData: AlarmData
 
     init {

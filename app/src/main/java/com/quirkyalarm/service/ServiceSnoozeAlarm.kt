@@ -20,6 +20,7 @@ import java.time.temporal.TemporalAdjusters
 import java.util.*
 import kotlin.math.abs
 import com.quirkyalarm.R
+import com.quirkyalarm.screens.home.activity.HomeActivity
 
 class ServiceSnoozeAlarm : Service() {
 
@@ -35,6 +36,7 @@ class ServiceSnoozeAlarm : Service() {
         var alarmID = 0
         var isThisServiceRunning = false
         const val NOTIFICATION_ID = 651
+        var themeId = -1
     }
 
     private val broadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
@@ -58,6 +60,7 @@ class ServiceSnoozeAlarm : Service() {
         )
         ConstantsAndStatics.cancelScheduledPeriodicWork(this)
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
+        themeId = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_THEME)
         numberOfTimesTheAlarmhasBeenSnoozed =
             intent.extras!!.getInt(ServiceRingAlarm.EXTRA_NO_OF_TIMES_SNOOZED)
         val intentFilter = IntentFilter()
@@ -74,7 +77,7 @@ class ServiceSnoozeAlarm : Service() {
             }
 
             override fun onFinish() {
-                Log.e("TAG","SnoozeOnFinish")
+                Log.e("TAG", "SnoozeOnFinish")
                 val intent1: Intent = Intent(myInstance, ServiceRingAlarm::class.java)
                     .putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, alarmDetails)
                     .putExtra(
@@ -151,25 +154,52 @@ class ServiceSnoozeAlarm : Service() {
      */
     private fun buildSnoozeNotification(): Notification {
         createNotificationChannel()
-        val intent = Intent().setAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
+        val mainIntent = Intent(this, HomeActivity::class.java)
+        mainIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        val pIntent = PendingIntent.getActivity(this, 0, mainIntent, PendingIntent.FLAG_ONE_SHOT)
+
+        val dismissIntent = Intent().setAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
         val contentPendingIntent =
-            PendingIntent.getBroadcast(this, 5017, intent, PendingIntent.FLAG_UPDATE_CURRENT)
+            PendingIntent.getBroadcast(this, 5017, dismissIntent, PendingIntent.FLAG_UPDATE_CURRENT)
+
         val builder = NotificationCompat.Builder(this, NOTIFICATION_ID.toString())
-            .setContentTitle(getString(R.string.app_name))
+            .setContentTitle(getString(R.string.notifContent_snooze))
             .setContentText(getString(R.string.notifContent_snooze))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setSmallIcon(R.mipmap.ic_app_logo)
-            .setContentIntent(contentPendingIntent)
+            .setContentIntent(pIntent)
+            .addAction(R.drawable.ic_add, "Dismiss", contentPendingIntent)
+
 
         val alarmMessage =
             alarmDetails?.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE, null)
-        if (alarmMessage != null) {
-            builder.setContentTitle(getString(R.string.app_name))
-                .setContentText(alarmMessage)
-                .setStyle(NotificationCompat.BigTextStyle().bigText(alarmMessage))
+
+        if (alarmMessage.isNullOrBlank()) {
+            builder.setContentTitle(getThemeName())
+                .setContentText(getString(R.string.notifContent_snooze))
+                .setStyle(
+                    NotificationCompat.BigTextStyle()
+                        .bigText(getString(R.string.notifContent_snooze))
+                )
+        } else {
+            builder.setContentTitle(alarmMessage)
+                .setContentText(getString(R.string.notifContent_snooze))
+                .setStyle(
+                    NotificationCompat.BigTextStyle()
+                        .bigText(getString(R.string.notifContent_snooze))
+                )
         }
         return builder.build()
+    }
+
+    private fun getThemeName(): String {
+        return when (ServiceRingAlarm.themeId) {
+            101 -> "Quirky Party"
+            102 -> "Workout Ham"
+            103 -> "Happy Pengue"
+            else -> "Quirky Party"
+        }
     }
 
     /**
