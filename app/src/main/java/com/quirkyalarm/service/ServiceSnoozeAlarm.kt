@@ -12,15 +12,14 @@ import android.os.PowerManager.WakeLock
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import com.quirkyalarm.R
 import com.quirkyalarm.database.QuirkyAlarmDatabase
 import com.quirkyalarm.receiver.AlarmBroadcastReceiver
+import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
 import java.time.*
+import java.time.format.DateTimeFormatter
 import java.time.temporal.TemporalAdjusters
-import java.util.*
-import kotlin.math.abs
-import com.quirkyalarm.R
-import com.quirkyalarm.screens.home.activity.HomeActivity
 
 class ServiceSnoozeAlarm : Service() {
 
@@ -177,20 +176,30 @@ class ServiceSnoozeAlarm : Service() {
 
         if (alarmMessage.isNullOrBlank()) {
             builder.setContentTitle(getThemeName())
-                .setContentText(getString(R.string.notifContent_snooze))
+                .setContentText(getSnoozeNotificationDescription())
                 .setStyle(
                     NotificationCompat.BigTextStyle()
-                        .bigText(getString(R.string.notifContent_snooze))
+                        .bigText(getSnoozeNotificationDescription())
                 )
         } else {
             builder.setContentTitle(alarmMessage)
-                .setContentText(getString(R.string.notifContent_snooze))
+                .setContentText(getSnoozeNotificationDescription())
                 .setStyle(
                     NotificationCompat.BigTextStyle()
-                        .bigText(getString(R.string.notifContent_snooze))
+                        .bigText(getSnoozeNotificationDescription())
                 )
         }
         return builder.build()
+    }
+
+    private fun getSnoozeNotificationDescription(): String {
+        val alarmHour = alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR, 0).toString()
+        val snoozeTime= alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS, 0).toString()
+        val alarmMin = alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE, 0).toString()
+        val time = alarmHour.plus(":").plus(alarmMin)
+        val localTime: LocalTime = LocalTime.parse(time)
+        val df = DateTimeFormatter.ofPattern("HH:mm")
+        return getString(R.string.notifContent_snooze).plus(" ").plus(df.format(localTime.plusMinutes(snoozeTime.toLong())))
     }
 
     private fun getThemeName(): String {
