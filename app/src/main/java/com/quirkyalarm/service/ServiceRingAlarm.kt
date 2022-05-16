@@ -333,7 +333,6 @@ class ServiceRingAlarm : Service(), SensorEventListener,
     private fun snoozeAlarm() {
         isSnoozeAlarm = true
         stopRinging()
-        if (numberOfTimesTheAlarmHasBeenSnoozed < alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY)) {
             numberOfTimesTheAlarmHasBeenSnoozed++
             val intent = Intent(this, ServiceSnoozeAlarm::class.java)
                 .putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, alarmDetails)
@@ -342,10 +341,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
             preMatureDeath = false
             stopForeground(true)
             stopSelf()
-        } else {
-            dismissAlarm()
         }
-    }
 
     /**
      * Dismisses the current alarm, and sets the next alarm if repeat is enabled.
