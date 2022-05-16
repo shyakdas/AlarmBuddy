@@ -60,14 +60,14 @@ class ServiceSnoozeAlarm : Service() {
         ConstantsAndStatics.cancelScheduledPeriodicWork(this)
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
         themeId = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_THEME)
-        numberOfTimesTheAlarmhasBeenSnoozed =
-            intent.extras!!.getInt(ServiceRingAlarm.EXTRA_NO_OF_TIMES_SNOOZED)
+        // This key will determine how many time the alarm got snoozed
+        // This key will also help to display the next snooze time
+        numberOfTimesTheAlarmhasBeenSnoozed = intent.extras!!.getInt(ServiceRingAlarm.EXTRA_NO_OF_TIMES_SNOOZED)
         val intentFilter = IntentFilter()
         intentFilter.addAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
         registerReceiver(broadcastReceiver, intentFilter)
         val myInstance: ServiceSnoozeAlarm = this
-        val snoozeTime = ((numberOfTimesTheAlarmhasBeenSnoozed *
-                alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)) * 60000).toLong()
+        val snoozeTime = ((alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)) * 60000).toLong()
         wakeLock?.acquire(snoozeTime + 15000)
         snoozeTimer = object : CountDownTimer(snoozeTime, 60000) {
             override fun onTick(millisUntilFinished: Long) {
