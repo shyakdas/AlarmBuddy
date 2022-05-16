@@ -466,14 +466,14 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     }
 
     /**
-     * Get the number of times the alarm will be snoozed. Returns 3 if not set previously.
+     * Get the number of times the alarm will be snoozed. Returns 10 if not set previously.
      * @return Same as in description.
      */
     fun getSnoozeFreq(): Int {
         if (snoozeFreq == null) {
-            snoozeFreq = MutableLiveData(3)
+            snoozeFreq = MutableLiveData(10)
         }
-        return if (snoozeFreq?.value == null) 3 else snoozeFreq?.value!!
+        return if (snoozeFreq?.value == null) 10 else snoozeFreq?.value!!
     }
 
     /**
