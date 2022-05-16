@@ -631,26 +631,31 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
         val updateTheme = updateBundle.getInt(ConstantsAndStatics.BUNDLE_THEME)
         val updateDifficulty = updateBundle.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL)
         val updateMessage = updateBundle.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE)
-        val updateRepeatData = updateBundle.getString(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+        val updateRepeatData =
+            updateBundle.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
         val updateSnoozeData =
-            updateBundle.getString(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)
+            updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)
+        val updatedVolumeData = updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME)
 
         val currentAlarmHour = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
         val currentAlarmMin = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
         val currentTheme = currentBundle.getInt(ConstantsAndStatics.BUNDLE_THEME)
         val currentDifficulty = currentBundle.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL)
         val currentMessage = currentBundle.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE)
-        val currentRepeatData = currentBundle.getString(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+        val currentRepeatData =
+            currentBundle.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
         val currentSnoozeData =
-            currentBundle.getString(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)
+            currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)
+        val currentVolumeData = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME)
 
         if (updateAlarmHour == currentAlarmHour &&
             updateAlarmMin == currentAlarmMin &&
             updateTheme == currentTheme &&
             updateDifficulty == currentDifficulty &&
             updateMessage.equals(currentMessage) &&
-            updateRepeatData.equals(currentRepeatData) &&
-            updateSnoozeData.equals(currentSnoozeData)
+            updateRepeatData!! == currentRepeatData &&
+            updateSnoozeData == currentSnoozeData &&
+            updatedVolumeData == currentVolumeData
         ) {
             return true
         }

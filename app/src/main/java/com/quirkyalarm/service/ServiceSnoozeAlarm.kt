@@ -196,6 +196,7 @@ class ServiceSnoozeAlarm : Service() {
         val snoozeTime =
             alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS, 0).toString()
         return getString(R.string.notifContent_snooze).plus(" ").plus(snoozeTime)
+            .plus(" ".plus("mins"))
     }
 
     private fun getThemeName(): String {
