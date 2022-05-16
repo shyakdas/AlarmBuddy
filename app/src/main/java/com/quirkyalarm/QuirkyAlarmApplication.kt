@@ -2,8 +2,6 @@ package com.quirkyalarm
 
 import android.app.Application
 import android.util.Log
-import androidx.lifecycle.LifecycleObserver
-import androidx.lifecycle.ProcessLifecycleOwner
 import com.google.firebase.FirebaseApp
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.ktx.analytics
@@ -14,7 +12,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
-class QuirkyAlarmApplication : Application(), LifecycleObserver {
+class QuirkyAlarmApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
@@ -23,7 +21,6 @@ class QuirkyAlarmApplication : Application(), LifecycleObserver {
             initFirebaseRemoteConfig()
             firebaseAnalytics = Firebase.analytics
         }
-        ProcessLifecycleOwner.get().lifecycle.addObserver(this)
     }
 
     private fun initFirebaseRemoteConfig() {
