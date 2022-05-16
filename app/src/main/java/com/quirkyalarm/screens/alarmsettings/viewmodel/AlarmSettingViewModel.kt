@@ -69,7 +69,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      * To get data we are storing the active theme id, in this field,
      * Default active theme id KittyParty
      */
-    var activatedThemeDataId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+    var activatedThemeDataId: Int = QuirkyAlarmConstant.KITTY_THEME_KEY
 
     /**
      * To get data we are storing the active difficulty id, in this field

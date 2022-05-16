@@ -54,7 +54,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                     alarmSettingViewModel.setActivatedThemeId(
                         it.getIntExtra(
                             QuirkyAlarmConstant.ACTIVATE_THEME,
-                            QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+                            QuirkyAlarmConstant.KITTY_THEME_KEY
                         )
                     )
                 }
@@ -97,7 +97,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             // By default vibration will be ON
             alarmSettingViewModel.setAlarmVibration(true)
             // By Default theme
-            alarmSettingViewModel.setActivatedThemeId(QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY)
+            alarmSettingViewModel.setActivatedThemeId(QuirkyAlarmConstant.KITTY_THEME_KEY)
             alarmSettingViewModel.setAlarmType(ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY)
             alarmSettingViewModel.setAlarmToneUri(Settings.System.DEFAULT_ALARM_ALERT_URI)
             alarmSettingViewModel.setMode(MODE_NEW_ALARM)

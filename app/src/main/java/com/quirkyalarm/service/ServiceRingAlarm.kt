@@ -108,16 +108,16 @@ class ServiceRingAlarm : Service(), SensorEventListener,
             }
             alarmToneUri = when (themeId) {
                 101 -> {
-                    Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
+                    Uri.parse("android.resource://com.quirkyalarm/raw/kitty")
                 }
                 102 -> {
-                    Uri.parse("android.resource://com.quirkyalarm/raw/hamster")
+                    Uri.parse("android.resource://com.quirkyalarm/raw/fufu")
                 }
                 103 -> {
-                    Uri.parse("android.resource://com.quirkyalarm/raw/penguine")
+                    Uri.parse("android.resource://com.quirkyalarm/raw/frosty")
                 }
                 else -> {
-                    Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
+                    Uri.parse("android.resource://com.quirkyalarm/raw/kitty")
                 }
             }
             Log.d(TAG, "Alarm Tone Id $alarmToneUri")
@@ -271,10 +271,10 @@ class ServiceRingAlarm : Service(), SensorEventListener,
 
     private fun getThemeName(): String {
         return when (themeId) {
-            101 -> "Quirky Party"
-            102 -> "Workout Ham"
-            103 -> "Happy Pengue"
-            else -> "Quirky Party"
+            101 -> "Kitty"
+            102 -> "Fufu"
+            103 -> "Frosty"
+            else -> "Kitty"
         }
     }
 

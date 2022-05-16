@@ -37,81 +37,81 @@ class IntroductionRepositoryImpl @Inject constructor(private val dao: QuirkyDao)
         val demoList: ArrayList<ThemeModel> = ArrayList()
         demoList.add(
             ThemeModel(
-                themeId = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY,
-                themeResourceID = R.drawable.ic_thumb_kitty_party,
-                themeName = QuirkyAlarmConstant.KITTY_PARTY_THEME,
+                themeId = QuirkyAlarmConstant.KITTY_THEME_KEY,
+                themeResourceID = R.drawable.ic_thumb_kitty,
+                themeName = QuirkyAlarmConstant.KITTY_THEME,
                 isActiveTheme = true,
-                mList = converterL.themeItemListToJson(getCatItem())
+                mList = converterL.themeItemListToJson(getKittyItem())
             )
         )
 
         demoList.add(
             ThemeModel(
-                themeId = QuirkyAlarmConstant.HAMSTER_THEME_KEY,
-                themeResourceID = R.drawable.ic_thumb_hamster,
-                themeName = QuirkyAlarmConstant.WORKOUT_HAM_THEME,
+                themeId = QuirkyAlarmConstant.FUFU_THEME_KEY,
+                themeResourceID = R.drawable.ic_thumb_fufu,
+                themeName = QuirkyAlarmConstant.FUFU_THEME,
                 isActiveTheme = false,
-                mList = converterL.themeItemListToJson(getHamsterItem())
+                mList = converterL.themeItemListToJson(getFuFuItem())
             )
         )
 
         demoList.add(
             ThemeModel(
-                themeId = QuirkyAlarmConstant.PENGU_THEME_KEY,
-                themeResourceID = R.drawable.ic_thumb_pengu,
-                themeName = QuirkyAlarmConstant.HAPPY_PENGU_THEME,
+                themeId = QuirkyAlarmConstant.FROSTY_THEME_KEY,
+                themeResourceID = R.drawable.ic_thumb_frosty,
+                themeName = QuirkyAlarmConstant.FROSTY_THEME,
                 isActiveTheme = false,
-                mList = converterL.themeItemListToJson(getPengueItem())
+                mList = converterL.themeItemListToJson(getFrostyItem())
             )
         )
         return demoList
     }
 
-    private fun getCatItem(): List<ThemeItemModel> {
+    private fun getKittyItem(): List<ThemeItemModel> {
         val demoList: ArrayList<ThemeItemModel> = ArrayList()
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty02, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty02, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty03, isActiveTheme = false))
         return demoList
     }
 
-    private fun getHamsterItem(): List<ThemeItemModel> {
+    private fun getFuFuItem(): List<ThemeItemModel> {
         val demoList: ArrayList<ThemeItemModel> = ArrayList()
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu01, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu03, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu02, isActiveTheme = false))
         return demoList
     }
 
-    private fun getPengueItem(): List<ThemeItemModel> {
+    private fun getFrostyItem(): List<ThemeItemModel> {
         val demoList: ArrayList<ThemeItemModel> = ArrayList()
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty02, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty02, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty02, isActiveTheme = false))
         return demoList
     }
 
@@ -122,7 +122,7 @@ class IntroductionRepositoryImpl @Inject constructor(private val dao: QuirkyDao)
                 difficultyId = QuirkyAlarmConstant.DIFFICULTY_LABEL_LOW,
                 label = QuirkyAlarmConstant.EASY,
                 isActive = true,
-                mList = converterL.themeItemListToJson(getAllCatItems())
+                mList = converterL.themeItemListToJson(getAllKittyItems())
             )
         )
         demoList.add(
@@ -130,7 +130,7 @@ class IntroductionRepositoryImpl @Inject constructor(private val dao: QuirkyDao)
                 difficultyId = QuirkyAlarmConstant.DIFFICULTY_LABEL_MEDIUM,
                 label = QuirkyAlarmConstant.MEDIUM,
                 isActive = false,
-                mList = converterL.themeItemListToJson(getAllHamsterItem())
+                mList = converterL.themeItemListToJson(getAllFuFuItem())
             )
         )
         demoList.add(
@@ -138,103 +138,103 @@ class IntroductionRepositoryImpl @Inject constructor(private val dao: QuirkyDao)
                 difficultyId = QuirkyAlarmConstant.DIFFICULTY_LABEL_HIGH,
                 label = QuirkyAlarmConstant.HARD,
                 isActive = false,
-                mList = converterL.themeItemListToJson(getAllPengueItem())
+                mList = converterL.themeItemListToJson(getAllFrostyItem())
             )
         )
 
         return demoList
     }
 
-    private fun getAllCatItems(): List<ThemeItemModel> {
+    private fun getAllKittyItems(): List<ThemeItemModel> {
         val demoList: ArrayList<ThemeItemModel> = ArrayList()
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty02, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty03, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty01, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty03, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty01, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty02, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.cat01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.kitty01, isActiveTheme = false))
         return demoList
     }
 
-    private fun getAllHamsterItem(): List<ThemeItemModel> {
+    private fun getAllFuFuItem(): List<ThemeItemModel> {
         val demoList: ArrayList<ThemeItemModel> = ArrayList()
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu02, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu02, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu01, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu01, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu03, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu01, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.hamster01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.fufu01, isActiveTheme = false))
         return demoList
     }
 
-    private fun getAllPengueItem(): List<ThemeItemModel> {
+    private fun getAllFrostyItem(): List<ThemeItemModel> {
         val demoList: ArrayList<ThemeItemModel> = ArrayList()
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty02, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty01, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty02, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty03, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty03, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu03, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty03, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty01, isActiveTheme = false))
 
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu01, isActiveTheme = false))
-        demoList.add(ThemeItemModel(themeResourceID = R.drawable.pengu02, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty01, isActiveTheme = false))
+        demoList.add(ThemeItemModel(themeResourceID = R.drawable.frosty02, isActiveTheme = false))
         return demoList
     }
 

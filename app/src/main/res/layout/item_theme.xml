@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:padding="@dimen/dp_5"
         android:background="?selectableItemBackgroundBorderless"
-        android:src="@drawable/hamster01"
+        android:src="@drawable/fufu01"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

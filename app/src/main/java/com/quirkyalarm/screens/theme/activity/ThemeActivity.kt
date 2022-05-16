@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.google.android.material.tabs.TabLayout
@@ -48,25 +47,25 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     private fun initData() {
         activateThemeId = intent.getIntExtra(
             QuirkyAlarmConstant.ACTIVATE_THEME,
-            QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+            QuirkyAlarmConstant.KITTY_THEME_KEY
         )
         when (activateThemeId) {
-            QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
+            QuirkyAlarmConstant.KITTY_THEME_KEY -> {
                 QuirkyAlarmExoPlayer.initializePlayer(
                     this,
-                    R.raw.kittyparty
+                    R.raw.kitty
                 )
             }
-            QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
+            QuirkyAlarmConstant.FUFU_THEME_KEY -> {
                 QuirkyAlarmExoPlayer.initializePlayer(
                     this,
-                    R.raw.hamster
+                    R.raw.fufu
                 )
             }
-            QuirkyAlarmConstant.PENGU_THEME_KEY -> {
+            QuirkyAlarmConstant.FROSTY_THEME_KEY -> {
                 QuirkyAlarmExoPlayer.initializePlayer(
                     this,
-                    R.raw.penguine
+                    R.raw.frosty
                 )
             }
         }
@@ -130,11 +129,11 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             if (it.isActiveTheme) {
                 isAlreadySelected = true
                 when (it.themeId) {
-                    QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY ->
+                    QuirkyAlarmConstant.KITTY_THEME_KEY ->
                         tabs_container.getTabAt(QuirkyAlarmConstant.ZERO_POSITION)?.select()
-                    QuirkyAlarmConstant.HAMSTER_THEME_KEY ->
+                    QuirkyAlarmConstant.FUFU_THEME_KEY ->
                         tabs_container.getTabAt(QuirkyAlarmConstant.ONE_POSITION)?.select()
-                    QuirkyAlarmConstant.PENGU_THEME_KEY ->
+                    QuirkyAlarmConstant.FROSTY_THEME_KEY ->
                         tabs_container.getTabAt(QuirkyAlarmConstant.TWO_POSITION)?.select()
                 }
             }
@@ -177,7 +176,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             QuirkyAlarmConstant.ZERO_POSITION -> {
                 QuirkyAlarmExoPlayer.initializePlayer(
                     this,
-                    R.raw.kittyparty
+                    R.raw.kitty
                 )
                 // Track Event
                 trackClickEventWithData(
@@ -189,23 +188,23 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             QuirkyAlarmConstant.ONE_POSITION -> {
                 QuirkyAlarmExoPlayer.initializePlayer(
                     this,
-                    R.raw.hamster
+                    R.raw.fufu
                 )
                 // Track Event
                 trackClickEventWithData(
                     QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_ALARM_BUDDY,
-                    "Hamster"
+                    "Fufu"
                 )
             }
             QuirkyAlarmConstant.TWO_POSITION -> {
                 QuirkyAlarmExoPlayer.initializePlayer(
                     this,
-                    R.raw.penguine
+                    R.raw.frosty
                 )
                 // Track Event
                 trackClickEventWithData(
                     QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_ALARM_BUDDY,
-                    "Penguin"
+                    "Frosty"
                 )
             }
         }
@@ -293,7 +292,7 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             QuirkyAlarmConstant.ZERO_POSITION -> {
                 intent.putExtra(
                     QuirkyAlarmConstant.ACTIVATE_THEME,
-                    QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+                    QuirkyAlarmConstant.KITTY_THEME_KEY
                 )
                 // Track Event
                 trackClickEventWithData(
@@ -304,23 +303,23 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             QuirkyAlarmConstant.ONE_POSITION -> {
                 intent.putExtra(
                     QuirkyAlarmConstant.ACTIVATE_THEME,
-                    QuirkyAlarmConstant.HAMSTER_THEME_KEY
+                    QuirkyAlarmConstant.FUFU_THEME_KEY
                 )
                 // Track Event
                 trackClickEventWithData(
                     QuirkyAnalyticsEventsKey.ACTIVATED_ALARM_BUDDY,
-                    "Hamster theme"
+                    "Fufu theme"
                 )
             }
             QuirkyAlarmConstant.TWO_POSITION -> {
                 intent.putExtra(
                     QuirkyAlarmConstant.ACTIVATE_THEME,
-                    QuirkyAlarmConstant.PENGU_THEME_KEY
+                    QuirkyAlarmConstant.FROSTY_THEME_KEY
                 )
                 // Track Event
                 trackClickEventWithData(
                     QuirkyAnalyticsEventsKey.ACTIVATED_ALARM_BUDDY,
-                    "Penguin Theme"
+                    "Frosty Theme"
                 )
             }
         }

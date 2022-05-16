@@ -3,9 +3,9 @@ package com.quirkyalarm.utils
 class QuirkyAlarmConstant {
     companion object {
         const val SNOOZE_CONSTANT: Long = 800
-        const val KITTY_PARTY_THEME_KEY: Int = 101
-        const val HAMSTER_THEME_KEY: Int = 102
-        const val PENGU_THEME_KEY: Int = 103
+        const val KITTY_THEME_KEY: Int = 101
+        const val FUFU_THEME_KEY: Int = 102
+        const val FROSTY_THEME_KEY: Int = 103
         const val DIFFICULTY_LABEL_LOW = 101
         const val DIFFICULTY_LABEL_MEDIUM = 102
         const val DIFFICULTY_LABEL_HIGH = 103
@@ -21,9 +21,9 @@ class QuirkyAlarmConstant {
         const val FRAGMENT_POSITION: String = "fragment_position"
         const val GIF_KEY: String = "gif_key"
         const val THEME_KEY: String = "theme_key"
-        const val KITTY_PARTY_THEME: String = "Quirky Party"
-        const val WORKOUT_HAM_THEME: String = "Workout Ham"
-        const val HAPPY_PENGU_THEME: String = "Happy Pengu"
+        const val KITTY_THEME: String = "Kitty"
+        const val FUFU_THEME: String = "Fufu"
+        const val FROSTY_THEME: String = "Frosty"
         const val IS_ALARM_OFF = "is_alarm_off"
         const val IS_SNOOZE_ON = "is_snooze_on"
         const val NOTIFICATION_OPTION = "notification_option"

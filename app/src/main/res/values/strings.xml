@@ -42,7 +42,7 @@
     <string name="snooze">Snooze</string>
     <string name="_10_minutes">10 Minutes</string>
     <string name="alarm_setting">Alarm Settings</string>
-    <string name="hamster_theme">Hamster Theme</string>
+    <string name="fufu_theme">FuFu Theme</string>
     <string name="_10_min">10 Min</string>
     <string name="label_message">Already you type 30 char</string>
     <string name="use_this">Use This</string>
@@ -76,7 +76,7 @@
     <string name="display_pop_up_window_message">Alarm Buddy needs the following permission to function properly:- \nDisplay popup window while running in background and Display popup window</string>
     <string name="setting">Settings</string>
     <string name="notifContent_ring">Alarm ringing. Tap to launch alarm screen.</string>
-    <string name="notifContent_snooze">Snooze until</string>
+    <string name="notifContent_snooze">Alarm snoozed for</string>
     <string name="updateAlarm_notifMessage">Activating alarms. This may take a while…</string>
     <string name="updateAlarm_alarmMissedTitle">Alarm missed!</string>
     <string name="updateAlarm_alarmMissedText">The alarm at %s did not ring.</string>

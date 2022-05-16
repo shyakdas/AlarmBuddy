@@ -193,21 +193,17 @@ class ServiceSnoozeAlarm : Service() {
     }
 
     private fun getSnoozeNotificationDescription(): String {
-        val alarmHour = alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR, 0).toString()
-        val snoozeTime= alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS, 0).toString()
-        val alarmMin = alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE, 0).toString()
-        val time = alarmHour.plus(":").plus(alarmMin)
-        val localTime: LocalTime = LocalTime.parse(time)
-        val df = DateTimeFormatter.ofPattern("HH:mm")
-        return getString(R.string.notifContent_snooze).plus(" ").plus(df.format(localTime.plusMinutes(snoozeTime.toLong())))
+        val snoozeTime =
+            alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS, 0).toString()
+        return getString(R.string.notifContent_snooze).plus(" ").plus(snoozeTime)
     }
 
     private fun getThemeName(): String {
         return when (ServiceRingAlarm.themeId) {
-            101 -> "Quirky Party"
-            102 -> "Workout Ham"
-            103 -> "Happy Pengue"
-            else -> "Quirky Party"
+            101 -> "Kitty"
+            102 -> "Fufu"
+            103 -> "Frosty"
+            else -> "Kitty"
         }
     }
 
