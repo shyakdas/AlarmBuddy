@@ -258,7 +258,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
 
     override fun onBackPressed() {
         if (isUpdateAlarm) {
-            if (alarmSettingViewModel.equalBundles(updateBundleData!!, getCurrentAlarmData())) {
+            if (!alarmSettingViewModel.equalBundles(updateBundleData!!, getCurrentAlarmData())) {
                 confirmDialog(getString(R.string.update_alarm))
                 val updateAlarm = UpdateAlarmDialog(this, true)
                 updateAlarm.newInstance(this)
@@ -314,7 +314,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.back_button -> {
-                finish()
+                onBackPressed()
             }
             R.id.delete -> {
                 val alarmTimePicker = AlarmDeleteDialog(this)

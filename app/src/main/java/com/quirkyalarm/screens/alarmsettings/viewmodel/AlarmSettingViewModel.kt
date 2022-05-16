@@ -626,7 +626,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     }
 
     fun equalBundles(updateBundle: Bundle, currentBundle: Bundle): Boolean {
-        val updateAlarmHour = updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
+        val updateAlarmHour = updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR)
         val updateAlarmMin = updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
         val updateTheme = updateBundle.getInt(ConstantsAndStatics.BUNDLE_THEME)
         val updateDifficulty = updateBundle.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL)
@@ -637,7 +637,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
             updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)
         val updatedVolumeData = updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME)
 
-        val currentAlarmHour = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
+        val currentAlarmHour = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR)
         val currentAlarmMin = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
         val currentTheme = currentBundle.getInt(ConstantsAndStatics.BUNDLE_THEME)
         val currentDifficulty = currentBundle.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL)
