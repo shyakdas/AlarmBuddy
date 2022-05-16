@@ -163,20 +163,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                 alarmSettingViewModel.getOldAlarmMinute()
             )
         }
-
-        if (isUpdateAlarm) {
-            if (!alarmSettingViewModel.equalBundles(updateBundleData!!, data)) {
-                confirmDialog(getString(R.string.update_alarm))
-                val updateAlarm = UpdateAlarmDialog(this)
-                updateAlarm.newInstance(this)
-                updateAlarm.show(fragmentManager!!, getString(R.string.update_alarm))
-            } else {
-                navigateToHomeActivity(data)
-            }
-        } else {
-            navigateToHomeActivity(data)
-        }
-
+        navigateToHomeActivity(data)
         // Track event
         trackClickEventWithData(QuirkyAnalyticsEventsKey.SAVE_ALARM, data.toString())
     }
@@ -271,7 +258,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
 
     override fun onBackPressed() {
         if (isUpdateAlarm) {
-            if (alarmSettingViewModel.equalBundles(updateBundleData!!, getCurrentAlarmData())) {
+            if (!alarmSettingViewModel.equalBundles(updateBundleData!!, getCurrentAlarmData())) {
                 confirmDialog(getString(R.string.update_alarm))
                 val updateAlarm = UpdateAlarmDialog(this, true)
                 updateAlarm.newInstance(this)
