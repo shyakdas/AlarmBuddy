@@ -50,7 +50,6 @@ class ServiceSnoozeAlarm : Service() {
         alarmDetails = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
         notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager?
         assert(notificationManager != null)
-        startSelfForeground()
         preMatureDeath = true
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         wakeLock = powerManager.newWakeLock(
@@ -91,6 +90,12 @@ class ServiceSnoozeAlarm : Service() {
         snoozeTimer?.start()
         loadRepeatDays()
         return START_NOT_STICKY
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager?
+        startSelfForeground()
     }
 
     private fun startSelfForeground() {
