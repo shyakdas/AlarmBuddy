@@ -68,83 +68,81 @@ class ServiceRingAlarm : Service(), SensorEventListener,
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         alarmDetails = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
-        if (alarmID > 0) {
-            alarmDetails = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
-            alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                startForeground(
-                    NOTIFICATION_ID,
-                    buildRingNotification(),
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE
-                )
-            } else {
-                startForeground(NOTIFICATION_ID, buildRingNotification())
-            }
-            isThisServiceRunning = true
-            preMatureDeath = true
-            alarmRingingStarted = false
-            ConstantsAndStatics.cancelScheduledPeriodicWork(this)
-            sharedPreferences =
-                getSharedPreferences(ConstantsAndStatics.SHARED_PREF_FILE_NAME, MODE_PRIVATE)
-            audioFocusController = AudioFocusController.Builder(this)
-                .setAcceptsDelayedFocus(true)
-                .setAudioFocusChangeListener(this)
-                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                .setUsage(AudioAttributes.USAGE_ALARM)
-                .setPauseWhenAudioIsNoisy(false)
-                .setStream(AudioManager.STREAM_ALARM)
-                .setDurationHint(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE)
-                .build()
-            isShakeActive = sharedPreferences?.getInt(
-                ConstantsAndStatics.SHARED_PREF_KEY_DEFAULT_SHAKE_OPERATION,
-                ConstantsAndStatics.SNOOZE
-            ) != ConstantsAndStatics.DO_NOTHING
-            themeId = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_THEME)
-            Log.d(TAG, "Alarm Id $alarmID")
-            Log.d(TAG, "Theme Id $themeId")
-            // Kill Service_SnoozeAlarm if it is running for a different alarm.
-            if (ServiceSnoozeAlarm.isThisServiceRunning && ServiceSnoozeAlarm.alarmID != alarmID) {
-                stopService(Intent(this, ServiceSnoozeAlarm::class.java))
-            }
-            alarmToneUri = when (themeId) {
-                101 -> {
-                    Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
-                }
-                102 -> {
-                    Uri.parse("android.resource://com.quirkyalarm/raw/hamster")
-                }
-                103 -> {
-                    Uri.parse("android.resource://com.quirkyalarm/raw/penguine")
-                }
-                else -> {
-                    Uri.parse("android.resource://com.quirkyalarm/raw/kittyparty")
-                }
-            }
-            Log.d(TAG, "Alarm Tone Id $alarmToneUri")
-            numberOfTimesTheAlarmHasBeenSnoozed = intent.extras!!
-                .getInt(EXTRA_NO_OF_TIMES_SNOOZED, 0)
-            ringTimer = object : CountDownTimer(60000, 1000) {
-                override fun onTick(millisUntilFinished: Long) {}
-                override fun onFinish() {
-                    snoozeAlarm()
-                }
-            }
-            snsMgr = getSystemService(SENSOR_SERVICE) as SensorManager
-            vibrator = getSystemService(VIBRATOR_SERVICE) as Vibrator
-            audioManager = getSystemService(AUDIO_SERVICE) as AudioManager
-            notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-            assert(snsMgr != null)
-            assert(vibrator != null)
-            assert(audioManager != null)
-            assert(notificationManager != null)
-            alarmDatabase = QuirkyAlarmDatabase.getAppDatabase(this)
-            val intentFilter = IntentFilter()
-            intentFilter.addAction(ConstantsAndStatics.ACTION_SNOOZE_ALARM)
-            intentFilter.addAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
-            registerReceiver(broadcastReceiver, intentFilter)
-            audioFocusController?.requestFocus()
-            loadRepeatDays()
+        alarmDetails = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
+        alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(
+                NOTIFICATION_ID,
+                buildRingNotification(),
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE
+            )
+        } else {
+            startForeground(NOTIFICATION_ID, buildRingNotification())
         }
+        isThisServiceRunning = true
+        preMatureDeath = true
+        alarmRingingStarted = false
+        ConstantsAndStatics.cancelScheduledPeriodicWork(this)
+        sharedPreferences =
+            getSharedPreferences(ConstantsAndStatics.SHARED_PREF_FILE_NAME, MODE_PRIVATE)
+        audioFocusController = AudioFocusController.Builder(this)
+            .setAcceptsDelayedFocus(true)
+            .setAudioFocusChangeListener(this)
+            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+            .setUsage(AudioAttributes.USAGE_ALARM)
+            .setPauseWhenAudioIsNoisy(false)
+            .setStream(AudioManager.STREAM_ALARM)
+            .setDurationHint(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE)
+            .build()
+        isShakeActive = sharedPreferences?.getInt(
+            ConstantsAndStatics.SHARED_PREF_KEY_DEFAULT_SHAKE_OPERATION,
+            ConstantsAndStatics.SNOOZE
+        ) != ConstantsAndStatics.DO_NOTHING
+        themeId = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_THEME)
+        Log.d(TAG, "Alarm Id $alarmID")
+        Log.d(TAG, "Theme Id $themeId")
+        // Kill Service_SnoozeAlarm if it is running for a different alarm.
+        if (ServiceSnoozeAlarm.isThisServiceRunning && ServiceSnoozeAlarm.alarmID != alarmID) {
+            stopService(Intent(this, ServiceSnoozeAlarm::class.java))
+        }
+        alarmToneUri = when (themeId) {
+            101 -> {
+                Uri.parse("android.resource://com.quirkyalarm/raw/kitty")
+            }
+            102 -> {
+                Uri.parse("android.resource://com.quirkyalarm/raw/fufu")
+            }
+            103 -> {
+                Uri.parse("android.resource://com.quirkyalarm/raw/frosty")
+            }
+            else -> {
+                Uri.parse("android.resource://com.quirkyalarm/raw/kitty")
+            }
+        }
+        Log.d(TAG, "Alarm Tone Id $alarmToneUri")
+        numberOfTimesTheAlarmHasBeenSnoozed = intent.extras!!
+            .getInt(EXTRA_NO_OF_TIMES_SNOOZED, 0)
+        ringTimer = object : CountDownTimer(60000, 1000) {
+            override fun onTick(millisUntilFinished: Long) {}
+            override fun onFinish() {
+                snoozeAlarm()
+            }
+        }
+        snsMgr = getSystemService(SENSOR_SERVICE) as SensorManager
+        vibrator = getSystemService(VIBRATOR_SERVICE) as Vibrator
+        audioManager = getSystemService(AUDIO_SERVICE) as AudioManager
+        notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        assert(snsMgr != null)
+        assert(vibrator != null)
+        assert(audioManager != null)
+        assert(notificationManager != null)
+        alarmDatabase = QuirkyAlarmDatabase.getAppDatabase(this)
+        val intentFilter = IntentFilter()
+        intentFilter.addAction(ConstantsAndStatics.ACTION_SNOOZE_ALARM)
+        intentFilter.addAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
+        registerReceiver(broadcastReceiver, intentFilter)
+        audioFocusController?.requestFocus()
+        loadRepeatDays()
         return START_NOT_STICKY
     }
 
@@ -236,14 +234,20 @@ class ServiceRingAlarm : Service(), SensorEventListener,
         val fullScreenIntent = Intent(this, NotificationActivity::class.java)
             .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            .addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY).putExtras(alarmDetails!!)
+            .addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
+        alarmDetails?.let {
+            fullScreenIntent.putExtras(it)
+        }
         val fullScreenPendingIntent = PendingIntent.getActivity(
             this,
             3054,
             fullScreenIntent,
             PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val alarmMessage = alarmDetails!!.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE, null)
+        var alarmMessage = ""
+        alarmDetails?.let {
+            alarmMessage = it.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE, null)
+        }
         Log.d("TAG", "QUIRKYALARM=MESSAGE$alarmMessage")
         val builder = NotificationCompat.Builder(this, NOTIFICATION_ID.toString())
             .setPriority(NotificationCompat.PRIORITY_MAX)
@@ -271,10 +275,10 @@ class ServiceRingAlarm : Service(), SensorEventListener,
 
     private fun getThemeName(): String {
         return when (themeId) {
-            101 -> "Quirky Party"
-            102 -> "Workout Ham"
-            103 -> "Happy Pengue"
-            else -> "Quirky Party"
+            101 -> "Kitty"
+            102 -> "Fufu"
+            103 -> "Frosty"
+            else -> "Kitty"
         }
     }
 
@@ -333,17 +337,26 @@ class ServiceRingAlarm : Service(), SensorEventListener,
     private fun snoozeAlarm() {
         isSnoozeAlarm = true
         stopRinging()
-        if (numberOfTimesTheAlarmHasBeenSnoozed < alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY)) {
-            numberOfTimesTheAlarmHasBeenSnoozed++
-            val intent = Intent(this, ServiceSnoozeAlarm::class.java)
-                .putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, alarmDetails)
-                .putExtra(EXTRA_NO_OF_TIMES_SNOOZED, numberOfTimesTheAlarmHasBeenSnoozed)
-            ContextCompat.startForegroundService(this, intent)
-            preMatureDeath = false
-            stopForeground(true)
-            stopSelf()
+        numberOfTimesTheAlarmHasBeenSnoozed++
+        val intent = Intent(this, ServiceSnoozeAlarm::class.java)
+            .putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, alarmDetails)
+            .putExtra(EXTRA_NO_OF_TIMES_SNOOZED, numberOfTimesTheAlarmHasBeenSnoozed)
+        ContextCompat.startForegroundService(this, intent)
+        preMatureDeath = false
+        stopForeground(true)
+        stopSelf()
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(
+                NOTIFICATION_ID,
+                buildRingNotification(),
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE
+            )
         } else {
-            dismissAlarm()
+            startForeground(NOTIFICATION_ID, buildRingNotification())
         }
     }
 
@@ -442,7 +455,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
     }
 
     /**
-     * Sets the next alarn in case of a repeat alarm.
+     * Sets the next alarm in case of a repeat alarm.
      *
      * @param alarmDateTime The date and time when the alarm is to be set.
      */

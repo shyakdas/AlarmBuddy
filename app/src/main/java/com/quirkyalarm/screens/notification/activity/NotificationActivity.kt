@@ -145,13 +145,13 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
                 if (theme != null) {
                     mMasterList.clear()
                     when (difficultyId) {
-                        QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
+                        QuirkyAlarmConstant.KITTY_THEME_KEY -> {
                             val activateTheme = (0..8).random()
                             mMasterList.addAll(theme.subList(0, 9))
                             mMasterList[activateTheme].isActiveTheme = true
                             updateList(3, 3)
                         }
-                        QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
+                        QuirkyAlarmConstant.FUFU_THEME_KEY -> {
                             val activateTheme = (0..15).random()
                             mMasterList.addAll(theme.subList(0, 16))
                             mMasterList[activateTheme].isActiveTheme = true

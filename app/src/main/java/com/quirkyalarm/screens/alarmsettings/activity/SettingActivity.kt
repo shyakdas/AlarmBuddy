@@ -54,7 +54,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                     alarmSettingViewModel.setActivatedThemeId(
                         it.getIntExtra(
                             QuirkyAlarmConstant.ACTIVATE_THEME,
-                            QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+                            QuirkyAlarmConstant.KITTY_THEME_KEY
                         )
                     )
                 }
@@ -97,7 +97,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
             // By default vibration will be ON
             alarmSettingViewModel.setAlarmVibration(true)
             // By Default theme
-            alarmSettingViewModel.setActivatedThemeId(QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY)
+            alarmSettingViewModel.setActivatedThemeId(QuirkyAlarmConstant.KITTY_THEME_KEY)
             alarmSettingViewModel.setAlarmType(ConstantsAndStatics.ALARM_TYPE_SOUND_ONLY)
             alarmSettingViewModel.setAlarmToneUri(Settings.System.DEFAULT_ALARM_ALERT_URI)
             alarmSettingViewModel.setMode(MODE_NEW_ALARM)
@@ -163,20 +163,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
                 alarmSettingViewModel.getOldAlarmMinute()
             )
         }
-
-        if (isUpdateAlarm) {
-            if (!alarmSettingViewModel.equalBundles(updateBundleData!!, data)) {
-                confirmDialog(getString(R.string.update_alarm))
-                val updateAlarm = UpdateAlarmDialog(this)
-                updateAlarm.newInstance(this)
-                updateAlarm.show(fragmentManager!!, getString(R.string.update_alarm))
-            } else {
-                navigateToHomeActivity(data)
-            }
-        } else {
-            navigateToHomeActivity(data)
-        }
-
+        navigateToHomeActivity(data)
         // Track event
         trackClickEventWithData(QuirkyAnalyticsEventsKey.SAVE_ALARM, data.toString())
     }
@@ -271,7 +258,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
 
     override fun onBackPressed() {
         if (isUpdateAlarm) {
-            if (alarmSettingViewModel.equalBundles(updateBundleData!!, getCurrentAlarmData())) {
+            if (!alarmSettingViewModel.equalBundles(updateBundleData!!, getCurrentAlarmData())) {
                 confirmDialog(getString(R.string.update_alarm))
                 val updateAlarm = UpdateAlarmDialog(this, true)
                 updateAlarm.newInstance(this)
@@ -327,7 +314,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
     override fun onClick(v: View?) {
         when (v?.id) {
             R.id.back_button -> {
-                finish()
+                onBackPressed()
             }
             R.id.delete -> {
                 val alarmTimePicker = AlarmDeleteDialog(this)

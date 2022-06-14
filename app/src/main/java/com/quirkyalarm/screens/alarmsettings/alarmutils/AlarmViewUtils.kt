@@ -27,22 +27,22 @@ class AlarmViewUtils {
 
         fun setActivatedThemeImage(activateThemeId: Int, context: Context, view: QAImageView) {
             when (activateThemeId) {
-                QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> setActivatedThemeGif(
-                    R.drawable.cat01,
+                QuirkyAlarmConstant.KITTY_THEME_KEY -> setActivatedThemeGif(
+                    R.drawable.kitty01,
                     context,
                     view
                 )
-                QuirkyAlarmConstant.HAMSTER_THEME_KEY -> setActivatedThemeGif(
-                    R.drawable.hamster01,
+                QuirkyAlarmConstant.FUFU_THEME_KEY -> setActivatedThemeGif(
+                    R.drawable.fufu01,
                     context,
                     view
                 )
-                QuirkyAlarmConstant.PENGU_THEME_KEY -> setActivatedThemeGif(
-                    R.drawable.pengu01,
+                QuirkyAlarmConstant.FROSTY_THEME_KEY -> setActivatedThemeGif(
+                    R.drawable.frosty01,
                     context,
                     view
                 )
-                else -> setActivatedThemeGif(R.drawable.cat01, context, view)
+                else -> setActivatedThemeGif(R.drawable.kitty01, context, view)
             }
         }
 

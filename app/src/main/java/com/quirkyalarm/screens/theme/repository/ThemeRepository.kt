@@ -17,7 +17,7 @@ interface ThemeRepository {
     /**
      * This method will return list of themes
      * For now we have three themes
-     * Quirky party, Workout Ham, Happy Penguin
+     * Kitty, Fufu, Frosty
      */
     suspend fun getThemeItems(): ArrayList<ThemeModel>
 }

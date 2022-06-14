@@ -199,8 +199,10 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
      * @return An [AlarmData] object that can be added to `alarmDataArrayList`.
      */
     private fun getAlarmDataObject(
-        entity: AlarmModel, alarmDateTime: LocalDateTime,
-        repeatDays: ArrayList<Int>?, countAlarm: Int
+        entity: AlarmModel,
+        alarmDateTime: LocalDateTime,
+        repeatDays: ArrayList<Int>?,
+        countAlarm: Int
     ): AlarmData {
         return if (!entity.isRepeatOn) {
             AlarmData(
@@ -232,38 +234,45 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
      * can be used
      * to scroll the [androidx.recyclerview.widget.RecyclerView] using [androidx.recyclerview.widget.RecyclerView.scrollToPosition].
      */
-    fun addAlarm(
-        alarmEntity: AlarmModel,
-        repeatDays: ArrayList<Int>?
-    ): IntArray {
+    fun addAlarm(alarmEntity: AlarmModel, repeatDays: ArrayList<Int>?): IntArray {
+
         val alarmID = AtomicInteger()
 
-        viewModelScope.launch(Dispatchers.IO) {
+        val thread = Thread {
+
+            ///////////////////////////////////////////////////////////////
             // First, add the alarm to the database.
-            homeRepository.addAlarm(alarmEntity)
-            alarmID.set(
-                getAlarmId(alarmEntity.alarmHour, alarmEntity.alarmMinutes)
-            )
-            if (alarmEntity.isRepeatOn && repeatDays != null) {
-                repeatDays.sort()
-                for (day in repeatDays) {
-                    homeRepository.insertRepeatData(RepeatEntity(alarmID.get(), day))
+            //////////////////////////////////////////////////////////////
+            runBlocking {
+                async(Dispatchers.IO) {
+                    homeRepository.addAlarm(alarmEntity)
+                    alarmID.set(
+                        homeRepository.getAlarmId(alarmEntity.alarmHour, alarmEntity.alarmMinutes)
+                    )
+                    if (alarmEntity.isRepeatOn && repeatDays != null) {
+                        Collections.sort(repeatDays)
+                        for (day in repeatDays) {
+                            homeRepository.insertRepeatData(RepeatEntity(alarmID.get(), day))
+                        }
+                    }
                 }
             }
         }
+        thread.start()
 
-
-        val alarmDateTime: LocalDateTime = LocalDateTime.of(
+        val alarmDateTime = LocalDateTime.of(
             alarmEntity.alarmYear, alarmEntity.alarmMonth,
             alarmEntity.alarmDay, alarmEntity.alarmHour, alarmEntity.alarmMinutes
         )
+
         var scrollToPosition = 0
+
         val newAlarmData = getAlarmDataObject(alarmEntity, alarmDateTime, repeatDays, 0)
+
         if (alarmDataArrayList.value == null || alarmDataArrayList.value!!.size == 0) {
             alarmDataArrayList = MutableLiveData(ArrayList<AlarmData>())
-            alarmDataArrayList.value!!.add(newAlarmData)
+            alarmDataArrayList.value?.add(newAlarmData)
         } else {
-
             // Check if the array list already has an alarm with same time, and remove it:
             val index = isAlarmInTheList(alarmEntity.alarmHour, alarmEntity.alarmMinutes)
             if (index != -1) {
@@ -272,9 +281,7 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
 
             // Insert the new alarm at the correct position:
             for (i in alarmDataArrayList.value!!.indices) {
-                if (alarmDataArrayList.value!![i].alarmTime
-                        .isBefore(alarmDateTime.toLocalTime())
-                ) {
+                if (alarmDataArrayList.value!![i].alarmTime.isBefore(alarmDateTime.toLocalTime())) {
                     if (i + 1 < alarmDataArrayList.value!!.size) {
                         if (alarmDataArrayList.value!![i + 1].alarmTime
                                 .isAfter(alarmDateTime.toLocalTime())
@@ -295,7 +302,14 @@ class HomeViewModel @Inject constructor(private val homeRepository: HomeReposito
                 }
             }
         }
+
+        try {
+            thread.join()
+        } catch (ignored: InterruptedException) {
+        }
+
         incrementAlarmsCount()
+
         return intArrayOf(alarmID.get(), scrollToPosition)
     }
 

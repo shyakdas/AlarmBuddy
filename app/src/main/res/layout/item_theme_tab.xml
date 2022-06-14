@@ -10,7 +10,7 @@
         android:layout_height="72dp"
         android:background="@drawable/background_theme_item_circle"
         android:padding="@dimen/dp_8"
-        android:src="@drawable/ic_thumb_kitty_party"
+        android:src="@drawable/ic_thumb_kitty"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -35,7 +35,7 @@
         android:layout_marginTop="@dimen/dp_8"
         android:fontFamily="@font/open_sans_semi_bold"
         android:gravity="top"
-        android:text="@string/hamster_theme"
+        android:text="@string/fufu_theme"
         android:textColor="@color/grey"
         android:textSize="@dimen/sp_14"
         app:layout_constraintEnd_toEndOf="parent"

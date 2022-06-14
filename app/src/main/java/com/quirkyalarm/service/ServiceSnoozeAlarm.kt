@@ -50,7 +50,6 @@ class ServiceSnoozeAlarm : Service() {
         alarmDetails = intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
         notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager?
         assert(notificationManager != null)
-        startSelfForeground()
         preMatureDeath = true
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         wakeLock = powerManager.newWakeLock(
@@ -60,14 +59,14 @@ class ServiceSnoozeAlarm : Service() {
         ConstantsAndStatics.cancelScheduledPeriodicWork(this)
         alarmID = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
         themeId = alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_THEME)
-        numberOfTimesTheAlarmhasBeenSnoozed =
-            intent.extras!!.getInt(ServiceRingAlarm.EXTRA_NO_OF_TIMES_SNOOZED)
+        // This key will determine how many time the alarm got snoozed
+        // This key will also help to display the next snooze time
+        numberOfTimesTheAlarmhasBeenSnoozed = intent.extras!!.getInt(ServiceRingAlarm.EXTRA_NO_OF_TIMES_SNOOZED)
         val intentFilter = IntentFilter()
         intentFilter.addAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
         registerReceiver(broadcastReceiver, intentFilter)
         val myInstance: ServiceSnoozeAlarm = this
-        val snoozeTime = ((numberOfTimesTheAlarmhasBeenSnoozed *
-                alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)) * 60000).toLong()
+        val snoozeTime = ((alarmDetails!!.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)) * 60000).toLong()
         wakeLock?.acquire(snoozeTime + 15000)
         snoozeTimer = object : CountDownTimer(snoozeTime, 60000) {
             override fun onTick(millisUntilFinished: Long) {
@@ -91,6 +90,12 @@ class ServiceSnoozeAlarm : Service() {
         snoozeTimer?.start()
         loadRepeatDays()
         return START_NOT_STICKY
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager?
+        startSelfForeground()
     }
 
     private fun startSelfForeground() {
@@ -193,21 +198,18 @@ class ServiceSnoozeAlarm : Service() {
     }
 
     private fun getSnoozeNotificationDescription(): String {
-        val alarmHour = alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR, 0).toString()
-        val snoozeTime= alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS, 0).toString()
-        val alarmMin = alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE, 0).toString()
-        val time = alarmHour.plus(":").plus(alarmMin)
-        val localTime: LocalTime = LocalTime.parse(time)
-        val df = DateTimeFormatter.ofPattern("HH:mm")
-        return getString(R.string.notifContent_snooze).plus(" ").plus(df.format(localTime.plusMinutes(snoozeTime.toLong())))
+        val snoozeTime =
+            alarmDetails?.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS, 0).toString()
+        return getString(R.string.notifContent_snooze).plus(" ").plus(snoozeTime)
+            .plus(" ".plus("mins"))
     }
 
     private fun getThemeName(): String {
         return when (ServiceRingAlarm.themeId) {
-            101 -> "Quirky Party"
-            102 -> "Workout Ham"
-            103 -> "Happy Pengue"
-            else -> "Quirky Party"
+            101 -> "Kitty"
+            102 -> "Fufu"
+            103 -> "Frosty"
+            else -> "Kitty"
         }
     }
 

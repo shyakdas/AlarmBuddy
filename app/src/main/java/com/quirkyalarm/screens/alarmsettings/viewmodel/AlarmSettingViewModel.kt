@@ -69,7 +69,7 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
      * To get data we are storing the active theme id, in this field,
      * Default active theme id KittyParty
      */
-    var activatedThemeDataId: Int = QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY
+    var activatedThemeDataId: Int = QuirkyAlarmConstant.KITTY_THEME_KEY
 
     /**
      * To get data we are storing the active difficulty id, in this field
@@ -466,14 +466,14 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     }
 
     /**
-     * Get the number of times the alarm will be snoozed. Returns 3 if not set previously.
+     * Get the number of times the alarm will be snoozed. Returns 10 if not set previously.
      * @return Same as in description.
      */
     fun getSnoozeFreq(): Int {
         if (snoozeFreq == null) {
-            snoozeFreq = MutableLiveData(3)
+            snoozeFreq = MutableLiveData(10)
         }
-        return if (snoozeFreq?.value == null) 3 else snoozeFreq?.value!!
+        return if (snoozeFreq?.value == null) 10 else snoozeFreq?.value!!
     }
 
     /**
@@ -626,31 +626,36 @@ class AlarmSettingViewModel @Inject constructor(private val alarmSettingReposito
     }
 
     fun equalBundles(updateBundle: Bundle, currentBundle: Bundle): Boolean {
-        val updateAlarmHour = updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
+        val updateAlarmHour = updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR)
         val updateAlarmMin = updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
         val updateTheme = updateBundle.getInt(ConstantsAndStatics.BUNDLE_THEME)
         val updateDifficulty = updateBundle.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL)
         val updateMessage = updateBundle.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE)
-        val updateRepeatData = updateBundle.getString(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+        val updateRepeatData =
+            updateBundle.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
         val updateSnoozeData =
-            updateBundle.getString(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)
+            updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)
+        val updatedVolumeData = updateBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME)
 
-        val currentAlarmHour = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
+        val currentAlarmHour = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR)
         val currentAlarmMin = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE)
         val currentTheme = currentBundle.getInt(ConstantsAndStatics.BUNDLE_THEME)
         val currentDifficulty = currentBundle.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL)
         val currentMessage = currentBundle.getString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE)
-        val currentRepeatData = currentBundle.getString(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
+        val currentRepeatData =
+            currentBundle.getIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS)
         val currentSnoozeData =
-            currentBundle.getString(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)
+            currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS)
+        val currentVolumeData = currentBundle.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME)
 
         if (updateAlarmHour == currentAlarmHour &&
             updateAlarmMin == currentAlarmMin &&
             updateTheme == currentTheme &&
             updateDifficulty == currentDifficulty &&
             updateMessage.equals(currentMessage) &&
-            updateRepeatData.equals(currentRepeatData) &&
-            updateSnoozeData.equals(currentSnoozeData)
+            updateRepeatData!! == currentRepeatData &&
+            updateSnoozeData == currentSnoozeData &&
+            updatedVolumeData == currentVolumeData
         ) {
             return true
         }

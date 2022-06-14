@@ -114,14 +114,14 @@ class QuirkyAlarmUtils {
 
         fun initMusicForVolume(activateThemeId: Int, context: Context) {
             when (activateThemeId) {
-                QuirkyAlarmConstant.KITTY_PARTY_THEME_KEY -> {
-                    QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.kittyparty)
+                QuirkyAlarmConstant.KITTY_THEME_KEY -> {
+                    QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.kitty)
                 }
-                QuirkyAlarmConstant.HAMSTER_THEME_KEY -> {
-                    QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.hamster)
+                QuirkyAlarmConstant.FUFU_THEME_KEY -> {
+                    QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.fufu)
                 }
-                QuirkyAlarmConstant.PENGU_THEME_KEY -> {
-                    QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.penguine)
+                QuirkyAlarmConstant.FROSTY_THEME_KEY -> {
+                    QuirkyAlarmExoPlayer.initializePlayer(context, R.raw.frosty)
                 }
             }
         }
