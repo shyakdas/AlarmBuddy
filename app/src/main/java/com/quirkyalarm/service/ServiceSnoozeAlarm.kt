@@ -173,7 +173,7 @@ class ServiceSnoozeAlarm : Service() {
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setSmallIcon(R.mipmap.ic_app_logo)
             .setContentIntent(pIntent)
-            .addAction(R.drawable.ic_add, "Dismiss", contentPendingIntent)
+            .addAction(R.drawable.ic_add, "Cancel Alarm", contentPendingIntent)
 
 
         val alarmMessage =
