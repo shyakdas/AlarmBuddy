@@ -36,16 +36,6 @@ object QuirkyAnalyticsEventsKey {
 
     const val SAVE_ALARM = "Save Alarm"
 
-    const val VIBRATION_ALARM = "VIBRATION Alarm"
-
-    /**
-     * Alarm Clock related Events
-     */
-
-    const val CLOCK_TIME_SET = "Alarm Time Set"
-
-    const val CLOCK_CANCEL_BUTTON = "Cancel button clicked in Clock"
-
     /**
      * Alarm buddy screen
      */
@@ -71,24 +61,8 @@ object QuirkyAnalyticsEventsKey {
     const val ON_REPEAT_DAY_SELECTED = "Repeat Days Selected"
 
     /**
-     * Label screen
-     */
-
-    const val ON_SAVING_ALARM_NOTE = "On saving alarm note"
-
-    const val ON_CANCEL_ALARM_NOTE = "On cancel alarm note"
-
-    /**
-     * Snooze screen
-     */
-
-    const val ON_SNOOZE_TIME_SELECTION = "On snooze time selection"
-
-    /**
      * Update alarm screen
      */
-
-    const val UPDATE_ALARM = "Update Alarm"
 
     const val DELETE_ALARM = "Delete Alarm"
 
@@ -103,4 +77,31 @@ object QuirkyAnalyticsEventsKey {
     const val SNOOZE_NOTIFICATION_ALARM = "Snooze Notification Alarm"
 
     const val ALARM_OFF = "Alarm off"
+
+    /**
+     * Alarm Introduction
+     */
+
+    const val INTRO_WELCOME_BUTTON = "INTRO WELCOME BUTTON"
+
+    const val INTRO_HOW_WORK_BUTTON = "INTRO HOW WORK BUTTON"
+
+    const val INTRO_FIND_CULPRIT_BUTTON = "INTRO FIND CULPRIT BUTTON"
+
+    const val INTRO_END_BUTTON = "INTRO END BUTTON"
+
+    /**
+     * Volume Controls
+     */
+
+    const val VOLUME_SET = "VOLUME SET"
+
+    const val VIBRATION_TOGGLE_ON_OFF = "VIBRATION TOGGLE ON OFF"
+
+    /**
+     * Alarm Trigger
+     */
+
+    const val ALARM_TRIGGER = "ALARM TRIGGER"
+
 }

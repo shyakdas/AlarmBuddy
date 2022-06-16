@@ -70,12 +70,17 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
         win.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
         initView()
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-
         themeId = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_THEME, -1)
 
         difficultyId = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL, -1)
 
         alarmId = intent.extras!!.getInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID, -1)
+
+        trackClickEventWithData(
+            QuirkyAnalyticsEventsKey.ALARM_TRIGGER,
+            "Theme Id $themeId, Difficulty Id $difficultyId, Alarm Id $alarmId"
+        )
+
         Log.d(TAG, "AlarmId $alarmId")
 
         val intentFilter = IntentFilter()

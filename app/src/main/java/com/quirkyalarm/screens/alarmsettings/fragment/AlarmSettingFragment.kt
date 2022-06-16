@@ -156,7 +156,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             }
         } else {
             if (v?.id == R.id.vibrationImage) {
-                trackClickEvent(QuirkyAnalyticsEventsKey.VIBRATION_ALARM)
+                trackClickEvent(QuirkyAnalyticsEventsKey.VIBRATION_TOGGLE_ON_OFF)
                 setVibration()
             } else {
                 collapseExpandableView()
@@ -212,12 +212,14 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     private fun setVibration() {
         if (expandableVolumeLayout.isExpanded) {
             if (alarmSettingViewModel.getAlarmVibrationStatus()) {
+                trackClickEventWithData(QuirkyAnalyticsEventsKey.VIBRATION_TOGGLE_ON_OFF, "OFF")
                 // Off the Vibration
                 alarmSettingViewModel.setAlarmVibration(false)
                 vibrationImage.setImageResource(R.drawable.ic_vibration_black)
                 vibrationImage.setBackgroundResource(R.drawable.background_circle_white)
             } else {
                 //  Vibration ON
+                trackClickEventWithData(QuirkyAnalyticsEventsKey.VIBRATION_TOGGLE_ON_OFF, "ON")
                 alarmSettingViewModel.setAlarmVibration(true)
                 vibrationImage.setImageResource(R.drawable.ic_vibration_white)
                 vibrationImage.setBackgroundResource(R.drawable.background_circle_blue)
@@ -452,6 +454,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                     alarmSettingViewModel.activatedThemeDataId,
                     context!!
                 )
+                trackClickEventWithData(QuirkyAnalyticsEventsKey.VOLUME_SET, progress.toString())
                 setAudioManagerVolume(progress)
                 alarmSettingViewModel.setAlarmVolume(progress)
                 setVolumeLevelText()
