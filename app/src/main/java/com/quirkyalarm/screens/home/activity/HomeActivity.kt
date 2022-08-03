@@ -23,6 +23,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
+import com.quirkyalarm.game.StopGifGameActivity
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.model.AlarmData
 import com.quirkyalarm.model.AlarmModel
@@ -101,6 +102,11 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             R.id.privacy_policy -> {
                 trackClickEvent(QuirkyAnalyticsEventsKey.PRIVACY_POLICY)
                 navigateToPrivacy()
+                return true
+            }
+
+            R.id.poc_gif_game -> {
+                startActivity(Intent(this, StopGifGameActivity::class.java))
                 return true
             }
         }

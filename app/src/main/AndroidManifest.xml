@@ -34,6 +34,9 @@
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup">
+        <activity
+            android:name=".game.StopGifGameActivity"
+            android:exported="false" />
 
         <provider
             android:name="androidx.work.impl.WorkManagerInitializer"
@@ -41,7 +44,6 @@
             android:enabled="false"
             android:exported="false"
             tools:node="remove" />
-
         <provider
             android:name=".worker.MyWorkManagerInitializer"
             android:authorities="com.quirkyalarm.MyWorkManagerInitializer"
@@ -51,12 +53,10 @@
             android:name=".service.ServiceRingAlarm"
             android:enabled="true"
             android:exported="false" />
-
         <service
             android:name=".service.ServiceSnoozeAlarm"
             android:enabled="true"
             android:exported="false" />
-
         <service
             android:name=".service.ServiceUpdateAlarm"
             android:enabled="true"
@@ -64,7 +64,7 @@
             android:permission="com.quirkyalarm.PLUGIN_PERMISSION" />
 
         <activity
-            android:name="com.quirkyalarm.screens.dismiss.DismissAlarmActivity"
+            android:name=".screens.dismiss.DismissAlarmActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen"
             tools:ignore="LockedOrientationActivity" />
@@ -77,7 +77,6 @@
             android:enabled="true"
             android:exported="true"
             android:theme="@style/Theme.AppCompat.Translucent">
-
             <intent-filter>
                 <action android:name="android.intent.action.DISMISS_ALARM" />
                 <action android:name="android.intent.action.SET_ALARM" />
@@ -85,17 +84,15 @@
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-
         </activity>
-
         <activity
-            android:name="com.quirkyalarm.screens.privacy.PrivacyActivity"
+            android:name=".screens.privacy.PrivacyActivity"
             android:enabled="true"
             android:exported="false"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name="com.quirkyalarm.screens.notification.activity.NotificationActivity"
+            android:name=".screens.notification.activity.NotificationActivity"
             android:configChanges="orientation|keyboard"
             android:enabled="true"
             android:excludeFromRecents="true"
@@ -106,58 +103,57 @@
             android:taskAffinity=""
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name="com.quirkyalarm.screens.difficulty.activity.DifficultyActivity"
+            android:name=".screens.difficulty.activity.DifficultyActivity"
             android:enabled="true"
             android:exported="false"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name="com.quirkyalarm.screens.alarmsettings.activity.SettingActivity"
-            android:enabled="true"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity" />
-
-        <activity
-            android:name="com.quirkyalarm.screens.theme.activity.ThemeActivity"
+            android:name=".screens.alarmsettings.activity.SettingActivity"
             android:enabled="true"
             android:exported="false"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name="com.quirkyalarm.screens.notification.activity.NotificationStatusActivity"
+            android:name=".screens.theme.activity.ThemeActivity"
+            android:enabled="true"
+            android:exported="false"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
         <activity
-            android:name="com.quirkyalarm.screens.splash.activity.SplashActivity"
+            android:name=".screens.notification.activity.NotificationStatusActivity"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
+        <activity
+            android:name=".screens.splash.activity.SplashActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/SplashTheme"
             tools:ignore="LockedOrientationActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
-            android:name="com.quirkyalarm.screens.intro.activity.IntroductionActivity"
+            android:name=".screens.intro.activity.IntroductionActivity"
             android:enabled="true"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/IntroductionTheme"
             tools:ignore="LockedOrientationActivity" />
-
         <activity
-            android:name="com.quirkyalarm.screens.home.activity.HomeActivity"
+            android:name=".screens.home.activity.HomeActivity"
             android:screenOrientation="portrait"
             android:showOnLockScreen="true"
             tools:ignore="LockedOrientationActivity">
             <intent-filter>
                 <action android:name="android.intent.action.SHOW_ALARMS" />
-                <category android:name="android.intent.category.DEFAULT" />
 
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
     </application>
+
 </manifest>

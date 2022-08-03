@@ -16,4 +16,9 @@
         android:id="@+id/application_version"
         android:title="@string/app_version"
         app:showAsAction="never" />
+
+    <item
+        android:id="@+id/poc_gif_game"
+        android:title="@string/poc_gif_game"
+        app:showAsAction="never" />
 </menu>
