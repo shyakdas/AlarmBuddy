@@ -82,7 +82,7 @@ class DifficultyFragment : BaseFragment(R.layout.fragment_difficulty_label), Ite
 
     private fun initTheme() {
         difficultyViewModel.getDifficultyData(themeModel?.themeId as Int)
-            .observe(viewLifecycleOwner, { theme ->
+            .observe(viewLifecycleOwner) { theme ->
                 run {
                     if (theme != null) {
                         when (position) {
@@ -101,7 +101,7 @@ class DifficultyFragment : BaseFragment(R.layout.fragment_difficulty_label), Ite
                         }
                     }
                 }
-            })
+            }
     }
 
     private fun updateList(themeList: ArrayList<ThemeItemModel>, heightItem: Int, widthItem: Int) {

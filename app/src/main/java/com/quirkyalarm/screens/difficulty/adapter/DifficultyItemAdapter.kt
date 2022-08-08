@@ -31,8 +31,7 @@ open class DifficultyItemAdapter(
                     R.layout.item_theme,
                     parent,
                     false
-                )
-                , itemClickListener, itemHeight,itemWidth
+                ), itemClickListener, itemHeight, itemWidth
             )
 
             LABEL_MEDIUM -> return BaseThemeViewHolder(
@@ -40,8 +39,7 @@ open class DifficultyItemAdapter(
                     R.layout.item_theme,
                     parent,
                     false
-                )
-                , itemClickListener, itemHeight,itemWidth
+                ), itemClickListener, itemHeight, itemWidth
             )
 
             LABEL_HIGH -> return BaseThemeViewHolder(
@@ -49,8 +47,7 @@ open class DifficultyItemAdapter(
                     R.layout.item_theme,
                     parent,
                     false
-                )
-                , itemClickListener, itemHeight,itemWidth
+                ), itemClickListener, itemHeight, itemWidth
             )
 
             else -> return BaseThemeViewHolder(
@@ -58,8 +55,7 @@ open class DifficultyItemAdapter(
                     R.layout.item_theme,
                     parent,
                     false
-                )
-                , itemClickListener, itemHeight,itemWidth
+                ), itemClickListener, itemHeight, itemWidth
             )
         }
     }
