@@ -7,6 +7,16 @@
     android:layout_height="match_parent"
     tools:context=".game.StopGifGameActivity">
 
+    <TextView
+        style="@style/QuirkyAlarmTextStyleDark"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_20"
+        android:text="Catch the frosty to Stop"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <com.quirkyalarm.widget.QAImageView
         android:id="@+id/kitty3"
         android:layout_width="@dimen/dp_150"
