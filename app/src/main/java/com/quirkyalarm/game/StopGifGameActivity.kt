@@ -3,7 +3,6 @@ package com.quirkyalarm.game
 import android.graphics.Point
 import android.os.Bundle
 import android.util.Log
-import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -14,13 +13,8 @@ import com.quirkyalarm.R
 import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
 import com.quirkyalarm.widget.QAImageView
 import com.quirkyalarm.widget.imageutil.QAImageUtil
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import java.util.*
 import kotlin.math.abs
-import kotlin.math.floor
 
 
 class StopGifGameActivity : AppCompatActivity(), View.OnClickListener {
@@ -37,6 +31,8 @@ class StopGifGameActivity : AppCompatActivity(), View.OnClickListener {
     private lateinit var timer: Timer
 
     private var periodDuration = 20L
+
+    private var isClickedFirstTime = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -99,7 +95,15 @@ class StopGifGameActivity : AppCompatActivity(), View.OnClickListener {
 
     override fun onClick(p0: View?) {
         when (p0?.id) {
-            R.id.gameView -> stopTheGame()
+            R.id.gameView -> {
+                if (isClickedFirstTime) {
+                    stopTheGame()
+                    isClickedFirstTime = false
+                } else {
+                    isClickedFirstTime = true
+                    startTheGame()
+                }
+            }
 
             R.id.slow -> showTheGameWithSlowSpeed()
 
@@ -131,8 +135,6 @@ class StopGifGameActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun stopTheGame() {
-        Log.d("TAG", "Step==finalValue" + findViewById<ImageView>(R.id.middleElement).x)
-        Log.d("TAG", "Step==kittyPositionValue" + kittyThree.x)
         val finalValue = findViewById<ImageView>(R.id.middleElement).x
         val kittyPositionValue = kittyThree.x
         if (abs(finalValue - kittyPositionValue) <= 5 || abs(kittyPositionValue - finalValue) <= 5) {
@@ -142,10 +144,6 @@ class StopGifGameActivity : AppCompatActivity(), View.OnClickListener {
             timer.cancel()
             timer.purge()
             Toast.makeText(this, "Sorry, Let's try again", Toast.LENGTH_SHORT).show()
-            GlobalScope.launch {
-                delay(10000)
-            }
-            startTheGame()
         }
     }
 }
