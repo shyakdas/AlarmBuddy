@@ -8,6 +8,7 @@
     tools:context=".game.StopGifGameActivity">
 
     <TextView
+        android:id="@+id/header"
         style="@style/QuirkyAlarmTextStyleDark"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -16,6 +17,55 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/slow"
+        android:layout_width="100dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="@dimen/dp_10"
+        android:layout_marginTop="@dimen/dp_20"
+        android:layout_marginBottom="@dimen/dp_20"
+        android:background="@drawable/background_text_rectangle_blue"
+        android:fontFamily="@font/proza_libre_semi_bold"
+        android:text="SLOW"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/sp_16"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/header" />
+
+    <Button
+        android:id="@+id/medium"
+        android:layout_width="100dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="@dimen/dp_10"
+        android:layout_marginTop="@dimen/dp_20"
+        android:layout_marginBottom="@dimen/dp_20"
+        android:background="@drawable/background_text_rectangle_blue"
+        android:fontFamily="@font/proza_libre_semi_bold"
+        android:text="Medium"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/sp_16"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/header" />
+
+    <Button
+        android:id="@+id/fast"
+        android:layout_width="100dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="@dimen/dp_10"
+        android:layout_marginTop="@dimen/dp_20"
+        android:layout_marginBottom="@dimen/dp_20"
+        android:background="@drawable/background_text_rectangle_blue"
+        android:fontFamily="@font/proza_libre_semi_bold"
+        android:text="Fast"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/sp_16"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/header" />
 
     <com.quirkyalarm.widget.QAImageView
         android:id="@+id/kitty3"

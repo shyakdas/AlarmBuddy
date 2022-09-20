@@ -6,6 +6,7 @@ import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -35,6 +36,8 @@ class StopGifGameActivity : AppCompatActivity(), View.OnClickListener {
 
     private lateinit var timer: Timer
 
+    private var periodDuration = 20L
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_stop_gif_game)
@@ -42,6 +45,9 @@ class StopGifGameActivity : AppCompatActivity(), View.OnClickListener {
         kittyThree = findViewById(R.id.kitty3)
         initTheGif()
         findViewById<ViewGroup>(R.id.gameView).setOnClickListener(this)
+        findViewById<Button>(R.id.slow).setOnClickListener(this)
+        findViewById<Button>(R.id.medium).setOnClickListener(this)
+        findViewById<Button>(R.id.fast).setOnClickListener(this)
 
         // Get screen size
         val windowManager = windowManager
@@ -60,7 +66,7 @@ class StopGifGameActivity : AppCompatActivity(), View.OnClickListener {
             override fun run() {
                 changePosition()
             }
-        }, 0, 20)
+        }, 0, periodDuration)
     }
 
     private fun initTheGif() {
@@ -94,7 +100,34 @@ class StopGifGameActivity : AppCompatActivity(), View.OnClickListener {
     override fun onClick(p0: View?) {
         when (p0?.id) {
             R.id.gameView -> stopTheGame()
+
+            R.id.slow -> showTheGameWithSlowSpeed()
+
+            R.id.medium -> showTheGameWithMediumSpeed()
+
+            R.id.fast -> showTheGameWithFastSpeed()
         }
+    }
+
+    private fun showTheGameWithFastSpeed() {
+        periodDuration = 5L
+        timer.cancel()
+        timer.purge()
+        startTheGame()
+    }
+
+    private fun showTheGameWithMediumSpeed() {
+        periodDuration = 20L
+        timer.cancel()
+        timer.purge()
+        startTheGame()
+    }
+
+    private fun showTheGameWithSlowSpeed() {
+        periodDuration = 60L
+        timer.cancel()
+        timer.purge()
+        startTheGame()
     }
 
     private fun stopTheGame() {
@@ -102,7 +135,7 @@ class StopGifGameActivity : AppCompatActivity(), View.OnClickListener {
         Log.d("TAG", "Step==kittyPositionValue" + kittyThree.x)
         val finalValue = findViewById<ImageView>(R.id.middleElement).x
         val kittyPositionValue = kittyThree.x
-        if (abs(finalValue - kittyPositionValue) <= 10 || abs(kittyPositionValue - finalValue) <= 10) {
+        if (abs(finalValue - kittyPositionValue) <= 5 || abs(kittyPositionValue - finalValue) <= 5) {
             timer.cancel()
             Toast.makeText(this, "Hurray You made it", Toast.LENGTH_SHORT).show()
         } else {
