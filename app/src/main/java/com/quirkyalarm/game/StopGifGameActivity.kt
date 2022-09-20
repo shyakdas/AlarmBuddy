@@ -3,17 +3,26 @@ package com.quirkyalarm.game
 import android.graphics.Point
 import android.os.Bundle
 import android.util.Log
+import android.view.MotionEvent
+import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.quirkyalarm.R
 import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
 import com.quirkyalarm.widget.QAImageView
 import com.quirkyalarm.widget.imageutil.QAImageUtil
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.util.*
+import kotlin.math.abs
 import kotlin.math.floor
 
 
-class StopGifGameActivity : AppCompatActivity() {
+class StopGifGameActivity : AppCompatActivity(), View.OnClickListener {
 
     // ScreenSize
     private var screenWidth: Int = 0
@@ -24,7 +33,7 @@ class StopGifGameActivity : AppCompatActivity() {
     //Position
     private var arrowRightX: Float = 0f
 
-    private var timer = Timer()
+    private lateinit var timer: Timer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,7 +41,7 @@ class StopGifGameActivity : AppCompatActivity() {
         initThemeMusic()
         kittyThree = findViewById(R.id.kitty3)
         initTheGif()
-        findViewById<ViewGroup>(R.id.gameView)
+        findViewById<ViewGroup>(R.id.gameView).setOnClickListener(this)
 
         // Get screen size
         val windowManager = windowManager
@@ -42,7 +51,11 @@ class StopGifGameActivity : AppCompatActivity() {
         screenWidth = size.x
 
         kittyThree.x = screenWidth + 80.0f
+        startTheGame()
+    }
 
+    private fun startTheGame() {
+        timer = Timer()
         timer.schedule(object : TimerTask() {
             override fun run() {
                 changePosition()
@@ -70,5 +83,36 @@ class StopGifGameActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         QuirkyAlarmExoPlayer.releasePlayer()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        timer.cancel()
+        timer.purge()
+    }
+
+    override fun onClick(p0: View?) {
+        when (p0?.id) {
+            R.id.gameView -> stopTheGame()
+        }
+    }
+
+    private fun stopTheGame() {
+        Log.d("TAG", "Step==finalValue" + findViewById<ImageView>(R.id.middleElement).x)
+        Log.d("TAG", "Step==kittyPositionValue" + kittyThree.x)
+        val finalValue = findViewById<ImageView>(R.id.middleElement).x
+        val kittyPositionValue = kittyThree.x
+        if (abs(finalValue - kittyPositionValue) <= 10 || abs(kittyPositionValue - finalValue) <= 10) {
+            timer.cancel()
+            Toast.makeText(this, "Hurray You made it", Toast.LENGTH_SHORT).show()
+        } else {
+            timer.cancel()
+            timer.purge()
+            Toast.makeText(this, "Sorry, Let's try again", Toast.LENGTH_SHORT).show()
+            GlobalScope.launch {
+                delay(10000)
+            }
+            startTheGame()
+        }
     }
 }
