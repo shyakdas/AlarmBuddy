@@ -242,7 +242,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
             this,
             3054,
             fullScreenIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT
+            PendingIntent.FLAG_MUTABLE
         )
         var alarmMessage = ""
         alarmDetails?.let {

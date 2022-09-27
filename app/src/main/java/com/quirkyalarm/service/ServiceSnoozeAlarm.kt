@@ -160,11 +160,11 @@ class ServiceSnoozeAlarm : Service() {
         createNotificationChannel()
         val mainIntent = Intent(this, HomeActivity::class.java)
         mainIntent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-        val pIntent = PendingIntent.getActivity(this, 0, mainIntent, PendingIntent.FLAG_ONE_SHOT)
+        val pIntent = PendingIntent.getActivity(this, 0, mainIntent, PendingIntent.FLAG_MUTABLE)
 
         val dismissIntent = Intent().setAction(ConstantsAndStatics.ACTION_CANCEL_ALARM)
         val contentPendingIntent =
-            PendingIntent.getBroadcast(this, 5017, dismissIntent, PendingIntent.FLAG_UPDATE_CURRENT)
+            PendingIntent.getBroadcast(this, 5017, dismissIntent, PendingIntent.FLAG_MUTABLE)
 
         val builder = NotificationCompat.Builder(this, NOTIFICATION_ID.toString())
             .setContentTitle(getString(R.string.notifContent_snooze))

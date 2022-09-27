@@ -291,7 +291,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         data.remove(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
         data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID, alarmID)
         intent.putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, data)
-        val pendingIntent = PendingIntent.getBroadcast(applicationContext, alarmID, intent, 0)
+        val pendingIntent = PendingIntent.getBroadcast(applicationContext, alarmID, intent, PendingIntent.FLAG_MUTABLE)
         val zonedDateTime = ZonedDateTime.of(alarmDateTime.withSecond(0), ZoneId.systemDefault())
         alarmManager.setAlarmClock(
             AlarmClockInfo(
@@ -335,7 +335,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             applicationContext,
             alarmID,
             intent,
-            PendingIntent.FLAG_NO_CREATE
+            PendingIntent.FLAG_IMMUTABLE
         )
 
         if (pendingIntent != null) {
