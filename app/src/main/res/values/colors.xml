@@ -43,4 +43,18 @@
         <item>@color/indicator_in_active_color</item>
         <item>@color/indicator_in_active_color</item>
     </array>
+
+
+    <!-- New Values for new UI -->
+    <color name="new_black">#000000</color>
+    <color name="new_white">#FFFFFF</color>
+    <color name="new_brand">#746DF8</color>
+    <color name="new_grey_01">#EEF0FD</color>
+    <color name="new_grey_02">#D0D3E5</color>
+    <color name="new_grey_03">#858AA6</color>
+    <color name="new_grey_04">#4E5373</color>
+    <color name="new_grey_05">#EEF0FD</color>
+    <color name="new_success">#29CC00</color>
+    <color name="new_red">#F01313</color>
+    <color name="new_purple">#AD00EA</color>
 </resources>
