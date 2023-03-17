@@ -19,6 +19,7 @@ import com.google.android.play.core.review.ReviewManager
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.google.android.play.core.tasks.Task
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.quirkyalarm.BuildConfig
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import com.quirkyalarm.utils.QuirkyAmplitudeAnalytics
@@ -55,8 +56,10 @@ abstract class BaseActivity(int: Int) : AppCompatActivity(int) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initView()
-        initCheckForUpdate()
-        initInAppUpdate()
+        if (!BuildConfig.DEBUG) {
+            initCheckForUpdate()
+            initInAppUpdate()
+        }
     }
 
     /**
