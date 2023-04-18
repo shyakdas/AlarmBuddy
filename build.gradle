@@ -16,7 +16,7 @@ buildscript {
         // in the individual module build.gradle files
         // Add the Crashlytics Gradle plugin
         classpath deps.firebaseCrashlytcis
-        classpath deps.firebasePref
+        classpath 'com.google.firebase:perf-plugin:1.4.1'
     }
 }
 

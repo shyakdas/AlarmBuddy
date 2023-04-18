@@ -13,8 +13,6 @@ import androidx.fragment.app.activityViewModels
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.addlabel.AddLabelDialog
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
-import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
-import kotlinx.android.synthetic.main.dialog_time_picker.*
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -46,8 +44,8 @@ class QuirkyAlarmTimePickerDialog : DialogFragment(), OnTimeChangedListener, Vie
     }
 
     private fun initListener() {
-        ok_button.setOnClickListener(this)
-        cancel_view.setOnClickListener(this)
+//        ok_button.setOnClickListener(this)
+//        cancel_view.setOnClickListener(this)
     }
 
     fun newInstance(): AddLabelDialog {

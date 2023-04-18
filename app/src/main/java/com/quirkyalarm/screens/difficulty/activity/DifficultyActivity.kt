@@ -18,11 +18,6 @@ import com.quirkyalarm.utils.DifficultyLabelPagerAdapter
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.activity_difficulty.*
-import kotlinx.android.synthetic.main.activity_theme.pager
-import kotlinx.android.synthetic.main.activity_theme.tabs_container
-import kotlinx.android.synthetic.main.header_layout.*
-import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 @AndroidEntryPoint
 class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnClickListener,
@@ -36,8 +31,8 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        viewVisibilityGone(delete)
-        screen_name.text = getString(R.string.difficulty_level)
+//        viewVisibilityGone(delete)
+//        screen_name.text = getString(R.string.difficulty_level)
         initData()
         initView()
         initThemeData()
@@ -49,8 +44,8 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
     }
 
     override fun initView() {
-        back_button.setOnClickListener(this)
-        activate.setOnClickListener(this)
+//        back_button.setOnClickListener(this)
+//        activate.setOnClickListener(this)
     }
 
     private fun initThemeData() {
@@ -70,53 +65,53 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
             setUpTabs(it)
         }
         setUpAdapter()
-        tabs_container.addOnTabSelectedListener(this)
-        pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
+//        tabs_container.addOnTabSelectedListener(this)
+//        pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
         preSelectTab()
     }
 
     private fun setUpTabs(difficultyModel: DifficultyModel) {
         val tabView = LayoutInflater.from(this).inflate(R.layout.item_label_tab, null)
-        tabs_container.addTab(
-            tabs_container.newTab().setCustomView(tabView)
-        )
-        tabView?.theme_name?.text = difficultyModel.label
-        if (difficultyModel.isActive) {
-            initButton(difficultyModel)
-            tabView?.theme_name?.background =
-                ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_blue)
-            tabView?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
-        } else {
-            tabView?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.black))
-        }
+//        tabs_container.addTab(
+//            tabs_container.newTab().setCustomView(tabView)
+//        )
+//        tabView?.theme_name?.text = difficultyModel.label
+//        if (difficultyModel.isActive) {
+//            initButton(difficultyModel)
+//            tabView?.theme_name?.background =
+//                ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_blue)
+//            tabView?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
+//        } else {
+//            tabView?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.black))
+//        }
     }
 
     private fun setUpAdapter() {
-        val adapter = themeModel?.let {
-            DifficultyLabelPagerAdapter(
-                supportFragmentManager,
-                tabs_container.tabCount,
-                difficultyLabelList,
-                it
-            )
-        }
-        pager.adapter = adapter
-        pager.offscreenPageLimit = difficultyLabelList.size
+//        val adapter = themeModel?.let {
+//            DifficultyLabelPagerAdapter(
+//                supportFragmentManager,
+//                tabs_container.tabCount,
+//                difficultyLabelList,
+//                it
+//            )
+//        }
+//        pager.adapter = adapter
+//        pager.offscreenPageLimit = difficultyLabelList.size
     }
 
     private fun preSelectTab() {
         difficultyLabelList.forEach {
             if (it.isActive) {
                 when (it.difficultyId) {
-                    QuirkyAlarmConstant.LABEL_LOW -> {
-                        tabs_container.getTabAt(QuirkyAlarmConstant.ZERO_POSITION)?.select()
-                    }
-                    QuirkyAlarmConstant.LABEL_MEDIUM -> {
-                        tabs_container.getTabAt(QuirkyAlarmConstant.ONE_POSITION)?.select()
-                    }
-                    QuirkyAlarmConstant.LABEL_HIGH -> {
-                        tabs_container.getTabAt(QuirkyAlarmConstant.TWO_POSITION)?.select()
-                    }
+//                    QuirkyAlarmConstant.LABEL_LOW -> {
+//                        tabs_container.getTabAt(QuirkyAlarmConstant.ZERO_POSITION)?.select()
+//                    }
+//                    QuirkyAlarmConstant.LABEL_MEDIUM -> {
+//                        tabs_container.getTabAt(QuirkyAlarmConstant.ONE_POSITION)?.select()
+//                    }
+//                    QuirkyAlarmConstant.LABEL_HIGH -> {
+//                        tabs_container.getTabAt(QuirkyAlarmConstant.TWO_POSITION)?.select()
+//                    }
                 }
             }
         }
@@ -179,11 +174,11 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
 
     private fun initButton(difficultyModel: DifficultyModel) {
         if (difficultyModel.isActive) {
-            activate.visibility = View.GONE
-            currently_active.visibility = View.VISIBLE
+//            activate.visibility = View.GONE
+//            currently_active.visibility = View.VISIBLE
         } else {
-            activate.visibility = View.VISIBLE
-            currently_active.visibility = View.GONE
+//            activate.visibility = View.VISIBLE
+//            currently_active.visibility = View.GONE
         }
     }
 
@@ -193,28 +188,28 @@ class DifficultyActivity : BaseActivity(R.layout.activity_difficulty), View.OnCl
 
     override fun onTabUnselected(tab: TabLayout.Tab?) {
         val view = tab?.customView
-        view?.theme_name?.background =
-            ContextCompat.getDrawable(this, R.drawable.tab_item_selector)
-        view?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.black))
+//        view?.theme_name?.background =
+//            ContextCompat.getDrawable(this, R.drawable.tab_item_selector)
+//        view?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.black))
     }
 
     override fun onTabSelected(tab: TabLayout.Tab?) {
-        val view = tab?.customView
-        view?.theme_name?.background =
-            ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_blue)
-        view?.theme_name?.setTextColor(
-            ContextCompat.getColor(
-                this,
-                R.color.colorPrimary
-            )
-        )
-        pager.currentItem = tab?.position as Int
-        position = tab.position
-        initButton(difficultyLabelList[position])
-        // Track Event
-        trackClickEventWithData(
-            QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_DIFFICULTY,
-            position.toString()
-        )
+//        val view = tab?.customView
+//        view?.theme_name?.background =
+//            ContextCompat.getDrawable(this, R.drawable.background_text_rectangle_blue)
+//        view?.theme_name?.setTextColor(
+//            ContextCompat.getColor(
+//                this,
+//                R.color.colorPrimary
+//            )
+//        )
+//        pager.currentItem = tab?.position as Int
+//        position = tab.position
+//        initButton(difficultyLabelList[position])
+//        // Track Event
+//        trackClickEventWithData(
+//            QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_DIFFICULTY,
+//            position.toString()
+//        )
     }
 }

@@ -9,17 +9,16 @@ import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.model.AlarmData
-import kotlinx.android.synthetic.main.item_alarm.view.*
 import java.text.DateFormatSymbols
 
 class AlarmViewHolder(
     view: View, var context: Context, private var alarmListener: AlarmListener
 ) : RecyclerView.ViewHolder(view), CompoundButton.OnCheckedChangeListener {
 
-    private val mAlarmTime = view.alarm_time
-    private val mAlarmRepeat = view.alarm_repeat
-    private val mAlarmLabel = view.alarm_label
-    private val mAlarmSwitch = view.alarm_switch
+//    private val mAlarmTime = view.alarm_time
+//    private val mAlarmRepeat = view.alarm_repeat
+//    private val mAlarmLabel = view.alarm_label
+//    private val mAlarmSwitch = view.alarm_switch
     private lateinit var alarmData: AlarmData
 
     init {
@@ -30,7 +29,7 @@ class AlarmViewHolder(
                 alarmData.alarmTime.minute
             )
         }
-        mAlarmSwitch.setOnCheckedChangeListener(this)
+//        mAlarmSwitch.setOnCheckedChangeListener(this)
     }
 
     fun bind(alarmModel: AlarmData) {
@@ -38,11 +37,11 @@ class AlarmViewHolder(
         // Below line code is only for testing purpose
         // mAlarmCount.text = context.getText(R.string.alarm_count).toString().plus(" ").plus(alarmModel.alarmCount)
         if (DateFormat.is24HourFormat(context)) {
-            mAlarmTime.text = context.resources.getString(
-                R.string.time_24hour,
-                alarmData.alarmTime.hour,
-                alarmData.alarmTime.minute
-            )
+//            mAlarmTime.text = context.resources.getString(
+//                R.string.time_24hour,
+//                alarmData.alarmTime.hour,
+//                alarmData.alarmTime.minute
+//            )
         } else {
             val amPm = if (alarmData.alarmTime.hour < 12) "AM" else "PM"
             val alarmHour: Int = if (alarmData.alarmTime.hour > 0 && alarmData.alarmTime
@@ -56,13 +55,13 @@ class AlarmViewHolder(
             } else {
                 alarmData.alarmTime.hour + 12
             }
-            mAlarmTime.text = context.resources.getString(
-                R.string.time_12hour, alarmHour,
-                alarmData.alarmTime.minute, amPm
-            )
+//            mAlarmTime.text = context.resources.getString(
+//                R.string.time_12hour, alarmHour,
+//                alarmData.alarmTime.minute, amPm
+//            )
         }
-        mAlarmSwitch.isChecked = alarmModel.isSwitchedOn
-        mAlarmLabel.text = alarmModel.alarmMessage
+//        mAlarmSwitch.isChecked = alarmModel.isSwitchedOn
+//        mAlarmLabel.text = alarmModel.alarmMessage
         if (alarmModel.isRepeatOn) {
             val str = StringBuilder()
             alarmData.repeatDays?.let { repeatList ->
@@ -79,7 +78,7 @@ class AlarmViewHolder(
                         }
                     }
                 }
-                mAlarmRepeat.text = str.toString()
+//                mAlarmRepeat.text = str.toString()
             }
         }
     }

@@ -7,20 +7,19 @@ import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import com.quirkyalarm.utils.SharedPreferenceUtils
-import kotlinx.android.synthetic.main.fragment_intro_end.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 class IntroEndFragment : BaseFragment(R.layout.fragment_intro_end) {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun initData() {
-        endPrevButton.setOnClickListener {
-            requireActivity().onBackPressed()
-        }
-        endNextButton.setOnClickListener {
-            trackClickEvent(QuirkyAnalyticsEventsKey.INTRO_END_BUTTON)
-            navigateToHomeActivity()
-        }
+//        endPrevButton.setOnClickListener {
+//            requireActivity().onBackPressed()
+//        }
+//        endNextButton.setOnClickListener {
+//            trackClickEvent(QuirkyAnalyticsEventsKey.INTRO_END_BUTTON)
+//            navigateToHomeActivity()
+//        }
     }
 
     @ExperimentalCoroutinesApi

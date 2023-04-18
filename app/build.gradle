@@ -1,11 +1,11 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'dagger.hilt.android.plugin'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf'
+apply plugin: 'kotlin-parcelize'
 
 def keystorePropertiesFile = rootProject.file("quirkyalarm.keystore")
 def keystoreProperties = new Properties()
@@ -66,18 +66,15 @@ android {
         abortOnError false
     }
 
-    androidExtensions {
-        experimental = true
-    }
-
     compileOptions {
-        sourceCompatibility = versions.javaVersion
-        targetCompatibility = versions.javaVersion
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     kotlinOptions {
         jvmTarget = versions.javaVersion
     }
+    namespace 'com.quirkyalarm'
 }
 
 dependencies {

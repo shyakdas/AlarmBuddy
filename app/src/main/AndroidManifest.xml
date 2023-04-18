@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.quirkyalarm">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission
@@ -38,16 +37,17 @@
             android:name=".game.StopGifGameActivity"
             android:exported="false" />
 
-        <provider
-            android:name="androidx.work.impl.WorkManagerInitializer"
-            android:authorities="com.quirkyalarm.workmanager-init"
-            android:enabled="false"
-            android:exported="false"
-            tools:node="remove" />
-        <provider
-            android:name=".worker.MyWorkManagerInitializer"
-            android:authorities="com.quirkyalarm.MyWorkManagerInitializer"
-            android:exported="false" />
+<!--        <provider-->
+<!--            android:name="androidx.startup.InitializationProvider"-->
+<!--            android:authorities="com.quirkyalarm.workmanager-init"-->
+<!--            android:enabled="false"-->
+<!--            android:exported="false"-->
+<!--            tools:node="remove" />-->
+
+<!--        <provider-->
+<!--            android:name=".worker.MyWorkManagerInitializer"-->
+<!--            android:authorities="com.quirkyalarm.MyWorkManagerInitializer"-->
+<!--            android:exported="false" />-->
 
         <service
             android:name=".service.ServiceRingAlarm"
@@ -147,6 +147,7 @@
             android:name=".screens.home.activity.HomeActivity"
             android:screenOrientation="portrait"
             android:showOnLockScreen="true"
+            android:exported="false"
             tools:ignore="LockedOrientationActivity">
             <intent-filter>
                 <action android:name="android.intent.action.SHOW_ALARMS" />

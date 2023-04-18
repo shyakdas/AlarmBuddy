@@ -26,10 +26,6 @@ import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_alarm_setting.*
-import kotlinx.android.synthetic.main.include_repeat.*
-import kotlinx.android.synthetic.main.include_snooze.*
-import kotlinx.android.synthetic.main.include_volume.*
 import net.cachapa.expandablelayout.ExpandableLayout
 import java.text.DateFormatSymbols
 import java.time.format.DateTimeFormatter
@@ -62,8 +58,8 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         expandableVolumeLayout = view.findViewById(R.id.expandable_volume_layout)
         initListener()
         audioManager = requireActivity().getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        volumeSeekBar.max = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-        volumeSeekBar.progress = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+//        volumeSeekBar.max = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+//        volumeSeekBar.progress = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
         initLayoutManager()
         setVolumeLevelText()
     }
@@ -92,14 +88,14 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
 
     private fun initListener() {
         expandableRepeatLayout.setOnClickListener(this)
-        alarm_time_layout.setOnClickListener(this)
-        animation_layout.setOnClickListener(this)
-        difficulty_layout.setOnClickListener(this)
-        repeat_layout.setOnClickListener(this)
-        label_layout.setOnClickListener(this)
-        snooze_layout.setOnClickListener(this)
-        volume_layout.setOnClickListener(this)
-        save_alarm.setOnClickListener(this)
+//        alarm_time_layout.setOnClickListener(this)
+//        animation_layout.setOnClickListener(this)
+//        difficulty_layout.setOnClickListener(this)
+//        repeat_layout.setOnClickListener(this)
+//        label_layout.setOnClickListener(this)
+//        snooze_layout.setOnClickListener(this)
+//        volume_layout.setOnClickListener(this)
+//        save_alarm.setOnClickListener(this)
     }
 
     override fun onClick(v: View?) {
@@ -165,25 +161,25 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     }
 
     private fun initLayoutManager() {
-        repeat_recycler_view.layoutManager =
-            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        snooze_recycler_view.layoutManager =
-            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+//        repeat_recycler_view.layoutManager =
+//            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+//        snooze_recycler_view.layoutManager =
+//            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
     }
 
     private fun navigateToAlarmRepeat() {
         if (expandableRepeatLayout.isExpanded) {
-            view_five.visibility = View.VISIBLE
+           // view_five.visibility = View.VISIBLE
             expandableRepeatLayout.collapse()
             viewVisibilityGone(expandableRepeatLayout)
             isExpandable = false
-            viewVisibilityIsVisible(save_alarm)
-            viewVisibilityGone(bottom_view)
+//            viewVisibilityIsVisible(save_alarm)
+//            viewVisibilityGone(bottom_view)
         } else {
-            viewVisibilityIsVisible(bottom_view)
+//            viewVisibilityIsVisible(bottom_view)
             isExpandable = true
-            viewVisibilityGone(save_alarm)
-            view_five.visibility = View.GONE
+//            viewVisibilityGone(save_alarm)
+//            view_five.visibility = View.GONE
             viewVisibilityIsVisible(expandableRepeatLayout)
             expandableRepeatLayout.expand()
             setRepeatAdapter()
@@ -193,17 +189,17 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
 
     private fun navigateToSnooze() {
         if (expandableSnoozeLayout.isExpanded) {
-            view_seven.visibility = View.VISIBLE
+//            view_seven.visibility = View.VISIBLE
             expandableSnoozeLayout.collapse()
             isExpandable = false
-            viewVisibilityIsVisible(save_alarm)
-            viewVisibilityIsVisible(bottom_view)
+//            viewVisibilityIsVisible(save_alarm)
+//            viewVisibilityIsVisible(bottom_view)
         } else {
-            viewVisibilityGone(save_alarm)
-            viewVisibilityGone(bottom_view)
+//            viewVisibilityGone(save_alarm)
+//            viewVisibilityGone(bottom_view)
             isExpandable = true
             viewVisibilityIsVisible(expandableSnoozeLayout)
-            view_seven.visibility = View.GONE
+//            view_seven.visibility = View.GONE
             expandableSnoozeLayout.expand()
         }
         setButtonVisibility()
@@ -215,14 +211,14 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                 trackClickEventWithData(QuirkyAnalyticsEventsKey.VIBRATION_TOGGLE_ON_OFF, "OFF")
                 // Off the Vibration
                 alarmSettingViewModel.setAlarmVibration(false)
-                vibrationImage.setImageResource(R.drawable.ic_vibration_black)
-                vibrationImage.setBackgroundResource(R.drawable.background_circle_white)
+//                vibrationImage.setImageResource(R.drawable.ic_vibration_black)
+//                vibrationImage.setBackgroundResource(R.drawable.background_circle_white)
             } else {
                 //  Vibration ON
                 trackClickEventWithData(QuirkyAnalyticsEventsKey.VIBRATION_TOGGLE_ON_OFF, "ON")
                 alarmSettingViewModel.setAlarmVibration(true)
-                vibrationImage.setImageResource(R.drawable.ic_vibration_white)
-                vibrationImage.setBackgroundResource(R.drawable.background_circle_blue)
+//                vibrationImage.setImageResource(R.drawable.ic_vibration_white)
+//                vibrationImage.setBackgroundResource(R.drawable.background_circle_blue)
             }
             alarmSettingViewModel.setAlarmVibration(alarmSettingViewModel.getAlarmVibrationStatus())
         }
@@ -232,26 +228,26 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         if (expandableVolumeLayout.isExpanded) {
             expandableVolumeLayout.collapse()
             isExpandable = false
-            viewVisibilityIsVisible(save_alarm)
-            viewVisibilityIsVisible(bottom_view)
-            view_four.visibility = View.VISIBLE
+//            viewVisibilityIsVisible(save_alarm)
+//            viewVisibilityIsVisible(bottom_view)
+//            view_four.visibility = View.VISIBLE
         } else {
-            vibrationImage.setOnClickListener(this)
-            viewVisibilityGone(save_alarm)
-            viewVisibilityGone(bottom_view)
-            isExpandable = true
-            viewVisibilityIsVisible(expandableVolumeLayout)
-            view_four.visibility = View.GONE
-            expandableVolumeLayout.expand()
-            adjustAlarmVolume()
+//            vibrationImage.setOnClickListener(this)
+//            viewVisibilityGone(save_alarm)
+//            viewVisibilityGone(bottom_view)
+//            isExpandable = true
+//            viewVisibilityIsVisible(expandableVolumeLayout)
+//            view_four.visibility = View.GONE
+//            expandableVolumeLayout.expand()
+//            adjustAlarmVolume()
         }
         initVolume()
         setButtonVisibility()
     }
 
     private fun setVolumeLevelText() {
-        volumeLevelText.text =
-            QuirkyAlarmUtils.getSystemCurrentVolume(requireContext()).toString().plus(" % ")
+//        volumeLevelText.text =
+//            QuirkyAlarmUtils.getSystemCurrentVolume(requireContext()).toString().plus(" % ")
         initVolume()
     }
 
@@ -276,10 +272,10 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         alarmSettingViewModel.getThemeDataById().observe(this) { themeData ->
             run {
                 themeModel = themeData
-                animation_name.text = themeModel.themeName
-                context?.let {
-                    AlarmViewUtils.setActivatedThemeImage(themeModel.themeId, it, animation_image)
-                }
+//                animation_name.text = themeModel.themeName
+//                context?.let {
+//                    AlarmViewUtils.setActivatedThemeImage(themeModel.themeId, it, animation_image)
+//                }
             }
         }
     }
@@ -288,7 +284,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         alarmSettingViewModel.getDifficultyForUpdate().observe(this) { diffData ->
             run {
                 difficultyModel = diffData
-                difficulty_name.text = difficultyModel.label
+//                difficulty_name.text = difficultyModel.label
             }
         }
     }
@@ -296,8 +292,8 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     private fun initAlarmNote() {
         alarmSettingViewModel.mutableNote.observe(this) { note ->
             alarmNotes = note
-            if (note.isEmpty()) label_name.text = getText(R.string.no_label)
-            else label_name.text = note
+//            if (note.isEmpty()) label_name.text = getText(R.string.no_label)
+//            else label_name.text = note
         }
     }
 
@@ -306,11 +302,11 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
             val inFormatter = DateTimeFormatter.ofPattern("hh:mm a")
             val outFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
-            if (DateFormat.is24HourFormat(requireContext())) {
-                alarm_time.text = outFormatter.format(dateTime)
-            } else {
-                alarm_time.text = inFormatter.format(dateTime)
-            }
+//            if (DateFormat.is24HourFormat(requireContext())) {
+//                alarm_time.text = outFormatter.format(dateTime)
+//            } else {
+//                alarm_time.text = inFormatter.format(dateTime)
+//            }
         }
     }
 
@@ -334,13 +330,13 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         alarmSettingViewModel.getSnoozeList().observe(this) { mSnoozeData ->
             mSnoozeList = mSnoozeData
             snoozeModel = mSnoozeList[0]
-            snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeList, this)
+//            snooze_recycler_view.adapter = SnoozeAdapter(mSnoozeList, this)
         }
     }
 
     private fun initVolume() {
-        volumeRateView.text =
-            QuirkyAlarmUtils.getSystemCurrentVolume(requireContext()).toString().plus(" % ")
+//        volumeRateView.text =
+//            QuirkyAlarmUtils.getSystemCurrentVolume(requireContext()).toString().plus(" % ")
     }
 
     override fun onSnoozeClick(position: Int) {
@@ -354,7 +350,7 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     }
 
     private fun initSnoozeTime() {
-        snooze_name.text = alarmSettingViewModel.getSnoozeIntervalInMins().toString().plus(" min")
+//        snooze_name.text = alarmSettingViewModel.getSnoozeIntervalInMins().toString().plus(" min")
         val indexOf =
             mSnoozeList.indexOf(SnoozeModel(alarmSettingViewModel.getSnoozeIntervalInMins(), false))
         if (indexOf > 0) {
@@ -398,11 +394,11 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
         } else {
             alarmSettingViewModel.setIsRepeatOn(false)
         }
-        if (selectedRepeatList.size == 7) {
-            repeat_name.text = getString(R.string.every_day)
-        } else {
-            repeat_name.text = android.text.TextUtils.join(" , ", selectedRepeatList)
-        }
+//        if (selectedRepeatList.size == 7) {
+//            repeat_name.text = getString(R.string.every_day)
+//        } else {
+//            repeat_name.text = android.text.TextUtils.join(" , ", selectedRepeatList)
+//        }
         selectedRepeatList.clear()
     }
 
@@ -415,51 +411,52 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
     }
 
     private fun setRepeatAdapter() {
-        repeat_recycler_view.adapter =
-            RepeatAdapter(
-                getWidthAndHeight(),
-                mRepeatList,
-                this
-            )
+//        repeat_recycler_view.adapter =
+//            RepeatAdapter(
+//                getWidthAndHeight(),
+//                mRepeatList,
+//                this
+//            )
     }
 
     private fun getWidthAndHeight(): Int {
-        val widthAndHeight = repeat_recycler_view.width
-        return widthAndHeight / 8
+//        val widthAndHeight = repeat_recycler_view.width
+//        return widthAndHeight / 8
+        return 0
     }
 
     private fun setButtonVisibility() {
-        if (isExpandable)
-            viewVisibilityGone(save_alarm)
-        else
-            viewVisibilityIsVisible(save_alarm)
+//        if (isExpandable)
+//            viewVisibilityGone(save_alarm)
+//        else
+//            viewVisibilityIsVisible(save_alarm)
     }
 
     private fun adjustAlarmVolume() {
-        volumeSeekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onStopTrackingTouch(seekBar: SeekBar) {
-            }
-
-            override fun onStartTrackingTouch(seekBar: SeekBar) {
-            }
-
-
-            override fun onProgressChanged(
-                seekBar: SeekBar,
-                progress: Int,
-                fromUser: Boolean
-            ) {
-                QuirkyAlarmExoPlayer.releasePlayer()
-                QuirkyAlarmUtils.initMusicForVolume(
-                    alarmSettingViewModel.activatedThemeDataId,
-                    context!!
-                )
-                trackClickEventWithData(QuirkyAnalyticsEventsKey.VOLUME_SET, progress.toString())
-                setAudioManagerVolume(progress)
-                alarmSettingViewModel.setAlarmVolume(progress)
-                setVolumeLevelText()
-            }
-        })
+//        volumeSeekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+//            override fun onStopTrackingTouch(seekBar: SeekBar) {
+//            }
+//
+//            override fun onStartTrackingTouch(seekBar: SeekBar) {
+//            }
+//
+//
+//            override fun onProgressChanged(
+//                seekBar: SeekBar,
+//                progress: Int,
+//                fromUser: Boolean
+//            ) {
+//                QuirkyAlarmExoPlayer.releasePlayer()
+//                QuirkyAlarmUtils.initMusicForVolume(
+//                    alarmSettingViewModel.activatedThemeDataId,
+//                    context!!
+//                )
+//                trackClickEventWithData(QuirkyAnalyticsEventsKey.VOLUME_SET, progress.toString())
+//                setAudioManagerVolume(progress)
+//                alarmSettingViewModel.setAlarmVolume(progress)
+//                setVolumeLevelText()
+//            }
+//        })
     }
 
     private fun displayRepeatOptions() {
@@ -484,10 +481,10 @@ class AlarmSettingFragment : BaseFragment(R.layout.fragment_alarm_setting), View
                     str.append(", ")
                 }
             }
-            repeat_name.text = str.toString()
+//            repeat_name.text = str.toString()
         } else {
             alarmSettingViewModel.setIsRepeatOn(false)
-            repeat_name.text = ""
+//            repeat_name.text = ""
         }
     }
 }

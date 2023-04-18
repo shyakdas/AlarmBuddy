@@ -25,7 +25,6 @@ import com.quirkyalarm.screens.difficulty.activity.DifficultyActivity
 import com.quirkyalarm.screens.theme.activity.ThemeActivity
 import com.quirkyalarm.utils.*
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.header_layout.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -82,7 +81,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         initListener()
         if (intent.action == ConstantsAndStatics.ACTION_NEW_ALARM) {
             isUpdateAlarm = false
-            delete.visibility = View.GONE
+//            delete.visibility = View.GONE
             alarmSettingViewModel.setAlarmDateTime(LocalDateTime.now())
             // By default snooze should ON.
             alarmSettingViewModel.setIsSnoozeOn(false)
@@ -104,7 +103,7 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
         } else if (intent.action == ConstantsAndStatics.ACTION_EXISTING_ALARM) {
             updateBundleData =
                 intent.extras?.getBundle(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS)
-            delete.visibility = View.VISIBLE
+//            delete.visibility = View.VISIBLE
             isUpdateAlarm = true
             assert(updateBundleData != null)
             updateBundleData?.let {
@@ -134,8 +133,8 @@ class SettingActivity : BaseActivity(R.layout.activity_setting), AlarmSettingLis
     }
 
     private fun initListener() {
-        back_button.setOnClickListener(this)
-        delete.setOnClickListener(this)
+//        back_button.setOnClickListener(this)
+//        delete.setOnClickListener(this)
     }
 
     override fun onResume() {

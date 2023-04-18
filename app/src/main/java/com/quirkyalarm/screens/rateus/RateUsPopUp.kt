@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.addlabel.AddLabelDialog
 import com.quirkyalarm.utils.QuirkyAlarmUtils
-import kotlinx.android.synthetic.main.dialog_rate_us.*
 
 open class RateUsPopUp : AddLabelDialog() {
 
@@ -30,7 +29,7 @@ open class RateUsPopUp : AddLabelDialog() {
     }
 
     override fun initView() {
-        rate_application.setOnClickListener(this)
+//        rate_application.setOnClickListener(this)
     }
 
     override fun initLabel() {

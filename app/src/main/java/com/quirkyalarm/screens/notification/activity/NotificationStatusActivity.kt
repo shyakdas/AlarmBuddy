@@ -6,7 +6,6 @@ import androidx.core.content.ContextCompat
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.utils.QuirkyAlarmConstant
-import kotlinx.android.synthetic.main.fragment_alarm_status.*
 
 class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) {
     private var isAlarmOff = false
@@ -21,8 +20,8 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
         isAlarmOff = intent.getBooleanExtra(QuirkyAlarmConstant.IS_ALARM_OFF, false)
         isSnoozeOn = intent.getBooleanExtra(QuirkyAlarmConstant.IS_SNOOZE_ON, false)
         if (isAlarmOff) {
-            alarm_status.text = getString(R.string.alarm_off)
-            alarm_status_icon.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_alarm))
+//            alarm_status.text = getString(R.string.alarm_off)
+//            alarm_status_icon.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_alarm))
             finishActivity()
         } else {
             setSnoozeText()
@@ -30,10 +29,10 @@ class NotificationStatusActivity : BaseActivity(R.layout.fragment_alarm_status) 
     }
 
     private fun setSnoozeText() {
-        alarm_status.text = getString(R.string.snooze_alarm)
-        alarm_status_icon.setImageDrawable(
-            ContextCompat.getDrawable(this, R.drawable.ic_snooze)
-        )
+//        alarm_status.text = getString(R.string.snooze_alarm)
+//        alarm_status_icon.setImageDrawable(
+//            ContextCompat.getDrawable(this, R.drawable.ic_snooze)
+//        )
         finishActivity()
     }
 
