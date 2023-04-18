@@ -489,7 +489,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             R.string.update_text,
             Snackbar.LENGTH_INDEFINITE
         ).apply {
-            setAction(R.string.restart) { appUpdateManager.completeUpdate() }
+            setAction(R.string.restart) { appUpdateManager?.completeUpdate() }
             setActionTextColor(resources.getColor(R.color.colorAccent))
             show()
         }

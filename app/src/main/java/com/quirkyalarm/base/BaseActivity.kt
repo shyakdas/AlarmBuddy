@@ -34,7 +34,7 @@ abstract class BaseActivity(int: Int) : AppCompatActivity(int) {
 
     private val fragmentTransaction: FragmentTransaction = supportFragmentManager.beginTransaction()
     private var reviewManager: ReviewManager? = null
-    lateinit var appUpdateManager: AppUpdateManager
+    var appUpdateManager: AppUpdateManager? = null
     private var installStateUpdatedListener: InstallStateUpdatedListener =
         object : InstallStateUpdatedListener {
             override fun onStateUpdate(state: InstallState) {
@@ -43,9 +43,11 @@ abstract class BaseActivity(int: Int) : AppCompatActivity(int) {
                         //CHECK THIS if AppUpdateType.FLEXIBLE, otherwise you can skip
                         popupSnackBarForCompleteUpdate()
                     }
+
                     state.installStatus() == InstallStatus.INSTALLED -> {
-                        appUpdateManager.unregisterListener(this)
+                        appUpdateManager?.unregisterListener(this)
                     }
+
                     else -> {
                         Log.i("TAG", "InstallStateUpdatedListener: state: " + state.installStatus())
                     }
@@ -69,13 +71,13 @@ abstract class BaseActivity(int: Int) : AppCompatActivity(int) {
      */
     private fun initInAppUpdate() {
         appUpdateManager = AppUpdateManagerFactory.create(this)
-        appUpdateManager.registerListener(installStateUpdatedListener)
-        appUpdateManager.appUpdateInfo.addOnSuccessListener { appUpdateInfo ->
+        appUpdateManager?.registerListener(installStateUpdatedListener)
+        appUpdateManager?.appUpdateInfo?.addOnSuccessListener { appUpdateInfo ->
             if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
                 && appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)
             ) {
                 // Request the update.
-                appUpdateManager.startUpdateFlowForResult(
+                appUpdateManager?.startUpdateFlowForResult(
                     // Pass the intent that is returned by 'getAppUpdateInfo()'.
                     appUpdateInfo,
                     // Or 'AppUpdateType.FLEXIBLE' for flexible updates.
@@ -106,7 +108,7 @@ abstract class BaseActivity(int: Int) : AppCompatActivity(int) {
 
     override fun onStop() {
         super.onStop()
-        appUpdateManager.unregisterListener(installStateUpdatedListener);
+        appUpdateManager?.unregisterListener(installStateUpdatedListener);
     }
 
     /**

@@ -1,7 +1,7 @@
 ext.deps = [:]
 def versions = [:]
 versions.activity = '1.1.0'
-versions.android_gradle_plugin = '4.1.0'
+versions.android_gradle_plugin = '4.2.2'
 versions.annotations = "1.0.0"
 versions.apache_commons = "2.5"
 versions.appcompat = "1.2.0"
@@ -54,7 +54,7 @@ versions.targetSdkVersion = 30
 versions.applicationId = "com.quirkyalarm"
 versions.versionCode = 22
 versions.apkName = "QuirkyAlarm"
-versions.versionName = "1.0.1"
+versions.versionName = "2.0.0"
 versions.javaVersion = 1.8
 versions.exoPlayer = "2.15.1"
 versions.leakCanaryVer = "2.8.1"
