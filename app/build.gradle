@@ -157,4 +157,7 @@ dependencies {
 
     // Gson
     implementation deps.gson
+
+    // Splash Screen Api
+    implementation deps.splashScreenApi
 }

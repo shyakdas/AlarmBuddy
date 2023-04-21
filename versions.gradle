@@ -58,6 +58,7 @@ versions.versionName = "2.0.0"
 versions.javaVersion = 17
 versions.exoPlayer = '2.18.5'
 versions.leakCanaryVer = "2.8.1"
+versions.splashScreenApiVer = "1.0.0-alpha01"
 ext.versions = versions
 
 def build_versions = [:]
@@ -172,6 +173,8 @@ deps.lifecycle = lifecycle
 deps.material = "com.google.android.material:material:$versions.material"
 
 deps.audioFocus = "com.github.WrichikBasu:AudioFocusController:v1.0"
+
+deps.splashScreenApi = "androidx.core:core-splashscreen:$versions.splashScreenApiVer"
 
 def mockito = [:]
 mockito.core = "org.mockito:mockito-core:$versions.mockito"
