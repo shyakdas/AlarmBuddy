@@ -34,21 +34,20 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup">
         <activity
-            android:name=".game.StopGifGameActivity"
+            android:name=".screens.nextGen.NGHomeActivity"
             android:exported="false" />
-
-<!--        <provider-->
-<!--            android:name="androidx.startup.InitializationProvider"-->
-<!--            android:authorities="com.quirkyalarm.workmanager-init"-->
-<!--            android:enabled="false"-->
-<!--            android:exported="false"-->
-<!--            tools:node="remove" />-->
-
-<!--        <provider-->
-<!--            android:name=".worker.MyWorkManagerInitializer"-->
-<!--            android:authorities="com.quirkyalarm.MyWorkManagerInitializer"-->
-<!--            android:exported="false" />-->
-
+        <activity
+            android:name=".game.StopGifGameActivity"
+            android:exported="false" /> <!-- <provider -->
+        <!-- android:name="androidx.startup.InitializationProvider" -->
+        <!-- android:authorities="com.quirkyalarm.workmanager-init" -->
+        <!-- android:enabled="false" -->
+        <!-- android:exported="false" -->
+        <!-- tools:node="remove" /> -->
+        <!-- <provider -->
+        <!-- android:name=".worker.MyWorkManagerInitializer" -->
+        <!-- android:authorities="com.quirkyalarm.MyWorkManagerInitializer" -->
+        <!-- android:exported="false" /> -->
         <service
             android:name=".service.ServiceRingAlarm"
             android:enabled="true"
@@ -145,9 +144,9 @@
             tools:ignore="LockedOrientationActivity" />
         <activity
             android:name=".screens.home.activity.HomeActivity"
+            android:exported="false"
             android:screenOrientation="portrait"
             android:showOnLockScreen="true"
-            android:exported="false"
             tools:ignore="LockedOrientationActivity">
             <intent-filter>
                 <action android:name="android.intent.action.SHOW_ALARMS" />
