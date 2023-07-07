@@ -73,7 +73,6 @@
 
     <style name="Theme.AppCompat.Translucent">
         <item name="windowNoTitle">true</item>
-        <item name="windowNoTitle">true</item>
         <item name="android:windowNoDisplay">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:colorBackgroundCacheHint">@null</item>
@@ -85,4 +84,81 @@
         <item name="android:windowTranslucentNavigation">true</item>
     </style>
 
+
+    <!-- NG Styles -->
+
+    <style name="HeadingH1">
+        <item name="lineHeight">@dimen/dp_72</item>
+        <item name="android:textSize">@dimen/sp_48</item>
+    </style>
+
+    <style name="HeadingH2">
+        <item name="lineHeight">@dimen/dp_60</item>
+        <item name="android:textSize">@dimen/sp_40</item>
+    </style>
+
+    <style name="HeadingH3">
+        <item name="lineHeight">@dimen/dp_48</item>
+        <item name="android:textSize">@dimen/sp_32</item>
+    </style>
+
+    <style name="HeadingH4">
+        <item name="lineHeight">@dimen/dp_42</item>
+        <item name="android:textSize">@dimen/sp_28</item>
+    </style>
+
+    <style name="HeadingH5">
+        <item name="lineHeight">@dimen/dp_36</item>
+        <item name="android:textSize">@dimen/sp_24</item>
+    </style>
+
+    <style name="HeadingH6">
+        <item name="lineHeight">@dimen/dp_30</item>
+        <item name="android:textSize">@dimen/sp_20</item>
+    </style>
+
+    <style name="HeadingH7">
+        <item name="lineHeight">@dimen/dp_24</item>
+        <item name="android:textSize">@dimen/sp_16</item>
+    </style>
+
+    <style name="BodyB1">
+        <item name="lineHeight">@dimen/dp_72</item>
+        <item name="android:textSize">@dimen/sp_48</item>
+    </style>
+
+    <style name="BodyB2">
+        <item name="lineHeight">@dimen/dp_60</item>
+        <item name="android:textSize">@dimen/sp_40</item>
+    </style>
+
+    <style name="BodyB3">
+        <item name="lineHeight">@dimen/dp_48</item>
+        <item name="android:textSize">@dimen/sp_32</item>
+    </style>
+
+    <style name="BodyB4">
+        <item name="lineHeight">@dimen/dp_42</item>
+        <item name="android:textSize">@dimen/sp_28</item>
+    </style>
+
+    <style name="BodyB5">
+        <item name="lineHeight">@dimen/dp_36</item>
+        <item name="android:textSize">@dimen/dp_24</item>
+    </style>
+
+    <style name="BodyB6">
+        <item name="lineHeight">@dimen/dp_30</item>
+        <item name="android:textSize">@dimen/sp_20</item>
+    </style>
+
+    <style name="BodyB7">
+        <item name="lineHeight">@dimen/dp_24</item>
+        <item name="android:textSize">@dimen/sp_16</item>
+    </style>
+
+    <style name="BodyB8">
+        <item name="lineHeight">@dimen/dp_18</item>
+        <item name="android:textSize">@dimen/sp_12</item>
+    </style>
 </resources>

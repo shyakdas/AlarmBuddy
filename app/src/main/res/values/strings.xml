@@ -107,4 +107,12 @@
     <string name="update_now">Update now</string>
     <string name="update_text">An update has just been downloaded</string>
     <string name="restart">RESTART</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <!-- NG Strings -->
+
+    <string name="EMPTY_ALARM_TITLE">Set your alarms</string>
+    <string name="EMPTY_ALARM_SUBTITLE">Get important things done on time without worrying</string>
 </resources>

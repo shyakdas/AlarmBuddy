@@ -4,9 +4,9 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.quirkyalarm.R
 
-class NGHomeActivity : AppCompatActivity() {
+class NgHomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_nghome)
+        setContentView(R.layout.activity_ng_home)
     }
 }
