@@ -115,4 +115,5 @@
 
     <string name="EMPTY_ALARM_TITLE">Set your alarms</string>
     <string name="EMPTY_ALARM_SUBTITLE">Get important things done on time without worrying</string>
+    <string name="NEW_ALARM">New Alarm</string>
 </resources>
