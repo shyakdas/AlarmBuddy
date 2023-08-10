@@ -74,6 +74,10 @@ android {
     kotlinOptions {
         jvmTarget = versions.javaVersion
     }
+
+    buildFeatures {
+        viewBinding true
+    }
     namespace 'com.quirkyalarm'
 }
 

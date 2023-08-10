@@ -6,6 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/ng_grey01">
 
+    <!-- ImageView for the empty alarm illustration -->
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/emptyAlarm"
         android:layout_width="wrap_content"
@@ -15,6 +16,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintBottom_toTopOf="@+id/emptyAlarmTitle" />
 
+    <!-- TextView for the empty alarm title -->
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/emptyAlarmTitle"
         style="@style/HeadingH6"
@@ -30,6 +32,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- TextView for the empty alarm subtitle -->
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/emptyAlarmSubtitle"
         style="@style/BodyB8"

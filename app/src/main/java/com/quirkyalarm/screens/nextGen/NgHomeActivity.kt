@@ -1,12 +1,127 @@
 package com.quirkyalarm.screens.nextGen
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.View
+import androidx.appcompat.app.AppCompatActivity
 import com.quirkyalarm.R
+import com.quirkyalarm.databinding.ActivityNgHomeBinding
+import dagger.hilt.android.AndroidEntryPoint
 
-class NgHomeActivity : AppCompatActivity() {
+@AndroidEntryPoint
+class NgHomeActivity : AppCompatActivity(), View.OnClickListener {
+
+    /**
+     * Binding instance for the main layout of the activity.
+     * This variable is initialized later using ViewBinding.
+     */
+    private lateinit var ngHomeBinding: ActivityNgHomeBinding
+
+    /**
+     * Called when the activity is created.
+     * Initializes the layout using ViewBinding, adds initial fragments, and sets up click listeners.
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_ng_home)
+        // Inflate the layout using ViewBinding
+        ngHomeBinding = ActivityNgHomeBinding.inflate(layoutInflater)
+        setContentView(ngHomeBinding.root)
+        // Initialize and display the 'NgNewAlarmFragment'
+        initAlarmAddFragment()
+        // Initialize and display the initial home fragment
+        initHomeFragment()
+        // Set up click listener for the 'threeDotsImageView' in the toolbar
+        initClickListener()
+    }
+
+    /**
+     * Initializes a click listener for the 'threeDotsImageView' in the toolbar.
+     * The listener is set to the current class (presumably implementing View.OnClickListener).
+     */
+    private fun initClickListener() {
+        // Set an OnClickListener for the 'threeDotsImageView' in the toolbar
+        ngHomeBinding.toolBar.threeDotsImageView.setOnClickListener(this)
+    }
+
+    /**
+     * Initializes and displays the 'NgEmptyFragment' (presumably the home fragment) within the designated frame in the layout.
+     * This function replaces any existing fragment and adds the transaction to the back stack.
+     */
+    private fun initHomeFragment() {
+        // Create an instance of the 'NgEmptyFragment'
+        val homeFragment = NgEmptyFragment()
+        // Get the 'FragmentManager' to manage fragments
+        val fragmentManager = supportFragmentManager
+        // Start a transaction to replace the fragment
+        val fragmentTransaction = fragmentManager.beginTransaction()
+        // Replace the existing fragment with the 'NgEmptyFragment'
+        fragmentTransaction.replace(ngHomeBinding.activityFrame.id, homeFragment)
+        // Add the transaction to the back stack, allowing user to navigate back
+        fragmentTransaction.addToBackStack(null)
+        // Commit the transaction to apply changes
+        fragmentTransaction.commit()
+    }
+
+    /**
+     * Initializes and displays the 'NgAlarmFragment' within the designated frame in the layout.
+     * This function replaces any existing fragment and adds the transaction to the back stack.
+     */
+    private fun initAlarmFragment() {
+        // Create an instance of the 'NgAlarmFragment'
+        val alarmFragment = NgAlarmFragment()
+        // Get the 'FragmentManager' to manage fragments
+        val fragmentManager = supportFragmentManager
+        // Start a transaction to replace the fragment
+        val fragmentTransaction = fragmentManager.beginTransaction()
+        // Replace the existing fragment with the 'NgAlarmFragment'
+        fragmentTransaction.replace(ngHomeBinding.activityFrame.id, alarmFragment)
+        // Add the transaction to the back stack, allowing user to navigate back
+        fragmentTransaction.addToBackStack(null)
+        // Commit the transaction to apply changes
+        fragmentTransaction.commit()
+    }
+
+    /**
+     * Initializes and displays the 'NgNewAlarmFragment' within the designated frame in the layout.
+     * This function replaces any existing fragment and adds the transaction to the back stack.
+     */
+    private fun initAlarmAddFragment() {
+        // Create an instance of the 'NgNewAlarmFragment'
+        val alarmAddFragment = NgNewAlarmFragment()
+        // Get the 'FragmentManager' to manage fragments
+        val fragmentManager = supportFragmentManager
+        // Start a transaction to replace the fragment
+        val fragmentTransaction = fragmentManager.beginTransaction()
+        // Replace the existing fragment with the 'NgNewAlarmFragment'
+        fragmentTransaction.replace(ngHomeBinding.newAlarmFrame.id, alarmAddFragment)
+        // Add the transaction to the back stack, allowing user to navigate back
+        fragmentTransaction.addToBackStack(null)
+        // Commit the transaction to apply changes
+        fragmentTransaction.commit()
+    }
+
+    /**
+     * Called when a view within the activity is clicked.
+     * Handles click events based on the view's ID.
+     * @param view The clicked view.
+     */
+    override fun onClick(view: View?) {
+        when (view?.id) {
+            R.id.threeDotsImageView -> {
+                // Open the menu option fragment when the three dots image view is clicked
+                openMenuOptionFragment()
+            }
+            // Add more cases for other views' click handling if needed
+        }
+    }
+
+    /**
+     * Opens the 'NgMenuOptionFragment' as a dialog.
+     * Creates an instance of the fragment and displays it using the support fragment manager.
+     */
+    private fun openMenuOptionFragment() {
+        // Create an instance of the 'NgMenuOptionFragment'
+        val menuOptionFragment = NgMenuOptionFragment()
+        // Show the fragment as a dialog using the support fragment manager
+        menuOptionFragment.show(supportFragmentManager, menuOptionFragment.tag)
     }
 }
