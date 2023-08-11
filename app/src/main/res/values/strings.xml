@@ -57,7 +57,7 @@
     <string name="currently_using_this">Currently Using This</string>
     <string name="rate_us">Rate Us</string>
     <string name="privacy_policy">Privacy Policy</string>
-    <string name="app_version">Alarm Buddy 1.0.1</string>
+    <string name="app_version">Version 1.0.1</string>
     <string name="poc_gif_game">POC Stop Gif Game</string>
     <string name="rate_us_title">Like using Alarm Buddy?</string>
     <string name="rate_us_message">Recommend us to others by \n&#160;&#160;&#160;&#160;&#160;rating us on Play Store</string>
@@ -116,4 +116,5 @@
     <string name="EMPTY_ALARM_TITLE">Set your alarms</string>
     <string name="EMPTY_ALARM_SUBTITLE">Get important things done on time without worrying</string>
     <string name="NEW_ALARM">New Alarm</string>
+    <string name="VERSION">Version</string>
 </resources>

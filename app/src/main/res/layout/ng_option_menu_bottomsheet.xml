@@ -20,6 +20,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/dp_10"
             android:layout_marginEnd="@dimen/dp_10"
+            android:background="?android:attr/selectableItemBackground"
             android:padding="@dimen/dp_20"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -31,6 +32,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_ng_privacy_policy"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -41,8 +43,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/dp_10"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Privacy policy"
+                android:text="@string/privacy_policy"
                 android:textColor="@color/ng_brand"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@id/privacyPolicyIcon"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -66,6 +69,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/dp_10"
             android:layout_marginEnd="@dimen/dp_10"
+            android:background="?android:attr/selectableItemBackground"
             android:padding="@dimen/dp_20"
             app:layout_constraintEnd_toEndOf="@id/privacyPolicyView"
             app:layout_constraintStart_toStartOf="@id/privacyPolicyView"
@@ -77,6 +81,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_ng_rateus"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -87,8 +92,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/dp_10"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Rate us"
+                android:text="@string/rate_us"
                 android:textColor="@color/ng_brand"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@id/rateUsIcon"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -112,6 +118,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/dp_10"
             android:layout_marginEnd="@dimen/dp_10"
+            android:background="?android:attr/selectableItemBackground"
             android:padding="@dimen/dp_20"
             app:layout_constraintEnd_toEndOf="@id/privacyPolicyView"
             app:layout_constraintStart_toStartOf="@id/privacyPolicyView"
@@ -123,17 +130,20 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_ng_version"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <!-- TextView for the app version text -->
             <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/infoText"
                 style="@style/BodyB7"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/dp_10"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Version 1.0.2"
+                android:text="@string/app_version"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@id/infoIcon"
                 app:layout_constraintTop_toTopOf="parent" />
 

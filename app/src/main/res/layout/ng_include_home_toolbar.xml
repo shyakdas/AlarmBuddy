@@ -5,6 +5,7 @@
     android:layout_height="@dimen/dp_64"
     android:background="@color/ng_brand">
 
+    <!-- App Header TextView-->
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/appNameTextView"
         style="@style/BodyB6"
@@ -18,11 +19,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Three dots ImageView -->
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/threeDotsImageView"
         android:layout_width="wrap_content"
+        android:background="?android:attr/selectableItemBackground"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/dp_20"
+        android:layout_marginEnd="@dimen/dp_10"
+        android:padding="@dimen/dp_10"
         android:src="@drawable/ic_ng_three_dots"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
