@@ -118,4 +118,7 @@
     <string name="NEW_ALARM">New Alarm</string>
     <string name="VERSION">Version</string>
     <string name="YOUR_ALARM">Your Alarms</string>
+    <string name="ALARM_TIME">Alarm Time</string>
+    <string name="GAME_OPTION">Game Options</string>
+    <string name="OTHER_OPTION">Other Options</string>
 </resources>
