@@ -28,7 +28,7 @@ class NgHomeActivity : AppCompatActivity(), View.OnClickListener {
         // Initialize and display the 'NgNewAlarmFragment'
         initAddAlarmFragment()
         // Initialize and display the initial home fragment
-        initEmptyAlarmFragment()
+        initAlarmFragment()
         // Set up click listener for the 'threeDotsImageView' in the toolbar
         initClickListener()
     }

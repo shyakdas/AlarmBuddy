@@ -19,7 +19,7 @@
     <string name="discard">DISCARD</string>
     <string name="save">SAVE</string>
     <string name="save_alarm">Save</string>
-    <string name="_6_30_am">6:30 AM</string>
+    <string name="_6_30_am">06:30 AM</string>
     <string name="mo_tu_we_th_fri_sa">Mo Tu We Th Fri Sa</string>
     <string name="morning_run">Morning Run</string>
     <string name="m">M</string>
@@ -117,4 +117,5 @@
     <string name="EMPTY_ALARM_SUBTITLE">Get important things done on time without worrying</string>
     <string name="NEW_ALARM">New Alarm</string>
     <string name="VERSION">Version</string>
+    <string name="YOUR_ALARM">Your Alarms</string>
 </resources>
