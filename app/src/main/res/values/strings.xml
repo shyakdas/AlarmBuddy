@@ -121,4 +121,9 @@
     <string name="ALARM_TIME">Alarm Time</string>
     <string name="GAME_OPTION">Game Options</string>
     <string name="OTHER_OPTION">Other Options</string>
+    <string name="CHOOSE_YOUR_BUDDY">CHOOSE YOUR BUDDY</string>
+    <string name="PICK_A_GAME">PICK A GAME</string>
+    <string name="KITTY">Kitty</string>
+    <string name="FIND_THE_BUDDY">Find the Buddy</string>
+    <string name="SET_DIFFICULTY">SET DIFFICULTY</string>
 </resources>

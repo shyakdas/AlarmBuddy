@@ -1,4 +1,4 @@
-package com.quirkyalarm.screens.nextGen
+package com.quirkyalarm.screens.nextGen.setting
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,6 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.quirkyalarm.databinding.FragmentNgSettingBinding
+import com.quirkyalarm.screens.nextGen.setting.alarmtime.NgAlarmTimeFragment
+import com.quirkyalarm.screens.nextGen.setting.gameoption.NgGameOptionFragment
+import com.quirkyalarm.screens.nextGen.setting.gameoption.NgOtherOptionFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

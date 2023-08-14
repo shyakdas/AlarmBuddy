@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.quirkyalarm.R
 import com.quirkyalarm.databinding.FragmentNgNewAlarmBinding
+import com.quirkyalarm.screens.nextGen.setting.NgSettingFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
