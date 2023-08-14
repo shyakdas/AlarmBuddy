@@ -26,9 +26,9 @@ class NgHomeActivity : AppCompatActivity(), View.OnClickListener {
         ngHomeBinding = ActivityNgHomeBinding.inflate(layoutInflater)
         setContentView(ngHomeBinding.root)
         // Initialize and display the 'NgNewAlarmFragment'
-        initAlarmAddFragment()
+        initAddAlarmFragment()
         // Initialize and display the initial home fragment
-        initHomeFragment()
+        initEmptyAlarmFragment()
         // Set up click listener for the 'threeDotsImageView' in the toolbar
         initClickListener()
     }
@@ -43,18 +43,18 @@ class NgHomeActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     /**
-     * Initializes and displays the 'NgEmptyFragment' (presumably the home fragment) within the designated frame in the layout.
+     * Initializes and displays the 'NgEmptyAlarmFragment' (presumably the home fragment) within the designated frame in the layout.
      * This function replaces any existing fragment and adds the transaction to the back stack.
      */
-    private fun initHomeFragment() {
+    private fun initEmptyAlarmFragment() {
         // Create an instance of the 'NgEmptyFragment'
-        val homeFragment = NgEmptyFragment()
+        val emptyAlarmFragment = NgEmptyAlarmFragment()
         // Get the 'FragmentManager' to manage fragments
         val fragmentManager = supportFragmentManager
         // Start a transaction to replace the fragment
         val fragmentTransaction = fragmentManager.beginTransaction()
         // Replace the existing fragment with the 'NgEmptyFragment'
-        fragmentTransaction.replace(ngHomeBinding.activityFrame.id, homeFragment)
+        fragmentTransaction.replace(ngHomeBinding.activityFrame.id, emptyAlarmFragment)
         // Add the transaction to the back stack, allowing user to navigate back
         fragmentTransaction.addToBackStack(null)
         // Commit the transaction to apply changes
@@ -84,15 +84,15 @@ class NgHomeActivity : AppCompatActivity(), View.OnClickListener {
      * Initializes and displays the 'NgNewAlarmFragment' within the designated frame in the layout.
      * This function replaces any existing fragment and adds the transaction to the back stack.
      */
-    private fun initAlarmAddFragment() {
+    private fun initAddAlarmFragment() {
         // Create an instance of the 'NgNewAlarmFragment'
-        val alarmAddFragment = NgNewAlarmFragment()
+        val addAlarmFragment = NgNewAlarmFragment()
         // Get the 'FragmentManager' to manage fragments
         val fragmentManager = supportFragmentManager
         // Start a transaction to replace the fragment
         val fragmentTransaction = fragmentManager.beginTransaction()
         // Replace the existing fragment with the 'NgNewAlarmFragment'
-        fragmentTransaction.replace(ngHomeBinding.newAlarmFrame.id, alarmAddFragment)
+        fragmentTransaction.replace(ngHomeBinding.newAlarmButtonFrame.id, addAlarmFragment)
         // Add the transaction to the back stack, allowing user to navigate back
         fragmentTransaction.addToBackStack(null)
         // Commit the transaction to apply changes

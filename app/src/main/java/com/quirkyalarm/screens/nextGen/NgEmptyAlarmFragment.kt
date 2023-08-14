@@ -9,7 +9,7 @@ import com.quirkyalarm.databinding.FragmentNgEmptyAlarmBinding
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class NgEmptyFragment : Fragment() {
+class NgEmptyAlarmFragment : Fragment() {
 
     // Binding instance for the fragment's layout.
     private lateinit var homeFragmentBinding : FragmentNgEmptyAlarmBinding
