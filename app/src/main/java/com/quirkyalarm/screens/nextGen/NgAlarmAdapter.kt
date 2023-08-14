@@ -1,19 +1,17 @@
 package com.quirkyalarm.screens.nextGen
 
-import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.quirkyalarm.R
+import com.quirkyalarm.databinding.NgItemAlarmBinding
 import com.quirkyalarm.listener.AlarmListener
 
 /**
  * Adapter for managing alarm items in a RecyclerView.
  *
- * @param context The context of the application.
  * @param alarmListener The listener for alarm item interactions.
  */
-class NgAlarmAdapter(private val context: Context, var alarmListener: AlarmListener) :  RecyclerView.Adapter<NgAlarmViewHolder>() {
+class NgAlarmAdapter(var alarmListener: AlarmListener) : RecyclerView.Adapter<NgAlarmViewHolder>() {
 
     /**
      * Creates and returns a ViewHolder for an alarm item in the RecyclerView.
@@ -23,7 +21,8 @@ class NgAlarmAdapter(private val context: Context, var alarmListener: AlarmListe
      * @return An instance of NgAlarmViewHolder for managing alarm item views.
      */
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NgAlarmViewHolder {
-        return NgAlarmViewHolder(LayoutInflater.from(context).inflate(R.layout.ng_item_alarm, parent, false), context, alarmListener)
+        val binding = NgItemAlarmBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return NgAlarmViewHolder(binding, parent.context, alarmListener)
     }
 
     /**
@@ -42,6 +41,6 @@ class NgAlarmAdapter(private val context: Context, var alarmListener: AlarmListe
      * @param position The position of the item in the data set.
      */
     override fun onBindViewHolder(holder: NgAlarmViewHolder, position: Int) {
-
+        holder.bind()
     }
 }

@@ -20,7 +20,7 @@
     <string name="save">SAVE</string>
     <string name="save_alarm">Save</string>
     <string name="_6_30_am">06:30 AM</string>
-    <string name="mo_tu_we_th_fri_sa">Mo Tu We Th Fri Sa</string>
+    <string name="mon">Mon</string>
     <string name="morning_run">Morning Run</string>
     <string name="m">M</string>
     <string name="delete_dialog">Delete Dialog Fragment</string>

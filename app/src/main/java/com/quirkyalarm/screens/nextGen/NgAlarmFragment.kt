@@ -50,7 +50,7 @@ class NgAlarmFragment : Fragment(), AlarmListener {
      */
     private fun initAlarmList() {
         alarmFragmentBinding.alarmListRecyclerView.layoutManager = LinearLayoutManager(requireContext())
-        alarmFragmentBinding.alarmListRecyclerView.adapter = NgAlarmAdapter(context = requireContext(), alarmListener = this)
+        alarmFragmentBinding.alarmListRecyclerView.adapter = NgAlarmAdapter(alarmListener = this)
     }
 
     /**

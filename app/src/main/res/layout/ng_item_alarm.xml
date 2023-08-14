@@ -44,6 +44,7 @@
         <!-- Repeat Days List -->
 
         <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/alarmRepeatList"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/dp_10"
