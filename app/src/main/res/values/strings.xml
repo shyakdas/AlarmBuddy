@@ -126,4 +126,5 @@
     <string name="KITTY">Kitty</string>
     <string name="FIND_THE_BUDDY">Find the Buddy</string>
     <string name="SET_DIFFICULTY">SET DIFFICULTY</string>
+    <string name="GAME_PREVIEW">Game Preview</string>
 </resources>

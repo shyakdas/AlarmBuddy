@@ -42,6 +42,7 @@ class NgGameOptionFragment : Fragment() {
         initChooseYourBuddyFragment()
         initPickYourGameFragment()
         initSetDifficultyFragment()
+        initSetGamePreviewButtonFragment()
     }
 
     /**
@@ -92,6 +93,25 @@ class NgGameOptionFragment : Fragment() {
         val fragmentTransaction = fragmentManager.beginTransaction()
         // Replace the existing fragment with the 'NgSetDifficultyFragment'
         fragmentTransaction.replace(gameOptionBindingFragment.setDifficultyFrame.id, setDifficultyFragment)
+        // Add the transaction to the back stack, allowing user to navigate back
+        fragmentTransaction.addToBackStack(null)
+        // Commit the transaction to apply changes
+        fragmentTransaction.commit()
+    }
+
+
+    /**
+     * Initializes the Set Game Preview Button fragment by replacing the current fragment with 'initSetGamePreviewButtonFragment'.
+     */
+    private fun initSetGamePreviewButtonFragment() {
+        // Create an instance of the 'NgGamePreviewButtonFragment'
+        val gamePreviewButtonFragment = NgGamePreviewButtonFragment()
+        // Get the 'FragmentManager' to manage fragments
+        val fragmentManager = childFragmentManager
+        // Start a transaction to replace the fragment
+        val fragmentTransaction = fragmentManager.beginTransaction()
+        // Replace the existing fragment with the 'NgGamePreviewButtonFragment'
+        fragmentTransaction.replace(gameOptionBindingFragment.gamePreviewFrame.id, gamePreviewButtonFragment)
         // Add the transaction to the back stack, allowing user to navigate back
         fragmentTransaction.addToBackStack(null)
         // Commit the transaction to apply changes

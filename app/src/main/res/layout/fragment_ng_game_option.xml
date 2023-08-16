@@ -11,20 +11,34 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Choose Buddy Frame -->
+
         <FrameLayout
             android:id="@+id/chooseBuddyFrame"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
+
+        <!-- Pick Game Frame -->
 
         <FrameLayout
             android:id="@+id/pickGameFrame"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
+        <!-- Set Difficulty Frame -->
+
         <FrameLayout
             android:id="@+id/setDifficultyFrame"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
+
+        <!-- Game Preview Button Frame-->
+
+        <FrameLayout
+            android:id="@+id/gamePreviewFrame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
     </LinearLayout>
 
 </androidx.cardview.widget.CardView>
