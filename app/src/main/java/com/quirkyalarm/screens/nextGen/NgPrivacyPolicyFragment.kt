@@ -9,6 +9,10 @@ import com.quirkyalarm.R
 import com.quirkyalarm.databinding.FragmentNgPrivacyPolicyBinding
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A Fragment class for displaying the privacy policy in the NgPrivacyPolicyFragment UI.
+ * Implements the View.OnClickListener interface.
+ */
 @AndroidEntryPoint
 class NgPrivacyPolicyFragment : Fragment(), View.OnClickListener {
 

@@ -33,14 +33,13 @@
     <string name="quirky_party">Quirky Party</string>
     <string name="difficulty">Difficulty </string>
     <string name="difficulty_level">Difficulty Level</string>
-    <string name="volume">Volume</string>
     <string name="medium">Medium</string>
     <string name="repeat">Repeat</string>
     <string name="m_t_w_t_f_s">M , T , W , T , F , S</string>
     <string name="label">Label</string>
     <string name="no_label">No Label</string>
     <string name="snooze">Snooze</string>
-    <string name="_10_minutes">10 Minutes</string>
+    <string name="_10_minutes">10 min</string>
     <string name="alarm_setting">Alarm Settings</string>
     <string name="fufu_theme">FuFu Theme</string>
     <string name="_10_min">10 Min</string>
@@ -127,4 +126,9 @@
     <string name="FIND_THE_BUDDY">Find the Buddy</string>
     <string name="SET_DIFFICULTY">SET DIFFICULTY</string>
     <string name="GAME_PREVIEW">Game Preview</string>
+    <string name="VOLUME">VOLUME</string>
+    <string name="VOLUME_RATE">100%</string>
+    <string name="REPEAT">REPEAT</string>
+    <string name="SNOOZE">SNOOZE</string>
+    <string name="LABEL">LABEL</string>
 </resources>

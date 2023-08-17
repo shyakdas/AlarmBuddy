@@ -11,6 +11,10 @@ import com.quirkyalarm.listener.AlarmListener
 import com.quirkyalarm.model.AlarmData
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A Fragment class for managing alarms in the NgAlarmFragment UI.
+ * Implements the AlarmListener interface.
+ */
 @AndroidEntryPoint
 class NgAlarmFragment : Fragment(), AlarmListener {
 

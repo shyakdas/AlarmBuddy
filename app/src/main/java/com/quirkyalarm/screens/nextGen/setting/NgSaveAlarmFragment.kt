@@ -8,6 +8,9 @@ import androidx.fragment.app.Fragment
 import com.quirkyalarm.databinding.FragmentNgSaveAlarmBinding
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A Fragment class for managing saving alarm options in the NgSaveAlarmFragment UI.
+ */
 @AndroidEntryPoint
 class NgSaveAlarmFragment : Fragment() {
 

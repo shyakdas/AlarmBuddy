@@ -8,6 +8,9 @@ import androidx.fragment.app.Fragment
 import com.quirkyalarm.databinding.FragmentNgEmptyAlarmBinding
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A Fragment class for displaying an empty state in the NgEmptyAlarmFragment UI.
+ */
 @AndroidEntryPoint
 class NgEmptyAlarmFragment : Fragment() {
 

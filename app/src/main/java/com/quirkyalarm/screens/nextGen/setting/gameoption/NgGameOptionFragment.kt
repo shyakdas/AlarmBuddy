@@ -8,6 +8,9 @@ import androidx.fragment.app.Fragment
 import com.quirkyalarm.databinding.FragmentNgGameOptionBinding
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A Fragment class for managing game options in the NgGameOptionFragment UI.
+ */
 @AndroidEntryPoint
 class NgGameOptionFragment : Fragment() {
 

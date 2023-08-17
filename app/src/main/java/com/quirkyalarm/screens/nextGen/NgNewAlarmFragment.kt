@@ -10,6 +10,10 @@ import com.quirkyalarm.databinding.FragmentNgNewAlarmBinding
 import com.quirkyalarm.screens.nextGen.setting.NgSettingFragment
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A Fragment class for creating a new alarm in the NgNewAlarmFragment UI.
+ * Implements the View.OnClickListener interface.
+ */
 @AndroidEntryPoint
 class NgNewAlarmFragment : Fragment(), View.OnClickListener {
 

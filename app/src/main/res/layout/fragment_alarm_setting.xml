@@ -187,7 +187,6 @@
                     <TextView
                         android:id="@+id/volume"
                         style="@style/QuirkyAlarmTextStyleDark"
-                        android:text="@string/volume"
                         android:textSize="@dimen/sp_20"
                         app:layout_constraintBottom_toBottomOf="@id/volumeRateView"
                         app:layout_constraintStart_toStartOf="parent"

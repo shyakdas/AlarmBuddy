@@ -9,6 +9,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.quirkyalarm.databinding.FragmentNgChooseBuddyBinding
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A Fragment class for choosing a buddy in the NgChooseBuddyFragment UI.
+ */
 @AndroidEntryPoint
 class NgChooseBuddyFragment : Fragment() {
 

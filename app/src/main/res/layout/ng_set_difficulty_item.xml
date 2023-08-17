@@ -6,7 +6,7 @@
     android:layout_marginEnd="@dimen/dp_10"
     android:layout_height="wrap_content">
 
-    <!-- Difficulty ImageView -->
+    <!-- Difficulty Level -->
 
     <androidx.appcompat.widget.AppCompatTextView
         style="@style/BodyB8"

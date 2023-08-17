@@ -7,6 +7,10 @@ import com.quirkyalarm.R
 import com.quirkyalarm.databinding.ActivityNgHomeBinding
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * An Activity class representing the home screen in the NgHomeActivity UI.
+ * Implements the View.OnClickListener interface.
+ */
 @AndroidEntryPoint
 class NgHomeActivity : AppCompatActivity(), View.OnClickListener {
 

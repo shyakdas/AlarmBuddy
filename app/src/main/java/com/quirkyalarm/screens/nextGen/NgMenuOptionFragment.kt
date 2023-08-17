@@ -16,6 +16,10 @@ import com.quirkyalarm.R
 import com.quirkyalarm.databinding.NgOptionMenuBottomsheetBinding
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A BottomSheetDialogFragment class representing a menu option in the NgMenuOptionFragment UI.
+ * Implements the View.OnClickListener interface.
+ */
 @AndroidEntryPoint
 class NgMenuOptionFragment : BottomSheetDialogFragment(), View.OnClickListener {
 

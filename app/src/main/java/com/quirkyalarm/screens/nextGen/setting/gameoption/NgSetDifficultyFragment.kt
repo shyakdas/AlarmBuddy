@@ -9,6 +9,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.quirkyalarm.databinding.FragmentNgSetDifficultyBinding
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A Fragment class for setting game difficulty in the NgSetDifficultyFragment UI.
+ */
 @AndroidEntryPoint
 class NgSetDifficultyFragment : Fragment() {
 

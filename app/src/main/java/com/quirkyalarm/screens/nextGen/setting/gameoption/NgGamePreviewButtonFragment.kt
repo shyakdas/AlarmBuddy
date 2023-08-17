@@ -8,6 +8,9 @@ import androidx.fragment.app.Fragment
 import com.quirkyalarm.databinding.FragmentNgPreviewButtonBinding
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A Fragment class for displaying a game preview button in the NgGamePreviewButtonFragment UI.
+ */
 @AndroidEntryPoint
 class NgGamePreviewButtonFragment : Fragment() {
 

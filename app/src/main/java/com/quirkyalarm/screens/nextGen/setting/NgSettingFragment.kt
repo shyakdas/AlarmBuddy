@@ -8,9 +8,12 @@ import androidx.fragment.app.Fragment
 import com.quirkyalarm.databinding.FragmentNgSettingBinding
 import com.quirkyalarm.screens.nextGen.setting.alarmtime.NgAlarmTimeFragment
 import com.quirkyalarm.screens.nextGen.setting.gameoption.NgGameOptionFragment
-import com.quirkyalarm.screens.nextGen.setting.gameoption.NgOtherOptionFragment
+import com.quirkyalarm.screens.nextGen.setting.otheroption.NgOtherOptionFragment
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A Fragment class for managing settings in the NgSettingFragment UI.
+ */
 @AndroidEntryPoint
 class NgSettingFragment : Fragment() {
 

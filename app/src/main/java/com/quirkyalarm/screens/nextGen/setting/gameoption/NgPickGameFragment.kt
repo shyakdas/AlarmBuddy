@@ -9,6 +9,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.quirkyalarm.databinding.FragmentNgPickGameBinding
 import dagger.hilt.android.AndroidEntryPoint
 
+/**
+ * A Fragment class for picking a game in the NgPickGameFragment UI.
+ */
 @AndroidEntryPoint
 class NgPickGameFragment : Fragment() {
 
