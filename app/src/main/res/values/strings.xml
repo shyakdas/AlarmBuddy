@@ -131,4 +131,5 @@
     <string name="REPEAT">REPEAT</string>
     <string name="SNOOZE">SNOOZE</string>
     <string name="LABEL">LABEL</string>
+    <string name="ADJUST_HEIGHT">Adjust Height</string>
 </resources>

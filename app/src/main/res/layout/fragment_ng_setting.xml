@@ -8,7 +8,7 @@
     <!-- Setting header -->
     <include
         android:id="@+id/settingHeader"
-        layout="@layout/ng_include_setting"
+        layout="@layout/ng_include_setting_header"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

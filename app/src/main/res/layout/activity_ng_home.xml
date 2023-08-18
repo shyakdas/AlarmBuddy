@@ -9,7 +9,7 @@
     <!-- Include layout for the toolbar -->
     <include
         android:id="@+id/toolBar"
-        layout="@layout/ng_include_home_toolbar"
+        layout="@layout/ng_include_home_header"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
