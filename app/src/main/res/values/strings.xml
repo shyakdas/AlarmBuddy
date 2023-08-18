@@ -132,4 +132,10 @@
     <string name="SAVE">Save</string>
     <string name="CANCEL">Cancel</string>
     <string name="TEXT_LENGTH">10/30</string>
+    <string name="SAVE_CHANGES">Save Changes?</string>
+    <string name="SAVE_CHANGES_MESSAGE">Do you want to save the changes \nmade to this alarm?</string>
+    <string name="DISCARD">Discard</string>
+    <string name="DELETE_ALARM">Delete Alarm?</string>
+    <string name="DELETE_ALARM_MESSAGE">Are you sure you want to delete this \nalarm?</string>
+    <string name="DELETE">Delete</string>
 </resources>
