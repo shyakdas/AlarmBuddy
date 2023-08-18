@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.quirkyalarm.R
 import com.quirkyalarm.databinding.FragmentNgPreviewButtonBinding
-import com.quirkyalarm.screens.nextGen.setting.gamepreview.GamePreviewFragment
+import com.quirkyalarm.screens.nextGen.setting.gamepreview.NgGamePreviewFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
@@ -85,7 +85,7 @@ class NgGamePreviewButtonFragment : Fragment(), View.OnClickListener {
      */
     private fun initGamePreviewFragment(){
         // Create an instance of the 'GamePreviewFragment'
-        val gamePreviewFragment = GamePreviewFragment()
+        val gamePreviewFragment = NgGamePreviewFragment()
         // Get the 'Child FragmentManager' to manage fragments
         val fragmentManager = requireActivity().supportFragmentManager
         // Start a transaction to replace the fragment

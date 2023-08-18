@@ -9,7 +9,7 @@ import com.quirkyalarm.databinding.FragmentNgGamePreviewBinding
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class GamePreviewFragment : Fragment() {
+class NgGamePreviewFragment : Fragment() {
 
     // Declare a late init variable to hold the binding for the fragment's layout
     private lateinit var gamePreviewFragment: FragmentNgGamePreviewBinding
@@ -37,13 +37,13 @@ class GamePreviewFragment : Fragment() {
      * Initializes and displays the 'FindTheBuddyGameFragment'.
      */
     private fun initFindTheBuddyGameFragment() {
-        // Create an instance of the 'FindTheBuddyGameFragment'
-        val findTheBuddyGameFragment = FindTheBuddyGameFragment()
+        // Create an instance of the 'NgFindTheBuddyGameFragment'
+        val findTheBuddyGameFragment = NgFindTheBuddyGameFragment()
         // Get the 'FragmentManager' to manage fragments
         val fragmentManager = childFragmentManager
         // Start a transaction to replace the fragment
         val fragmentTransaction = fragmentManager.beginTransaction()
-        // Replace the existing fragment with the 'FindTheBuddyGameFragment'
+        // Replace the existing fragment with the 'NgFindTheBuddyGameFragment'
         fragmentTransaction.replace(gamePreviewFragment.gamePreviewFrame.id, findTheBuddyGameFragment)
         // Add the transaction to the back stack, allowing user to navigate back
         fragmentTransaction.addToBackStack(null)
@@ -55,13 +55,13 @@ class GamePreviewFragment : Fragment() {
      * Initializes and displays the 'CatchTheBuddyGameFragment'.
      */
     private fun initCatchTheBuddyGameFragment() {
-        // Create an instance of the 'CatchTheBuddyGameFragment'
-        val catchTheBuddyGame = CatchTheBuddyGameFragment()
+        // Create an instance of the 'NgCatchTheBuddyGameFragment'
+        val catchTheBuddyGame = NgCatchTheBuddyGameFragment()
         // Get the 'FragmentManager' to manage fragments
         val fragmentManager = childFragmentManager
         // Start a transaction to replace the fragment
         val fragmentTransaction = fragmentManager.beginTransaction()
-        // Replace the existing fragment with the 'CatchTheBuddyGameFragment'
+        // Replace the existing fragment with the 'NgCatchTheBuddyGameFragment'
         fragmentTransaction.replace(gamePreviewFragment.gamePreviewFrame.id, catchTheBuddyGame)
         // Add the transaction to the back stack, allowing user to navigate back
         fragmentTransaction.addToBackStack(null)

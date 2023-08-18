@@ -34,7 +34,7 @@
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup">
         <activity
-            android:name=".screens.nextGen.NgHomeActivity"
+            android:name=".screens.nextGen.home.NgHomeActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

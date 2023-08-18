@@ -1,4 +1,4 @@
-package com.quirkyalarm.screens.nextGen
+package com.quirkyalarm.screens.nextGen.menuoption
 
 import android.os.Bundle
 import android.view.LayoutInflater

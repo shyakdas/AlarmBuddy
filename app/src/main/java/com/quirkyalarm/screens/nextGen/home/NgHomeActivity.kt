@@ -1,10 +1,11 @@
-package com.quirkyalarm.screens.nextGen
+package com.quirkyalarm.screens.nextGen.home
 
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.quirkyalarm.R
 import com.quirkyalarm.databinding.ActivityNgHomeBinding
+import com.quirkyalarm.screens.nextGen.menuoption.NgMenuOptionFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 /**

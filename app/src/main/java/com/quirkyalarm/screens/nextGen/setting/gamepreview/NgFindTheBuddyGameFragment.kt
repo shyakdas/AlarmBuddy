@@ -9,10 +9,10 @@ import com.quirkyalarm.databinding.FragmentCatchTheBuddyBinding
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class CatchTheBuddyGameFragment : Fragment() {
+class NgFindTheBuddyGameFragment : Fragment() {
 
     // Declare a late init variable to hold the binding for the fragment's layout
-    private lateinit var catchTheBuddyBinding: FragmentCatchTheBuddyBinding
+    private lateinit var findTheBuddyBinding: FragmentCatchTheBuddyBinding
 
     /**
      * Called to create the view hierarchy associated with the fragment.
@@ -25,7 +25,7 @@ class CatchTheBuddyGameFragment : Fragment() {
      * @return The root view of the fragment's layout.
      */
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        catchTheBuddyBinding = FragmentCatchTheBuddyBinding.inflate(inflater, container, false)
-        return catchTheBuddyBinding.root
+        findTheBuddyBinding = FragmentCatchTheBuddyBinding.inflate(inflater, container, false)
+        return findTheBuddyBinding.root
     }
 }

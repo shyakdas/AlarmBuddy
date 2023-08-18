@@ -1,19 +1,16 @@
-package com.quirkyalarm.screens.nextGen
+package com.quirkyalarm.screens.nextGen.menuoption
 
-import android.app.Dialog
 import android.content.ActivityNotFoundException
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.quirkyalarm.BuildConfig
 import com.quirkyalarm.R
 import com.quirkyalarm.databinding.NgOptionMenuBottomsheetBinding
+import com.quirkyalarm.screens.nextGen.base.NgBaseBottomSheetFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
@@ -21,7 +18,7 @@ import dagger.hilt.android.AndroidEntryPoint
  * Implements the View.OnClickListener interface.
  */
 @AndroidEntryPoint
-class NgMenuOptionFragment : BottomSheetDialogFragment(), View.OnClickListener {
+class NgMenuOptionFragment : NgBaseBottomSheetFragment() {
 
     // Binding instance for the fragment's layout.
     private lateinit var menuOptionFragmentBinding: NgOptionMenuBottomsheetBinding
@@ -71,21 +68,6 @@ class NgMenuOptionFragment : BottomSheetDialogFragment(), View.OnClickListener {
         menuOptionFragmentBinding.rateUsView.setOnClickListener(this)
     }
 
-    /**
-     * Creates and returns a bottom sheet dialog instance to be displayed.
-     * @param savedInstanceState The saved state of the fragment, containing any previously saved data.
-     * @return A BottomSheetDialog instance configured with the given context and theme.
-     */
-    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog =
-        BottomSheetDialog(requireContext(), theme)
-
-    /**
-     * Returns the theme resource ID to be used for the BottomSheetDialog.
-     * @return The resource ID of the theme for the BottomSheetDialog.
-     */
-    override fun getTheme(): Int {
-        return R.style.BottomSheetDialogTheme
-    }
 
     /**
      * Handles click events for specific UI elements in the menu option fragment.

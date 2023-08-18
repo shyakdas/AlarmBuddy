@@ -1,10 +1,11 @@
-package com.quirkyalarm.screens.nextGen
+package com.quirkyalarm.screens.nextGen.home
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.databinding.NgItemAlarmBinding
 import com.quirkyalarm.listener.AlarmListener
+import com.quirkyalarm.screens.nextGen.home.NgAlarmViewHolder
 
 /**
  * Adapter for managing alarm items in a RecyclerView.

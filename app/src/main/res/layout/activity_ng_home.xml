@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".screens.nextGen.NgHomeActivity">
+    tools:context=".screens.nextGen.home.NgHomeActivity">
 
     <!-- Include layout for the toolbar -->
     <include

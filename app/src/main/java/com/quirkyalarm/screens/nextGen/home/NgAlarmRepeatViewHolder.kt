@@ -1,4 +1,4 @@
-package com.quirkyalarm.screens.nextGen
+package com.quirkyalarm.screens.nextGen.home
 
 import android.content.Context
 import android.view.View
