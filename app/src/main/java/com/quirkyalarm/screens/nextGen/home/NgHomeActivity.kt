@@ -3,6 +3,7 @@ package com.quirkyalarm.screens.nextGen.home
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.quirkyalarm.R
 import com.quirkyalarm.databinding.ActivityNgHomeBinding
 import com.quirkyalarm.screens.nextGen.menuoption.NgMenuOptionFragment
@@ -27,6 +28,8 @@ class NgHomeActivity : AppCompatActivity(), View.OnClickListener {
      */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Handle the splash screen transition.
+        installSplashScreen()
         // Inflate the layout using ViewBinding
         ngHomeBinding = ActivityNgHomeBinding.inflate(layoutInflater)
         setContentView(ngHomeBinding.root)
