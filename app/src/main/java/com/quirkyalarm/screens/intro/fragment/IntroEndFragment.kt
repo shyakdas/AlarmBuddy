@@ -5,11 +5,10 @@ import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
 import com.quirkyalarm.screens.home.activity.HomeActivity
 import com.quirkyalarm.utils.ConstantsAndStatics
-import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import com.quirkyalarm.utils.SharedPreferenceUtils
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
-class IntroEndFragment : BaseFragment(R.layout.fragment_intro_end) {
+class IntroEndFragment : BaseFragment(R.layout.fragment_ng_intro_end) {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun initData() {

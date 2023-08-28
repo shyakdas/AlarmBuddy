@@ -10,27 +10,22 @@ import com.quirkyalarm.utils.ConverterUtils
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import javax.inject.Inject
 
-class IntroductionRepositoryImpl @Inject constructor(private val dao: QuirkyDao) : BaseRepository(),
-    IntroductionRepository {
+class IntroductionRepositoryImpl @Inject constructor(private val dao: QuirkyDao) : BaseRepository(), IntroductionRepository {
 
     override suspend fun initThemeData() {
-        // TODO Need to change the dataStructure to add data into database, Preferred way is JSON
         dao.insertTheme(getThemeListData(ConverterUtils()))
     }
 
     override suspend fun initDifficultData() {
-        // TODO Need to change the dataStructure to add data into database, Preferred way is JSON
         dao.insertDifficultyLevel(
             getDifficultyData(ConverterUtils())
         )
     }
 
     override suspend fun addRepeatData() {
-        // TODO Need to add repeat data
     }
 
     override suspend fun addSnoozeData() {
-        // TODO need to add snooze data
     }
 
     private fun getThemeListData(converterL: ConverterUtils): ArrayList<ThemeModel> {

@@ -2,9 +2,8 @@ package com.quirkyalarm.screens.intro.fragment
 
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
-import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 
-class IntroHowWorkFragment : BaseFragment(R.layout.fragment_intro_how_work) {
+class IntroHowWorkFragment : BaseFragment(R.layout.fragment_ng_intro_how_work) {
 
     override fun initView() {
 //        howNextButton.setOnClickListener {

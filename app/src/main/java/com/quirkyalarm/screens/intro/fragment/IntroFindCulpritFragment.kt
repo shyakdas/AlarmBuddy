@@ -2,9 +2,8 @@ package com.quirkyalarm.screens.intro.fragment
 
 import com.quirkyalarm.R
 import com.quirkyalarm.base.BaseFragment
-import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 
-class IntroFindCulpritFragment : BaseFragment(R.layout.fragment_intro_find_culprit) {
+class IntroFindCulpritFragment : BaseFragment(R.layout.fragment_ng_intro_find_culprit) {
 
     override fun initView() {
 //        culpritNextButton.setOnClickListener {

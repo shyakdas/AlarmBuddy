@@ -2,12 +2,20 @@ package com.quirkyalarm.screens.nextGen.home
 
 import android.os.Bundle
 import android.view.View
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.lifecycleScope
 import com.quirkyalarm.R
 import com.quirkyalarm.databinding.ActivityNgHomeBinding
+import com.quirkyalarm.screens.nextGen.intro.NgIntroWelcomeFragment
 import com.quirkyalarm.screens.nextGen.menuoption.NgMenuOptionFragment
+import com.quirkyalarm.screens.splash.viewmodel.SplashViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * An Activity class representing the home screen in the NgHomeActivity UI.
@@ -22,6 +30,8 @@ class NgHomeActivity : AppCompatActivity(), View.OnClickListener {
      */
     private lateinit var ngHomeBinding: ActivityNgHomeBinding
 
+    private val homeViewModel: NgHomeViewModel by viewModels()
+
     /**
      * Called when the activity is created.
      * Initializes the layout using ViewBinding, adds initial fragments, and sets up click listeners.
@@ -33,12 +43,22 @@ class NgHomeActivity : AppCompatActivity(), View.OnClickListener {
         // Inflate the layout using ViewBinding
         ngHomeBinding = ActivityNgHomeBinding.inflate(layoutInflater)
         setContentView(ngHomeBinding.root)
-        // Initialize and display the 'NgNewAlarmFragment'
-        initAddAlarmFragment()
-        // Initialize and display the initial home fragment
-        initAlarmFragment()
-        // Set up click listener for the 'threeDotsImageView' in the toolbar
-        initClickListener()
+        lifecycleScope.launchWhenStarted {
+            homeViewModel.isFirstTimeUserFlow.collectLatest { isFirstTimeUser ->
+                if (isFirstTimeUser) {
+                    // Open Introduction Screen
+                    initIntroWelcomeFragment()
+                } else {
+                    // Open Home Screen
+                    // Initialize and display the 'NgNewAlarmFragment'
+                    initAddAlarmFragment()
+                    // Initialize and display the initial home fragment
+                    initAlarmFragment()
+                    // Set up click listener for the 'threeDotsImageView' in the toolbar
+                    initClickListener()
+                }
+            }
+        }
     }
 
     /**
@@ -131,5 +151,20 @@ class NgHomeActivity : AppCompatActivity(), View.OnClickListener {
         val menuOptionFragment = NgMenuOptionFragment()
         // Show the fragment as a dialog using the support fragment manager
         menuOptionFragment.show(supportFragmentManager, menuOptionFragment.tag)
+    }
+
+    private fun initIntroWelcomeFragment() {
+        // Create an instance of the 'NgIntroWelcomeFragment'
+        val introWelcomeFragment = NgIntroWelcomeFragment()
+        // Get the 'FragmentManager' to manage fragments
+        val fragmentManager = supportFragmentManager
+        // Start a transaction to replace the fragment
+        val fragmentTransaction = fragmentManager.beginTransaction()
+        // Replace the existing fragment with the 'NgIntroWelcomeFragment'
+        fragmentTransaction.replace(ngHomeBinding.alarmBuddyFrame.id, introWelcomeFragment)
+        // Add the transaction to the back stack, allowing user to navigate back
+        fragmentTransaction.addToBackStack(null)
+        // Commit the transaction to apply changes
+        fragmentTransaction.commit()
     }
 }
