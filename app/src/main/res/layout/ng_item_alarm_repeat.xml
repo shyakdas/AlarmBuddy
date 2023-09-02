@@ -7,7 +7,8 @@
     android:layout_marginBottom="@dimen/dp_10"
     android:background="@color/ng_grey01"
     app:cardBackgroundColor="@color/ng_grey01"
-    app:cardCornerRadius="6dp">
+    app:cardCornerRadius="6dp"
+    app:cardElevation="0dp">
 
     <!-- Repeat Text -->
     <androidx.appcompat.widget.AppCompatTextView
