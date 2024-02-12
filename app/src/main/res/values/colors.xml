@@ -43,4 +43,18 @@
         <item>@color/indicator_in_active_color</item>
         <item>@color/indicator_in_active_color</item>
     </array>
+    
+    
+    <!-- Next Gen Colors -->
+    <color name="ng_black">#000000</color>
+    <color name="ng_white">#FFFFFF</color>
+    <color name="ng_brand">#746DF8</color>
+    <color name="ng_grey01">#EEF0FD</color>
+    <color name="ng_grey02">#D0D3E5</color>
+    <color name="ng_grey03">#858AA6</color>
+    <color name="ng_grey04">#4E5373</color>
+    <color name="ng_grey05">#EEF0FD</color>
+    <color name="ng_success">#29CC00</color>
+    <color name="ng_error">#F01313</color>
+    <color name="ng_purple01">#AD00EA</color>
 </resources>

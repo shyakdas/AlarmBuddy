@@ -2,9 +2,12 @@ package com.quirkyalarm.utils
 
 import android.content.Context
 import android.content.SharedPreferences
+import javax.inject.Inject
+import javax.inject.Singleton
 
 
-open class SharedPreferenceUtils private constructor(context: Context) {
+@Singleton
+open class SharedPreferenceUtils @Inject constructor(context: Context) {
     private val mSharedPreferences: SharedPreferences =
         context.getSharedPreferences("ClipJoyPreference", Context.MODE_PRIVATE)
     private val mSharedPreferencesEditor: SharedPreferences.Editor? = mSharedPreferences.edit()

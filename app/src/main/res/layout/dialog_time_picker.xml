@@ -30,7 +30,7 @@
         android:background="?selectableItemBackgroundBorderless"
         android:fontFamily="@font/pro_libre_semi_bol"
         android:padding="@dimen/dp_10"
-        android:text="@string/cancel"
+        android:text="@string/CANCEL"
         android:textColor="@color/black"
         android:textSize="@dimen/sp_13"
         app:layout_constraintBottom_toBottomOf="@id/ok_button"

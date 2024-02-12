@@ -225,7 +225,7 @@ class ActivityIntentManager : AppCompatActivity() {
             data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID, alarmID.get())
             intent1.putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, data)
             val pendingIntent =
-                PendingIntent.getBroadcast(applicationContext, alarmID.get(), intent1, 0)
+                PendingIntent.getBroadcast(applicationContext, alarmID.get(), intent1, PendingIntent.FLAG_IMMUTABLE)
             val zonedDateTime =
                 ZonedDateTime.of(alarmDateTime.withSecond(0).withNano(0), ZoneId.systemDefault())
             alarmManager.setAlarmClock(

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/emptyAlarmFragment"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ng_grey01">
+
+    <!-- ImageView for the empty alarm illustration -->
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/emptyAlarm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_ng_empty_alarm"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/emptyAlarmTitle" />
+
+    <!-- TextView for the empty alarm title -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/emptyAlarmTitle"
+        style="@style/HeadingH6"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_20"
+        android:fontFamily="@font/poppins_medium"
+        android:text="@string/EMPTY_ALARM_TITLE"
+        android:textColor="@color/ng_grey03"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- TextView for the empty alarm subtitle -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/emptyAlarmSubtitle"
+        style="@style/BodyB8"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_10"
+        android:fontFamily="@font/poppins_medium"
+        android:text="@string/EMPTY_ALARM_SUBTITLE"
+        android:textColor="@color/ng_grey03"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/emptyAlarmTitle" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

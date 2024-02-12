@@ -8,6 +8,8 @@ import com.quirkyalarm.screens.home.repository.HomeRepository
 import com.quirkyalarm.screens.home.repository.HomeRepositoryImpl
 import com.quirkyalarm.screens.intro.repository.IntroductionRepository
 import com.quirkyalarm.screens.intro.repository.IntroductionRepositoryImpl
+import com.quirkyalarm.screens.nextGen.intro.repository.NgIntroductionRepository
+import com.quirkyalarm.screens.nextGen.intro.repository.NgIntroductionRepositoryImpl
 import com.quirkyalarm.screens.notification.repository.NotificationRepository
 import com.quirkyalarm.screens.notification.repository.NotificationRepositoryImpl
 import com.quirkyalarm.screens.theme.repository.ThemeRepository
@@ -37,5 +39,8 @@ abstract class RepositoryModule {
     abstract fun provideHomeRepository(homeRepositoryImpl: HomeRepositoryImpl): HomeRepository
 
     @Binds
-    abstract fun provideNotificationRepository(notificationRepositoryImpl: NotificationRepositoryImpl):NotificationRepository
+    abstract fun provideNotificationRepository(notificationRepositoryImpl: NotificationRepositoryImpl): NotificationRepository
+
+    @Binds
+    abstract fun provideNgIntroductionRepository(ngIntroductionRepository: NgIntroductionRepositoryImpl): NgIntroductionRepository
 }

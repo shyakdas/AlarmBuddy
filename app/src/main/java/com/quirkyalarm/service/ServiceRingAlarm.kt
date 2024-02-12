@@ -465,7 +465,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
             .setAction(ConstantsAndStatics.ACTION_DELIVER_ALARM)
             .setFlags(Intent.FLAG_RECEIVER_FOREGROUND)
             .putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, alarmDetails)
-        val pendingIntent = PendingIntent.getBroadcast(applicationContext, alarmID, intent, 0)
+        val pendingIntent = PendingIntent.getBroadcast(applicationContext, alarmID, intent, PendingIntent.FLAG_IMMUTABLE)
         val zonedDateTime = ZonedDateTime.of(alarmDateTime.withSecond(0), ZoneId.systemDefault())
         alarmManager.setAlarmClock(
             AlarmClockInfo(
@@ -489,7 +489,7 @@ class ServiceRingAlarm : Service(), SensorEventListener,
             applicationContext,
             alarmID,
             intent,
-            PendingIntent.FLAG_NO_CREATE
+            PendingIntent.FLAG_IMMUTABLE
         )
         if (pendingIntent != null) {
             alarmManager.cancel(pendingIntent)

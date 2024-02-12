@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.RepeatModel
-import kotlinx.android.synthetic.main.item_repeat_days.view.*
 
 class RepeatAdapter(
     var itemWidth: Int,
@@ -41,11 +40,11 @@ class RepeatAdapter(
 
     inner class RepeatViewHolder(view: View) : RecyclerView.ViewHolder(view) {
 
-        private val mRepeatDay = view.repeat_days
+//        private val mRepeatDay = view.repeat_days
 
         init {
-            view.repeatLayout.repeat_days.layoutParams.width = itemWidth
-            view.repeatLayout.repeat_days.layoutParams.height = itemWidth
+//            view.repeatLayout.repeat_days.layoutParams.width = itemWidth
+//            view.repeatLayout.repeat_days.layoutParams.height = itemWidth
 
             itemView.setOnClickListener {
                 listener.onItemClick(absoluteAdapterPosition)
@@ -58,24 +57,24 @@ class RepeatAdapter(
         }
 
         private fun onSelected() {
-            mRepeatDay.setBackgroundResource(R.drawable.background_text_circle_black)
-            mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
+//            mRepeatDay.setBackgroundResource(R.drawable.background_text_circle_black)
+//            mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
         }
 
         private fun onDeSelected() {
-            mRepeatDay.setBackgroundResource(R.drawable.background_text_circle_white)
-            mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.text_color))
+//            mRepeatDay.setBackgroundResource(R.drawable.background_text_circle_white)
+//            mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.text_color))
         }
 
         fun bind(position: Int) {
-            if (mRepeatList[position].isSelected) {
-                mRepeatDay.setBackgroundResource(R.drawable.background_text_circle_black)
-                mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
-            } else {
-                mRepeatDay.setBackgroundResource(R.drawable.background_text_circle_white)
-                mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.text_color))
-            }
-            mRepeatDay.text = mRepeatList[position].days[0].toString()
+//            if (mRepeatList[position].isSelected) {
+//                mRepeatDay.setBackgroundResource(R.drawable.background_text_circle_black)
+//                mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
+//            } else {
+//                mRepeatDay.setBackgroundResource(R.drawable.background_text_circle_white)
+//                mRepeatDay.setTextColor(ContextCompat.getColor(mContext, R.color.text_color))
+//            }
+//            mRepeatDay.text = mRepeatList[position].days[0].toString()
         }
     }
 }

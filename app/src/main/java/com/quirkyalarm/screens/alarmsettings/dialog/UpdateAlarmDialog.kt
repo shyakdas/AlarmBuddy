@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.DialogFragment
 import com.quirkyalarm.R
-import kotlinx.android.synthetic.main.dialog_update_alarm.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 class UpdateAlarmDialog(val listener: DialogListener, val isBackPressed: Boolean = false) :
@@ -27,8 +26,8 @@ class UpdateAlarmDialog(val listener: DialogListener, val isBackPressed: Boolean
     }
 
     private fun initListener() {
-        save_button.setOnClickListener(this)
-        discard_button.setOnClickListener(this)
+//        save_button.setOnClickListener(this)
+//        discard_button.setOnClickListener(this)
     }
 
     @ExperimentalCoroutinesApi

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ng_white"
+    app:cardCornerRadius="@dimen/dp_12"
+    app:cardElevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Choose Buddy Frame -->
+
+        <FrameLayout
+            android:id="@+id/chooseBuddyFrame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- Pick Game Frame -->
+
+        <FrameLayout
+            android:id="@+id/pickGameFrame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- Set Difficulty Frame -->
+
+        <FrameLayout
+            android:id="@+id/setDifficultyFrame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- Game Preview Button Frame-->
+
+        <FrameLayout
+            android:id="@+id/gamePreviewFrame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

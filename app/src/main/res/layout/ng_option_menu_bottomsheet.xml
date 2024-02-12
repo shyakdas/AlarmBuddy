@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <!-- Container for the bottomSheet Dialog view -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Container for the privacy policy view -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/privacyPolicyView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dp_10"
+            android:layout_marginEnd="@dimen/dp_10"
+            android:background="?android:attr/selectableItemBackground"
+            android:padding="@dimen/dp_20"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- ImageView for the privacy policy icon -->
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/privacyPolicyIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_ng_privacy_policy"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- TextView for the privacy policy text -->
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/BodyB7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dp_10"
+                android:fontFamily="@font/poppins_medium"
+                android:text="@string/privacy_policy"
+                android:textColor="@color/ng_brand"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/privacyPolicyIcon"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Horizontal separator line -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_1"
+            android:layout_marginStart="@dimen/dp_20"
+            android:layout_marginEnd="@dimen/dp_20"
+            android:background="@color/ng_grey02"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/privacyPolicyView" />
+
+        <!-- Container for the rate us view -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/rateUsView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dp_10"
+            android:layout_marginEnd="@dimen/dp_10"
+            android:background="?android:attr/selectableItemBackground"
+            android:padding="@dimen/dp_20"
+            app:layout_constraintEnd_toEndOf="@id/privacyPolicyView"
+            app:layout_constraintStart_toStartOf="@id/privacyPolicyView"
+            app:layout_constraintTop_toBottomOf="@id/privacyPolicyView">
+
+            <!-- ImageView for the rate us icon -->
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/rateUsIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_ng_rateus"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- TextView for the rate us text -->
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/BodyB7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dp_10"
+                android:fontFamily="@font/poppins_medium"
+                android:text="@string/rate_us"
+                android:textColor="@color/ng_brand"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/rateUsIcon"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Horizontal separator line -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_1"
+            android:layout_marginStart="@dimen/dp_20"
+            android:layout_marginEnd="@dimen/dp_20"
+            android:background="@color/ng_grey02"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/rateUsView" />
+
+        <!-- Container for the app version view -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/infoView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dp_10"
+            android:layout_marginEnd="@dimen/dp_10"
+            android:background="?android:attr/selectableItemBackground"
+            android:padding="@dimen/dp_20"
+            app:layout_constraintEnd_toEndOf="@id/privacyPolicyView"
+            app:layout_constraintStart_toStartOf="@id/privacyPolicyView"
+            app:layout_constraintTop_toBottomOf="@id/rateUsView">
+
+            <!-- ImageView for the app version icon -->
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/infoIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_ng_version"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- TextView for the app version text -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/infoText"
+                style="@style/BodyB7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/dp_10"
+                android:fontFamily="@font/poppins_medium"
+                android:text="@string/app_version"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/infoIcon"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
