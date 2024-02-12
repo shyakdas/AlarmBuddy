@@ -187,7 +187,6 @@
                     <TextView
                         android:id="@+id/volume"
                         style="@style/QuirkyAlarmTextStyleDark"
-                        android:text="@string/volume"
                         android:textSize="@dimen/sp_20"
                         app:layout_constraintBottom_toBottomOf="@id/volumeRateView"
                         app:layout_constraintStart_toStartOf="parent"
@@ -460,7 +459,7 @@
         android:layout_width="@dimen/dp_150"
         android:layout_height="@dimen/dp_50"
         android:layout_marginBottom="@dimen/dp_20"
-        android:background="@drawable/background_text_rectangle_blue"
+        android:background="@drawable/ng_background_rectangle_blue_40"
         android:fontFamily="@font/proza_libre_semi_bold"
         android:text="@string/save_alarm"
         android:textAllCaps="false"

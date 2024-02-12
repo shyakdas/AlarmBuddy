@@ -37,7 +37,6 @@ import com.quirkyalarm.utils.ConstantsAndStatics
 import com.quirkyalarm.utils.QuirkyAlarmUtils
 import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.activity_home.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import java.time.*
 import java.time.format.DateTimeFormatter
@@ -132,21 +131,21 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
     }
 
     override fun initView() {
-        add_alarm.setOnClickListener(this)
-        recycler_view.layoutManager = LinearLayoutManager(this)
-        val offsetPx = resources.getDimension(R.dimen.dp_60)
-        val bottomOffsetDecoration = BottomOffsetDecoration(offsetPx.toInt())
-        recycler_view.addItemDecoration(bottomOffsetDecoration)
+//        add_alarm.setOnClickListener(this)
+//        recycler_view.layoutManager = LinearLayoutManager(this)
+//        val offsetPx = resources.getDimension(R.dimen.dp_60)
+//        val bottomOffsetDecoration = BottomOffsetDecoration(offsetPx.toInt())
+//        recycler_view.addItemDecoration(bottomOffsetDecoration)
         setSupportActionBar(findViewById(R.id.toolbar))
         alarmList = ArrayList()
     }
 
     private fun initEmptyView(alarmCount: Int) {
-        if (alarmCount > 0) {
-            alarm_empty_state.visibility = View.GONE
-        } else {
-            alarm_empty_state.visibility = View.VISIBLE
-        }
+//        if (alarmCount > 0) {
+//            alarm_empty_state.visibility = View.GONE
+//        } else {
+//            alarm_empty_state.visibility = View.VISIBLE
+//        }
     }
 
     override fun onClick(v: View?) {
@@ -165,7 +164,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
     }
 
     private fun initialiseRecyclerView() {
-        recycler_view.adapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
+        //recycler_view.adapter = AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
     }
 
     private fun initAlarmData(intent: Intent) {
@@ -277,16 +276,16 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         if (mode == MODE_ADD_NEW_ALARM) {
             val result: IntArray = homeViewModel.addAlarm(alarmEntity, repeatDays)
             alarmID = result[0]
-            recycler_view.adapter =
-                AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
+//            recycler_view.adapter =
+//                AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
         } else {
             homeViewModel.toggleAlarmState(
                 alarmEntity.alarmHour,
                 alarmEntity.alarmMinutes,
                 1
             )
-            recycler_view.adapter =
-                AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
+//            recycler_view.adapter =
+//                AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
             alarmID = alarmEntity.alarmID
         }
         val intent = Intent(applicationContext, AlarmBroadcastReceiver::class.java)
@@ -297,7 +296,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         data.remove(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID)
         data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID, alarmID)
         intent.putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, data)
-        val pendingIntent = PendingIntent.getBroadcast(applicationContext, alarmID, intent, 0)
+        val pendingIntent = PendingIntent.getBroadcast(applicationContext, alarmID, intent, PendingIntent.FLAG_IMMUTABLE)
         val zonedDateTime = ZonedDateTime.of(alarmDateTime.withSecond(0), ZoneId.systemDefault())
         alarmManager.setAlarmClock(
             AlarmClockInfo(
@@ -341,7 +340,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             applicationContext,
             alarmID,
             intent,
-            PendingIntent.FLAG_NO_CREATE
+            PendingIntent.FLAG_IMMUTABLE
         )
 
         if (pendingIntent != null) {
@@ -360,8 +359,8 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
         if (mode == MODE_DELETE_ALARM) {
             homeViewModel.removeAlarm(hour, mins)
             Log.d("TAG", "Step4==" + homeViewModel.getAlarmDataArrayList()!!.size)
-            recycler_view.adapter =
-                AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
+//            recycler_view.adapter =
+//                AlarmAdapter(homeViewModel.getAlarmDataArrayList()!!, this, this)
         } else {
             homeViewModel.toggleAlarmState(hour, mins, 0)
             Toast.makeText(
@@ -489,7 +488,7 @@ open class HomeActivity : BaseActivity(R.layout.activity_home), View.OnClickList
             R.string.update_text,
             Snackbar.LENGTH_INDEFINITE
         ).apply {
-            setAction(R.string.restart) { appUpdateManager.completeUpdate() }
+            setAction(R.string.restart) { appUpdateManager?.completeUpdate() }
             setActionTextColor(resources.getColor(R.color.colorAccent))
             show()
         }

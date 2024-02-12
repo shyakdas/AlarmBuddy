@@ -4,8 +4,8 @@
     <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <!-- Customize your theme here. -->
         <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorPrimaryDark">@color/ng_brand</item>
+        <item name="colorAccent">@color/ng_brand</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:textColorSecondary">@color/black</item>
@@ -21,12 +21,15 @@
         <item name="android:textColorSecondary">@color/black</item>
     </style>
 
-    <style name="SplashTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="windowNoTitle">true</item>
-        <item name="windowActionBar">false</item>
-        <item name="android:windowFullscreen">true</item>
-        <item name="android:windowContentOverlay">@null</item>
-        <item name="android:windowBackground">@drawable/splash_background</item>
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <!-- Set the splash screen background, animated icon, and animation duration. -->
+        <item name="windowSplashScreenBackground">@color/ng_white</item>
+        <!-- Use windowSplashScreenAnimatedIcon to add either a drawable or an animated drawable. One of these is required. -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_background</item>
+        <!-- Required for animated icons -->
+        <item name="windowSplashScreenAnimationDuration">200</item>
+        <!-- Set the theme of the Activity that directly follows your splash screen. -->
+        <item name="postSplashScreenTheme">@style/AppTheme</item>
     </style>
 
     <style name="TimePickerStyle" parent="@style/Theme.AppCompat.Light.Dialog">
@@ -73,7 +76,6 @@
 
     <style name="Theme.AppCompat.Translucent">
         <item name="windowNoTitle">true</item>
-        <item name="windowNoTitle">true</item>
         <item name="android:windowNoDisplay">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:colorBackgroundCacheHint">@null</item>
@@ -85,4 +87,103 @@
         <item name="android:windowTranslucentNavigation">true</item>
     </style>
 
+
+    <!-- NG Styles -->
+
+    <style name="HeadingH1">
+        <item name="lineHeight">@dimen/dp_72</item>
+        <item name="android:textSize">@dimen/sp_48</item>
+    </style>
+
+    <style name="HeadingH2">
+        <item name="lineHeight">@dimen/dp_60</item>
+        <item name="android:textSize">@dimen/sp_40</item>
+    </style>
+
+    <style name="HeadingH3">
+        <item name="lineHeight">@dimen/dp_48</item>
+        <item name="android:textSize">@dimen/sp_32</item>
+    </style>
+
+    <style name="HeadingH4">
+        <item name="lineHeight">@dimen/dp_42</item>
+        <item name="android:textSize">@dimen/sp_28</item>
+    </style>
+
+    <style name="HeadingH5">
+        <item name="lineHeight">@dimen/dp_36</item>
+        <item name="android:textSize">@dimen/sp_24</item>
+    </style>
+
+    <style name="HeadingH6">
+        <item name="lineHeight">@dimen/dp_30</item>
+        <item name="android:textSize">@dimen/sp_20</item>
+    </style>
+
+    <style name="HeadingH7">
+        <item name="lineHeight">@dimen/dp_24</item>
+        <item name="android:textSize">@dimen/sp_16</item>
+    </style>
+
+    <style name="HeadingH8">
+        <item name="lineHeight">@dimen/dp_18</item>
+        <item name="android:textSize">@dimen/sp_12</item>
+    </style>
+
+    <style name="HeadingH9">
+        <item name="lineHeight">@dimen/dp_15</item>
+        <item name="android:textSize">@dimen/sp_10</item>
+    </style>
+
+    <style name="BodyB1">
+        <item name="lineHeight">@dimen/dp_72</item>
+        <item name="android:textSize">@dimen/sp_48</item>
+    </style>
+
+    <style name="BodyB2">
+        <item name="lineHeight">@dimen/dp_60</item>
+        <item name="android:textSize">@dimen/sp_40</item>
+    </style>
+
+    <style name="BodyB3">
+        <item name="lineHeight">@dimen/dp_48</item>
+        <item name="android:textSize">@dimen/sp_32</item>
+    </style>
+
+    <style name="BodyB4">
+        <item name="lineHeight">@dimen/dp_42</item>
+        <item name="android:textSize">@dimen/sp_28</item>
+    </style>
+
+    <style name="BodyB5">
+        <item name="lineHeight">@dimen/dp_36</item>
+        <item name="android:textSize">@dimen/dp_24</item>
+    </style>
+
+    <style name="BodyB6">
+        <item name="lineHeight">@dimen/dp_30</item>
+        <item name="android:textSize">@dimen/sp_20</item>
+    </style>
+
+    <style name="BodyB7">
+        <item name="lineHeight">@dimen/dp_24</item>
+        <item name="android:textSize">@dimen/sp_16</item>
+    </style>
+
+    <style name="BodyB8">
+        <item name="lineHeight">@dimen/dp_18</item>
+        <item name="android:textSize">@dimen/sp_12</item>
+    </style>
+
+    <!-- set the rounded drawable as background to your bottom sheet -->
+    <style name="BottomSheet" parent="@style/Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@drawable/ng_shape_rounded_dialog</item>
+    </style>
+
+    <style name="BaseBottomSheetDialog" parent="@style/Theme.Design.Light.BottomSheetDialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="bottomSheetStyle">@style/BottomSheet</item>
+    </style>
+
+    <style name="BottomSheetDialogTheme" parent="BaseBottomSheetDialog" />
 </resources>

@@ -13,8 +13,6 @@ import com.quirkyalarm.screens.theme.adapter.ThemeItemAdapter
 import com.quirkyalarm.screens.theme.viewmodel.ThemeViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_theme.*
-import kotlinx.android.synthetic.main.fragment_theme.view.*
 
 /**
  * This class is our dynamic class, Data is getting load from View Model, with the pager alarm_id.
@@ -44,8 +42,8 @@ class ThemeFragment : BaseFragment(R.layout.fragment_theme), ItemClickListener {
 
     override fun initView() {
         mThemeName = requireView().findViewById(R.id.theme_name)
-        view?.notification_recycler_view?.layoutManager =
-            GridLayoutManager(context, 3)
+//        view?.notification_recycler_view?.layoutManager =
+//            GridLayoutManager(context, 3)
     }
 
     // Initialize the Bundle data
@@ -64,13 +62,13 @@ class ThemeFragment : BaseFragment(R.layout.fragment_theme), ItemClickListener {
         themeViewModel.getThemeItemData(themeId).observe(viewLifecycleOwner, Observer { theme ->
             run {
                 if (theme != null) {
-                    theme.shuffle()
-                    notification_recycler_view.adapter =
-                        ThemeItemAdapter(
-                            this,
-                            theme,
-                            getVerticalHeight(), getHorizontalHeight()
-                        )
+//                    theme.shuffle()
+//                    notification_recycler_view.adapter =
+//                        ThemeItemAdapter(
+//                            this,
+//                            theme,
+//                            getVerticalHeight(), getHorizontalHeight()
+//                        )
                 }
             }
         })
@@ -81,12 +79,14 @@ class ThemeFragment : BaseFragment(R.layout.fragment_theme), ItemClickListener {
     }
 
     private fun getVerticalHeight(): Int {
-        val height = notification_recycler_view.measuredHeight
-        return height / 3
+//        val height = notification_recycler_view.measuredHeight
+//        return height / 3
+        return 0
     }
 
     private fun getHorizontalHeight(): Int {
-        val height = notification_recycler_view.measuredWidth
-        return height / 3
+//        val height = notification_recycler_view.measuredWidth
+//        return height / 3
+        return 0
     }
 }

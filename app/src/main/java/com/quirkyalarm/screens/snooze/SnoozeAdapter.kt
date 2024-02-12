@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.quirkyalarm.R
 import com.quirkyalarm.listener.OnSnoozeListener
 import com.quirkyalarm.model.SnoozeModel
-import kotlinx.android.synthetic.main.item_smooze.view.*
 
 class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSnoozeListener) :
     RecyclerView.Adapter<SnoozeAdapter.SnoozeViewHolder>() {
@@ -35,7 +34,7 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSno
     }
 
     inner class SnoozeViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        private val mSnoozeTime = view.snooze_time
+//        private val mSnoozeTime = view.snooze_time
 
         init {
             itemView.setOnClickListener {
@@ -52,8 +51,8 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSno
             updateList()
             mSnoozeList[adapterPosition].isSelected = true
             listener.onSnoozeClick(adapterPosition)
-            mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_blue)
-            mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
+//            mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_blue)
+//            mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
             notifyDataSetChanged()
         }
 
@@ -61,8 +60,8 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSno
             updateList()
             mSnoozeList[adapterPosition].isSelected = true
             listener.onSnoozeClick(adapterPosition)
-            mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectange_white)
-            mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorAccent))
+//            mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectange_white)
+//            mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorAccent))
             notifyDataSetChanged()
         }
 
@@ -74,13 +73,13 @@ class SnoozeAdapter(val mSnoozeList: ArrayList<SnoozeModel>, val listener: OnSno
 
         fun bind(position: Int) {
             if (mSnoozeList[position].isSelected) {
-                mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_blue)
-                mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
+//                mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectangle_blue)
+//                mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.colorPrimary))
             } else {
-                mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectange_white)
-                mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.black))
+//                mSnoozeTime.setBackgroundResource(R.drawable.background_text_rectange_white)
+//                mSnoozeTime.setTextColor(ContextCompat.getColor(mContext, R.color.black))
             }
-            mSnoozeTime.text = mSnoozeList[position].snoozeTime.toString().plus(" min")
+//            mSnoozeTime.text = mSnoozeList[position].snoozeTime.toString().plus(" min")
         }
     }
 }

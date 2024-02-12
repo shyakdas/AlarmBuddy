@@ -9,7 +9,6 @@ import androidx.fragment.app.activityViewModels
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.alarmsettings.listener.AlarmDeleteListener
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
-import kotlinx.android.synthetic.main.dialog_delete_alarm.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 class AlarmDeleteDialog(val alarmDeleteListener: AlarmDeleteListener) : DialogFragment(),
@@ -31,8 +30,8 @@ class AlarmDeleteDialog(val alarmDeleteListener: AlarmDeleteListener) : DialogFr
     }
 
     private fun initListener() {
-        delete_button.setOnClickListener(this)
-        cancel_button.setOnClickListener(this)
+//        delete_button.setOnClickListener(this)
+//        cancel_button.setOnClickListener(this)
     }
 
     @ExperimentalCoroutinesApi

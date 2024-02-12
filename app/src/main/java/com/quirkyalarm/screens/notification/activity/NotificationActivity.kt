@@ -1,9 +1,12 @@
 package com.quirkyalarm.screens.notification.activity
 
-import android.content.*
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.SharedPreferences
 import android.hardware.display.DisplayManager
 import android.os.Bundle
-import android.os.Handler
 import android.text.format.DateFormat
 import android.util.Log
 import android.view.Display
@@ -19,7 +22,6 @@ import com.quirkyalarm.base.BaseActivity
 import com.quirkyalarm.listener.ItemClickListener
 import com.quirkyalarm.model.ThemeItemModel
 import com.quirkyalarm.screens.difficulty.viewmodel.DifficultyViewModel
-import com.quirkyalarm.screens.notification.adapter.NotificationAdapter
 import com.quirkyalarm.screens.notification.fragment.NotificationOptionFragment
 import com.quirkyalarm.screens.notification.viewmodel.NotificationViewModel
 import com.quirkyalarm.utils.ConstantsAndStatics
@@ -27,7 +29,6 @@ import com.quirkyalarm.utils.QuirkyAlarmConstant
 import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import com.quirkyalarm.utils.QuirkyCustomToast
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.activity_notification.*
 import java.time.LocalTime
 
 @AndroidEntryPoint
@@ -95,32 +96,32 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     private fun setAlarmTime() {
         val localTime = LocalTime.now()
         if (DateFormat.is24HourFormat(this)) {
-            alarm_time.text = resources.getString(
-                R.string.time_24hour,
-                localTime.hour, localTime.minute
-            )
+//            alarm_time.text = resources.getString(
+//                R.string.time_24hour,
+//                localTime.hour, localTime.minute
+//            )
         } else {
             val amPm = if (localTime.hour < 12) "AM" else "PM"
-            when (localTime.hour) {
-                in 1..12 -> {
-                    alarm_time.text = resources.getString(
-                        R.string.time_12hour,
-                        localTime.hour, localTime.minute, amPm
-                    )
-                }
-                in 13..23 -> {
-                    alarm_time.text = resources.getString(
-                        R.string.time_12hour,
-                        localTime.hour - 12, localTime.minute, amPm
-                    )
-                }
-                else -> {
-                    alarm_time.text = resources.getString(
-                        R.string.time_12hour,
-                        localTime.hour + 12, localTime.minute, amPm
-                    )
-                }
-            }
+//            when (localTime.hour) {
+//                in 1..12 -> {
+//                    alarm_time.text = resources.getString(
+//                        R.string.time_12hour,
+//                        localTime.hour, localTime.minute, amPm
+//                    )
+//                }
+//                in 13..23 -> {
+//                    alarm_time.text = resources.getString(
+//                        R.string.time_12hour,
+//                        localTime.hour - 12, localTime.minute, amPm
+//                    )
+//                }
+//                else -> {
+//                    alarm_time.text = resources.getString(
+//                        R.string.time_12hour,
+//                        localTime.hour + 12, localTime.minute, amPm
+//                    )
+//                }
+//            }
         }
     }
 
@@ -174,28 +175,30 @@ class NotificationActivity : BaseActivity(R.layout.activity_notification), ItemC
     }
 
     private fun updateList(horizontal: Int, vertical: Int) {
-        mMasterList.shuffle()
-        Handler().postDelayed({
-            notification_recycler_view.layoutManager = getLayoutManager()
-            notification_recycler_view.adapter =
-                NotificationAdapter(
-                    mMasterList,
-                    this,
-                    getVerticalHeight(horizontal),
-                    getHorizontalWidth(vertical),
-                    this
-                )
-        }, 1000)
+//        mMasterList.shuffle()
+//        Handler().postDelayed({
+//            notification_recycler_view.layoutManager = getLayoutManager()
+//            notification_recycler_view.adapter =
+//                NotificationAdapter(
+//                    mMasterList,
+//                    this,
+//                    getVerticalHeight(horizontal),
+//                    getHorizontalWidth(vertical),
+//                    this
+//                )
+//        }, 1000)
     }
 
     private fun getVerticalHeight(rows: Int): Int {
-        val height = notification_recycler_view.measuredHeight
-        return height / rows
+//        val height = notification_recycler_view.measuredHeight
+//        return height / rows
+        return 0
     }
 
     private fun getHorizontalWidth(rows: Int): Int {
-        val height = notification_recycler_view.measuredWidth
-        return height / rows
+//        val height = notification_recycler_view.measuredWidth
+//        return height / rows
+        return 0
     }
 
     override fun onItemClick(position: Int) {

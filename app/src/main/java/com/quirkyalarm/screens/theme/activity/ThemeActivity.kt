@@ -19,10 +19,6 @@ import com.quirkyalarm.utils.QuirkyAlarmExoPlayer
 import com.quirkyalarm.utils.QuirkyAnalyticsEventsKey
 import com.quirkyalarm.utils.QuirkyViewPagerAdapter
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.activity_theme.*
-import kotlinx.android.synthetic.main.header_layout.*
-import kotlinx.android.synthetic.main.item_theme_tab.*
-import kotlinx.android.synthetic.main.item_theme_tab.view.*
 
 
 @AndroidEntryPoint
@@ -38,8 +34,8 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        screen_name.text = getString(R.string.animation)
-        viewVisibilityGone(delete)
+//        screen_name.text = getString(R.string.animation)
+//        viewVisibilityGone(delete)
         initThemeData()
         initData()
     }
@@ -72,10 +68,10 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     }
 
     override fun initView() {
-        back_button.setOnClickListener(this)
-        mThemeTone = findViewById(R.id.mute_tone)
-        mThemeTone.setOnClickListener(this)
-        activate.setOnClickListener(this)
+//        back_button.setOnClickListener(this)
+//        mThemeTone = findViewById(R.id.mute_tone)
+//        mThemeTone.setOnClickListener(this)
+//        activate.setOnClickListener(this)
     }
 
     // Initialize the view model data
@@ -95,49 +91,49 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
             setUpTabs(it)
         }
         setUpAdapter()
-        pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
-        tabs_container.addOnTabSelectedListener(this)
+//        pager.addOnPageChangeListener(TabLayout.TabLayoutOnPageChangeListener(tabs_container))
+//        tabs_container.addOnTabSelectedListener(this)
         preSelectTab()
         if (activateThemeId == 101) isAlreadySelected = false
     }
 
     private fun setUpTabs(themeModel: ThemeModel) {
-        val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_theme_tab, null)
-        tabs_container.addTab(
-            tabs_container.newTab().setCustomView(tabView)
-        )
-        Glide.with(this).load(themeModel.themeResourceID).into(tabView.theme_image)
-        tabView.theme_name.text = themeModel.themeName
-        if (themeModel.isActiveTheme) {
-            initButton(themeModel)
-            tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
-            tabView.theme_image.background =
-                ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
-            active_selection.visibility = View.VISIBLE
-        }
+//        val tabView: View = LayoutInflater.from(this).inflate(R.layout.item_theme_tab, null)
+//        tabs_container.addTab(
+//            tabs_container.newTab().setCustomView(tabView)
+//        )
+//        Glide.with(this).load(themeModel.themeResourceID).into(tabView.theme_image)
+//        tabView.theme_name.text = themeModel.themeName
+//        if (themeModel.isActiveTheme) {
+//            initButton(themeModel)
+//            tabView.theme_name.setTextColor(ContextCompat.getColor(this, R.color.black))
+//            tabView.theme_image.background =
+//                ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
+//            active_selection.visibility = View.VISIBLE
+//        }
     }
 
     private fun setUpAdapter() {
-        val adapter =
-            QuirkyViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, themeList)
-        pager.adapter = adapter
-        pager.offscreenPageLimit = themeList.size
+//        val adapter =
+//            QuirkyViewPagerAdapter(supportFragmentManager, tabs_container.tabCount, themeList)
+//        pager.adapter = adapter
+//        pager.offscreenPageLimit = themeList.size
     }
 
     private fun preSelectTab() {
-        themeList.forEach {
-            if (it.isActiveTheme) {
-                isAlreadySelected = true
-                when (it.themeId) {
-                    QuirkyAlarmConstant.KITTY_THEME_KEY ->
-                        tabs_container.getTabAt(QuirkyAlarmConstant.ZERO_POSITION)?.select()
-                    QuirkyAlarmConstant.FUFU_THEME_KEY ->
-                        tabs_container.getTabAt(QuirkyAlarmConstant.ONE_POSITION)?.select()
-                    QuirkyAlarmConstant.FROSTY_THEME_KEY ->
-                        tabs_container.getTabAt(QuirkyAlarmConstant.TWO_POSITION)?.select()
-                }
-            }
-        }
+//        themeList.forEach {
+//            if (it.isActiveTheme) {
+//                isAlreadySelected = true
+//                when (it.themeId) {
+//                    QuirkyAlarmConstant.KITTY_THEME_KEY ->
+//                        tabs_container.getTabAt(QuirkyAlarmConstant.ZERO_POSITION)?.select()
+//                    QuirkyAlarmConstant.FUFU_THEME_KEY ->
+//                        tabs_container.getTabAt(QuirkyAlarmConstant.ONE_POSITION)?.select()
+//                    QuirkyAlarmConstant.FROSTY_THEME_KEY ->
+//                        tabs_container.getTabAt(QuirkyAlarmConstant.TWO_POSITION)?.select()
+//                }
+//            }
+//        }
     }
 
     override fun onTabReselected(p0: TabLayout.Tab?) {
@@ -147,27 +143,27 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     override fun onTabUnselected(tab: TabLayout.Tab?) {
         tab?.position?.let { setUpMusic(it) }
         val view = tab?.customView
-        view?.theme_image?.background =
-            ContextCompat.getDrawable(this, R.drawable.background_circle_white)
-        view?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.grey))
-        if (isAlreadySelected)
-            view?.active_selection?.visibility = View.GONE
+//        view?.theme_image?.background =
+//            ContextCompat.getDrawable(this, R.drawable.background_circle_white)
+//        view?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.grey))
+//        if (isAlreadySelected)
+//            view?.active_selection?.visibility = View.GONE
     }
 
     override fun onTabSelected(tab: TabLayout.Tab?) {
-        trackClickEvent(QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_ALARM_BUDDY)
-        tab?.position?.let { setUpMusic(it) }
-        val view = tab?.customView
-        view?.theme_image?.background =
-            ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
-        view?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.black))
-        pager.currentItem = tab!!.position
-        if (isAlreadySelected)
-            view?.active_selection?.visibility = View.VISIBLE
-        isAlreadySelected = false
-        position = tab.position
-        initButton(themeList[position])
-        setUpMusic(position)
+//        trackClickEvent(QuirkyAnalyticsEventsKey.ON_TAB_CHANGE_IN_ALARM_BUDDY)
+//        tab?.position?.let { setUpMusic(it) }
+//        val view = tab?.customView
+//        view?.theme_image?.background =
+//            ContextCompat.getDrawable(this, R.drawable.background_circle_blue)
+//        view?.theme_name?.setTextColor(ContextCompat.getColor(this, R.color.black))
+//        pager.currentItem = tab!!.position
+//        if (isAlreadySelected)
+//            view?.active_selection?.visibility = View.VISIBLE
+//        isAlreadySelected = false
+//        position = tab.position
+//        initButton(themeList[position])
+//        setUpMusic(position)
     }
 
     private fun setUpMusic(position: Int) {
@@ -277,13 +273,13 @@ open class ThemeActivity : BaseActivity(R.layout.activity_theme), View.OnClickLi
     }
 
     private fun initButton(themeModel: ThemeModel) {
-        if (themeModel.isActiveTheme) {
-            activate.visibility = View.GONE
-            currently_active.visibility = View.VISIBLE
-        } else {
-            activate.visibility = View.VISIBLE
-            currently_active.visibility = View.GONE
-        }
+//        if (themeModel.isActiveTheme) {
+//            activate.visibility = View.GONE
+//            currently_active.visibility = View.VISIBLE
+//        } else {
+//            activate.visibility = View.VISIBLE
+//            currently_active.visibility = View.GONE
+//        }
     }
 
     private fun activateTheme() {

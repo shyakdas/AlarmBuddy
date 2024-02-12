@@ -11,7 +11,6 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.activityViewModels
 import com.quirkyalarm.R
 import com.quirkyalarm.screens.alarmsettings.viewmodel.AlarmSettingViewModel
-import kotlinx.android.synthetic.main.dialog_add_label.*
 
 open class AddLabelDialog : DialogFragment(), View.OnClickListener {
 
@@ -39,30 +38,30 @@ open class AddLabelDialog : DialogFragment(), View.OnClickListener {
     }
 
     open fun initLabel() {
-        label_edit_text.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) {
-                if (s.toString().length > 30) {
-                    Toast.makeText(context, getString(R.string.label_message), Toast.LENGTH_SHORT)
-                        .show()
-                } else {
-                    word_count.text = s?.length.toString().plus(getString(R.string.text_length))
-                }
-            }
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-            }
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-            }
-
-        })
+//        label_edit_text.addTextChangedListener(object : TextWatcher {
+//            override fun afterTextChanged(s: Editable?) {
+//                if (s.toString().length > 30) {
+//                    Toast.makeText(context, getString(R.string.label_message), Toast.LENGTH_SHORT)
+//                        .show()
+//                } else {
+//                    word_count.text = s?.length.toString().plus(getString(R.string.text_length))
+//                }
+//            }
+//
+//            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+//            }
+//
+//            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+//            }
+//
+//        })
     }
 
     open fun initView() {
-        ok_button.setOnClickListener(this)
-        cancel_button.setOnClickListener(this)
-        word_count.text = getString(R.string.default_text_length)
-        label_edit_text.setText(alarmText)
+//        ok_button.setOnClickListener(this)
+//        cancel_button.setOnClickListener(this)
+//        word_count.text = getString(R.string.default_text_length)
+//        label_edit_text.setText(alarmText)
     }
 
     override fun onResume() {
@@ -81,7 +80,7 @@ open class AddLabelDialog : DialogFragment(), View.OnClickListener {
     }
 
     private fun saveLabelForAlarm() {
-        alarmSettingViewModel.setNoteInAlarm(label_edit_text.text.toString().trim())
+      //  alarmSettingViewModel.setNoteInAlarm(label_edit_text.text.toString().trim())
         dismiss()
     }
 

@@ -55,7 +55,7 @@
             android:layout_width="@dimen/dp_150"
             android:layout_height="@dimen/dp_50"
             android:layout_marginTop="@dimen/dp_30"
-            android:background="@drawable/background_text_rectangle_blue"
+            android:background="@drawable/ng_background_rectangle_blue_40"
             android:elevation="@dimen/dp_5"
             android:fontFamily="@font/proza_libre_semi_bold"
             android:text="@string/rate_us"

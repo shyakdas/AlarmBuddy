@@ -58,7 +58,7 @@ class WorkerActivateAlarms(var context: Context, workerParams: WorkerParameters)
                     context.applicationContext,
                     alarmEntity.alarmID,
                     intent,
-                    PendingIntent.FLAG_NO_CREATE
+                    PendingIntent.FLAG_IMMUTABLE
                 )
                 if (pendingIntent == null) {
                     val alarmDateTime: LocalDateTime = ConstantsAndStatics.getAlarmDateTime(
@@ -75,7 +75,7 @@ class WorkerActivateAlarms(var context: Context, workerParams: WorkerParameters)
                         context.applicationContext,
                         alarmEntity.alarmID,
                         intent,
-                        0
+                        PendingIntent.FLAG_IMMUTABLE
                     )
                     alarmManager.setAlarmClock(
                         AlarmClockInfo(

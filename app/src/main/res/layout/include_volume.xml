@@ -21,7 +21,6 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/proza_libre_semi_bold"
             android:gravity="center_vertical"
-            android:text="@string/volume"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             android:drawableEnd="@drawable/ic_header_volume"

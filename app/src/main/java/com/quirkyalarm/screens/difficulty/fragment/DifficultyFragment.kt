@@ -15,7 +15,6 @@ import com.quirkyalarm.model.ThemeModel
 import com.quirkyalarm.screens.difficulty.viewmodel.DifficultyViewModel
 import com.quirkyalarm.utils.QuirkyAlarmConstant
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.fragment_difficulty_label.*
 
 @AndroidEntryPoint
 class DifficultyFragment : BaseFragment(R.layout.fragment_difficulty_label), ItemClickListener {
@@ -106,14 +105,14 @@ class DifficultyFragment : BaseFragment(R.layout.fragment_difficulty_label), Ite
 
     private fun updateList(themeList: ArrayList<ThemeItemModel>, heightItem: Int, widthItem: Int) {
         themeList.shuffle()
-        recycler_view.layoutManager = getLayoutManager()
-        recycler_view.adapter =
-            DifficultyItemAdapter(
-                themeList,
-                this,
-                getVerticalHeight(heightItem),
-                getHorizontalHeight(widthItem)
-            )
+//        recycler_view.layoutManager = getLayoutManager()
+//        recycler_view.adapter =
+//            DifficultyItemAdapter(
+//                themeList,
+//                this,
+//                getVerticalHeight(heightItem),
+//                getHorizontalHeight(widthItem)
+//            )
     }
 
     override fun onItemClick(position: Int) {
@@ -121,12 +120,14 @@ class DifficultyFragment : BaseFragment(R.layout.fragment_difficulty_label), Ite
     }
 
     private fun getVerticalHeight(rows: Int): Int {
-        val height = recycler_view.measuredHeight
-        return height / rows
+//        val height = recycler_view.measuredHeight
+//        return height / rows
+        return 0
     }
 
     private fun getHorizontalHeight(rows: Int): Int {
-        val height = recycler_view.measuredWidth
-        return height / rows
+//        val height = recycler_view.measuredWidth
+//        return height / rows
+        return 0
     }
 }

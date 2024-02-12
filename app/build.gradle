@@ -1,11 +1,11 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'dagger.hilt.android.plugin'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf'
+apply plugin: 'kotlin-parcelize'
 
 def keystorePropertiesFile = rootProject.file("quirkyalarm.keystore")
 def keystoreProperties = new Properties()
@@ -66,18 +66,19 @@ android {
         abortOnError false
     }
 
-    androidExtensions {
-        experimental = true
-    }
-
     compileOptions {
-        sourceCompatibility = versions.javaVersion
-        targetCompatibility = versions.javaVersion
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     kotlinOptions {
         jvmTarget = versions.javaVersion
     }
+
+    buildFeatures {
+        viewBinding true
+    }
+    namespace 'com.quirkyalarm'
 }
 
 dependencies {
@@ -88,7 +89,7 @@ dependencies {
     implementation deps.activity.activity_ktx
     implementation deps.fragment.runtime_ktx
     implementation deps.constraint_layout
-    implementation deps.firebasePerformancePlugin
+    implementation 'com.google.firebase:firebase-perf:20.3.1'
     testImplementation deps.junit
     implementation deps.cardview
     implementation deps.recyclerview
@@ -122,7 +123,7 @@ dependencies {
 
     // Firebase
     implementation deps.remoteConfig
-    implementation platform(deps.firebaseBom)
+    implementation platform('com.google.firebase:firebase-bom:31.5.0')
     implementation deps.crashlytics
     implementation deps.analyticsKtx
 
@@ -160,4 +161,7 @@ dependencies {
 
     // Gson
     implementation deps.gson
+
+    // Splash Screen Api
+    implementation deps.splashScreenApi
 }

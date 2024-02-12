@@ -132,7 +132,7 @@ class ServiceUpdateAlarm : Service() {
                 this,
                 alarmEntity.alarmID,
                 intent,
-                PendingIntent.FLAG_NO_CREATE
+                PendingIntent.FLAG_IMMUTABLE
             )
             if (pendingIntent != null) {
                 alarmManager.cancel(pendingIntent)
@@ -236,7 +236,7 @@ class ServiceUpdateAlarm : Service() {
                 data.putIntegerArrayList(ConstantsAndStatics.BUNDLE_KEY_REPEAT_DAYS, repeatDays)
                 intent.putExtra(ConstantsAndStatics.BUNDLE_KEY_ALARM_DETAILS, data)
                 val pendingIntent =
-                    PendingIntent.getBroadcast(applicationContext, alarmEntity.alarmID, intent, 0)
+                    PendingIntent.getBroadcast(applicationContext, alarmEntity.alarmID, intent, PendingIntent.FLAG_IMMUTABLE)
                 val zonedDateTime = ZonedDateTime.of(alarmDateTime, ZoneId.systemDefault())
                 alarmManager.setAlarmClock(
                     AlarmClockInfo(
