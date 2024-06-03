@@ -48,9 +48,9 @@ versions.work = "2.8.1"
 versions.firebase = '21.3.0'
 versions.firebaseCrashlytics = "2.9.5"
 versions.playCore = '1.10.3'
-versions.compileSdkVersion = 33
-versions.minSdkVersion = 26
-versions.targetSdkVersion = 33
+versions.compileSdkVersion = 34
+versions.minSdkVersion = 30
+versions.targetSdkVersion = 34
 versions.applicationId = "com.quirkyalarm"
 versions.versionCode = 22
 versions.apkName = "QuirkyAlarm"
@@ -62,9 +62,9 @@ versions.splashScreenApiVer = "1.0.0-alpha01"
 ext.versions = versions
 
 def build_versions = [:]
-build_versions.min_sdk = 23
-build_versions.compile_sdk = 33
-build_versions.target_sdk = 33
+build_versions.min_sdk = 30
+build_versions.compile_sdk = 34
+build_versions.target_sdk = 34
 build_versions.build_tools = "30.0.3"
 ext.build_versions = build_versions
 

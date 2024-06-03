@@ -90,6 +90,7 @@ dependencies {
     implementation deps.fragment.runtime_ktx
     implementation deps.constraint_layout
     implementation 'com.google.firebase:firebase-perf:20.3.1'
+    implementation 'androidx.activity:activity:1.9.0'
     testImplementation deps.junit
     implementation deps.cardview
     implementation deps.recyclerview
