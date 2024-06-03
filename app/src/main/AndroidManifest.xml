@@ -30,15 +30,13 @@
         android:largeHeap="true"
         android:roundIcon="@mipmap/ic_app_logo"
         android:supportsRtl="true"
-        android:theme="@style/Theme.App.Starting"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
         tools:ignore="GoogleAppIndexingWarning"
         tools:replace="android:allowBackup">
-        <activity
-            android:name=".Example"
-            android:exported="false" />
+
         <!-- Ng Home Activity -->
         <activity
-            android:name=".screens.nextGen.home.NgHomeActivity"
+            android:name=".Example"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
