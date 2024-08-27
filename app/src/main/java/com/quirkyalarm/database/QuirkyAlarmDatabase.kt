@@ -13,7 +13,8 @@ import com.quirkyalarm.utils.ConverterUtils
 
 @Database(
     entities = [(AlarmModel::class), (ThemeModel::class), (DifficultyModel::class), (RepeatEntity::class)],
-    version = 2
+    version = 2,
+    exportSchema = false
 )
 @TypeConverters(ConverterUtils::class)
 abstract class QuirkyAlarmDatabase : RoomDatabase() {

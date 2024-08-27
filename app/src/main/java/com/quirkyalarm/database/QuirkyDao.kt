@@ -182,8 +182,7 @@ interface QuirkyDao {
      * @param themeId The ID of the theme to retrieve.
      * @return A List of ThemeModel objects representing the specified theme.
      */
-    @Query("SELECT * FROM theme WHERE theme_id=:themeId")
-    suspend fun getThemeItem(themeId: Int): List<ThemeModel>
+
 
     /**
      * Inserts or replaces a list of ThemeModel objects into the data storage.
