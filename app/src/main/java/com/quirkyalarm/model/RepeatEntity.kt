@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 
 /**
- *
+ * OK
  */
 
 @Entity(
