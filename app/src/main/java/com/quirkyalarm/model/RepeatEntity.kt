@@ -3,6 +3,9 @@ package com.quirkyalarm.model
 import androidx.room.Entity
 import androidx.room.ForeignKey
 
+/**
+ * 
+ */
 @Entity(
     tableName = "alarm_repeat_entity",
     primaryKeys = ["alarmID", "repeatDay"],
