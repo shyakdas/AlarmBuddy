@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 
 /**
- * 
+ *  OKay
  */
 @Entity(
     tableName = "alarm_repeat_entity",
