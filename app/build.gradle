@@ -2,7 +2,6 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'dagger.hilt.android.plugin'
-apply plugin: 'com.google.dagger.hilt.android'
 apply plugin: 'com.google.gms.google-services'
 
 apply plugin: 'com.google.firebase.firebase-perf'
@@ -41,30 +40,25 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.QuirkyAlarm
-            applicationVariants.all { variants ->
-                variants.outputs.all { output ->
-                    def newName = versions.apkName + "-" + versions.versionName + ".apk"
-                    outputFileName = new File(output.dirName, newName)
+            applicationVariants.all { variant ->
+                variant.outputs.each { output ->
+                    output.outputFileName = "${versions.apkName}-${versions.versionName}.apk"
                 }
             }
         }
-
-        debug {
-            clean
-        }
     }
+
     splits {
         abi {
             enable true
-            reset()
-            include 'x86', 'armeabi-v7a'
             universalApk true
         }
     }
 
     lintOptions {
-        checkReleaseBuilds false
-        abortOnError false
+        checkReleaseBuilds true
+        abortOnError true
+        warningsAsErrors true
     }
 
     compileOptions {
@@ -77,7 +71,11 @@ android {
     }
 
     buildFeatures {
-        viewBinding true
+        compose true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.15'
     }
     namespace 'com.quirkyalarm'
 }
@@ -87,30 +85,12 @@ dependencies {
 
     // App
     implementation 'androidx.appcompat:appcompat:1.7.0'
-    implementation 'androidx.activity:activity-ktx:1.9.3'
-    implementation 'androidx.fragment:fragment-ktx:1.8.5'
-    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
     implementation 'com.google.firebase:firebase-perf:21.0.2'
     testImplementation 'junit:junit:4.13.2'
-    implementation 'androidx.cardview:cardview:1.0.0'
-    implementation 'androidx.recyclerview:recyclerview:1.3.2'
-    implementation 'com.google.android.material:material:1.12.0'
     testImplementation 'androidx.arch.core:core-testing:2.2.0'
-
-    // Glide
-    implementation 'com.github.bumptech.glide:glide:4.15.1'
-    annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'
-    implementation 'com.github.bumptech.glide:recyclerview-integration:4.15.1'
-
-    // Life cycle
-    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7'
-    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.8.7'
-    implementation 'androidx.lifecycle:lifecycle-common-java8:2.8.7'
-    implementation 'android.arch.lifecycle:extensions:1.1.1'
 
     // Room
     implementation 'androidx.room:room-runtime:2.6.1'
-    kapt 'androidx.room:room-compiler:2.6.1'
     androidTestImplementation 'androidx.room:room-testing:2.6.1'
     androidTestImplementation 'androidx.arch.core:core-testing:2.2.0'
     implementation 'androidx.room:room-ktx:2.6.1'
@@ -127,7 +107,7 @@ dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0'
 
     // WorkManager
-    implementation 'androidx.work:work-runtime:2.10.0'
+    implementation 'androidx.work:work-runtime-ktx:2.10.0'
 
     // This is open source library, Before playing sound we should must request for audio focus
     implementation 'com.github.WrichikBasu:AudioFocusController:v1.0'
@@ -137,12 +117,17 @@ dependencies {
     implementation 'com.google.android.exoplayer:exoplayer-dash:2.19.1'
     implementation 'com.google.android.exoplayer:exoplayer-ui:2.19.1'
 
-    // Leak canary
-    debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.10'
-
-    // Gson
-    implementation 'com.google.code.gson:gson:2.10.1'
-
     // Splash Screen Api
     implementation 'androidx.core:core-splashscreen:1.0.1'
+
+    // Compose
+    implementation(platform("androidx.compose:compose-bom:2024.11.00"))
+    androidTestImplementation(platform("androidx.compose:compose-bom:2024.11.00"))
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    debugImplementation("androidx.compose.ui:ui-tooling")
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    implementation("androidx.activity:activity-compose:1.9.3")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 }
