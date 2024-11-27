@@ -4,11 +4,7 @@
     <string name="empty_image">empty_image</string>
     <string name="start_by_setting_up_your_alarm">Start by setting up your 1st alarm</string>
     <string name="add">Add</string>
-    <string name="text_length">/30</string>
     <string name="default_text_length">0/30</string>
-    <string name="add_label">Add Label</string>
-    <string name="type_here">Type here</string>
-    <string name="cancel">CANCEL</string>
 
     <style name="discard">DISCARD</style>
 
@@ -17,10 +13,9 @@
     <string name="are_you_sure">Are You Sure?</string>
     <string name="save_this_alarm">Save This Alarm?</string>
     <string name="discard">DISCARD</string>
-    <string name="save">SAVE</string>
     <string name="save_alarm">Save</string>
-    <string name="_6_30_am">6:30 AM</string>
-    <string name="mo_tu_we_th_fri_sa">Mo Tu We Th Fri Sa</string>
+    <string name="_6_30_am">06:30 AM</string>
+    <string name="mon">Mon</string>
     <string name="morning_run">Morning Run</string>
     <string name="m">M</string>
     <string name="delete_dialog">Delete Dialog Fragment</string>
@@ -33,14 +28,13 @@
     <string name="quirky_party">Quirky Party</string>
     <string name="difficulty">Difficulty </string>
     <string name="difficulty_level">Difficulty Level</string>
-    <string name="volume">Volume</string>
     <string name="medium">Medium</string>
     <string name="repeat">Repeat</string>
     <string name="m_t_w_t_f_s">M , T , W , T , F , S</string>
     <string name="label">Label</string>
     <string name="no_label">No Label</string>
     <string name="snooze">Snooze</string>
-    <string name="_10_minutes">10 Minutes</string>
+    <string name="_10_minutes">10 min</string>
     <string name="alarm_setting">Alarm Settings</string>
     <string name="fufu_theme">FuFu Theme</string>
     <string name="_10_min">10 Min</string>
@@ -57,7 +51,8 @@
     <string name="currently_using_this">Currently Using This</string>
     <string name="rate_us">Rate Us</string>
     <string name="privacy_policy">Privacy Policy</string>
-    <string name="app_version">Alarm Buddy 1.0.1</string>
+    <string name="app_version">Version 1.0.1</string>
+    <string name="poc_gif_game">POC Stop Gif Game</string>
     <string name="rate_us_title">Like using Alarm Buddy?</string>
     <string name="rate_us_message">Recommend us to others by \n&#160;&#160;&#160;&#160;&#160;rating us on Play Store</string>
     <string name="turn_off">Turn Off</string>
@@ -106,4 +101,41 @@
     <string name="update_now">Update now</string>
     <string name="update_text">An update has just been downloaded</string>
     <string name="restart">RESTART</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <!-- NG Strings -->
+
+    <string name="EMPTY_ALARM_TITLE">Set your alarms</string>
+    <string name="EMPTY_ALARM_SUBTITLE">Get important things done on time without worrying</string>
+    <string name="NEW_ALARM">New Alarm</string>
+    <string name="VERSION">Version</string>
+    <string name="YOUR_ALARM">Your Alarms</string>
+    <string name="ALARM_TIME">Alarm Time</string>
+    <string name="GAME_OPTION">Game Options</string>
+    <string name="OTHER_OPTION">Other Options</string>
+    <string name="CHOOSE_YOUR_BUDDY">CHOOSE YOUR BUDDY</string>
+    <string name="PICK_A_GAME">PICK A GAME</string>
+    <string name="KITTY">Kitty</string>
+    <string name="FIND_THE_BUDDY">Find the Buddy</string>
+    <string name="SET_DIFFICULTY">SET DIFFICULTY</string>
+    <string name="GAME_PREVIEW">Game Preview</string>
+    <string name="VOLUME">VOLUME</string>
+    <string name="VOLUME_RATE">100%</string>
+    <string name="REPEAT">REPEAT</string>
+    <string name="SNOOZE">SNOOZE</string>
+    <string name="LABEL">LABEL</string>
+    <string name="ADJUST_HEIGHT">Adjust Height</string>
+    <string name="ADD_LABEL">Add Label</string>
+    <string name="TYPE_HERE">Type here</string>
+    <string name="SAVE">Save</string>
+    <string name="CANCEL">Cancel</string>
+    <string name="TEXT_LENGTH">10/30</string>
+    <string name="SAVE_CHANGES">Save Changes?</string>
+    <string name="SAVE_CHANGES_MESSAGE">Do you want to save the changes \nmade to this alarm?</string>
+    <string name="DISCARD">Discard</string>
+    <string name="DELETE_ALARM">Delete Alarm?</string>
+    <string name="DELETE_ALARM_MESSAGE">Are you sure you want to delete this \nalarm?</string>
+    <string name="DELETE">Delete</string>
 </resources>

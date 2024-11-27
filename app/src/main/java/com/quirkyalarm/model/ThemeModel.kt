@@ -27,5 +27,4 @@ data class ThemeModel(
     @TypeConverters(ConverterUtils::class)
     @ColumnInfo(name = "theme_option_list")
     var mList: String
-) :
-    Parcelable
+) : Parcelable
