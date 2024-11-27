@@ -3,12 +3,10 @@ package com.quirkyalarm.model
 import androidx.room.Entity
 import androidx.room.ForeignKey
 
-<<<<<<< Updated upstream
-=======
 /**
  *
  */
->>>>>>> Stashed changes
+
 @Entity(
     tableName = "alarm_repeat_entity",
     primaryKeys = ["alarmID", "repeatDay"],
