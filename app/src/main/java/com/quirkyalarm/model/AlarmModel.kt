@@ -5,6 +5,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.quirkyalarm.utils.ConstantsAndStatics
 
 @Entity(
     tableName = "quirky_alarm",
@@ -120,24 +121,24 @@ class AlarmModel(
     val alarmDetailsInABundle: Bundle
         get() {
             val data = Bundle()
-//            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID, alarmID)
-//            data.putBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_ALARM_ON, isAlarmOn)
-//            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR, alarmHour)
-//            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE, alarmMinutes)
-//            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY, alarmDay)
-//            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH, alarmMonth)
-//            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR, alarmYear)
-//            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE, alarmType)
-//            data.putBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON, isSnoozeOn)
-//            data.putBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON, isRepeatOn)
-//            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME, alarmVolume)
-//            data.putInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS, snoozeTimeInMinutes)
-//            data.putInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY, snoozeFrequency)
-//            data.putString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE, alarmMessage)
-//            data.putBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE, hasUserChosenDate)
-//            data.putBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS, vibrationStatus)
-//            data.putInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL, difficultyLevel)
-//            data.putInt(ConstantsAndStatics.BUNDLE_THEME, theme)
+            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_ID, alarmID)
+            data.putBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_ALARM_ON, isAlarmOn)
+            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_HOUR, alarmHour)
+            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MINUTE, alarmMinutes)
+            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_DAY, alarmDay)
+            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_MONTH, alarmMonth)
+            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_YEAR, alarmYear)
+            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_TYPE, alarmType)
+            data.putBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_SNOOZE_ON, isSnoozeOn)
+            data.putBoolean(ConstantsAndStatics.BUNDLE_KEY_IS_REPEAT_ON, isRepeatOn)
+            data.putInt(ConstantsAndStatics.BUNDLE_KEY_ALARM_VOLUME, alarmVolume)
+            data.putInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_TIME_IN_MINS, snoozeTimeInMinutes)
+            data.putInt(ConstantsAndStatics.BUNDLE_KEY_SNOOZE_FREQUENCY, snoozeFrequency)
+            data.putString(ConstantsAndStatics.BUNDLE_KEY_ALARM_MESSAGE, alarmMessage)
+            data.putBoolean(ConstantsAndStatics.BUNDLE_KEY_HAS_USER_CHOSEN_DATE, hasUserChosenDate)
+            data.putBoolean(ConstantsAndStatics.BUNDLE_VIBRATION_STATUS, vibrationStatus)
+            data.putInt(ConstantsAndStatics.BUNDLE_DIFFICULTY_LEVEL, difficultyLevel)
+            data.putInt(ConstantsAndStatics.BUNDLE_THEME, theme)
             return data
         }
 

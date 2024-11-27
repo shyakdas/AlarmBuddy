@@ -1,0 +1,45 @@
+package com.quirkyalarm.utils
+
+class QuirkyAlarmConstant {
+    companion object {
+        const val SNOOZE_CONSTANT: Long = 800
+        const val KITTY_THEME_KEY: Int = 101
+        const val FUFU_THEME_KEY: Int = 102
+        const val FROSTY_THEME_KEY: Int = 103
+        const val DIFFICULTY_LABEL_LOW = 101
+        const val DIFFICULTY_LABEL_MEDIUM = 102
+        const val DIFFICULTY_LABEL_HIGH = 103
+        const val LABEL_LOW: Int = 101
+        const val LABEL_MEDIUM: Int = 102
+        const val LABEL_HIGH: Int = 103
+        const val ZERO_POSITION = 0
+        const val ONE_POSITION = 1
+        const val TWO_POSITION = 2
+        const val FIVE_MIN = 5
+        const val TEN_MIN = 10
+        const val FIFTEEN = 15
+        const val FRAGMENT_POSITION: String = "fragment_position"
+        const val GIF_KEY: String = "gif_key"
+        const val THEME_KEY: String = "theme_key"
+        const val KITTY_THEME: String = "Kitty"
+        const val FUFU_THEME: String = "Fufu"
+        const val FROSTY_THEME: String = "Frosty"
+        const val IS_ALARM_OFF = "is_alarm_off"
+        const val IS_SNOOZE_ON = "is_snooze_on"
+        const val NOTIFICATION_OPTION = "notification_option"
+        const val USER_RATED = "USER_RATED"
+        const val ACTIVATE_THEME: String = "activate_theme"
+        const val ACTIVATE_DIFFICULTY: String = "activate_difficulty_level"
+        const val SUNDAY = "Su"
+        const val MONDAY = "Mo"
+        const val TUESDAY = "Tu"
+        const val WEDNESDAY = "We"
+        const val THURSDAY = "Th"
+        const val FRIDAY = "Fr"
+        const val SATURDAY = "Sa"
+        const val EASY = "Easy"
+        const val MEDIUM = "Medium"
+        const val HARD = "Hard"
+        const val BUILD_TYPE_RELEASE = "release"
+    }
+}

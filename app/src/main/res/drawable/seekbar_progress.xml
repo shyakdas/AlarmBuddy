@@ -2,7 +2,7 @@
 <layer-list
     xmlns:android="http://schemas.android.com/apk/res/android" >
     <item
-        android:height="@dimen/dp_12"
+        android:height="10dp"
         android:id="@+id/progressshape" >
         <clip>
             <shape
