@@ -1,23 +1,18 @@
 <resources>
 
-    <!-- Base application theme. -->
     <style name="AlarmBuddy" parent="Theme.AppCompat.Light.NoActionBar">
         <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimary">@color/ng_brand</item>
         <item name="colorPrimaryDark">@color/ng_brand</item>
         <item name="colorAccent">@color/ng_brand</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="android:textColorSecondary">@color/black</item>
     </style>
-
 
     <style name="Theme.AlarmBuddy.SplashScreen" parent="Theme.SplashScreen">
         <!-- Background color -->
-      //  <item name="windowSplashScreenBackground">@color/colorPrimary</item>
-        <!-- App icon for splash screen -->
-      //  <item name="windowSplashScreenAnimatedIcon">@drawable/ic_alarm</item>
-        <item name="postSplashScreenTheme">@style/AppTheme</item>
+        <item name="windowSplashScreenBackground">@color/ng_white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_ng_clock</item>
+        <item name="postSplashScreenTheme">@style/AlarmBuddy</item>
     </style>
-
 </resources>
