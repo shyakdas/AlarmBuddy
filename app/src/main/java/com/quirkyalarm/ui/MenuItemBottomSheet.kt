@@ -1,4 +1,4 @@
-package com.quirkyalarm
+package com.quirkyalarm.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -15,10 +15,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.Composable
+import com.quirkyalarm.R
 import com.quirkyalarm.ui.theme.BrandColor
 
 @Composable
-fun BottomSheetContent() {
+fun MenuItemBottomSheet() {
     Column(
         modifier = Modifier
             .fillMaxWidth()

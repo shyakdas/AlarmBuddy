@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.quirkyalarm.ui.AppNavigation
 import com.quirkyalarm.ui.theme.AlarmBuddyTheme
 
 class MainActivity : ComponentActivity() {
@@ -14,7 +15,7 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         setContent {
             AlarmBuddyTheme {
-                HomeScreen()
+                AppNavigation()
             }
         }
     }

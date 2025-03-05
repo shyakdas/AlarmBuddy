@@ -16,16 +16,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
-import com.quirkyalarm.BottomSheetContent
 import com.quirkyalarm.ui.AppBar
+import com.quirkyalarm.ui.MenuItemBottomSheet
 import com.quirkyalarm.ui.theme.BlackColor
 import com.quirkyalarm.ui.theme.NewAlarmButton
 import com.quirkyalarm.ui.theme.WhiteColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen() {
+fun HomeScreen(navController: NavController) {
     val systemUiController = rememberSystemUiController()
     val isDarkTheme = isSystemInDarkTheme()
     val sheetState = rememberModalBottomSheetState()
@@ -54,7 +55,7 @@ fun HomeScreen() {
                 contentAlignment = Alignment.Center
             ) {
                 NewAlarmButton(onClick = {
-
+                    navController.navigate("new_alarm")
                 })
             }
         }
@@ -74,7 +75,7 @@ fun HomeScreen() {
             sheetState = sheetState,
             dragHandle = null
         ) {
-            BottomSheetContent()
+            MenuItemBottomSheet()
         }
     }
 }
