@@ -17,7 +17,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun NewAlarmButton(onClick: () -> Unit) {
+fun NewAlarmButton(
+    text: String,
+    showIcon: Boolean = true,
+    onClick: () -> Unit
+) {
     Button(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(containerColor = BrandColor),
@@ -26,8 +30,10 @@ fun NewAlarmButton(onClick: () -> Unit) {
             .fillMaxWidth(0.9f)
             .height(56.dp)
     ) {
-        Icon(imageVector = Icons.Default.Add, contentDescription = null, tint = Color.White)
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(text = "New Alarm", color = Color.White)
+        if (showIcon) {
+            Icon(imageVector = Icons.Default.Add, contentDescription = null, tint = Color.White)
+            Spacer(modifier = Modifier.width(8.dp))
+        }
+        Text(text = text, color = Color.White)
     }
 }
