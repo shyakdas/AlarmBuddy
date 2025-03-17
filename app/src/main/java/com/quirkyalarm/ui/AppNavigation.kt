@@ -26,7 +26,9 @@ fun AppNavigation() {
 @Composable
 fun NavGraph(navController: NavHostController) {
     NavHost(navController = navController, startDestination = "home") {
-        composable("home") { HomeScreen(navController) }
+        composable("home") {
+            HomeScreen(navController)
+        }
         composable("new_alarm") { NewAlarmOptionScreen(navController) }
     }
 }

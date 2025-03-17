@@ -73,6 +73,26 @@ fun BodyMedium20White(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun BodyMedium16BrandColor(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp).copy(color = BrandColor),
+        modifier = modifier,
+        textAlign = textAlign
+    )
+}
+
+@Composable
+fun BodyMedium16Grey(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp).copy(color = Grey03Color),
+        modifier = modifier,
+        textAlign = textAlign
+    )
+}
+
+@Composable
 fun BodySmall(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,

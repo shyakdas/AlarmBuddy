@@ -4,4 +4,7 @@
     <string name="empty_alarms_title">"Set your alarms"</string>
     <string name="empty_alarms_title_description">"Get important things done on time without worrying."</string>
     <string name="empty_alarm_icon_content_description">Empty Alarm Icon</string>
+    <string name="privacy_policy">"Privacy Policy"</string>
+    <string name="rate_us">"Rate Us"</string>
+    <string name="version_format">Version %s</string>
 </resources>
