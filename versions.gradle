@@ -1,7 +1,7 @@
 ext.deps = [:]
 def versions = [:]
 versions.compileSdkVersion = 35
-versions.minSdkVersion = 30
+versions.minSdkVersion = 31
 versions.targetSdkVersion = 35
 versions.applicationId = "com.quirkyalarm"
 versions.versionCode = 22

@@ -1,7 +1,5 @@
 package com.quirkyalarm.ui.theme
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -47,7 +45,6 @@ private val DarkColorScheme = darkColorScheme(
 )
 val Typography = Typography()
 
-@RequiresApi(Build.VERSION_CODES.S)
 @Composable
 fun AppTheme(
     darkTheme: Boolean = false,
@@ -64,7 +61,7 @@ fun AppTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = AppTypography,
         content = content
     )
 }
