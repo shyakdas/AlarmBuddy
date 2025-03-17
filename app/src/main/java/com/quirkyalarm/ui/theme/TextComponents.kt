@@ -5,7 +5,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 
 @Composable
@@ -36,6 +35,17 @@ fun Heading3(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun Heading20Grey(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.displaySmall.copy(fontSize = 20.sp)
+            .copy(color = Grey03Color),
+        modifier = modifier,
+        textAlign = textAlign
+    )
+}
+
+@Composable
 fun BodyLarge(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
@@ -54,10 +64,10 @@ fun BodyMedium(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun BodyMedium20(text: String, modifier: Modifier = Modifier) {
+fun BodyMedium20White(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 20.sp),
+        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 20.sp).copy(color = WhiteColor),
         modifier = modifier
     )
 }
@@ -72,10 +82,10 @@ fun BodySmall(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun LabelLarge(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
+fun LabelLargeGrey(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
     Text(
         text = text,
-        style = MaterialTheme.typography.labelLarge,
+        style = MaterialTheme.typography.labelLarge.copy(color = Grey03Color),
         modifier = modifier,
         textAlign = textAlign
     )
@@ -99,20 +109,4 @@ fun LabelSmall(text: String, modifier: Modifier = Modifier, textAlign: TextAlign
         modifier = modifier,
         textAlign = textAlign
     )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun TextComponentsPreview() {
-    AppTheme {
-        Heading1("Heading 1")
-        Heading2("Heading 2")
-        Heading3("Heading 3")
-        BodyLarge("Body Large")
-        BodyMedium("Body Medium")
-        BodySmall("Body Small")
-        LabelLarge("Label Large")
-        LabelMedium("Label Medium")
-        LabelSmall("Label Small")
-    }
 }

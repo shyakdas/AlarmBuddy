@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">Alarm Buddy</string>
-    <string name="menu_icon_description">Menu</string>
+    <string name="menu_icon_description">AlarmBuddy Menu</string>
+    <string name="empty_alarms_title">"Set your alarms"</string>
+    <string name="empty_alarms_title_description">"Get important things done on time without worrying."</string>
+    <string name="empty_alarm_icon_content_description">Empty Alarm Icon</string>
 </resources>

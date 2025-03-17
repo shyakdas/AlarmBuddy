@@ -40,7 +40,6 @@ fun AlarmBuddyTheme(
 
     MaterialTheme(
         colorScheme = colors,
-        typography = Typography,
         content = content
     )
 }

@@ -11,13 +11,13 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.quirkyalarm.R
-import com.quirkyalarm.ui.theme.BodyMedium20
+import com.quirkyalarm.ui.theme.BodyMedium20White
 import com.quirkyalarm.ui.theme.BrandColor
 import com.quirkyalarm.ui.theme.Dimens
+import com.quirkyalarm.ui.theme.WhiteColor
 
 /**
  * Composable function for the AppBar (TopAppBar) in the application.
@@ -38,7 +38,7 @@ import com.quirkyalarm.ui.theme.Dimens
 fun AppBar(onMenuClick: () -> Unit) {
     TopAppBar(
         title = {
-            BodyMedium20(
+            BodyMedium20White(
                 text = stringResource(R.string.app_name),
                 modifier = Modifier
             )
@@ -48,15 +48,15 @@ fun AppBar(onMenuClick: () -> Unit) {
                 Icon(
                     imageVector = Icons.Default.MoreVert,
                     contentDescription = stringResource(R.string.menu_icon_description),
-                    tint = Color.White,
+                    tint = WhiteColor,
                     modifier = Modifier.size(Dimens.dp24)
                 )
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = BrandColor,
-            titleContentColor = Color.White,
-            actionIconContentColor = Color.White
+            titleContentColor = WhiteColor,
+            actionIconContentColor = WhiteColor
         ),
         modifier = Modifier.fillMaxWidth()
     )
