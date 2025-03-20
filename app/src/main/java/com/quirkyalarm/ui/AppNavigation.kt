@@ -6,11 +6,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 
+/**
+ * Manages the overall app navigation using Jetpack Compose's Navigation component.
+ * This function initializes a NavController and sets up the app's navigation graph.
+ */
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
@@ -23,11 +28,18 @@ fun AppNavigation() {
     }
 }
 
+/**
+ * Defines the navigation graph for the app, mapping composable destinations to their respective screens.
+ * The `HomeViewModel` is initialized at the graph level to ensure it is shared across screens.
+ *
+ * @param navController The NavController responsible for navigating between screens.
+ */
 @Composable
 fun NavGraph(navController: NavHostController) {
+    val homeViewModel: HomeViewModel = hiltViewModel()
     NavHost(navController = navController, startDestination = "home") {
         composable("home") {
-            HomeScreen(navController)
+            HomeScreen(navController, homeViewModel)
         }
         composable("new_alarm") { NewAlarmOptionScreen(navController) }
     }

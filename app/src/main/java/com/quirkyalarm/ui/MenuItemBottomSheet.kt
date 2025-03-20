@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Color.Companion.LightGray
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import com.quirkyalarm.BuildConfig
 import com.quirkyalarm.R
 import com.quirkyalarm.ui.theme.BodyMedium16BrandColor
@@ -26,8 +27,19 @@ import com.quirkyalarm.ui.theme.BodyMedium16Grey
 import com.quirkyalarm.ui.theme.Dimens
 import com.quirkyalarm.ui.theme.WhiteColor
 
+/**
+ * A bottom sheet containing menu items such as Privacy Policy, Rate Us, and App Version.
+ *
+ * @param onPrivacyPolicyClick Callback when Privacy Policy is clicked.
+ * @param onRateUsClick Callback when Rate Us is clicked.
+ * @param onVersionClick Callback when Version Info is clicked.
+ */
 @Composable
-fun MenuItemBottomSheet() {
+fun MenuItemBottomSheet(
+    onPrivacyPolicyClick: () -> Unit,
+    onRateUsClick: () -> Unit,
+    onVersionClick: () -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -40,9 +52,7 @@ fun MenuItemBottomSheet() {
         BottomSheetItem(
             icon = R.drawable.ic_ng_privacy_policy,
             text = stringResource(R.string.privacy_policy),
-            onClick = {
-
-            }
+            onClick = onPrivacyPolicyClick
         )
 
         HorizontalDivider(
@@ -54,9 +64,7 @@ fun MenuItemBottomSheet() {
         BottomSheetItem(
             icon = R.drawable.ic_ng_rateus,
             text = stringResource(R.string.rate_us),
-            onClick = {
-
-            }
+            onClick = onRateUsClick
         )
 
         HorizontalDivider(
@@ -68,11 +76,20 @@ fun MenuItemBottomSheet() {
         BottomSheetItem(
             icon = R.drawable.ic_ng_info,
             text = stringResource(R.string.version_format, BuildConfig.VERSION_NAME),
-            isVersionInfo = true
+            isVersionInfo = true,
+            onClick = onVersionClick
         )
     }
 }
 
+/**
+ * A reusable component representing an item in the bottom sheet.
+ *
+ * @param icon The resource ID of the icon to display.
+ * @param text The text label for the item.
+ * @param isVersionInfo If true, disables click functionality.
+ * @param onClick The callback to invoke when clicked. Can be null for non-clickable items.
+ */
 @Composable
 fun BottomSheetItem(
     icon: Int,
@@ -105,4 +122,30 @@ fun BottomSheetItem(
             )
         }
     }
+}
+
+/**
+ * Preview for `MenuItemBottomSheet` with sample click handlers.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewMenuItemBottomSheet() {
+    MenuItemBottomSheet(
+        onPrivacyPolicyClick = { /* No-op */ },
+        onRateUsClick = { /* No-op */ },
+        onVersionClick = { /* No-op */ }
+    )
+}
+
+/**
+ * Preview for `BottomSheetItem` with sample data.
+ */
+@Preview(showBackground = true)
+@Composable
+fun PreviewBottomSheetItem() {
+    BottomSheetItem(
+        icon = R.drawable.ic_ng_privacy_policy,
+        text = "Privacy Policy",
+        onClick = { /* No-op */ }
+    )
 }

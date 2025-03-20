@@ -14,49 +14,37 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import com.quirkyalarm.ui.AppBar
+import com.quirkyalarm.ui.HomeViewModel
 import com.quirkyalarm.ui.MenuItemBottomSheet
 import com.quirkyalarm.ui.theme.AppTheme
 import com.quirkyalarm.ui.theme.NewAlarmButton
 import com.quirkyalarm.ui.theme.WhiteColor
 
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * The main screen of the app that contains the top app bar, bottom navigation, and content area.
+ * Also manages the bottom sheet visibility.
+ *
+ * @param navController The NavController for handling navigation.
+ * @param viewModel The ViewModel for managing UI-related logic, injected via Hilt.
+ */
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(navController: NavController, viewModel: HomeViewModel = hiltViewModel()) {
     AppTheme {
-        val systemUiController = rememberSystemUiController()
-        val sheetState = rememberModalBottomSheetState()
         var showBottomSheet by remember { mutableStateOf(false) }
 
         Scaffold(
             topBar = {
                 AppBar(
-                    onMenuClick = {
-                        showBottomSheet = true
-                    }
+                    onMenuClick = { showBottomSheet = true }
                 )
             },
-
             bottomBar = {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = WhiteColor,
-                    shadowElevation = 8.dp // Adds elevation to create shadow effect
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 40.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        NewAlarmButton(onClick = {
-                            navController.navigate("new_alarm")
-                        }, text = "New Alarm", showIcon = true)
-                    }
-                }
+                BottomBar(navController)
             }
         ) { paddingValues ->
             Box(
@@ -64,18 +52,78 @@ fun HomeScreen(navController: NavController) {
                     .fillMaxSize()
                     .padding(paddingValues)
             ) {
+                // Displays an empty screen when no content is available
                 EmptyScreen()
             }
         }
 
-        if (showBottomSheet) {
-            ModalBottomSheet(
-                onDismissRequest = { showBottomSheet = false },
-                sheetState = sheetState,
-                dragHandle = null
-            ) {
-                MenuItemBottomSheet()
-            }
+        // Handles the bottom sheet UI separately
+        BottomSheetHandler(
+            showBottomSheet = showBottomSheet,
+            onDismiss = { showBottomSheet = false },
+            viewModel = viewModel
+        )
+    }
+}
+
+/**
+ * The bottom bar component containing a button to navigate to the "New Alarm" screen.
+ *
+ * @param navController The NavController for navigation.
+ */
+@Composable
+fun BottomBar(navController: NavController) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = WhiteColor,
+        shadowElevation = 8.dp
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 40.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            NewAlarmButton(
+                onClick = { navController.navigate("new_alarm") },
+                text = "New Alarm",
+                showIcon = true
+            )
+        }
+    }
+}
+
+/**
+ * Handles the bottom sheet UI and manages its interaction with the ViewModel.
+ * Provides necessary action callbacks for menu items in the bottom sheet.
+ *
+ * @param showBottomSheet A boolean flag to control the visibility of the bottom sheet.
+ * @param onDismiss A callback function triggered when the bottom sheet is dismissed.
+ * @param viewModel The ViewModel to handle interactions and business logic.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun BottomSheetHandler(
+    showBottomSheet: Boolean,
+    onDismiss: () -> Unit,
+    viewModel: HomeViewModel
+) {
+    val sheetState = rememberModalBottomSheetState()
+    val context = LocalContext.current
+
+    if (showBottomSheet) {
+        ModalBottomSheet(
+            onDismissRequest = onDismiss,
+            sheetState = sheetState,
+            dragHandle = null
+        ) {
+            MenuItemBottomSheet(
+                onPrivacyPolicyClick = { viewModel.openUrl(context, "https://google.com") },
+                onRateUsClick = { viewModel.openPlayStore(context) },
+                onVersionClick = {
+                    // TODO: Implement some animation
+                }
+            )
         }
     }
 }
