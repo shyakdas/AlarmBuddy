@@ -33,6 +33,11 @@ object Dimens {
     val dp28 = 28.dp
     val dp29 = 29.dp
     val dp30 = 30.dp
+    val dp40 = 40.dp
+    val dp50 = 50.dp
+    val dp56 = 56.dp
+    val dp160 = 160.dp
+    val dp280 = 280.dp
 
     const val EmptyAlarmImageWidthFraction = 0.8f
     const val EmptyAlarmImageAspectRatio = 248f / 108f

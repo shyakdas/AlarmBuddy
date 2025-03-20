@@ -39,10 +39,13 @@ fun AppNavigation() {
 @Composable
 fun NavGraph(navController: NavHostController) {
     val homeViewModel: HomeViewModel = hiltViewModel()
-    NavHost(navController = navController, startDestination = "home") {
-        composable("home") {
+
+    NavHost(navController = navController, startDestination = Screen.Home.route) {
+        composable(Screen.Home.route) {
             HomeScreen(navController, homeViewModel)
         }
-        composable("new_alarm") { NewAlarmOptionScreen(navController) }
+        composable(Screen.NewAlarm.route) {
+            NewAlarmOptionScreen(navController)
+        }
     }
 }

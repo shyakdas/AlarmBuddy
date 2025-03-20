@@ -7,4 +7,7 @@
     <string name="privacy_policy">"Privacy Policy"</string>
     <string name="rate_us">"Rate Us"</string>
     <string name="version_format">Version %s</string>
+    <string name="new_alarm">New Alarm</string>
+    <string name="new_alarm_icon_content_description">Done</string>
+
 </resources>

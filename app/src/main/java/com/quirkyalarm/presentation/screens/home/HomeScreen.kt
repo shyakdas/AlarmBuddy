@@ -15,14 +15,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.quirkyalarm.R
+import com.quirkyalarm.presentation.screens.common.AnimatedButton
 import com.quirkyalarm.presentation.screens.common.AppBar
-import com.quirkyalarm.presentation.screens.home.HomeViewModel
 import com.quirkyalarm.presentation.screens.common.MenuItemBottomSheet
+import com.quirkyalarm.presentation.screens.home.HomeViewModel
 import com.quirkyalarm.theme.AppTheme
-import com.quirkyalarm.theme.NewAlarmButton
+import com.quirkyalarm.theme.Dimens
 import com.quirkyalarm.theme.WhiteColor
 
 /**
@@ -76,17 +79,17 @@ fun BottomBar(navController: NavController) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = WhiteColor,
-        shadowElevation = 8.dp
+        shadowElevation = 0.dp
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 40.dp),
+                .padding(vertical = Dimens.dp20),
             contentAlignment = Alignment.Center
         ) {
-            NewAlarmButton(
-                onClick = { navController.navigate("new_alarm") },
-                text = "New Alarm",
+            AnimatedButton(
+                navController = navController,
+                buttonTitle = stringResource(R.string.new_alarm),
                 showIcon = true
             )
         }
