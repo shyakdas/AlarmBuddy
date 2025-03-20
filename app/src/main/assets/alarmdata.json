@@ -1,0 +1,54 @@
+{
+  "themes": [
+    {
+      "themeId": "kitty_theme",
+      "themeResourceID": "ic_thumb_kitty",
+      "themeName": "Kitty Theme",
+      "isActiveTheme": true,
+      "items": [
+        {"themeResourceID": "kitty01", "isActiveTheme": false},
+        {"themeResourceID": "kitty02", "isActiveTheme": false},
+        {"themeResourceID": "kitty03", "isActiveTheme": false}
+      ]
+    },
+    {
+      "themeId": "fufu_theme",
+      "themeResourceID": "ic_thumb_fufu",
+      "themeName": "FuFu Theme",
+      "isActiveTheme": false,
+      "items": [
+        {"themeResourceID": "fufu01", "isActiveTheme": false},
+        {"themeResourceID": "fufu02", "isActiveTheme": false},
+        {"themeResourceID": "fufu03", "isActiveTheme": false}
+      ]
+    },
+    {
+      "themeId": "frosty_theme",
+      "themeResourceID": "ic_thumb_frosty",
+      "themeName": "Frosty Theme",
+      "isActiveTheme": false,
+      "items": [
+        {"themeResourceID": "frosty01", "isActiveTheme": false},
+        {"themeResourceID": "frosty02", "isActiveTheme": false},
+        {"themeResourceID": "frosty03", "isActiveTheme": false}
+      ]
+    }
+  ],
+  "difficulties": [
+    {
+      "difficultyId": "easy",
+      "label": "Easy",
+      "isActive": true
+    },
+    {
+      "difficultyId": "medium",
+      "label": "Medium",
+      "isActive": false
+    },
+    {
+      "difficultyId": "hard",
+      "label": "Hard",
+      "isActive": false
+    }
+  ]
+}
