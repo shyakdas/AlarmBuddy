@@ -1,54 +1,67 @@
 {
-  "themes": [
-    {
-      "themeId": "kitty_theme",
-      "themeResourceID": "ic_thumb_kitty",
-      "themeName": "Kitty Theme",
-      "isActiveTheme": true,
-      "items": [
-        {"themeResourceID": "kitty01", "isActiveTheme": false},
-        {"themeResourceID": "kitty02", "isActiveTheme": false},
-        {"themeResourceID": "kitty03", "isActiveTheme": false}
-      ]
-    },
-    {
-      "themeId": "fufu_theme",
-      "themeResourceID": "ic_thumb_fufu",
-      "themeName": "FuFu Theme",
-      "isActiveTheme": false,
-      "items": [
-        {"themeResourceID": "fufu01", "isActiveTheme": false},
-        {"themeResourceID": "fufu02", "isActiveTheme": false},
-        {"themeResourceID": "fufu03", "isActiveTheme": false}
-      ]
-    },
-    {
-      "themeId": "frosty_theme",
-      "themeResourceID": "ic_thumb_frosty",
-      "themeName": "Frosty Theme",
-      "isActiveTheme": false,
-      "items": [
-        {"themeResourceID": "frosty01", "isActiveTheme": false},
-        {"themeResourceID": "frosty02", "isActiveTheme": false},
-        {"themeResourceID": "frosty03", "isActiveTheme": false}
-      ]
+  "alarmTime": "8:20 AM",
+  "gameOptions": {
+    "chooseYourBuddy": [
+      {"id": "kitty", "name": "Kitty", "icon": "kitty_icon", "isSelected": true},
+      {"id": "fufu", "name": "FuFu", "icon": "fufu_icon", "isSelected": false},
+      {"id": "frosty", "name": "Frosty", "icon": "frosty_icon", "isSelected": false},
+      {"id": "koku", "name": "Koku", "icon": "koku_icon", "isSelected": false}
+    ],
+    "pickAGame": [
+      {"id": "find_buddy", "name": "Find The Buddy", "icon": "find_buddy_icon", "isSelected": true},
+      {"id": "catch_buddy", "name": "Catch The Buddy", "icon": "catch_buddy_icon", "isSelected": false}
+    ],
+    "setDifficulty": [
+      {"id": "easy", "name": "Easy", "gridSize": 3, "isSelected": true},
+      {"id": "medium", "name": "Medium", "gridSize": 4, "isSelected": false},
+      {"id": "hard", "name": "Hard", "gridSize": 5, "isSelected": false}
+    ],
+    "gamePreview": {
+      "title": "Game Preview",
+      "instruction": "Tap to find the noisy one and stop the alarm ringing",
+      "buttonText": "Opps! Wrong One",
+      "adjustDifficultyText": "Adjust Difficulty"
     }
-  ],
-  "difficulties": [
-    {
-      "difficultyId": "easy",
-      "label": "Easy",
-      "isActive": true
+  },
+  "gameCharacters": {
+    "kitty": [
+      {"id": "kitty01", "resource": "kitty01_icon"},
+      {"id": "kitty02", "resource": "kitty02_icon"},
+      {"id": "kitty03", "resource": "kitty03_icon"}
+    ],
+    "fufu": [
+      {"id": "fufu01", "resource": "fufu01_icon"},
+      {"id": "fufu02", "resource": "fufu02_icon"},
+      {"id": "fufu03", "resource": "fufu03_icon"}
+    ],
+    "frosty": [
+      {"id": "frosty01", "resource": "frosty01_icon"},
+      {"id": "frosty02", "resource": "frosty02_icon"},
+      {"id": "frosty03", "resource": "frosty03_icon"}
+    ]
+  },
+  "otherOptions": {
+    "volume": {
+      "value": "100%",
+      "adjustable": true
     },
-    {
-      "difficultyId": "medium",
-      "label": "Medium",
-      "isActive": false
-    },
-    {
-      "difficultyId": "hard",
-      "label": "Hard",
-      "isActive": false
-    }
-  ]
+    "repeatDays": [
+      {"day": "Monday", "isSelected": true},
+      {"day": "Tuesday", "isSelected": true},
+      {"day": "Wednesday", "isSelected": false},
+      {"day": "Thursday", "isSelected": false},
+      {"day": "Friday", "isSelected": true},
+      {"day": "Saturday", "isSelected": true},
+      {"day": "Sunday", "isSelected": false}
+    ],
+    "snoozeOptions": [
+      {"time": "5 Min", "isSelected": true},
+      {"time": "10 Min", "isSelected": false},
+      {"time": "15 Min", "isSelected": false}
+    ],
+    "label": "Workout"
+  },
+  "buttons": {
+    "saveAlarm": "Save Alarm"
+  }
 }
