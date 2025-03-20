@@ -2,7 +2,7 @@ package com.quirkyalarm.utils
 
 import androidx.room.TypeConverter
 import com.google.gson.Gson
-import com.quirkyalarm.model.ThemeItemModel
+import com.quirkyalarm.data.model.ThemeItemModel
 
 /**
  * This class is using to covert all strings to Gson,
