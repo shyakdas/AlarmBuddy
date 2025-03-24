@@ -20,13 +20,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.quirkyalarm.presentation.screens.common.CustomAppBar
 import com.quirkyalarm.theme.NewAlarmButton
 import com.quirkyalarm.theme.WhiteColor
 
 @Composable
-fun NewAlarmOptionScreen(navController: NavController) {
+fun NewAlarmOptionScreen(
+    navController: NavController,
+    viewModel: AlarmViewModel = hiltViewModel()
+) {
     Scaffold(
         topBar = { CustomAppBar(title = "Options", navController = navController) },
         bottomBar = {

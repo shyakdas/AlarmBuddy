@@ -11,6 +11,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.quirkyalarm.presentation.screens.alarm.AlarmViewModel
 import com.quirkyalarm.presentation.screens.alarm.NewAlarmOptionScreen
 import com.quirkyalarm.presentation.screens.home.HomeViewModel
 
@@ -38,14 +39,14 @@ fun AppNavigation() {
  */
 @Composable
 fun NavGraph(navController: NavHostController) {
-    val homeViewModel: HomeViewModel = hiltViewModel()
-
     NavHost(navController = navController, startDestination = Screen.Home.route) {
         composable(Screen.Home.route) {
+            val homeViewModel: HomeViewModel = hiltViewModel()
             HomeScreen(navController, homeViewModel)
         }
         composable(Screen.NewAlarm.route) {
-            NewAlarmOptionScreen(navController)
+            val alarmViewModel: AlarmViewModel = hiltViewModel()
+            NewAlarmOptionScreen(navController, alarmViewModel)
         }
     }
 }

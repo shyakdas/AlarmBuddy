@@ -25,19 +25,19 @@
   },
   "gameCharacters": {
     "kitty": [
-      {"id": "kitty01", "resource": "kitty01_icon"},
-      {"id": "kitty02", "resource": "kitty02_icon"},
-      {"id": "kitty03", "resource": "kitty03_icon"}
+      { "id": "kitty01", "resource": "kitty01" },
+      { "id": "kitty02", "resource": "kitty02" },
+      { "id": "kitty03", "resource": "kitty03" }
     ],
     "fufu": [
-      {"id": "fufu01", "resource": "fufu01_icon"},
-      {"id": "fufu02", "resource": "fufu02_icon"},
-      {"id": "fufu03", "resource": "fufu03_icon"}
+      { "id": "fufu01", "resource": "fufu01" },
+      { "id": "fufu02", "resource": "fufu02" },
+      { "id": "fufu03", "resource": "fufu03" }
     ],
     "frosty": [
-      {"id": "frosty01", "resource": "frosty01_icon"},
-      {"id": "frosty02", "resource": "frosty02_icon"},
-      {"id": "frosty03", "resource": "frosty03_icon"}
+      { "id": "frosty01", "resource": "frosty01" },
+      { "id": "frosty02", "resource": "frosty02" },
+      { "id": "frosty03", "resource": "frosty03" }
     ]
   },
   "otherOptions": {
