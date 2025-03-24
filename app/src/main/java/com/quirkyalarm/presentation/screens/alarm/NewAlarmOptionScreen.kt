@@ -9,20 +9,19 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.quirkyalarm.R
 import com.quirkyalarm.presentation.screens.common.CustomAppBar
+import com.quirkyalarm.theme.BodyMedium16Grey
+import com.quirkyalarm.theme.Dimens
 import com.quirkyalarm.theme.NewAlarmButton
 import com.quirkyalarm.theme.WhiteColor
 
@@ -37,55 +36,54 @@ fun NewAlarmOptionScreen(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 color = WhiteColor,
-                shadowElevation = 8.dp
+                shadowElevation = Dimens.dp8
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 24.dp),
+                        .padding(vertical = Dimens.dp24),
                     contentAlignment = Alignment.Center
                 ) {
-                    NewAlarmButton(onClick = {
-                    }, text = "Save Alarm", showIcon = false)
+                    NewAlarmButton(onClick = {}, text = stringResource(R.string.save_alarm), showIcon = false)
                 }
             }
         }
     ) { paddingValues ->
-        Column(
+
+        Surface(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp)
-                .verticalScroll(rememberScrollState()) // Make the screen scrollable
+                .padding(paddingValues),
+            color = WhiteColor
         ) {
-            // Alarm Time Section
-            SectionHeader("Alarm Time")
-            AlarmTimeBlock()
-            Spacer(modifier = Modifier.height(16.dp))
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(Dimens.dp16)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                SectionHeader(stringResource(R.string.alarm_time))
+                AlarmTimeBlock()
+                Spacer(modifier = Modifier.height(Dimens.dp16))
 
-            // Game Options Section
-            SectionHeader("Game Options")
-            GameOptionsBlock()
-            Spacer(modifier = Modifier.height(16.dp))
+                SectionHeader(stringResource(R.string.game_options))
+                GameOptionsBlock()
+                Spacer(modifier = Modifier.height(Dimens.dp16))
 
-            // Other Options Section
-            SectionHeader("Other Options")
-            OtherOptionsBlock()
+                SectionHeader(stringResource(R.string.other_options))
+                OtherOptionsBlock()
+            }
         }
     }
 }
 
 @Composable
 fun SectionHeader(title: String, modifier: Modifier = Modifier) {
-    Text(
+    BodyMedium16Grey(
         text = title,
-        style = MaterialTheme.typography.headlineSmall.copy(
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color.Gray
-        ),
+        textAlign = TextAlign.Start,
         modifier = modifier
-            .padding(bottom = 8.dp)
-            .padding(horizontal = 8.dp)
+            .padding(bottom = Dimens.dp8)
+            .padding(horizontal = Dimens.dp8)
     )
 }

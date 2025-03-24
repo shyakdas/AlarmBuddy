@@ -9,5 +9,8 @@
     <string name="version_format">Version %s</string>
     <string name="new_alarm">New Alarm</string>
     <string name="new_alarm_icon_content_description">Done</string>
-
+    <string name="alarm_time">Alarm Time</string>
+    <string name="game_options">Game Options</string>
+    <string name="other_options">Other Options</string>
+    <string name="save_alarm">Save Alarm</string>
 </resources>
