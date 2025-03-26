@@ -53,7 +53,6 @@ fun NewAlarmOptionScreen(
             }
         }
     ) { paddingValues ->
-
         Surface(
             modifier = Modifier
                 .fillMaxSize()

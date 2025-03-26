@@ -12,7 +12,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import java.time.format.DateTimeFormatter
 import java.util.Date
 import javax.inject.Inject
 
@@ -43,9 +42,13 @@ class AlarmViewModel @Inject constructor(
 
     private fun startClockUpdater() {
         viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val delayToNextMinute = 60_000L - (now % 60_000L)
+            delay(delayToNextMinute)
+
             while (true) {
                 _currentTime.value = getFormattedTime()
-                delay(60_000L) // update every 1 minute
+                delay(60_000L)
             }
         }
     }
