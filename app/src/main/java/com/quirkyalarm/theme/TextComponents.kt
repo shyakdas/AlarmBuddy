@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 
@@ -38,8 +39,22 @@ fun Heading3(text: String, modifier: Modifier = Modifier) {
 fun Heading20Grey(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
     Text(
         text = text,
-        style = MaterialTheme.typography.displaySmall.copy(fontSize = 20.sp)
-            .copy(color = Grey03Color),
+        style = MaterialTheme.typography.displaySmall.copy(
+            fontSize = 20.sp,
+            color = Grey03Color
+        ),
+        modifier = modifier,
+        textAlign = textAlign
+    )
+}
+@Composable
+fun Heading24BrandColor(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.displaySmall.copy(
+            color = BrandColor,
+            fontSize = 24.sp
+        ),
         modifier = modifier,
         textAlign = textAlign
     )
@@ -67,26 +82,43 @@ fun BodyMedium(text: String, modifier: Modifier = Modifier) {
 fun BodyMedium20White(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 20.sp).copy(color = WhiteColor),
+        style = MaterialTheme.typography.bodyMedium.copy(
+            fontSize = 20.sp,
+            color = WhiteColor
+        ),
         modifier = modifier
     )
 }
 
 @Composable
-fun BodyMedium16BrandColor(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
+fun BodyMedium16BrandColor(
+    text: String,
+    modifier: Modifier = Modifier,
+    textAlign: TextAlign? = null
+) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp).copy(color = BrandColor),
+        style = MaterialTheme.typography.bodyMedium.copy(
+            fontSize = 16.sp,
+            color = BrandColor
+        ),
         modifier = modifier,
         textAlign = textAlign
     )
 }
 
 @Composable
-fun BodyMedium16Grey(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
+fun BodyMedium16Grey(
+    text: String,
+    modifier: Modifier = Modifier,
+    textAlign: TextAlign? = null
+) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.sp).copy(color = Grey03Color),
+        style = MaterialTheme.typography.bodyMedium.copy(
+            fontSize = 16.sp,
+            color = Grey03Color
+        ),
         modifier = modifier,
         textAlign = textAlign
     )

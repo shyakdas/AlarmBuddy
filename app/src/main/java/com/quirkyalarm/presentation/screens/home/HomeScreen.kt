@@ -37,36 +37,34 @@ import com.quirkyalarm.theme.WhiteColor
  */
 @Composable
 fun HomeScreen(navController: NavController, viewModel: HomeViewModel = hiltViewModel()) {
-    AppTheme {
-        var showBottomSheet by remember { mutableStateOf(false) }
+    var showBottomSheet by remember { mutableStateOf(false) }
 
-        Scaffold(
-            topBar = {
-                AppBar(
-                    onMenuClick = { showBottomSheet = true }
-                )
-            },
-            bottomBar = {
-                BottomBar(navController)
-            }
-        ) { paddingValues ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-            ) {
-                // Displays an empty screen when no content is available
-                EmptyScreen()
-            }
+    Scaffold(
+        topBar = {
+            AppBar(
+                onMenuClick = { showBottomSheet = true }
+            )
+        },
+        bottomBar = {
+            BottomBar(navController)
         }
-
-        // Handles the bottom sheet UI separately
-        BottomSheetHandler(
-            showBottomSheet = showBottomSheet,
-            onDismiss = { showBottomSheet = false },
-            viewModel = viewModel
-        )
+    ) { paddingValues ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+        ) {
+            // Displays an empty screen when no content is available
+            EmptyScreen()
+        }
     }
+
+    // Handles the bottom sheet UI separately
+    BottomSheetHandler(
+        showBottomSheet = showBottomSheet,
+        onDismiss = { showBottomSheet = false },
+        viewModel = viewModel
+    )
 }
 
 /**

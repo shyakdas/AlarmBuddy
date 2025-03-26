@@ -14,6 +14,7 @@ import androidx.navigation.compose.rememberNavController
 import com.quirkyalarm.presentation.screens.alarm.AlarmViewModel
 import com.quirkyalarm.presentation.screens.alarm.NewAlarmOptionScreen
 import com.quirkyalarm.presentation.screens.home.HomeViewModel
+import com.quirkyalarm.theme.AppTheme
 
 /**
  * Manages the overall app navigation using Jetpack Compose's Navigation component.
@@ -22,12 +23,13 @@ import com.quirkyalarm.presentation.screens.home.HomeViewModel
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
-
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
-    ) {
-        NavGraph(navController)
+    AppTheme {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background
+        ) {
+            NavGraph(navController)
+        }
     }
 }
 

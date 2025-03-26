@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.Color
  */
 val BlackColor = Color(0xFF000000)
 val WhiteColor = Color(0xFFFFFFFF)
-val BrandColor = Color(0xFF746DF8)
+val BrandColor = Color(0xFF554DEC)
 val GreyO1Color = Color(0xFFEEF0FD)
 val Grey02Color = Color(0xFFD0D3E5)
 val Grey03Color = Color(0xFF858AA6)

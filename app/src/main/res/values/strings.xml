@@ -13,4 +13,5 @@
     <string name="game_options">Game Options</string>
     <string name="other_options">Other Options</string>
     <string name="save_alarm">Save Alarm</string>
+    <string name="alarm_icon_content_description">Alarm Icon</string>
 </resources>

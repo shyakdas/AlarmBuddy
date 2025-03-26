@@ -44,7 +44,11 @@ fun NewAlarmOptionScreen(
                         .padding(vertical = Dimens.dp24),
                     contentAlignment = Alignment.Center
                 ) {
-                    NewAlarmButton(onClick = {}, text = stringResource(R.string.save_alarm), showIcon = false)
+                    NewAlarmButton(
+                        onClick = {},
+                        text = stringResource(R.string.save_alarm),
+                        showIcon = false
+                    )
                 }
             }
         }
@@ -63,7 +67,7 @@ fun NewAlarmOptionScreen(
                     .verticalScroll(rememberScrollState())
             ) {
                 SectionHeader(stringResource(R.string.alarm_time))
-                AlarmTimeBlock()
+                AlarmTimeBlock(viewModel = viewModel)
                 Spacer(modifier = Modifier.height(Dimens.dp16))
 
                 SectionHeader(stringResource(R.string.game_options))
