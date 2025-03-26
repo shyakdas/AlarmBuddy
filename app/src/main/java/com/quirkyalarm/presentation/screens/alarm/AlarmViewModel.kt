@@ -6,6 +6,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.quirkyalarm.domain.model.AlarmGameConfig
+import com.quirkyalarm.domain.model.Choice
+import com.quirkyalarm.domain.model.Difficulty
 import com.quirkyalarm.domain.usecase.GetAlarmConfigUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -28,6 +30,15 @@ class AlarmViewModel @Inject constructor(
 
     private val _currentTime = MutableStateFlow(getFormattedTime())
     val currentTime: StateFlow<String> = _currentTime
+
+    val chooseYourBuddy: List<Choice>
+        get() = _alarmConfig.value?.gameOptions?.chooseYourBuddy.orEmpty()
+
+    val difficulties: List<Difficulty>
+        get() = alarmConfig.value?.gameOptions?.setDifficulty.orEmpty()
+
+    val pickAGame: List<Choice>
+        get() = alarmConfig.value?.gameOptions?.pickAGame.orEmpty()
 
     init {
         loadAlarmConfig()

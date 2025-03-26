@@ -2,14 +2,14 @@
   "alarmTime": "8:20 AM",
   "gameOptions": {
     "chooseYourBuddy": [
-      {"id": "kitty", "name": "Kitty", "icon": "kitty_icon", "isSelected": true},
-      {"id": "fufu", "name": "FuFu", "icon": "fufu_icon", "isSelected": false},
-      {"id": "frosty", "name": "Frosty", "icon": "frosty_icon", "isSelected": false},
-      {"id": "koku", "name": "Koku", "icon": "koku_icon", "isSelected": false}
+      {"id": "kitty", "name": "Kitty", "icon": "kitty01", "isSelected": true},
+      {"id": "fufu", "name": "FuFu", "icon": "fufu01", "isSelected": false},
+      {"id": "frosty", "name": "Frosty", "icon": "frosty01", "isSelected": false},
+      {"id": "koku", "name": "Koku", "icon": "kitty01", "isSelected": false}
     ],
     "pickAGame": [
-      {"id": "find_buddy", "name": "Find The Buddy", "icon": "find_buddy_icon", "isSelected": true},
-      {"id": "catch_buddy", "name": "Catch The Buddy", "icon": "catch_buddy_icon", "isSelected": false}
+      {"id": "find_buddy", "name": "Find The Buddy", "icon": "kitty01", "isSelected": true},
+      {"id": "catch_buddy", "name": "Catch The Buddy", "icon": "fufu01", "isSelected": false}
     ],
     "setDifficulty": [
       {"id": "easy", "name": "Easy", "gridSize": 3, "isSelected": true},

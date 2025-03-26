@@ -70,7 +70,7 @@ fun NewAlarmOptionScreen(
                 Spacer(modifier = Modifier.height(Dimens.dp16))
 
                 SectionHeader(stringResource(R.string.game_options))
-                GameOptionsBlock()
+                GameOptionsBlock(viewModel = viewModel)
                 Spacer(modifier = Modifier.height(Dimens.dp16))
 
                 SectionHeader(stringResource(R.string.other_options))

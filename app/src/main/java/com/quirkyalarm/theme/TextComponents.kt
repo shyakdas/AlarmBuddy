@@ -4,6 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
@@ -47,6 +48,20 @@ fun Heading20Grey(text: String, modifier: Modifier = Modifier, textAlign: TextAl
         textAlign = textAlign
     )
 }
+
+@Composable
+fun Heading12Grey(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.displaySmall.copy(
+            fontSize = 12.sp,
+            color = Grey03Color
+        ),
+        modifier = modifier,
+        textAlign = textAlign
+    )
+}
+
 @Composable
 fun Heading24BrandColor(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
     Text(
@@ -118,6 +133,26 @@ fun BodyMedium16Grey(
         style = MaterialTheme.typography.bodyMedium.copy(
             fontSize = 16.sp,
             color = Grey03Color
+        ),
+        modifier = modifier,
+        textAlign = textAlign
+    )
+}
+
+@Composable
+fun BodyMedium12Grey(
+    text: String,
+    color: Color,
+    fontWeight: FontWeight,
+    modifier: Modifier = Modifier,
+    textAlign: TextAlign? = null
+) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium.copy(
+            fontSize = 12.sp,
+            color = color,
+            fontWeight = fontWeight
         ),
         modifier = modifier,
         textAlign = textAlign
