@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,10 +31,11 @@ import com.quirkyalarm.R
 import com.quirkyalarm.domain.model.Choice
 import com.quirkyalarm.domain.model.Difficulty
 import com.quirkyalarm.presentation.screens.common.CircularGifImage
+import com.quirkyalarm.presentation.screens.common.SectionDivider
+import com.quirkyalarm.presentation.screens.common.SectionWithTitle
 import com.quirkyalarm.theme.BodyMedium12Grey
 import com.quirkyalarm.theme.BrandColor
 import com.quirkyalarm.theme.Grey03Color
-import com.quirkyalarm.theme.Heading12Grey
 import com.quirkyalarm.theme.WhiteColor
 
 @Composable
@@ -73,33 +73,6 @@ fun GameOptionsBlock(viewModel: AlarmViewModel) {
             GamePreviewButton(text = "Game Preview", modifier = Modifier.padding(horizontal = 8.dp))
         }
     }
-}
-
-@Composable
-fun SectionWithTitle(
-    title: String,
-    content: @Composable () -> Unit
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 16.dp)
-    ) {
-        Heading12Grey(text = title)
-        Spacer(modifier = Modifier.height(8.dp))
-        content()
-    }
-}
-
-@Composable
-fun SectionDivider() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 16.dp, horizontal = 16.dp)
-            .height(1.dp)
-            .background(Grey03Color.copy(alpha = 0.2f))
-    )
 }
 
 @Composable

@@ -76,6 +76,19 @@ fun Heading24BrandColor(text: String, modifier: Modifier = Modifier, textAlign: 
 }
 
 @Composable
+fun Heading24BlackColor(text: String, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.displaySmall.copy(
+            color = BlackColor,
+            fontSize = 24.sp
+        ),
+        modifier = modifier,
+        textAlign = textAlign
+    )
+}
+
+@Composable
 fun BodyLarge(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,

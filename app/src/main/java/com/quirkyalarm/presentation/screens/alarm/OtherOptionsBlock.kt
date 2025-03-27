@@ -1,23 +1,55 @@
 package com.quirkyalarm.presentation.screens.alarm
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.quirkyalarm.R
+import com.quirkyalarm.domain.model.RepeatDay
+import com.quirkyalarm.domain.model.SnoozeOption
+import com.quirkyalarm.presentation.screens.common.SectionDivider
+import com.quirkyalarm.presentation.screens.common.SectionWithTitle
+import com.quirkyalarm.presentation.screens.common.TimeWithDottedLine
+import com.quirkyalarm.theme.BodyMedium12Grey
+import com.quirkyalarm.theme.BrandColor
+import com.quirkyalarm.theme.Grey02Color
+import com.quirkyalarm.theme.Grey03Color
+import com.quirkyalarm.theme.Heading24BlackColor
 import com.quirkyalarm.theme.WhiteColor
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.ui.text.style.TextDecoration
 
 @Composable
-fun OtherOptionsBlock() {
+fun OtherOptionsBlock(alarmViewModel: AlarmViewModel) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -26,25 +58,50 @@ fun OtherOptionsBlock() {
         shadowElevation = 4.dp,
         color = WhiteColor
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            // Volume
-            SectionHeader("VOLUME")
-            VolumeControl()
-            Spacer(modifier = Modifier.height(16.dp))
+        Column(modifier = Modifier.padding(vertical = 16.dp)) {
+            SectionWithTitle(
+                title = "VOLUME",
+                content = { VolumeControl() }
+            )
 
-            // Repeat Days
-            SectionHeader("REPEAT")
-            RepeatDaysRow()
-            Spacer(modifier = Modifier.height(16.dp))
+            SectionDivider()
 
-            // Snooze Time
-            SectionHeader("SNOOZE")
-            SnoozeSelectionRow()
-            Spacer(modifier = Modifier.height(16.dp))
+            SectionWithTitle(
+                title = "REPEAT",
+                content = {
+                    RepeatDaysRow(
+                        repeatDays = alarmViewModel.repeatDays,
+                        selectedDays = alarmViewModel.selectedRepeatDays
+                    ) { clickedDay ->
+                        alarmViewModel.selectedRepeatDays[clickedDay] =
+                            !(alarmViewModel.selectedRepeatDays[clickedDay] ?: false)
+                    }
+                }
+            )
 
-            // Label
-            SectionHeader("LABEL")
-            LabelInput()
+            SectionDivider()
+
+            SectionWithTitle(
+                title = "SNOOZE",
+                content = {
+                    SnoozeSelectionRow(
+                        snoozeOptions = alarmViewModel.snoozeOptions,
+                        selectedOption = alarmViewModel.selectedSnoozeOption.value,
+                        onSelect = { alarmViewModel.selectedSnoozeOption.value = it }
+                    )
+                }
+            )
+
+            SectionDivider()
+
+            SectionWithTitle(
+                title = "LABEL",
+                content = {
+                    LabelInput()
+                }
+            )
+
+            Spacer(Modifier.height(20.dp))
         }
     }
 }
@@ -52,105 +109,166 @@ fun OtherOptionsBlock() {
 
 @Composable
 fun VolumeControl() {
-    var volume by remember { mutableStateOf(100f) }
+    var volume by remember { mutableFloatStateOf(100f) }
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = "${volume.toInt()}%",
-            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold)
+        Heading24BlackColor("${volume.toInt()}%")
+
+        VolumeControlSlider(
+            volume = volume,
+            onVolumeChange = { volume = it },
+            modifier = Modifier.weight(1f)
         )
-        Spacer(modifier = Modifier.width(8.dp))
-        Slider(
-            value = volume,
-            onValueChange = { volume = it },
-            valueRange = 0f..100f,
-            modifier = Modifier.weight(1f),
-            colors = SliderDefaults.colors(
-                thumbColor = Color(0xFF6750A4), // Customize slider color
-                activeTrackColor = Color(0xFF6750A4)
+
+        Spacer(modifier = Modifier.width(12.dp))
+
+        Box(
+            modifier = Modifier
+                .size(48.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(BrandColor),
+
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_ng_vibration),
+                contentDescription = "Volume",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(24.dp)
             )
-        )
-        Icon(
-            painter = painterResource(id = R.drawable.ic_ng_volume), // Replace with volume icon
-            contentDescription = "Volume Icon",
-            tint = Color(0xFF6750A4)
-        )
+        }
     }
 }
 
-
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RepeatDaysRow() {
-    val days = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-    val selectedDays = remember { mutableStateMapOf(*days.map { it to false }.toTypedArray()) }
-
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceEvenly
-    ) {
-        days.forEach { day ->
-            Surface(
-                color = if (selectedDays[day] == true) Color(0xFF6750A4) else Color.White,
-                shape = RoundedCornerShape(8.dp),
-                shadowElevation = 2.dp,
+fun VolumeControlSlider(
+    volume: Float,
+    onVolumeChange: (Float) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Slider(
+        value = volume,
+        onValueChange = onVolumeChange,
+        valueRange = 0f..100f,
+        modifier = modifier
+            .height(36.dp)
+            .clip(RoundedCornerShape(50)),
+        colors = SliderDefaults.colors(
+            thumbColor = Color.Transparent,
+            activeTrackColor = BrandColor,
+            inactiveTrackColor = Grey02Color
+        ),
+        thumb = {
+            Box(
                 modifier = Modifier
-                    .padding(4.dp)
-                    .clickable { selectedDays[day] = !selectedDays[day]!! }
-            ) {
-                Text(
-                    text = day,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    color = if (selectedDays[day] == true) Color.White else Color(0xFF6750A4)
-                )
-            }
+                    .width(8.dp)
+                    .height(36.dp)
+                    .clip(RoundedCornerShape(40))
+                    .background(BrandColor)
+            )
+        }
+    )
+}
+
+
+@Composable
+fun RepeatDaysRow(
+    repeatDays: List<RepeatDay>,
+    selectedDays: Map<String, Boolean>,
+    onDaySelected: (String) -> Unit
+) {
+    LazyRow(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        items(repeatDays) { day ->
+            val isSelected = selectedDays[day.day] == true
+            RepeatDayOption(
+                text = day.day,
+                isSelected = isSelected,
+                onClick = { onDaySelected(day.day) }
+            )
         }
     }
 }
 
 @Composable
-fun SnoozeSelectionRow() {
-    val snoozeOptions = listOf("5 Min", "10 Min", "15 Min")
-    var selectedOption by remember { mutableStateOf(snoozeOptions[0]) }
+fun RepeatDayOption(
+    text: String,
+    isSelected: Boolean,
+    onClick: () -> Unit
+) {
+    val backgroundColor = if (isSelected) BrandColor else Color.Transparent
+    val borderColor = if (isSelected) Color.Transparent else Grey03Color
+    val textColor = if (isSelected) Color.White else Grey03Color
+    val fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
 
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceEvenly
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(backgroundColor)
+            .border(1.dp, borderColor, RoundedCornerShape(12.dp))
+            .clickable { onClick() }
+            .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
-        snoozeOptions.forEach { option ->
-            Button(
-                onClick = { selectedOption = option },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (selectedOption == option) Color(0xFF6750A4) else Color.White
-                ),
-                shape = RoundedCornerShape(8.dp)
-            ) {
-                Text(
-                    text = option,
-                    color = if (selectedOption == option) Color.White else Color(0xFF6750A4)
-                )
-            }
+        BodyMedium12Grey(text = text, color = textColor, fontWeight = fontWeight)
+    }
+}
+
+@Composable
+fun SnoozeSelectionRow(
+    snoozeOptions: List<SnoozeOption>,
+    selectedOption: String,
+    onSelect: (String) -> Unit
+) {
+    LazyRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        items(snoozeOptions) { option ->
+            SnoozeOptionPill(
+                text = option.time,
+                isSelected = selectedOption == option.time,
+                onClick = { onSelect(option.time) }
+            )
         }
+    }
+}
+
+@Composable
+fun SnoozeOptionPill(
+    text: String,
+    isSelected: Boolean,
+    onClick: () -> Unit
+) {
+    val backgroundColor = if (isSelected) BrandColor else Color.Transparent
+    val borderColor = if (isSelected) Color.Transparent else Grey03Color
+    val textColor = if (isSelected) Color.White else Grey03Color
+    val fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
+
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(backgroundColor)
+            .border(1.dp, borderColor, RoundedCornerShape(12.dp))
+            .clickable { onClick() }
+            .padding(horizontal = 20.dp, vertical = 12.dp)
+    ) {
+        BodyMedium12Grey(text = text, color = textColor, fontWeight = fontWeight)
     }
 }
 
 
 @Composable
 fun LabelInput() {
-    var labelText by remember { mutableStateOf("Workout") }
-
     Box(
         modifier = Modifier.fillMaxWidth()
     ) {
-        BasicTextField(
-            value = labelText,
-            onValueChange = { labelText = it },
-            textStyle = MaterialTheme.typography.headlineSmall.copy(
-                textDecoration = TextDecoration.Underline,
-                color = Color(0xFF6750A4)
-            )
-        )
+        TimeWithDottedLine("Workout")
     }
 }

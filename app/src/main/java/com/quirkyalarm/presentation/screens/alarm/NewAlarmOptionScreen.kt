@@ -74,7 +74,9 @@ fun NewAlarmOptionScreen(
                 Spacer(modifier = Modifier.height(Dimens.dp16))
 
                 SectionHeader(stringResource(R.string.other_options))
-                OtherOptionsBlock()
+                OtherOptionsBlock(alarmViewModel = viewModel)
+
+                Spacer(modifier = Modifier.height(Dimens.dp30))
             }
         }
     }
