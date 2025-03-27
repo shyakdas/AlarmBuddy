@@ -17,6 +17,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import java.util.Calendar
 import java.util.Date
 import javax.inject.Inject
 
@@ -90,5 +91,15 @@ class AlarmViewModel @Inject constructor(
         repeatDays.forEach { day ->
             selectedRepeatDays[day.day] = day.isSelected
         }
+    }
+
+    fun updateSelectedTime(hour: Int, minute: Int) {
+        val cal = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, hour)
+            set(Calendar.MINUTE, minute)
+        }
+
+        val formatter = android.text.format.DateFormat.getTimeFormat(applicationContext)
+        _currentTime.value = formatter.format(cal.time)
     }
 }
