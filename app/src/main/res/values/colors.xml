@@ -1,51 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#ffffff</color>
-    <color name="colorPrimaryDark">#e5e7f4</color>
-    <color name="colorAccent">#746df8</color>
-    <color name="colorTransparent">#43000000</color>
-    <color name="edit_text">#E0E0E0</color>
-    <color name="border_color">#979797</color>
-    <color name="edit_text_color">#f4f4f4</color>
-    <color name="header_color">#f0f0f0</color>
-    <color name="alarm_border_color">#dadada</color>
-    <color name="text_color">#de000000</color>
-    <color name="switch_color">#009688</color>
-    <color name="light_grey">#de7a7d88</color>
-    <color name="light_blue">#e5e7f4</color>
-    <color name="darker_grey">#7a7d88</color>
-    <color name="black">#000000</color>
-    <color name="stoke">#aeb1bd</color>
-    <color name="white">#ffffff</color>
-    <color name="grey">#8a000000</color>
-    <color name="lighter_blue">#f2f3ff</color>
-    <color name="rate_us_text_color">#393939</color>
-    <color name="meeting_list_lightest_text">#aaaaaa</color>
-    <color name="background">#f9f9f9</color>
-    <color name="pale_grey">#706E6B</color>
-    <color name="day_view_time_text_color">#989898</color>
-    <color name="background_color">#b2ffffff</color>
-    <color name="seek_bar_color">#c6ceff</color>
-    <color name="intro_background">#735ffa</color>
-    <color name="intro_header_text_color">#9013fe</color>
-    <color name="indicator_in_active_color">#392f7c</color>
-    <color name="introduction_theme_color">#735FFA</color>
-    <array name="array_dot_active">
-        <item>@color/white</item>
-        <item>@color/white</item>
-        <item>@color/white</item>
-        <item>@color/white</item>
-    </array>
-
-    <array name="array_dot_inactive">
-        <item>@color/indicator_in_active_color</item>
-        <item>@color/indicator_in_active_color</item>
-        <item>@color/indicator_in_active_color</item>
-        <item>@color/indicator_in_active_color</item>
-    </array>
-    
-    
-    <!-- Next Gen Colors -->
     <color name="ng_black">#000000</color>
     <color name="ng_white">#FFFFFF</color>
     <color name="ng_brand">#746DF8</color>

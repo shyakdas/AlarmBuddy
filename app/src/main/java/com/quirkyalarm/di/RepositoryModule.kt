@@ -1,46 +1,67 @@
 package com.quirkyalarm.di
 
-import com.quirkyalarm.screens.alarmsettings.repository.AlarmSettingRepository
-import com.quirkyalarm.screens.alarmsettings.repository.AlarmSettingRepositoryImpl
-import com.quirkyalarm.screens.difficulty.repository.DifficultyRepository
-import com.quirkyalarm.screens.difficulty.repository.DifficultyRepositoryImpl
-import com.quirkyalarm.screens.home.repository.HomeRepository
-import com.quirkyalarm.screens.home.repository.HomeRepositoryImpl
-import com.quirkyalarm.screens.intro.repository.IntroductionRepository
-import com.quirkyalarm.screens.intro.repository.IntroductionRepositoryImpl
-import com.quirkyalarm.screens.nextGen.intro.repository.NgIntroductionRepository
-import com.quirkyalarm.screens.nextGen.intro.repository.NgIntroductionRepositoryImpl
-import com.quirkyalarm.screens.notification.repository.NotificationRepository
-import com.quirkyalarm.screens.notification.repository.NotificationRepositoryImpl
-import com.quirkyalarm.screens.theme.repository.ThemeRepository
-import com.quirkyalarm.screens.theme.repository.ThemeRepositoryImpl
-import dagger.Binds
+import android.content.Context
+import com.quirkyalarm.data.local.AlarmLocalDataSource
+import com.quirkyalarm.data.repository.AlarmRepositoryImpl
+import com.quirkyalarm.domain.repository.AlarmRepository
+import com.quirkyalarm.domain.usecase.GetAlarmConfigUseCase
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Singleton
 
+/**
+ * Hilt module responsible for providing repository and use case dependencies.
+ *
+ * This module is installed in the [SingletonComponent], meaning the provided
+ * dependencies will live as long as the application does.
+ */
 @Module
 @InstallIn(SingletonComponent::class)
-abstract class RepositoryModule {
+object RepositoryModule {
 
-    @Binds
-    abstract fun provideUserRepository(userRepositoryImpl: IntroductionRepositoryImpl): IntroductionRepository
+    /**
+     * Provides an instance of [AlarmLocalDataSource] using the application [Context].
+     *
+     * @param context Application context provided by Hilt via [ApplicationContext].
+     * @return A new instance of [AlarmLocalDataSource].
+     */
+    @Provides
+    @Singleton
+    fun provideAlarmLocalDataSource(
+        @ApplicationContext context: Context
+    ): AlarmLocalDataSource {
+        return AlarmLocalDataSource(context)
+    }
 
-    @Binds
-    abstract fun provideThemeRepository(themeRepositoryImpl: ThemeRepositoryImpl): ThemeRepository
+    /**
+     * Provides an implementation of [AlarmRepository] by wrapping the [AlarmLocalDataSource].
+     *
+     * @param localDataSource Local data source for alarm configuration.
+     * @return A new instance of [AlarmRepositoryImpl] as [AlarmRepository].
+     */
+    @Provides
+    @Singleton
+    fun provideAlarmRepository(
+        localDataSource: AlarmLocalDataSource
+    ): AlarmRepository {
+        return AlarmRepositoryImpl(localDataSource)
+    }
 
-    @Binds
-    abstract fun provideDifficultyRepository(difficultyRepositoryImpl: DifficultyRepositoryImpl): DifficultyRepository
-
-    @Binds
-    abstract fun provideAlarmSettingRepository(alarmSettingRepositoryImpl: AlarmSettingRepositoryImpl): AlarmSettingRepository
-
-    @Binds
-    abstract fun provideHomeRepository(homeRepositoryImpl: HomeRepositoryImpl): HomeRepository
-
-    @Binds
-    abstract fun provideNotificationRepository(notificationRepositoryImpl: NotificationRepositoryImpl): NotificationRepository
-
-    @Binds
-    abstract fun provideNgIntroductionRepository(ngIntroductionRepository: NgIntroductionRepositoryImpl): NgIntroductionRepository
+    /**
+     * Provides the [GetAlarmConfigUseCase] which encapsulates the business logic
+     * for retrieving the alarm configuration from the repository.
+     *
+     * @param repository The [AlarmRepository] instance to be used in the use case.
+     * @return A new instance of [GetAlarmConfigUseCase].
+     */
+    @Provides
+    @Singleton
+    fun provideGetAlarmConfigUseCase(
+        repository: AlarmRepository
+    ): GetAlarmConfigUseCase {
+        return GetAlarmConfigUseCase(repository)
+    }
 }

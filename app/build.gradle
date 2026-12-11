@@ -3,7 +3,6 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'dagger.hilt.android.plugin'
 apply plugin: 'com.google.gms.google-services'
-apply plugin: 'com.google.firebase.crashlytics'
 apply plugin: 'com.google.firebase.firebase-perf'
 apply plugin: 'kotlin-parcelize'
 
@@ -31,6 +30,9 @@ android {
         versionCode versions.versionCode
         versionName versions.versionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
     }
 
     buildTypes {
@@ -40,30 +42,25 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.QuirkyAlarm
-            applicationVariants.all { variants ->
-                variants.outputs.all { output ->
-                    def newName = versions.apkName + "-" + versions.versionName + ".apk"
-                    outputFileName = new File(output.dirName, newName)
+            applicationVariants.all { variant ->
+                variant.outputs.each { output ->
+                    output.outputFileName = "${versions.apkName}-${versions.versionName}.apk"
                 }
             }
         }
-
-        debug {
-            clean
-        }
     }
+
     splits {
         abi {
             enable true
-            reset()
-            include 'x86', 'armeabi-v7a'
             universalApk true
         }
     }
 
     lintOptions {
-        checkReleaseBuilds false
-        abortOnError false
+        checkReleaseBuilds true
+        abortOnError true
+        warningsAsErrors true
     }
 
     compileOptions {
@@ -76,92 +73,82 @@ android {
     }
 
     buildFeatures {
-        viewBinding true
+        compose true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.15'
     }
     namespace 'com.quirkyalarm'
+}
+
+tasks.withType(Delete) {
+    delete rootProject.buildDir
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
     // App
-    implementation deps.app_compat
-    implementation deps.activity.activity_ktx
-    implementation deps.fragment.runtime_ktx
-    implementation deps.constraint_layout
-    implementation 'com.google.firebase:firebase-perf:20.3.1'
-    testImplementation deps.junit
-    implementation deps.cardview
-    implementation deps.recyclerview
-    implementation deps.material
-    testImplementation deps.arch_core.testing
-
-    // Glide
-    implementation deps.glide.runtime
-    implementation deps.glide.compiler
-    implementation deps.glide.recyclerView
-
-    // Life cycle
-    implementation deps.lifecycle.viewmodel_ktx
-    implementation deps.lifecycle.livedata_ktx
-    implementation deps.lifecycle.java8
-    implementation deps.lifecycle.lifecycle_extention
-
-    // Expandable layout
-    // TODO Need to remove this
-    implementation 'net.cachapa.expandablelayout:expandablelayout:2.9.2'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.firebase:firebase-perf:21.0.5'
+    implementation 'androidx.navigation:navigation-compose:2.8.9'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation "org.mockito:mockito-core:5.7.0"
+    testImplementation "org.mockito.kotlin:mockito-kotlin:5.2.1"
+    testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3"
+    testImplementation 'androidx.arch.core:core-testing:2.2.0'
+    testImplementation "org.robolectric:robolectric:4.11.1"
+    testImplementation "androidx.test:core:1.5.0"
+    implementation "androidx.compose.material3:material3:1.3.1"
+    implementation "androidx.compose.material3:material3-window-size-class:1.3.1"
 
     // Room
-    implementation deps.room.runtime
-    kapt deps.room.compiler
-    androidTestImplementation deps.room.testing
-    androidTestImplementation deps.arch_core.testing
-    implementation deps.room.ktx
+    implementation 'androidx.room:room-runtime:2.6.1'
+    androidTestImplementation 'androidx.room:room-testing:2.6.1'
+    androidTestImplementation 'androidx.arch.core:core-testing:2.2.0'
+    implementation 'androidx.room:room-ktx:2.6.1'
 
     // Model
-    implementation deps.gson
-
-    // Firebase
-    implementation deps.remoteConfig
-    implementation platform('com.google.firebase:firebase-bom:31.5.0')
-    implementation deps.crashlytics
-    implementation deps.analyticsKtx
-
-    // Play Core
-    implementation deps.playCore
+    implementation 'com.google.code.gson:gson:2.10.1'
 
     // Hilt
-    implementation deps.dagger_hilt.android
-    kapt deps.dagger_hilt.compiler
+    implementation 'com.google.dagger:hilt-android:2.51.1'
+    kapt "com.google.dagger:hilt-android-compiler:2.51.1"
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+    implementation("androidx.hilt:hilt-common:1.2.0")
 
     // Coroutine
-    implementation deps.coroutines.android
-    implementation deps.coroutines.test
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
 
     // WorkManager
-    implementation deps.work.runtime
+    implementation 'androidx.work:work-runtime-ktx:2.10.0'
 
     // This is open source library, Before playing sound we should must request for audio focus
-    implementation deps.audioFocus
+    implementation 'com.github.WrichikBasu:AudioFocusController:v1.0'
 
     // Exoplayer
-    implementation deps.exoplayer.core
-    implementation deps.exoplayer.dash
-    implementation deps.exoplayer.ui
-
-    // Play Core
-    implementation deps.playCore
-
-    // Leak canary
-    debugImplementation deps.leakCanaryLib
-
-    // Amplitude
-    implementation deps.amplitude
-    implementation deps.squareup
-
-    // Gson
-    implementation deps.gson
+    implementation 'com.google.android.exoplayer:exoplayer-core:2.19.1'
+    implementation 'com.google.android.exoplayer:exoplayer-dash:2.19.1'
+    implementation 'com.google.android.exoplayer:exoplayer-ui:2.19.1'
 
     // Splash Screen Api
-    implementation deps.splashScreenApi
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+
+    // Compose
+    implementation(platform("androidx.compose:compose-bom:2025.03.00"))
+    androidTestImplementation(platform("androidx.compose:compose-bom:2025.03.00"))
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    debugImplementation("androidx.compose.ui:ui-tooling")
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    implementation("androidx.activity:activity-compose:1.10.1")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+    implementation "com.google.accompanist:accompanist-systemuicontroller:0.30.1"
+
+    // Image loading
+    implementation("io.coil-kt:coil-compose:2.4.0")
+    implementation("io.coil-kt:coil-gif:2.4.0")
 }

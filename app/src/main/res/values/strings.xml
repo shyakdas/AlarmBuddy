@@ -1,141 +1,17 @@
 <resources>
     <string name="app_name">Alarm Buddy</string>
-    <string name="AMPLITUDE_KEY_VAL">62b810093be6d04cf61742c71676d204</string>
-    <string name="empty_image">empty_image</string>
-    <string name="start_by_setting_up_your_alarm">Start by setting up your 1st alarm</string>
-    <string name="add">Add</string>
-    <string name="default_text_length">0/30</string>
-
-    <style name="discard">DISCARD</style>
-
-    <string name="ok">OK</string>
-    <string name="delete">DELETE</string>
-    <string name="are_you_sure">Are You Sure?</string>
-    <string name="save_this_alarm">Save This Alarm?</string>
-    <string name="discard">DISCARD</string>
-    <string name="save_alarm">Save</string>
-    <string name="_6_30_am">06:30 AM</string>
-    <string name="mon">Mon</string>
-    <string name="morning_run">Morning Run</string>
-    <string name="m">M</string>
-    <string name="delete_dialog">Delete Dialog Fragment</string>
-    <string name="snooze_dialog">Snooze Dialog Fragment</string>
-    <string name="alarm_label_dialog">Alarm Label Fragment</string>
-    <string name="alarm_repeat_dialog">Alarm Repeat Fragment</string>
-    <string name="alarm_time_dialog">Alarm Time Fragment</string>
-    <string name="_6_30">6:30</string>
-    <string name="animation">Alarm Buddy</string>
-    <string name="quirky_party">Quirky Party</string>
-    <string name="difficulty">Difficulty </string>
-    <string name="difficulty_level">Difficulty Level</string>
-    <string name="medium">Medium</string>
-    <string name="repeat">Repeat</string>
-    <string name="m_t_w_t_f_s">M , T , W , T , F , S</string>
-    <string name="label">Label</string>
-    <string name="no_label">No Label</string>
-    <string name="snooze">Snooze</string>
-    <string name="_10_minutes">10 min</string>
-    <string name="alarm_setting">Alarm Settings</string>
-    <string name="fufu_theme">FuFu Theme</string>
-    <string name="_10_min">10 Min</string>
-    <string name="label_message">Already you type 30 char</string>
-    <string name="use_this">Use This</string>
-    <string name="activate">Activate</string>
-    <string name="every_day">Everyday</string>
-    <string name="find_the_noisy_one_to_stop">Find the noisy one to stop</string>
-    <string name="alarm">Alarm</string>
-    <string name="some_thing_went_wrong">Something went Wrong</string>
-    <string name="alarm_off">Alarm Off</string>
-    <string name="snooze_alarm">Snooze Alarm</string>
-    <string name="reset">Resets in:</string>
-    <string name="currently_using_this">Currently Using This</string>
-    <string name="rate_us">Rate Us</string>
-    <string name="privacy_policy">Privacy Policy</string>
-    <string name="app_version">Version 1.0.1</string>
-    <string name="poc_gif_game">POC Stop Gif Game</string>
-    <string name="rate_us_title">Like using Alarm Buddy?</string>
-    <string name="rate_us_message">Recommend us to others by \n&#160;&#160;&#160;&#160;&#160;rating us on Play Store</string>
-    <string name="turn_off">Turn Off</string>
-    <string name="min"> min</string>
-    <string name="update_alarm">Update</string>
-    <string name="try_again">Nope, Not Me!</string>
-    <string name="notification_message">Play the game to OFF the alarm or snooze it</string>
-    <string name="update_app_title">Please Update the App</string>
-    <string name="update_app_message">A new version of this app is available. Please update it</string>
-    <string name="alarm_saved">Alarm saved</string>
-    <string name="preview">&#160;Preview</string>
-    <string name="dismiss_notification">Dismiss</string>
-    <string name="permission_alert_dialog_title">Permission Required</string>
-    <string name="permission_alert_dialog_message">Alarm Buddy needs the following permission to function properly:- \nDraw over other apps. </string>
-    <string name="auto_start_permission_message">Alarm Buddy needs the following permission to function properly:- \nAuto Start. </string>
-    <string name="display_pop_up_window_message">Alarm Buddy needs the following permission to function properly:- \nDisplay popup window while running in background and Display popup window</string>
-    <string name="setting">Settings</string>
-    <string name="notifContent_ring">Alarm ringing. Tap to launch alarm screen.</string>
-    <string name="notifContent_snooze">Alarm snoozed for</string>
-    <string name="updateAlarm_notifMessage">Activating alarms. This may take a while…</string>
-    <string name="updateAlarm_alarmMissedTitle">Alarm missed!</string>
-    <string name="updateAlarm_alarmMissedText">The alarm at %s did not ring.</string>
-    <string name="toast_alarmSwitchedOff">The alarm at %s was switched off.</string>
-    <string name="toast_alarmSwitchedOn">Alarm set for %s from now.</string>
-    <plurals name="day">
-        <item quantity="one">\u0020day</item>
-        <item quantity="other">\u0020days</item>
-    </plurals>
-    <plurals name="hour">
-        <item quantity="one">\u0020hour</item>
-        <item quantity="other">\u0020hours</item>
-    </plurals>
-    <plurals name="mins">
-        <item quantity="one">\u0020minute</item>
-        <item quantity="other">\u0020minutes</item>
-    </plurals>
-    <string name="and">\u0020and\u0020</string>
-
-    <string name="alarm_count">Alarm Count: </string>
-    <string name="time_24hour">%02d:%02d</string>
-    <string name="time_12hour">%d:%02d\u0020%s</string>
-    <string name="date">%s,\u0020%02d\u0020%s</string>
-
-    <string name="update_app">Alarm Buddy needs update</string>
-    <string name="dialog_update_available_message">You are on older app version. You can use the app only if you update it</string>
-    <string name="update_now">Update now</string>
-    <string name="update_text">An update has just been downloaded</string>
-    <string name="restart">RESTART</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-
-
-    <!-- NG Strings -->
-
-    <string name="EMPTY_ALARM_TITLE">Set your alarms</string>
-    <string name="EMPTY_ALARM_SUBTITLE">Get important things done on time without worrying</string>
-    <string name="NEW_ALARM">New Alarm</string>
-    <string name="VERSION">Version</string>
-    <string name="YOUR_ALARM">Your Alarms</string>
-    <string name="ALARM_TIME">Alarm Time</string>
-    <string name="GAME_OPTION">Game Options</string>
-    <string name="OTHER_OPTION">Other Options</string>
-    <string name="CHOOSE_YOUR_BUDDY">CHOOSE YOUR BUDDY</string>
-    <string name="PICK_A_GAME">PICK A GAME</string>
-    <string name="KITTY">Kitty</string>
-    <string name="FIND_THE_BUDDY">Find the Buddy</string>
-    <string name="SET_DIFFICULTY">SET DIFFICULTY</string>
-    <string name="GAME_PREVIEW">Game Preview</string>
-    <string name="VOLUME">VOLUME</string>
-    <string name="VOLUME_RATE">100%</string>
-    <string name="REPEAT">REPEAT</string>
-    <string name="SNOOZE">SNOOZE</string>
-    <string name="LABEL">LABEL</string>
-    <string name="ADJUST_HEIGHT">Adjust Height</string>
-    <string name="ADD_LABEL">Add Label</string>
-    <string name="TYPE_HERE">Type here</string>
-    <string name="SAVE">Save</string>
-    <string name="CANCEL">Cancel</string>
-    <string name="TEXT_LENGTH">10/30</string>
-    <string name="SAVE_CHANGES">Save Changes?</string>
-    <string name="SAVE_CHANGES_MESSAGE">Do you want to save the changes \nmade to this alarm?</string>
-    <string name="DISCARD">Discard</string>
-    <string name="DELETE_ALARM">Delete Alarm?</string>
-    <string name="DELETE_ALARM_MESSAGE">Are you sure you want to delete this \nalarm?</string>
-    <string name="DELETE">Delete</string>
+    <string name="menu_icon_description">AlarmBuddy Menu</string>
+    <string name="empty_alarms_title">"Set your alarms"</string>
+    <string name="empty_alarms_title_description">"Get important things done on time without worrying."</string>
+    <string name="empty_alarm_icon_content_description">Empty Alarm Icon</string>
+    <string name="privacy_policy">"Privacy Policy"</string>
+    <string name="rate_us">"Rate Us"</string>
+    <string name="version_format">Version %s</string>
+    <string name="new_alarm">New Alarm</string>
+    <string name="new_alarm_icon_content_description">Done</string>
+    <string name="alarm_time">Alarm Time</string>
+    <string name="game_options">Game Options</string>
+    <string name="other_options">Other Options</string>
+    <string name="save_alarm">Save Alarm</string>
+    <string name="alarm_icon_content_description">Alarm Icon</string>
 </resources>

@@ -1,0 +1,67 @@
+{
+  "alarmTime": "8:20 AM",
+  "gameOptions": {
+    "chooseYourBuddy": [
+      {"id": "kitty", "name": "Kitty", "icon": "kitty01", "isSelected": true},
+      {"id": "fufu", "name": "FuFu", "icon": "fufu01", "isSelected": false},
+      {"id": "frosty", "name": "Frosty", "icon": "frosty01", "isSelected": false},
+      {"id": "koku", "name": "Koku", "icon": "kitty01", "isSelected": false}
+    ],
+    "pickAGame": [
+      {"id": "find_buddy", "name": "Find The Buddy", "icon": "kitty01", "isSelected": true},
+      {"id": "catch_buddy", "name": "Catch The Buddy", "icon": "fufu01", "isSelected": false}
+    ],
+    "setDifficulty": [
+      {"id": "easy", "name": "Easy", "gridSize": 3, "isSelected": true},
+      {"id": "medium", "name": "Medium", "gridSize": 4, "isSelected": false},
+      {"id": "hard", "name": "Hard", "gridSize": 5, "isSelected": false}
+    ],
+    "gamePreview": {
+      "title": "Game Preview",
+      "instruction": "Tap to find the noisy one and stop the alarm ringing",
+      "buttonText": "Opps! Wrong One",
+      "adjustDifficultyText": "Adjust Difficulty"
+    }
+  },
+  "gameCharacters": {
+    "kitty": [
+      { "id": "kitty01", "resource": "kitty01" },
+      { "id": "kitty02", "resource": "kitty02" },
+      { "id": "kitty03", "resource": "kitty03" }
+    ],
+    "fufu": [
+      { "id": "fufu01", "resource": "fufu01" },
+      { "id": "fufu02", "resource": "fufu02" },
+      { "id": "fufu03", "resource": "fufu03" }
+    ],
+    "frosty": [
+      { "id": "frosty01", "resource": "frosty01" },
+      { "id": "frosty02", "resource": "frosty02" },
+      { "id": "frosty03", "resource": "frosty03" }
+    ]
+  },
+  "otherOptions": {
+    "volume": {
+      "value": "100%",
+      "adjustable": true
+    },
+    "repeatDays": [
+      {"day": "Mon", "isSelected": true},
+      {"day": "Tue", "isSelected": true},
+      {"day": "Wed", "isSelected": false},
+      {"day": "Thu", "isSelected": false},
+      {"day": "Fri", "isSelected": true},
+      {"day": "Sat", "isSelected": true},
+      {"day": "Sun", "isSelected": false}
+    ],
+    "snoozeOptions": [
+      {"time": "5 Min", "isSelected": true},
+      {"time": "10 Min", "isSelected": false},
+      {"time": "15 Min", "isSelected": false}
+    ],
+    "label": "Workout"
+  },
+  "buttons": {
+    "saveAlarm": "Save Alarm"
+  }
+}
